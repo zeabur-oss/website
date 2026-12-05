@@ -6,7 +6,7 @@
 /* Only the site's own components: words in the synced Markdown would become utilities otherwise. */
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "@zeabur-oss/design-system/tokens.css";
-@import "../fonts/line-seed/slices/line-seed.css";
+@import "../fonts/line-seed/line-seed.css";
 @import "@fontsource/dm-mono/400.css";
 @import "@fontsource/dm-mono/500.css";
 @import "./site.css";

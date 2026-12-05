@@ -91,18 +91,19 @@ OSI-approved.
 ## Fonts and icons
 
 Every page uses LINE Seed TW (SIL Open Font License, `src/fonts/line-seed/`), DM Mono for code.
-`scripts/line_seed.py` runs during the build, with fontTools from the flake:
+The font is committed as unicode-range slices, cut along the ranges of Noto Sans TC. When LINE
+releases a new version, download it, convert the three weights to `400.woff2`, `700.woff2` and
+`800.woff2` in one directory, and cut new slices with fontTools from the flake:
 
-- Before the build it cuts the full fonts in `source/` into unicode-range slices (not in git). The
-  docs use them.
-- After the build it gives every other page a font of only the characters that page uses, in
-  `dist/_fonts/`. The slices stay as a fallback for text a script adds.
+```sh
+python3 scripts/line_seed.py DIR
+```
 
 zh-CN pages take only the Latin letters: LINE Seed TW has no Simplified Han.
 
 Icons are [MingCute](https://www.mingcute.com/) (Apache-2.0); brand logos are
-[Simple Icons](https://simpleicons.org/) (CC0). `src/lib/icons.ts` maps each name the site uses to
-a file in one of them, and refuses a name it does not know.
+[Simple Icons](https://simpleicons.org/) (CC0). `<Icon name>` takes a MingCute name, such as
+`arrow_right`, or `si:` and a Simple Icons name, such as `si:github`.
 
 ## Product documentation
 

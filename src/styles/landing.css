@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@zeabur-oss/design-system";
-@import "../fonts/line-seed/slices/line-seed.css";
+@import "../fonts/line-seed/line-seed.css";
 @import "@fontsource/dm-mono/400.css";
 @import "@fontsource/dm-mono/500.css";
 @import "./site.css";
@@ -196,10 +196,6 @@ body {
   }
   .index > :first-child {
     color: var(--site-accent);
-  }
-  /* Text on a violet panel. */
-  .on-violet :is(.index, .index > :first-child, .lead) {
-    color: inherit;
   }
 
   /* An image in a plain ruled frame. */

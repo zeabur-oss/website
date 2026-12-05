@@ -1,14 +1,11 @@
-import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
-import { fileURLToPath } from "node:url"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import starlight from "@astrojs/starlight"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
-import type { AstroIntegration } from "astro"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { starlightIcons } from "./src/lib/icons.ts"
 import { chrome } from "./src/lib/chrome.ts"
@@ -85,7 +82,6 @@ export default defineConfig({
       lastUpdated: false,
       credits: false,
     }),
-    lineSeed(),
   ],
   vite: {
     plugins: [tailwindcss(), iconsForStarlight()],
@@ -100,20 +96,6 @@ export default defineConfig({
     },
   },
 })
-
-/** LINE Seed TW: slices for the docs, and a font of only its own characters for every other page. */
-function lineSeed(): AstroIntegration {
-  const run = (...args: string[]) => {
-    execFileSync("python3", ["scripts/line_seed.py", ...args], { stdio: "inherit" })
-  }
-  return {
-    name: "line-seed",
-    hooks: {
-      "astro:config:setup": () => run("slices"),
-      "astro:build:done": ({ dir }) => run("pages", fileURLToPath(dir)),
-    },
-  }
-}
 
 /** Starlight's built-in icons (header, asides, pagination, sidebar carets) drawn with the site's icons. */
 function iconsForStarlight() {
