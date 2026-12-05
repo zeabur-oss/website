@@ -4,7 +4,7 @@
 
 /* data-theme picks the theme here (Starlight's key), not the design system's .dark class. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-/* Chinese pages: lang="zh-TW" or "zh-Hans-CN" on <html>. */
+/* Chinese pages: lang="zh-TW" or "zh-CN" on <html>. */
 @custom-variant zh (&:lang(zh));
 
 @theme inline {
@@ -49,7 +49,7 @@
 :root:lang(en) :is(code, pre, kbd, samp) {
   letter-spacing: 0;
 }
-:root:lang(zh-Hans) {
+:root:lang(zh-CN) {
   --font-stack-sans:
     "LINE Seed", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC",
     "Microsoft YaHei", sans-serif;

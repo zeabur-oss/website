@@ -4,7 +4,7 @@ import { getCollection } from "astro:content"
 import type { SiteNav } from "../../../scripts/sync-docs.ts"
 import StartCards, { type Card } from "./StartCards.astro"
 import { readContent } from "../../lib/content.ts"
-import { docsUrl, siteLocale } from "../../lib/urls.ts"
+import { docsUrl } from "../../lib/urls.ts"
 
 // A product's first docs page has cards: the pages of the smaller repositories or the sections of
 // Builder's single page above the text, Zeabur's sidebar groups after its two ways to start.
@@ -41,7 +41,7 @@ let cards: Card[] = []
 let after = false
 if (isStart) {
   const nav = readContent<SiteNav>("nav.json")
-  const groups = nav[siteLocale(route.lang)]?.[repo] ?? []
+  const groups = nav[route.lang]?.[repo] ?? []
   cards = groups.flatMap((g) => {
     const [first] = g.items
     if (!g.label || !first) return []

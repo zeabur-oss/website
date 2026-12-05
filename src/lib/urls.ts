@@ -1,17 +1,16 @@
 export const siteOrigin = "https://oss.zeabur.com"
 /**
  * The site's languages, in the order a page without a translation falls back. Adding a language
- * is one row: its URL prefix, its `lang` attribute, its Open Graph locale, its Han script (for
- * fonts and word breaks) and the text between the two halves of a title.
+ * is one row: its URL prefix, its Open Graph locale, its Han script (for fonts and word breaks)
+ * and the text between the two halves of a title.
  */
 export const localeTable = {
-  en: { prefix: "", lang: "en", og: "en_US", han: null, titleGap: " " },
-  "zh-TW": { prefix: "/zh-TW", lang: "zh-TW", og: "zh_TW", han: "tc", titleGap: "" },
-  // WebKit sets Simplified punctuation only for a tag that names the script.
-  "zh-CN": { prefix: "/zh-CN", lang: "zh-Hans-CN", og: "zh_CN", han: "sc", titleGap: "" },
+  en: { prefix: "", og: "en_US", han: null, titleGap: " " },
+  "zh-TW": { prefix: "/zh-TW", og: "zh_TW", han: "tc", titleGap: "" },
+  "zh-CN": { prefix: "/zh-CN", og: "zh_CN", han: "sc", titleGap: "" },
 } as const satisfies Record<
   string,
-  { prefix: string; lang: string; og: string; han: "tc" | "sc" | null; titleGap: string }
+  { prefix: string; og: string; han: "tc" | "sc" | null; titleGap: string }
 >
 export type SiteLocale = keyof typeof localeTable
 export const locales = Object.keys(localeTable) as SiteLocale[]
@@ -22,10 +21,9 @@ export function isSiteLocale(value: unknown): value is SiteLocale {
   return (locales as readonly unknown[]).includes(value)
 }
 
-/** `value`, a site language or its `lang` attribute, as a site language; anything else reads as English. */
+/** `value` as a site language; anything else reads as English. */
 export function siteLocale(value: unknown): SiteLocale {
-  if (isSiteLocale(value)) return value
-  return locales.find((locale) => localeTable[locale].lang === value) ?? "en"
+  return isSiteLocale(value) ? value : "en"
 }
 
 /** The row of `locale`; a language outside the table reads as English. */
