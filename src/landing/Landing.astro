@@ -11,6 +11,7 @@ import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
 import ClusterArt from "./ClusterArt.astro"
 import CommandBlock from "./CommandBlock.astro"
+import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
 import { shot } from "./shots.ts"
@@ -231,29 +232,7 @@ const [hero1, heroAccent, hero2] = t.hero.title
       </div>
       <ClusterArt t={t.compare.art} />
     </div>
-    <table class="compare-table">
-      <thead>
-        <tr>
-          {t.compare.heads.map((head) => (
-            <th scope="col">{head}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {t.compare.rows.map((row, i) => (
-          <tr class={cn(i === 2 && "ours")}>
-            <th scope="row">{row.who}</th>
-            <td class="where" data-head={t.compare.heads[1]}>
-              <HeadingText text={row.where} />
-            </td>
-            <td data-head={t.compare.heads[2]}>{row.ai}</td>
-            <td data-head={t.compare.heads[3]}>
-              {i === 2 ? <a href={zeaburDocs("leave/uninstall")}>{row.leave}</a> : row.leave}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
   <section class="wrap home-section" id="members" aria-labelledby="members-title">

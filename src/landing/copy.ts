@@ -45,6 +45,8 @@ export type LandingCopy = {
     heads: [string, string, string, string]
     rows: [Row, Row, Row]
     art: Art
+    /** Words inside the three pictures; the rest are file and object names. */
+    scene: { panel: string; database: string }
   }
   final: { title: string; install: string }
   copy: { label: string; done: string; failed: string }
@@ -255,6 +257,7 @@ const zhTW: LandingCopy = {
         leave: "移除後服務照常執行，改用 kubectl 或 Helm 管理。",
       },
     ],
+    scene: { panel: "面板", database: "面板的資料庫" },
     art: {
       agent: "Server Manager",
       ask: "把 web 調成 2 個副本",
@@ -451,6 +454,7 @@ const zhCN: LandingCopy = {
         leave: "移除后服务照常运行，改用 kubectl 或 Helm 管理。",
       },
     ],
+    scene: { panel: "面板", database: "面板的数据库" },
     art: {
       agent: "Server Manager",
       ask: "把 web 扩到 2 个副本",
@@ -657,6 +661,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         leave: "Services keep running. Manage them with kubectl or Helm.",
       },
     ],
+    scene: { panel: "Dashboard", database: "Dashboard database" },
     art: {
       agent: "Server Manager",
       ask: "Scale web to 2 replicas",

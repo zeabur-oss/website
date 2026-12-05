@@ -651,109 +651,303 @@
   }
 }
 
-.compare-table {
-  width: 100%;
-  margin-top: 4rem;
-  border-collapse: collapse;
-  text-align: left;
-}
-.compare-table thead {
-  display: none;
-}
-.compare-table :is(th, td) {
-  padding: 0;
-  font-weight: inherit;
-  vertical-align: middle;
-}
-.compare-table tbody tr {
+.scenes {
   display: grid;
-  gap: 0.75rem;
-  padding: 1.5rem 1.25rem;
-  border-top: var(--stroke) solid var(--site-line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
 }
-.compare-table tbody th {
+.scene-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.75rem;
+  border-radius: 1.5rem;
+  background: var(--site-bg-soft);
+}
+.scene-card.ours {
+  background: var(--violet);
+  color: #fff;
+}
+.scene-who {
+  margin: 1.75rem 0 0;
   font-size: 0.9375rem;
   color: var(--site-faint);
 }
-.compare-table .where {
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2rem);
+.scene-where {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-.compare-table td:not(.where) {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--site-muted);
+.scene-card dl {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
 }
-.compare-table td:not(.where)::before {
-  content: attr(data-head);
-  display: block;
+.scene-card dt {
   font-size: 0.8125rem;
   color: var(--site-faint);
 }
-.compare-table tr.ours {
-  border: 0;
-  border-radius: 0.75rem;
-  background: var(--violet);
-  color: #fff;
+.scene-card dd {
+  margin: 0.2rem 0 0;
+  line-height: 1.6;
+  color: var(--site-muted);
 }
-.compare-table tr.ours :is(th, td),
-.compare-table tr.ours td::before {
+.scene-card.ours :is(.scene-who, dt, dd) {
   color: rgb(255 255 255 / 0.85);
 }
-.compare-table tr.ours .where {
-  color: #fff;
-}
-.compare-table tr.ours a {
+.scene-card.ours a {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-@media (min-width: 1024px) {
-  /* Fixed columns, so every locale has the same layout. */
-  .compare-table {
-    display: table;
-    table-layout: fixed;
+
+/* Two frames: AI changes a setting, then the tool is removed. */
+.scene {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+.scene p,
+.scene i {
+  margin: 0;
+  font-style: normal;
+}
+.frame {
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--site-card);
+}
+.frame-label {
+  margin-bottom: 0.6rem !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--site-faint);
+}
+.frame-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 6.5rem;
+}
+.scene .tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.45);
+}
+.scene .agent {
+  background: #ee430e;
+  rotate: -8deg;
+}
+/* A dashed line from the agent to what it changes, with the way it connects on top. */
+.scene .wire {
+  position: relative;
+  flex: none;
+  width: 3.75rem;
+  border-top: 2px dashed var(--site-line-strong);
+}
+.scene .wire > span {
+  position: absolute;
+  left: 50%;
+  bottom: 0.4rem;
+  translate: -50% 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(var(--zGray-900));
+  color: #fff;
+  font: 600 0.75rem/1.5 var(--font-stack-mono);
+  rotate: -6deg;
+}
+.scene .box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.9rem;
+  background: var(--site-bg);
+  color: var(--site-text);
+  box-shadow:
+    0 0 0 1px var(--site-line),
+    0 16px 32px -20px rgb(0 0 0 / 0.4);
+  rotate: 2deg;
+}
+.scene .box > p {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+.scene .box i {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.45rem;
+  background: var(--site-bg-soft);
+  font: 0.75rem/1.5 var(--font-stack-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.scene .box i b {
+  color: var(--site-accent);
+  font-weight: 600;
+}
+.scene .db {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 0.7rem;
+  background: rgb(var(--zGray-900));
+  color: #fff;
+}
+.scene .db > p {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.scene .db i {
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* A removed tool: faded, crossed out, and what it held goes with it. */
+.scene .gone {
+  opacity: 0.45;
+  outline: 2px dashed var(--site-line-strong);
+  outline-offset: 3px;
+  rotate: -2deg;
+}
+.scene .mark {
+  position: absolute;
+  top: -0.9rem;
+  right: -0.6rem;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+.scene .gone .mark {
+  opacity: 1;
+}
+.scene .mark.bad {
+  background: #e5484d;
+}
+.scene .mark.ok {
+  background: #2bc46b;
+  rotate: 8deg;
+}
+.scene .panel-off {
+  background: rgb(var(--zGray-500));
+  rotate: 6deg;
+}
+
+/* Servers: changes left on each, with no record of what. */
+.servers {
+  display: grid;
+  flex: 1;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.servers .server {
+  padding: 0.35rem 0.6rem;
+  rotate: var(--r);
+}
+.servers .server > p {
+  flex-wrap: nowrap;
+}
+.servers .server i {
+  margin: 0 0 0 0.25rem;
+}
+.servers .ask {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: auto;
+  border-radius: 999px;
+  background: #f5b83d;
+  color: #19181b;
+  font-weight: 800;
+}
+.scene-card.ours .frame {
+  background: rgb(255 255 255 / 0.12);
+}
+.scene-card.ours .frame-label {
+  color: rgb(255 255 255 / 0.85);
+}
+
+@media (max-width: 29.99rem) {
+  .scene-card {
+    padding-inline: 0.75rem;
   }
-  .compare-table thead th:nth-child(2) {
-    width: 36%;
+  .scene .wire {
+    width: 2.25rem;
   }
-  .compare-table thead {
-    display: table-header-group;
+  .scene .tile {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
   }
-  .compare-table thead th {
-    padding: 0 1.25rem 1rem;
+  .scene .wire > span {
+    padding-inline: 0.35rem;
+    font-size: 0.6875rem;
+  }
+  .scene .mark {
+    top: -0.7rem;
+    right: -0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
     font-size: 0.875rem;
-    color: var(--site-faint);
   }
-  .compare-table tbody tr {
-    display: table-row;
+}
+/* Picture beside the text until three cards fit in a row. */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .scene-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+    padding: 1.25rem;
   }
-  .compare-table tbody :is(th, td) {
-    padding: 2rem 1.25rem;
+  .scene {
+    grid-row: 1 / 4;
   }
-  .compare-table tbody tr:not(.ours) :is(th, td) {
-    border-top: var(--stroke) solid var(--site-line);
+  .scene-who {
+    margin-top: 0.5rem;
   }
-  .compare-table thead th:first-child,
-  .compare-table tbody th {
-    width: 13rem;
+}
+/* Three cards in a row, each frame and heading lined up across them. */
+@media (min-width: 75rem) {
+  .scenes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 0;
   }
-  .compare-table td:not(.where)::before {
-    content: none;
+  .scene-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
-  .compare-table tr.ours {
-    background: none;
+  .scene {
+    display: contents;
   }
-  .compare-table tr.ours > * {
-    background: var(--violet);
-  }
-  .compare-table tr.ours > :first-child {
-    border-radius: 0.75rem 0 0 0.75rem;
-  }
-  .compare-table tr.ours > :last-child {
-    border-radius: 0 0.75rem 0.75rem 0;
+  .frame + .frame {
+    margin-top: 0.75rem;
   }
 }
 
