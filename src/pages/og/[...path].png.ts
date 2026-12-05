@@ -6,11 +6,12 @@ import { catalogCopy } from "../../catalog/copy.ts"
 import { catalog } from "../../catalog/data.ts"
 import { heroTitle, landingCopy } from "../../landing/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
+import { docsPages } from "../../lib/content.ts"
 import { productIds, productName, type ProductId } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
 import { renderOg, type OgCard } from "../../lib/og.ts"
 import { summary } from "../../lib/seo.ts"
-import { localeInfo, locales, type SiteLocale } from "../../lib/urls.ts"
+import { localeInfo, locales, siteLocale, type SiteLocale } from "../../lib/urls.ts"
 
 // English cards use the traditional Han font.
 const han = (locale: string) => localeInfo(locale).han ?? "tc"
@@ -90,19 +91,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
     }
   }
   for (const entry of await getCollection("docs")) {
-    const data = entry.data as {
-      title: string
-      description?: string
-      repo?: string
-      contentLocale?: string
-    }
-    const lang =
-      locales.find((l) => l !== "en" && entry.id.toLowerCase().startsWith(`${l.toLowerCase()}/`)) ??
-      "en"
-    if (!data.repo || (data.contentLocale ?? lang) !== lang) continue
+    const page = docsPages().get(`/${entry.id}`.toLowerCase())
+    if (!page || page.contentLocale !== page.locale) continue
+    const data = entry.data as { title: string; description?: string }
+    const lang = siteLocale(page.locale)
     const words = chrome[lang]
-    const product = (productIds as readonly string[]).includes(data.repo)
-      ? productName[data.repo as ProductId]
+    const product = (productIds as readonly string[]).includes(page.repo)
+      ? productName[page.repo as ProductId]
       : "Zeabur Open Source"
     add(entry.id.toLowerCase(), {
       kicker: `${product} · ${words.nav.docs}`,

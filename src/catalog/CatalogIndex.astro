@@ -207,7 +207,18 @@ const kinds = [
 </Site>
 
 <script>
-  import { dataOf, required } from "../lib/dom.ts"
+  // The script and its markup go together, so a missing element or attribute is a bug.
+  function required<T extends Element>(root: ParentNode, selector: string): T {
+    const element = root.querySelector<T>(selector)
+    if (!element) throw new Error(`no element matches ${selector}`)
+    return element
+  }
+
+  function dataOf(element: HTMLElement, name: string): string {
+    const value = element.dataset[name]
+    if (value === undefined) throw new Error(`${element.tagName.toLowerCase()} has no data-${name}`)
+    return value
+  }
 
   function setUp() {
     const form = document.querySelector<HTMLFormElement>("[data-catalog-search]")

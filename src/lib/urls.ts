@@ -21,9 +21,14 @@ export function isSiteLocale(value: unknown): value is SiteLocale {
   return (locales as readonly unknown[]).includes(value)
 }
 
+/** `value` as a site language; anything else reads as English. */
+export function siteLocale(value: unknown): SiteLocale {
+  return isSiteLocale(value) ? value : "en"
+}
+
 /** The row of `locale`; a language outside the table reads as English. */
 export function localeInfo(locale: string) {
-  return localeTable[isSiteLocale(locale) ? locale : "en"]
+  return localeTable[siteLocale(locale)]
 }
 
 export function localePrefix(locale: string) {

@@ -1,13 +1,9 @@
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import { createMarkdownProcessor } from "@astrojs/markdown-remark"
 import type { CatalogData } from "../../scripts/sync-docs.ts"
+import { readContent } from "../lib/content.ts"
 import { localePrefix } from "../lib/urls.ts"
 
-// content/ comes from scripts/sync-docs.ts, which `bun run build` runs first.
-export const catalog: CatalogData = JSON.parse(
-  readFileSync(join(process.cwd(), "content/catalog.json"), "utf8"),
-)
+export const catalog = readContent<CatalogData>("catalog.json")
 
 export type EntryKind = "templates" | "components"
 

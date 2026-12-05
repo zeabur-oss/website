@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import type { Program } from "estree"
 import type { Image, Link, Root } from "mdast"
@@ -8,6 +7,7 @@ import type { VFile } from "vfile"
 import type { RepoLinks, SiteData, SitePage } from "../../scripts/sync-docs.ts"
 import { registry } from "../docs-components/registry.ts"
 import { avifFileSize } from "../lib/avif.ts"
+import { readContent } from "../lib/content.ts"
 import { docsUrl, localePrefix, locales } from "../lib/urls.ts"
 import {
   classifyLink,
@@ -29,10 +29,8 @@ let cache:
 
 function load() {
   if (cache) return cache
-  const site: SiteData = JSON.parse(readFileSync(join(root, "content/site.json"), "utf8"))
-  const links: Record<string, RepoLinks> = JSON.parse(
-    readFileSync(join(root, "content/links.json"), "utf8"),
-  )
+  const site = readContent<SiteData>("site.json")
+  const links = readContent<Record<string, RepoLinks>>("links.json")
   const repos = new Map<string, { links: RepoLinks; files: RepoFiles }>()
   for (const [name, repo] of Object.entries(links)) {
     repos.set(name, {

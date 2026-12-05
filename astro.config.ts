@@ -1,6 +1,5 @@
-import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
-import { dirname, join } from "node:path"
+import { dirname } from "node:path"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import starlight from "@astrojs/starlight"
@@ -9,6 +8,7 @@ import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { starlightIcons } from "./src/lib/icons.ts"
 import { chrome } from "./src/lib/chrome.ts"
+import { docsPages, readContent } from "./src/lib/content.ts"
 import { githubOrg } from "./src/lib/site.ts"
 import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
 import { rehypeReferences } from "./src/blog/rehype-references.ts"
@@ -16,8 +16,7 @@ import { remarkTerms } from "./src/blog/remark-terms.ts"
 import { rehypeDocsHtml } from "./src/mdx/rehype-docs-html.ts"
 import { remarkDocs } from "./src/mdx/remark-docs.ts"
 
-// content/ comes from scripts/sync-docs.ts, which `bun run build` runs first.
-const site: SiteData = JSON.parse(readFileSync("content/site.json", "utf8"))
+const site = readContent<SiteData>("site.json")
 
 const redirects = Object.fromEntries([
   ...site.redirects.map(({ from, to }) => [from, to]),
@@ -27,18 +26,9 @@ const redirects = Object.fromEntries([
 // Docs pages copied into a language they are not written in (scripts/sync-docs.ts) point their
 // canonical link at the original, so the sitemap leaves them out.
 const copies = new Set(
-  readdirSync("src/content/docs", { recursive: true, encoding: "utf8" })
-    .filter((file) => /\.mdx?$/.test(file))
-    .flatMap((file) => {
-      const written = /^contentLocale: (\S+)$/m.exec(
-        readFileSync(join("src/content/docs", file), "utf8"),
-      )
-      const [first] = file.split("/")
-      const locale = locales.find((l) => l === first) ?? "en"
-      if (!written || written[1] === locale) return []
-      const path = file.replace(/\.mdx?$/, "").replace(/(^|\/)index$/, "")
-      return [`${siteOrigin}/${path}`.replace(/\/$/, "")]
-    }),
+  [...docsPages().values()]
+    .filter((page) => page.contentLocale !== page.locale)
+    .map((page) => `${siteOrigin}${page.path}`),
 )
 
 export default defineConfig({
