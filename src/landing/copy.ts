@@ -169,7 +169,7 @@ const zhTW: LandingCopy = {
       {
         tab: "想自己挑主機商",
         title: "主機商自己選，\n確認後才開主機。",
-        body: "Hetzner、DigitalOcean、Vultr、騰訊雲、阿里雲，也可以用 Linode 或 AWS。照著安裝提示詞，AI 會先列出方案、地區和月費，等你點頭才用主機商的 CLI 開主機。付款由你在主機商網站完成。",
+        body: "支援 AWS、GCP、Hetzner、DigitalOcean、Vultr、騰訊雲、阿里雲、Linode 等主機商，照著安裝提示詞，AI 會先列出方案、地區和月費，等你同意後才用主機商的 CLI 開主機。付款由你在主機商網站完成。",
         link: "安裝指南",
         slug: "install/one-command",
         main: { id: "cluster-nodes", alt: "叢集的節點清單" },
@@ -355,7 +355,7 @@ const zhCN: LandingCopy = {
       {
         tab: "想自己选服务商",
         title: "云服务商自己选，\n确认后才创建主机。",
-        body: "Hetzner、DigitalOcean、Vultr、腾讯云、阿里云，也可以用 Linode 或 AWS。按照安装提示词，AI 会先列出方案、地域和月费，等你点头才用服务商的 CLI 创建主机。付款由你在服务商网站完成。",
+        body: "支持 AWS、GCP、Hetzner、DigitalOcean、Vultr、腾讯云、阿里云、Linode 等服务商，按照安装提示词，AI 会先列出方案、地域和月费，等你同意后才用服务商的 CLI 创建主机。付款由你在服务商网站完成。",
         link: "安装指南",
         slug: "install/one-command",
         main: { id: "cluster-nodes", alt: "集群的节点列表" },
@@ -547,7 +547,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         tab: "You pick the provider",
         title: "Pick a provider.\nNo server until you agree.",
-        body: "Hetzner, DigitalOcean, Vultr, Tencent Cloud, Alibaba Cloud, Linode or AWS. The install prompt lists the plan, region and monthly price first, and creates the server with the provider's CLI only after you agree. You pay on the provider's site.",
+        body: "Works with AWS, GCP, Hetzner, DigitalOcean, Vultr, Tencent Cloud, Alibaba Cloud, Linode and other providers. The install prompt lists the plan, region and monthly price first, and creates the server with the provider's CLI only after you agree. You pay on the provider's site.",
         link: "Install guide",
         slug: "install/one-command",
         main: { id: "cluster-nodes", alt: "The nodes of a cluster" },
