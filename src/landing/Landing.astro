@@ -9,6 +9,7 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
+import CaseList from "./CaseList.astro"
 import CommandBlock from "./CommandBlock.astro"
 import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
@@ -38,22 +39,6 @@ const feature = (text: string) =>
       ? { text: text.slice(1), tone: "orange" }
       : { text, tone: "" }
 const img = (id: string) => shot(locale, id)
-// The tile on each case's screenshot, by doc page.
-const caseIcons: Record<string, [string, string]> = {
-  "get-started/from-zeabur-com": ["transfer_horizontal", "#6300FF"],
-  "install/one-command": ["server", "#19181B"],
-  "install/existing-cluster": ["layers", "#326CE5"],
-  "reference/api-tokens": ["terminal", "#19181B"],
-  "reference/security": ["safety_certificate", "#EE430E"],
-}
-const cases = t.cases.list.map((x, i) => ({
-  ...x,
-  i,
-  icon: caseIcons[x.slug] ?? ["arrow_right", "#6300FF"],
-  href: zeaburDocs(x.slug),
-  mainImg: img(x.main.id),
-  detailImg: img(x.detail.id),
-}))
 const [hero1, heroAccent, hero2] = t.hero.title
 ---
 
@@ -96,20 +81,14 @@ const [hero1, heroAccent, hero2] = t.hero.title
           </a>
         </div>
       </div>
-      <div>
-        <CommandBlock id="hero-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
-        <p class="mt-3 text-sm text-site-faint">
-          <HeadingText text={t.hero.promptNote} />
-        </p>
-      </div>
-    </div>
-    <div class="hosts">
-      <p>{t.hero.hosts.label}</p>
-      <ul>
-        {hosts.map((name) => (
-          <li>{hostName(locale, name)}</li>
+      <ol class="points">
+        {t.hero.points.map((p, i) => (
+          <li>
+            <span class="label">{number(i)}</span>
+            <HeadingText text={p} />
+          </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -143,6 +122,41 @@ const [hero1, heroAccent, hero2] = t.hero.title
     </div>
   </div>
 
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="wrap cases-grid reveal">
+      <p class="eyebrow cases-label">{t.cases.label}</p>
+      <h2 id="cases-title" class="heavy cases-title">
+        <HeadingText text={t.cases.title} />
+      </h2>
+      <CaseList locale={locale} list={t.cases.list} />
+    </div>
+  </section>
+
+  <section class="wrap compare reveal" aria-labelledby="compare-title">
+    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
+    <h2 id="compare-title" class="heavy">
+      <Lines text={t.compare.title} />
+    </h2>
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={t.compare.body} />
+    </p>
+    <div class="hosts">
+      <p>{t.compare.hosts}</p>
+      <ul>
+        {hosts.map((name) => (
+          <li>{hostName(locale, name)}</li>
+        ))}
+      </ul>
+    </div>
+    <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
+  </section>
+
+  <section class="cases cases-more" aria-label={t.more.map((x) => x.tab).join(" · ")}>
+    <div class="wrap cases-grid reveal">
+      <CaseList locale={locale} list={t.more} />
+    </div>
+  </section>
+
   <section class="features" aria-labelledby="features-title">
     <div class="wrap features-head reveal">
       <h2 id="features-title" class="heavy">
@@ -170,63 +184,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
         )
       })}
     </div>
-  </section>
-
-  <section class="cases" aria-labelledby="cases-title">
-    <div class="wrap cases-grid reveal">
-      <p class="eyebrow cases-label">{t.cases.label}</p>
-      <h2 id="cases-title" class="heavy cases-title">
-        <HeadingText text={t.cases.title} />
-      </h2>
-      {cases.map((x) => (
-        <article class="case">
-          <div class="case-text">
-            <p class="case-tab">{x.tab}</p>
-            <h3 class="heavy">
-              <Lines text={x.title} />
-            </h3>
-            <p class="body mt-4">
-              <HeadingText text={x.body} />
-            </p>
-            <a href={x.href} class="button mt-7">
-              {x.link}
-              <Icon name="arrow_right" class="go" />
-            </a>
-          </div>
-          <div class="case-shots">
-            <span class="case-icon" style={`background:${x.icon[1]}`}>
-              <Icon name={x.icon[0]} weight="fill" />
-            </span>
-            <img
-              class="case-main"
-              src={x.mainImg.src}
-              alt={x.main.alt}
-              width={x.mainImg.width / 2}
-              height={x.mainImg.height / 2}
-              loading="lazy"
-            />
-            <figure class="case-detail">
-              <figcaption>{x.detail.label}</figcaption>
-              <img
-                src={x.detailImg.src}
-                alt={x.detail.alt}
-                width={x.detailImg.width / 2}
-                height={x.detailImg.height / 2}
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap compare reveal" aria-labelledby="compare-title">
-    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
-    <h2 id="compare-title" class="heavy">
-      <Lines text={t.compare.title} />
-    </h2>
-    <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
   <section class="wrap home-section reveal" id="members" aria-labelledby="members-title">
@@ -292,6 +249,9 @@ const [hero1, heroAccent, hero2] = t.hero.title
       </h2>
       <div class="final-body">
         <CommandBlock id="final-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
+        <p class="mt-3 text-sm opacity-70">
+          <HeadingText text={t.hero.promptNote} />
+        </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={zeaburDocs("install/one-command")} class="button primary large">
             {t.final.install}

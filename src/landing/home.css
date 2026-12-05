@@ -56,10 +56,28 @@
   }
 }
 
+.points {
+  display: grid;
+  border-top: var(--stroke) solid var(--site-line);
+}
+.points li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.125rem;
+  border-bottom: var(--stroke) solid var(--site-line);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.points .label {
+  opacity: 0.7;
+}
+
 .hosts {
   display: grid;
   gap: 1.25rem;
-  margin-top: 4rem;
+  margin-block: 3rem;
   padding-top: 1.5rem;
   border-top: var(--stroke) solid var(--site-line);
   font-size: 0.875rem;
@@ -295,6 +313,9 @@
 
 .cases {
   padding-block: var(--section-space) 0;
+}
+.cases-more {
+  padding-top: 0;
 }
 .cases-grid {
   display: grid;
