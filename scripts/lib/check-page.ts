@@ -20,7 +20,6 @@ import type { Snapshot } from "./repos.ts"
 import { group } from "../../src/lib/capture.ts"
 
 const parsers = {
-  md: createProcessor({ format: "md", remarkPlugins: [remarkGfm] }),
   mdx: createProcessor({ format: "mdx", remarkPlugins: [remarkGfm] }),
 }
 
@@ -32,35 +31,24 @@ export function checkPage(
   add: Add,
 ) {
   const text = readText(snap, path)
-  const isReadme = path === "README.md"
-  const mdx = path.endsWith(".mdx")
   const { data, body } = splitFrontmatter(text)
   const offset = text.split("\n").length - body.split("\n").length
 
-  if (!isReadme) {
-    if (!mdx)
+  if (typeof data.title !== "string")
+    add("error", "frontmatter-title", path, "frontmatter needs a title")
+  const allowed = ["title", "description"]
+  for (const key of Object.keys(data)) {
+    if (!allowed.includes(key))
       add(
-        "warning",
-        "markdown-page",
+        "error",
+        "frontmatter-field",
         path,
-        "Markdown page: rename it to .mdx with title and description in frontmatter",
+        `frontmatter field "${key}" is not allowed (${allowed.join(", ")})`,
       )
-    else if (typeof data.title !== "string")
-      add("error", "frontmatter-title", path, "frontmatter needs a title")
-    const allowed = ["title", "description"]
-    for (const key of Object.keys(data)) {
-      if (!allowed.includes(key))
-        add(
-          "error",
-          "frontmatter-field",
-          path,
-          `frontmatter field "${key}" is not allowed (${allowed.join(", ")})`,
-        )
-    }
   }
   let tree: Root
   try {
-    tree = (mdx ? parsers.mdx : parsers.md).parse(body) as Root
+    tree = parsers.mdx.parse(body) as Root
   } catch (error) {
     add("error", "parse-error", path, `does not parse: ${(error as Error).message}`)
     return

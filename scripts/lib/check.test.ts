@@ -99,27 +99,31 @@ describe("docs-check", () => {
       "docs/start/install.mdx": page(
         "![a](../../assets/logo.png) ![b](../images/x.png) ![c][c]\n\n[c]: ../images/x.png",
       ),
-      "README.md": "# Demo\n\n![a](assets/logo.png) ![b](docs/images/x.png)\n",
     })
     expect(found).toEqual([
-      "error image-outside-docs README.md:3",
       "error image-outside-docs docs/start/install.mdx:5",
       "error image-reference docs/start/install.mdx:5",
     ])
   })
 
-  test("pages and the README link to the repository's files relatively", async () => {
-    // Without docs/index.mdx the README is the home page, so it is checked too.
-    const { "docs/index.mdx": _, ...rest } = repo
+  test("pages link to the repository's files relatively", async () => {
     const found = await check({
-      ...rest,
+      ...repo,
       LICENSE: "Apache",
       "src/main.rs": "fn main() {}",
       "docs/examples/a.yaml": "a: 1",
-      "docs/start/install.mdx": page("[a](../../LICENSE) [b](../../src) [c](../examples/a.yaml)"),
-      "README.md": "# Demo\n\n[a](LICENSE) [b](src) [c](src/main.rs#L1) [d](MISSING.md)\n",
+      "docs/start/install.mdx": page(
+        "[a](../../LICENSE) [b](../../src) [c](../examples/a.yaml) [d](../../MISSING.md)",
+      ),
     })
-    expect(found).toEqual(["error link-missing README.md:3"])
+    expect(found).toEqual(["error link-missing docs/start/install.mdx:5"])
+  })
+
+  test("every repository lists its pages in nav.yaml, as .mdx", async () => {
+    const { "docs/nav.yaml": _, ...rest } = repo
+    const found = await check({ ...rest, "docs/start/old.md": "# Old\n" })
+    expect(found).toContain("error nav-missing docs/nav.yaml")
+    expect(found).toContain("error markdown-page docs/start/old.md")
   })
 
   test("a translation's image falls back to the original's", async () => {
