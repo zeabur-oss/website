@@ -1,0 +1,146 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { hostsCopy } from "../../../use-cases/copy/hosts.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import { useCaseUrl } from "../../../use-cases/list.ts"
+import Nodes from "../../../use-cases/Nodes.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props as { locale: SiteLocale }
+const t = hostsCopy[locale]
+---
+
+<UseCasePage
+  locale={locale}
+  page="hosts"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["high-availability", "existing-cluster", "security"]}
+>
+  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+    <Prompt
+      id="hosts-prompt"
+      locale={locale}
+      text={t.prompt}
+      note={t.promptNote}
+      class="mt-10 max-w-[52rem]"
+    />
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="plan">
+    <Heading id="plan" label={t.plan.label} title={t.plan.title} accent={t.plan.accent} />
+    <ol class="uc-cards uc-cards-4">
+      {t.plan.steps.map((s, i) => (
+        <li class="uc-card">
+          <span class="uc-step-n">{i + 1}</span>
+          <h3>
+            <HeadingText text={s.title} />
+          </h3>
+          <p>
+            <HeadingText text={s.body} />
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="uc-note mt-10 max-w-[44rem]">
+      <HeadingText text={t.plan.you} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="cluster">
+    <div class="uc-split items-center">
+      <div>
+        <Heading
+          id="cluster"
+          label={t.cluster.label}
+          title={t.cluster.title}
+          accent={t.cluster.accent}
+        />
+        <p class="lead mt-6">
+          <HeadingText text={t.cluster.body} />
+        </p>
+        <p class="mt-8">
+          <a href={useCaseUrl(locale, "high-availability")} class="more">
+            {t.cluster.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
+      </div>
+      <Nodes t={t.nodes} />
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="remote">
+    <div class="uc-split items-center">
+      <div>
+        <Heading
+          id="remote"
+          label={t.remote.label}
+          title={t.remote.title}
+          accent={t.remote.accent}
+        />
+        <p class="lead mt-6">
+          <HeadingText text={t.remote.body} />
+        </p>
+      </div>
+      <ol class="uc-sites">
+        {t.remote.sites.map(([city, role], i) => (
+          <>
+            {i > 0 && (
+              <li class="uc-sites-via" aria-hidden="true">
+                {t.remote.via}
+              </li>
+            )}
+            <li class="uc-card">
+              <h3>{city}</h3>
+              <p>{role}</p>
+            </li>
+          </>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="others">
+    <Heading id="others" label={t.others.label} title={t.others.title} accent={t.others.accent} />
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={t.others.body} />
+    </p>
+    <dl class="uc-rows">
+      {t.others.issues.map((x) => (
+        <div class="uc-row">
+          <dt>{x.product}</dt>
+          <dd>
+            <HeadingText text={x.text} />
+            {x.links.map(([label, href]) => (
+              <>
+                {" "}
+                <a href={href} rel="noopener" class="underline underline-offset-4">
+                  {x.product} {label}
+                </a>
+              </>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="self">
+    <Heading id="self" title={t.self.title} />
+    <p class="lead mt-6 max-w-[44rem]">
+      <HeadingText text={t.self.body} />
+    </p>
+    <p class="mt-8">
+      <a href={docsUrl(locale, "zeabur", "install/one-command")} class="more">
+        {t.self.link}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+  </section>
+</UseCasePage>

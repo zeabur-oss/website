@@ -1,0 +1,64 @@
+---
+// Three nodes running five services. The button takes node 2 offline and moves its services.
+import type { NodesCopy } from "./page-copy.ts"
+
+interface Props {
+  t: NodesCopy
+}
+const { t } = Astro.props
+const nodes = [
+  { services: ["web", "redis"], moved: ["api"] },
+  { services: ["api", "worker"], moved: [], down: true },
+  { services: ["db"], moved: ["worker"] },
+]
+---
+
+<div class="uc-nodes" data-nodes>
+  <div class="uc-nodes-head">
+    <p aria-live="polite">
+      <span data-when="up">{t.up}</span>
+      <span data-when="down">{t.down}</span>
+    </p>
+    <button type="button" class="button" data-toggle aria-pressed="false">
+      <span data-when="up">{t.breakIt}</span>
+      <span data-when="down">{t.fixIt}</span>
+    </button>
+  </div>
+  <ol>
+    {nodes.map((n, i) => (
+      <li class:list={["uc-node", n.down && "down"]}>
+        <h3>
+          {t.node} {i + 1}
+        </h3>
+        <p class="uc-node-role">
+          {n.down ? (
+            <Fragment>
+              <span data-when="up">{t.roles[i]}</span>
+              <span data-when="down">{t.isolated}</span>
+            </Fragment>
+          ) : (
+            t.roles[i]
+          )}
+        </p>
+        <ul>
+          {n.services.map((s) => (
+            <li>{s}</li>
+          ))}
+          {n.moved.map((s) => (
+            <li class="moved">{s}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  // Delegated, so it still works after the client router swaps the page.
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest?.("[data-nodes] [data-toggle]")
+    const box = button?.closest("[data-nodes]")
+    if (!button || !box) return
+    button.setAttribute("aria-pressed", String(box.toggleAttribute("data-broken")))
+  })
+</script>

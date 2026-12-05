@@ -1,0 +1,35 @@
+---
+// Numbered steps; a step's slot `step-<n>` fills the column beside it.
+import HeadingText from "../components/HeadingText.astro"
+
+interface Props {
+  steps: { title: string; body: string }[]
+}
+const { steps } = Astro.props
+const slots = await Promise.all(
+  steps.map((_, i) =>
+    Astro.slots.has(`step-${i + 1}`) ? Astro.slots.render(`step-${i + 1}`) : undefined,
+  ),
+)
+---
+
+<ol class="uc-steps">
+  {steps.map((s, i) => (
+    <li class="uc-step">
+      <span class="uc-step-n" aria-hidden="true">
+        {i + 1}
+      </span>
+      <div>
+        <h3 class="heavy">
+          <HeadingText text={s.title} />
+        </h3>
+        <p class="body mt-3">
+          <HeadingText text={s.body} />
+        </p>
+      </div>
+      <div>
+        <Fragment set:html={slots[i] ?? ""} />
+      </div>
+    </li>
+  ))}
+</ol>

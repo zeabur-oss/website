@@ -1,0 +1,151 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { dokployIssue, securityCopy } from "../../../use-cases/copy/security.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props as { locale: SiteLocale }
+const t = securityCopy[locale]
+const a = t.attack
+---
+
+<UseCasePage
+  locale={locale}
+  page="security"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["ai", "existing-cluster", "high-availability"]}
+>
+  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+    <ul class="uc-stats">
+      {t.stats.map((s) => (
+        <li class="uc-stat">
+          <b>{s.value}</b>
+          <p>
+            <HeadingText text={s.text} />
+          </p>
+          <a href={s.href} rel="noopener">
+            {s.source}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="attack">
+    <Heading id="attack" label={a.label} title={a.title} accent={a.accent} />
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={a.body} />{" "}
+      <a href={dokployIssue} rel="noopener" class="underline underline-offset-4">
+        {a.issue}
+      </a>
+    </p>
+    <div class="uc-attack">
+      <div class="uc-attack-head" aria-hidden="true">
+        <span></span>
+        <span>{a.them}</span>
+        <span>{a.us}</span>
+      </div>
+      {a.steps.map((s, i) => (
+        <div class="uc-attack-row">
+          <h3>
+            <span>{i + 1}</span>
+            <HeadingText text={s.title} />
+          </h3>
+          <p>
+            <span class="who">{a.them}</span>
+            <span class="uc-mark bad">{a.themMark}</span>
+            <br />
+            <HeadingText text={s.them} />
+          </p>
+          <p>
+            <span class="who">{a.us}</span>
+            <span class={i === 0 ? "uc-mark good" : "uc-mark"}>
+              {i === 0 ? a.usMarks[0] : a.usMarks[1]}
+            </span>
+            <br />
+            <HeadingText text={s.us} />
+          </p>
+        </div>
+      ))}
+    </div>
+    <div class="uc-verdicts">
+      <p class="uc-note">
+        <HeadingText text={a.themVerdict} />
+      </p>
+      <p class="uc-note">
+        <HeadingText text={a.usVerdict} />
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="table">
+    <Heading id="table" label={t.table.label} title={t.table.title} accent={t.table.accent} />
+    <div class="uc-table-wrap">
+      <table class="uc-table">
+        <thead>
+          <tr>
+            {t.table.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.table.rows.map(([attack, how, state]) => (
+            <tr>
+              <th scope="row">
+                <HeadingText text={attack} />
+              </th>
+              <td>
+                <HeadingText text={how} />
+              </td>
+              <td>{state}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="uc-note mt-8 max-w-[44rem]">
+      <HeadingText text={t.table.note} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="check">
+    <div class="uc-split">
+      <div>
+        <Heading id="check" label={t.check.label} title={t.check.title} accent={t.check.accent} />
+        <p class="lead mt-6">
+          <HeadingText text={t.check.body} />
+        </p>
+      </div>
+      <Prompt id="security-prompt" locale={locale} text={t.check.prompt} />
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="tips">
+    <Heading id="tips" label={t.tips.label} title={t.tips.title} accent={t.tips.accent} />
+    <dl class="uc-rows">
+      {t.tips.items.map(([k, v]) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={k} />
+          </dt>
+          <dd>
+            <HeadingText text={v} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-8">
+      <a href={docsUrl(locale, "zeabur", "reference/security")} class="more">
+        {t.tips.more}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+  </section>
+</UseCasePage>

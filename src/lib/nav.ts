@@ -1,6 +1,7 @@
 // The site's navigation, shared by the header, its small-screen menu and the footer.
 import { chrome } from "./chrome.ts"
 import { sitePages, type NavGroup, type SitePage } from "./site-pages.ts"
+import { hubCopy, useCasePages, useCaseUrl, useCasesUrl } from "../use-cases/list.ts"
 import { blogUrl, docsUrl, homeUrl, type SiteLocale } from "./urls.ts"
 
 type NavItem = {
@@ -41,9 +42,14 @@ export async function siteNav(locale: SiteLocale) {
     },
     { title: t.groups.components, items: group("components") },
   ]
+  const hub = hubCopy[locale]
   const useCases: NavItem[] = [
-    { ...t.useCases.team, href: zeaburDocs("install/existing-cluster"), icon: "group_3" },
-    { ...t.useCases.machine, href: zeaburDocs("install/one-command"), icon: "server" },
+    ...useCasePages.map((page) => ({
+      name: hub.cards[page].title,
+      line: hub.cards[page].line,
+      href: useCaseUrl(locale, page),
+    })),
+    { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" },
   ]
   return {
     product,

@@ -1,0 +1,16 @@
+---
+import { shot } from "../landing/shots.ts"
+
+interface Props {
+  locale: string
+  id: string
+  alt: string
+  class?: string
+}
+const { locale, id, alt, class: className } = Astro.props
+const img = shot(locale, id)
+---
+
+<figure class:list={["uc-shot", className]}>
+  <img src={img.src} alt={alt} width={img.width / 2} height={img.height / 2} loading="lazy" />
+</figure>

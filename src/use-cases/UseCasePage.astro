@@ -1,0 +1,40 @@
+---
+// A use-case page: the site frame, then the page, then links to three other use cases.
+import "./use-cases.css"
+import Site from "../layouts/Site.astro"
+import type { SiteLocale } from "../lib/urls.ts"
+import { cardUrl, hubCopy, type UseCasePage } from "./list.ts"
+
+interface Props {
+  locale: SiteLocale
+  page: UseCasePage
+  title: string
+  description: string
+  related: UseCasePage[]
+}
+const { locale, page, title, description, related } = Astro.props
+const hub = hubCopy[locale]
+---
+
+<Site
+  locale={locale}
+  title={title}
+  description={description}
+  section="use-cases"
+  image={`/og/use-cases/${page}/${locale}.png`}
+>
+  <slot />
+  <section class="wrap uc-section reveal" aria-labelledby="related-title">
+    <p id="related-title" class="eyebrow text-site-faint">
+      {hub.related}
+    </p>
+    <div class="uc-related">
+      {related.map((id) => (
+        <a href={cardUrl(locale, id)}>
+          <b>{hub.cards[id].title}</b>
+          <span>{hub.cards[id].line}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Site>

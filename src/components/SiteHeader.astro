@@ -13,7 +13,7 @@ import { homeUrl, locales, pathInLocale, type SiteLocale } from "../lib/urls.ts"
 interface Props {
   locale: SiteLocale
   /** Which part of the site the page belongs to. */
-  section?: "home" | "products" | "templates" | "docs" | "blog"
+  section?: "home" | "products" | "use-cases" | "templates" | "docs" | "blog"
   /** The page in each locale, when it is not the same path. */
   alternates?: Partial<Record<SiteLocale, string>>
   /** Inside Starlight's own header bar, which supplies the outer element and padding. */
@@ -98,7 +98,7 @@ const links = [
         </div>
       </details>
       <details class="menu" data-menu>
-        <summary class="nav-item">
+        <summary class="nav-item" aria-current={current(section === "use-cases")}>
           {t.nav.useCases}
           <Icon name="down" class="size-3" />
         </summary>

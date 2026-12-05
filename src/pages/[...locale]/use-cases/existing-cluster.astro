@@ -1,0 +1,81 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { existingClusterCopy } from "../../../use-cases/copy/existing-cluster.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import Shot from "../../../use-cases/Shot.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props as { locale: SiteLocale }
+const t = existingClusterCopy[locale]
+const blocks = [
+  { id: "team", t: t.team, shot: "members-invite-review" },
+  { id: "attention", t: t.attention, shot: "cluster-attention" },
+]
+---
+
+<UseCasePage
+  locale={locale}
+  page="existing-cluster"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["ai", "security", "high-availability"]}
+>
+  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+      <Prompt id="cluster-prompt" locale={locale} text={t.prompt} />
+      <Shot locale={locale} id="existing-namespaces" alt={t.namespacesAlt} />
+    </div>
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="tools">
+    <Heading id="tools" label={t.tools.label} title={t.tools.title} accent={t.tools.accent} />
+    <dl class="uc-rows">
+      {t.tools.rows.map(([k, v]) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={k} />
+          </dt>
+          <dd>
+            <HeadingText text={v} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  {blocks.map((b) => (
+    <section class="wrap uc-section reveal" aria-labelledby={b.id}>
+      <div class="uc-split items-center">
+        <div>
+          <Heading id={b.id} label={b.t.label} title={b.t.title} accent={b.t.accent} />
+          <p class="lead mt-6">
+            <HeadingText text={b.t.body} />
+          </p>
+        </div>
+        <Shot locale={locale} id={b.shot} alt={b.t.alt} />
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap uc-section reveal" aria-labelledby="needs">
+    <Heading id="needs" title={t.needs.title} />
+    <div class="uc-notes">
+      {t.needs.items.map((n) => (
+        <p class="uc-note">
+          <HeadingText text={n} />
+        </p>
+      ))}
+    </div>
+    <p class="mt-10">
+      <a href={docsUrl(locale, "zeabur", "install/existing-cluster")} class="more">
+        {t.needs.link}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+  </section>
+</UseCasePage>
