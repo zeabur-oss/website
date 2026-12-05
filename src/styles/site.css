@@ -14,7 +14,6 @@
   --color-site-card-hover: var(--site-card-hover);
   --color-site-line: var(--site-line);
   --color-site-line-strong: var(--site-line-strong);
-  --color-site-rule: var(--site-rule);
   --color-site-text: var(--site-text);
   --color-site-muted: var(--site-muted);
   --color-site-faint: var(--site-faint);
@@ -69,10 +68,8 @@
   --hairline-2: light-dark(rgb(var(--zGray-250)), rgb(var(--zGray-700)));
   --violet: rgb(var(--zViolet-500));
   --violet-text: var(--violet-accent);
-  --on-violet: #ffffff;
 
   --stroke: 1px;
-  --stroke-bold: 1px;
 
   --site-bg: var(--paper);
   --site-bg-soft: var(--paper-2);
@@ -80,13 +77,10 @@
   --site-card-hover: var(--paper-2);
   --site-line: var(--hairline);
   --site-line-strong: var(--hairline-2);
-  --site-rule: var(--hairline);
   --site-text: var(--ink);
   --site-muted: var(--ink-2);
   --site-faint: var(--ink-3);
   --site-accent: var(--violet-text);
-  --site-accent-fill: var(--violet);
-  --site-on-accent: var(--on-violet);
   --site-accent-soft: light-dark(rgb(99 0 255 / 0.08), rgb(164 105 255 / 0.16));
   --site-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
 

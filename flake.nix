@@ -33,11 +33,10 @@
               bun
               nodejs
               git
-              jq
 
               shellcheck
 
-              # pyftsubset, for scripts/heading-font.ts.
+              # fontTools, for scripts/line_seed.py.
               (python3.withPackages (p: [
                 p.fonttools
                 p.brotli
