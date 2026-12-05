@@ -14,15 +14,28 @@ highlights:
   titleDim: The same template
   title: installs the same version every time.
   items:
-    - tag: CI
-      title: Tested before it ships
+    - title: Tested before it ships
       body: Before any change to a template merges, CI installs it on a Kubernetes cluster and checks that the app responds.
-    - tag: version
-      title: Pinned versions
+      icon: flask
+      main:
+        id: "template-list"
+        alt: "Application template list filtered by n8n, showing three templates with descriptions and CPU and memory requirements"
+      detail:
+        id: "template-review"
+        alt: "Miniflux deployment review listing the secrets, services, databases, and domains to create"
+        label: "What it creates, before you deploy"
+    - title: Pinned versions
       body: Every template pins its image, so it installs the same app version every time. New template versions come with Zeabur OSS upgrades.
-    - tag: secrets
-      title: Passwords generated for you
+      icon: package
+      main:
+        id: "cluster-components"
+        alt: "Installed components and the catalog on the cluster components page"
+    - title: Passwords generated for you
       body: Passwords and keys are generated at deploy time and stored as Kubernetes Secrets, never in the template. Each template also states the CPU and memory it needs.
+      icon: lock
+      main:
+        id: "template-form"
+        alt: "Miniflux deployment form with a public domain field and a note that passwords are stored in the miniflux-secrets secret"
 how:
   titleDim: On its own,
   title: components and templates are data you can read.

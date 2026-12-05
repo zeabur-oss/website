@@ -14,25 +14,37 @@ highlights:
   titleDim: 裝好之後，
   title: 也交給 Zeatend 維護
   items:
-    - tag: doctor
-      title: 檢查主機和叢集
+    - title: 檢查主機和叢集
       body: zeatend doctor 檢查叢集服務、API 伺服器和節點是否就緒，也檢查 Secret 有沒有加密儲存。沒通過的項目會寫出該執行的指令。
-    - tag: node add
-      title: 加入新的節點
+      icon: first_aid_kit
+    - title: 加入新的節點
       body: 在 server 上執行 zeatend node add，畫面會印出新 VM 要用的設定、指令和 join token，K3s 和 RKE2 叢集都能用。
-    - tag: upgrade
-      title: 一次升一個小版本
+      icon: server
+    - title: 一次升一個小版本
       body: 用新版的 Zeatend 執行 apply，就會升級這台主機。先一台一台升級 server，再升級 worker。版本差距超出 Kubernetes 的版本偏差政策時，apply 不做任何變更，並告訴你要先套用哪個版本。
+      icon: arrow_up_circle
 how:
   titleDim: 在終端機裡，
   title: 看過計畫才安裝
   steps:
     - title: 選擇發行版
       body: 畫面顯示主機資訊和檢查結果，讓你選擇 K3s、RKE2 或 KubeSolo，三種都依 CIS 基準強化。
+      icon: server
+      main:
+        id: "zeatend:server"
+        alt: "Zeatend 的第一個畫面：主機名稱、系統、CPU 和記憶體，選擇 KubeSolo、K3s 或 RKE2，下方的主機檢查提醒磁碟沒有加密"
     - title: 確認安裝計畫
       body: 填好 API 伺服器的位址、DNS 名稱和節點名稱後，畫面列出要安裝的版本和設定，你確認後才開始安裝。
+      icon: list_check
+      main:
+        id: "zeatend:review"
+        alt: "安裝前確認：Kubernetes 版本、位址、DNS 名稱、節點名稱，以及接下來會發生什麼"
     - title: 開始安裝
       body: 主機有 systemd 時，安裝在 systemd 單元裡執行，SSH 斷線也不會中斷。再執行一次 sudo zeatend apply，就能接著看進度。
+      icon: check_circle
+      main:
+        id: "zeatend:install"
+        alt: "安裝進行中：每個步驟、下載進度條和日誌"
 details:
   title: 常用的指令
   cols:

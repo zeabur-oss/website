@@ -14,15 +14,15 @@ highlights:
   titleDim: Used a deployment platform?
   title: Most of it is the same.
   items:
-    - tag: deploy
-      title: The same ways to deploy
+    - title: The same ways to deploy
       body: Deploy from Git, Docker Compose, a Docker image or a template, or upload a folder.
-    - tag: domains
-      title: Domains, variables and logs
+      icon: rocket
+    - title: Domains, variables and logs
       body: Add a domain to a service, change its variables and read its logs on the service page. If a new version has a problem, roll back.
-    - tag: server
-      title: You maintain your server
+      icon: globe
+    - title: You maintain your server
       body: You pay for the server you chose. You or your team upgrade Zeabur OSS, back up data and look after the server.
+      icon: server
 how:
   titleDim: Before your change applies,
   title: you see it first.

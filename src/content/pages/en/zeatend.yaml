@@ -14,25 +14,37 @@ highlights:
   titleDim: After the install,
   title: Zeatend checks, grows and upgrades it.
   items:
-    - tag: doctor
-      title: Checks the host and the cluster
+    - title: Checks the host and the cluster
       body: zeatend doctor checks the cluster's service, the API server and that the nodes are Ready, and that Secrets are stored encrypted. Each line that fails names the command to run.
-    - tag: node add
-      title: Adds nodes
+      icon: first_aid_kit
+    - title: Adds nodes
       body: Run zeatend node add on a server. It prints the configuration, the commands and the join token for the new VM, on K3s and RKE2 clusters.
-    - tag: upgrade
-      title: One minor version at a time
+      icon: server
+    - title: One minor version at a time
       body: apply from a newer Zeatend upgrades the host it runs on. Upgrade the servers one at a time, then the workers. When a step would break the Kubernetes version skew policy, apply changes nothing and names the release to apply first.
+      icon: arrow_up_circle
 how:
   titleDim: In your terminal,
   title: review the plan, then install.
   steps:
     - title: Choose a distribution
       body: The screen shows the host and the results of its checks. Choose K3s, RKE2 or KubeSolo. All three are hardened to the CIS benchmark.
+      icon: server
+      main:
+        id: "zeatend:server"
+        alt: "Zeatend's first screen: the server's name, system, CPU and memory, the choice of KubeSolo, K3s or RKE2, and a host check that warns about disk encryption"
     - title: Review the install plan
       body: Fill in the API server's address, its DNS name and the node name. The screen lists the release and the settings to install, and the install starts only once you confirm.
+      icon: list_check
+      main:
+        id: "zeatend:review"
+        alt: "Check before installing: the Kubernetes release, the address, the DNS name, the node name, and what happens next"
     - title: Install
       body: On a host with systemd, the install runs in a systemd unit and goes on when the SSH session ends. Run sudo zeatend apply again to follow its progress.
+      icon: check_circle
+      main:
+        id: "zeatend:install"
+        alt: "The install in progress: each step, the download's progress bar and the log"
 details:
   title: The commands
   cols:

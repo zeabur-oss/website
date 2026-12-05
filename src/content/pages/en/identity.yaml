@@ -14,15 +14,15 @@ highlights:
   titleDim: Members use their own accounts,
   title: admins add a second factor.
   items:
-    - tag: passkey
-      title: Sign in the way you already do
+    - title: Sign in the way you already do
       body: A passkey (Touch ID, Windows Hello or a security key), GitHub, Google, your company's sign-in, or a password.
-    - tag: 5 min
-      title: Two factors for admins
+      icon: fingerprint
+    - title: Two factors for admins
       body: By default, an admin account signs in with a passkey, or a password and a code from an authenticator app. Its token lasts 5 minutes and renews while you work. Use a regular account day to day, and the admin account when you change the cluster.
-    - tag: ~20 MB
-      title: Runs on your server
+      icon: history
+    - title: Runs on your server
       body: One small program of about 20 MB in your cluster. No database and no outside service; the accounts live in the cluster.
+      icon: package
 how:
   titleDim: On its own,
   title: kubectl signs in the same way.

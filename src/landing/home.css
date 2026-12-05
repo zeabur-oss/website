@@ -327,6 +327,9 @@
   padding-block: 3.5rem;
   border-bottom: var(--stroke) solid var(--site-line);
 }
+.case > * {
+  min-width: 0;
+}
 .case-tab {
   margin-bottom: 0.75rem;
   font-weight: 600;

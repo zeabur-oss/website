@@ -14,15 +14,28 @@ highlights:
   titleDim: 同一個範本，
   title: 每次裝出同一個版本
   items:
-    - tag: CI
-      title: 上架前先測過
+    - title: 上架前先測過
       body: 範本的每次修改合併前，CI 都會把範本裝到 Kubernetes 叢集上，確認應用程式有回應。
-    - tag: version
-      title: 版本固定
+      icon: flask
+      main:
+        id: "template-list"
+        alt: "應用程式範本清單，篩選 n8n 後列出三個範本，每個寫出用途以及需要的 CPU 和記憶體"
+      detail:
+        id: "template-review"
+        alt: "部署 Miniflux 的檢查畫面，列出會建立的機密變數、服務、資料庫和網域"
+        label: "部署前，先列出會建立什麼"
+    - title: 版本固定
       body: 每個範本都固定映像檔版本，同一個範本每次裝出來都是同一個應用程式版本。新版範本會隨 Zeabur 開源版升級提供。
-    - tag: secrets
-      title: 密碼自動產生
+      icon: package
+      main:
+        id: "cluster-components"
+        alt: "叢集元件頁的已安裝清單和目錄"
+    - title: 密碼自動產生
       body: 部署時自動產生密碼和金鑰，存成 Kubernetes Secret，不會寫在範本裡。每個範本也寫明需要多少 CPU 和記憶體。
+      icon: lock
+      main:
+        id: "template-form"
+        alt: "部署 Miniflux 的表單，有公開網域欄位，下方說明密碼會存進機密變數 miniflux-secrets"
 how:
   titleDim: 單獨使用時，
   title: 元件和範本都是可以讀的資料

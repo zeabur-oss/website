@@ -14,15 +14,28 @@ highlights:
   titleDim: 同一个模板，
   title: 每次装出同一个版本
   items:
-    - tag: CI
-      title: 上架前先测过
+    - title: 上架前先测过
       body: 模板的每次修改合并前，CI 都会把模板装到 Kubernetes 集群上，确认应用有响应。
-    - tag: version
-      title: 版本固定
+      icon: flask
+      main:
+        id: "template-list"
+        alt: "应用模板列表，筛选 n8n 后列出三个模板，每个模板都说明用途及所需的 CPU 和内存"
+      detail:
+        id: "template-review"
+        alt: "部署 Miniflux 的检查页面，列出将创建的机密变量、服务、数据库和域名"
+        label: "部署前，先列出会创建什么"
+    - title: 版本固定
       body: 每个模板都固定镜像版本，同一个模板每次装出来都是同一个应用版本。新版模板随 Zeabur 开源版升级提供。
-    - tag: secrets
-      title: 密码自动生成
+      icon: package
+      main:
+        id: "cluster-components"
+        alt: "集群组件页的已安装列表和目录"
+    - title: 密码自动生成
       body: 部署时自动生成密码和密钥，存成 Kubernetes Secret，不会写在模板里。每个模板也写明需要多少 CPU 和内存。
+      icon: lock
+      main:
+        id: "template-form"
+        alt: "部署 Miniflux 的表单，包含公开域名字段，下方说明密码会存入机密变量 miniflux-secrets"
 how:
   titleDim: 单独使用时，
   title: 组件和模板都是可以读的数据

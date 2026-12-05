@@ -1,5 +1,8 @@
 ---
 // A product page: the hero, then the sections its row in site-pages.ts lists.
+import "./home.css"
+import "../use-cases/use-cases.css"
+import "./product.css"
 import Site from "../layouts/Site.astro"
 import { organization } from "../lib/seo.ts"
 import { githubOrg } from "../lib/site.ts"
@@ -10,7 +13,6 @@ import Details from "./sections/Details.astro"
 import Features from "./sections/Features.astro"
 import Hero from "./sections/Hero.astro"
 import Highlights from "./sections/Highlights.astro"
-import How from "./sections/How.astro"
 import Screens from "./sections/Screens.astro"
 import Start from "./sections/Start.astro"
 import Steps from "./sections/Steps.astro"
@@ -26,7 +28,6 @@ const components: Record<Section, typeof Highlights> = {
   chapters: Chapters,
   steps: Steps,
   highlights: Highlights,
-  how: How,
   features: Features,
   screens: Screens,
   details: Details,

@@ -14,15 +14,28 @@ highlights:
   titleDim: No Dockerfile needed,
   title: and a push brings the new version.
   items:
-    - tag: railpack
-      title: Finds your language
+    - title: Finds your language
       body: Railpack builds Node.js, Python, Go, PHP, Ruby, Java, Rust and other apps, and static sites, with no Dockerfile. If the repository has a Dockerfile, it builds that.
-    - tag: agent
-      title: AI writes the Dockerfile Railpack can't
+      icon: git_branch
+      main:
+        id: "git-form"
+        alt: "Deploy from Git form with Connect GitHub at the top, a repository URL entered, and Railpack selected, followed by the name, port, and repository access fields"
+    - title: AI writes the Dockerfile Railpack can't
       body: "When a repository has no Dockerfile and Railpack can't build it, switch to the agent builder: a model you choose reads the code, writes a Dockerfile and trial-builds it, and you get the Dockerfile only once it builds. Use Anthropic, OpenAI, or your own Ollama or vLLM, with your own API key."
-    - tag: push
-      title: Rebuilds when the branch changes
+      icon: ai
+      prompt:
+        text: "Follow {docs:builder/builds/ai-builder} to turn on the AI builder of Zeabur Builder in my cluster. First ask me which model provider to use. I save the API key to a file myself. Before each command that changes the cluster, tell me what it does and wait for my OK."
+        note: "Paste it into Claude Code or Codex. It sets up the AI builder with kubectl and helm, as the guide does."
+    - title: Rebuilds when the branch changes
       body: Zeabur Builder checks the branch every minute. After a push it builds the new version, and the service switches to it.
+      icon: hammer
+      main:
+        id: "git-builds"
+        alt: "The service's Builds tab, showing the latest image and build history"
+      detail:
+        id: "github-app-installed"
+        alt: "The cluster's GitHub tab, with installed accounts acme and bob, each showing the projects it's granted to"
+        label: "Private repositories through the GitHub App"
 how:
   titleDim: On its own,
   title: from a commit to an image digest.

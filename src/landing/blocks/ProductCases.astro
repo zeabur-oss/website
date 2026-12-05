@@ -1,0 +1,105 @@
+---
+// Items beside their pictures, on alternating sides: a screenshot with a detail over it, or a
+// prompt to copy.
+import HeadingText from "../../components/HeadingText.astro"
+import Icon from "../../components/Icon.astro"
+import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../../lib/urls.ts"
+import CommandBlock from "../CommandBlock.astro"
+import { landingCopy } from "../copy.ts"
+import { anyShot } from "../shots.ts"
+
+export type CaseItem = {
+  tab?: string
+  title: string
+  body: string
+  icon?: string
+  main?: { id: string; alt: string }
+  detail?: { id: string; alt: string; label: string }
+  prompt?: { text: string; note?: string }
+  link?: { href: string; text: string }
+}
+
+interface Props {
+  locale: SiteLocale
+  id: string
+  items: CaseItem[]
+}
+const { locale, id, items } = Astro.props
+const tiles = ["#6300FF", "#EE430E", "#326CE5"]
+// Terminal screens are shown whole, not cropped.
+const whole = (shotId: string) => shotId.includes(":")
+const withDocs = (text: string) =>
+  text.replace(
+    /\{docs:([\w-]+)\/([\w/-]+)\}/g,
+    (_, repo: string, slug: string) => siteOrigin + markdownPath(docsUrl(locale, repo, slug)),
+  )
+---
+
+{items.map((x, i) => {
+  const main = x.main && anyShot(locale, x.main.id)
+  const detail = x.detail && anyShot(locale, x.detail.id)
+  return (
+    <article class:list={["case", x.prompt && !main && "case-prompt"]}>
+      <div class="case-text">
+        {x.tab && <p class="case-tab">{x.tab}</p>}
+        <h3 class="heavy">
+          <HeadingText text={x.title} />
+        </h3>
+        <p class="body mt-4">
+          <HeadingText text={x.body} />
+        </p>
+        {x.link && (
+          <a href={x.link.href} class="more mt-6">
+            {x.link.text}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        )}
+      </div>
+      {main && x.main ? (
+        <div class="case-shots">
+          {x.icon && (
+            <span class="case-icon" style={`background:${tiles[i % tiles.length]}`}>
+              <Icon name={x.icon} weight="fill" />
+            </span>
+          )}
+          <img
+            class:list={["case-main", whole(x.main.id) && "whole"]}
+            src={main.src}
+            alt={x.main.alt}
+            width={main.width / 2}
+            height={main.height / 2}
+            loading="lazy"
+          />
+          {detail && x.detail && (
+            <figure class:list={["case-detail", whole(x.detail.id) && "whole"]}>
+              <figcaption>{x.detail.label}</figcaption>
+              <img
+                src={detail.src}
+                alt={x.detail.alt}
+                width={detail.width / 2}
+                height={detail.height / 2}
+                loading="lazy"
+              />
+            </figure>
+          )}
+        </div>
+      ) : (
+        x.prompt && (
+          <div class="uc-prompt">
+            <CommandBlock
+              id={`${id}-prompt-${i + 1}`}
+              code={withDocs(x.prompt.text)}
+              copy={landingCopy[locale].copy}
+              wrap
+            />
+            {x.prompt.note && (
+              <p class="mt-3 text-sm text-site-faint">
+                <HeadingText text={x.prompt.note} />
+              </p>
+            )}
+          </div>
+        )
+      )}
+    </article>
+  )
+})}
