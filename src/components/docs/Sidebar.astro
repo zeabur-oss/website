@@ -4,11 +4,11 @@ import Default from "@astrojs/starlight/components/Sidebar.astro"
 import Icon from "../Icon.astro"
 import { chrome } from "../../lib/chrome.ts"
 import { productIcon, productIds, productName } from "../../lib/products.ts"
-import { blogUrl, docsUrl, homeUrl, isSiteLocale } from "../../lib/urls.ts"
+import { blogUrl, docsUrl, homeUrl, siteLocale } from "../../lib/urls.ts"
 
 // The product whose docs these are, as a menu at the top, then that product's pages.
 const { lang, entry } = Astro.locals.starlightRoute
-const locale = isSiteLocale(lang) ? lang : "en"
+const locale = siteLocale(lang)
 const t = chrome[locale]
 const repo = (entry.data as { repo?: string }).repo
 // The overview is a docs page of the site itself, not of a product.

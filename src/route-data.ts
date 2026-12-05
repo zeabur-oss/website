@@ -1,27 +1,23 @@
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data"
-import { getCollection } from "astro:content"
 import type { StarlightRouteData } from "@astrojs/starlight/route-data"
 import type { SiteData, SiteNav } from "../scripts/sync-docs.ts"
+import { docsPages, readContent } from "./lib/content.ts"
 import { localePrefix, locales, markdownPath, siteOrigin } from "./lib/urls.ts"
 import { jsonLd, OG_HEIGHT, OG_WIDTH, ogLocale, organization, summary } from "./lib/seo.ts"
 
 type SidebarEntry = StarlightRouteData["sidebar"][number]
 type SidebarLink = Extract<SidebarEntry, { type: "link" }>
 
-const read = <T>(name: string): T =>
-  JSON.parse(readFileSync(join(process.cwd(), "content", name), "utf8"))
-const nav = read<SiteNav>("nav.json")
-const site = read<SiteData>("site.json")
+const nav = readContent<SiteNav>("nav.json")
+const site = readContent<SiteData>("site.json")
 
 /**
  * Each repository is its own section: the sidebar and the previous and next links stay inside it,
  * and "Edit page" opens the page's source in its repository.
  */
-export const onRequest = defineRouteMiddleware(async (context) => {
+export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute
-  await searchHead(route, context.url.pathname)
+  searchHead(route, context.url.pathname)
   const data = route.entry.data as { repo?: string; sourcePath?: string }
   if (!data.repo) return
   route.head.push({
@@ -73,32 +69,19 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   route.editUrl = new URL(`https://github.com/${repo.github}/blob/main/${data.sourcePath}`)
 })
 
-let writtenIn: Map<string, string> | undefined
-
-/** The language each docs page is written in, by its lower-cased path. */
-async function writtenLanguages() {
-  writtenIn ??= new Map(
-    (await getCollection("docs")).map((e) => [
-      `/${e.id}`.toLowerCase(),
-      (e.data as { contentLocale?: string }).contentLocale ?? "",
-    ]),
-  )
-  return writtenIn
-}
-
 /**
  * A page shown in another language because it has no translation (scripts/sync-docs.ts copies
  * it in) points search engines at the page in the language it is written in. Every page lists
  * only the languages it is really written in.
  */
-async function searchHead(route: StarlightRouteData, pathname: string) {
-  const written = await writtenLanguages()
+function searchHead(route: StarlightRouteData, pathname: string) {
   const data = route.entry.data as { title: string; description?: string; contentLocale?: string }
   const here = pathname.replace(/\/$/, "")
   const prefix = localePrefix(route.lang)
   const path = prefix && here.startsWith(prefix) ? here.slice(prefix.length) : here
   const at = (lang: string) => `${localePrefix(lang)}${path}`
-  const ownLanguage = (lang: string) => written.get(at(lang).toLowerCase()) === lang
+  const ownLanguage = (lang: string) =>
+    docsPages().get(at(lang).toLowerCase())?.contentLocale === lang
   const contentLocale = data.contentLocale ?? route.lang
   const canonical = `${siteOrigin}${at(contentLocale)}`
   if (data.contentLocale) route.entryMeta = { ...route.entryMeta, lang: contentLocale }
