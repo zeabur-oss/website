@@ -176,3 +176,21 @@ body {
     color: #111;
   }
 }
+
+/* Blocks rise into place as they scroll in. A list's items rise one by one instead of the list. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+    .reveal > :not(ul, ol, dl, script),
+    .reveal > :is(ul, ol, dl) > * {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 14rem;
+    }
+  }
+}
