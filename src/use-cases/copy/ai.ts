@@ -4,7 +4,7 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 export type AiCopy = PageBase & {
   prompt: string
   promptNote: string
-  why: { label: string; title: string; accent: string; body: string[]; alt: string }
+  why: { label: string; title: string; accent: string; body: string[] }
   asks: { label: string; title: string; rows: [string, string][] }
   guards: { label: string; title: string; accent: string; cards: [string, string][]; admin: string }
   alerts: { label: string; title: string; accent: string; body: string; alt: string; link: string }
@@ -36,7 +36,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
         "AI 工具直接用 kubectl 讀寫標準的 Kubernetes YAML。不用 MCP，也不用讀 Zeabur 的 API 文件。",
         "面板的 YAML 和 kubectl 讀到的是同一份設定。在面板改，kubectl 查得到；用 kubectl 改，面板也會更新。",
       ],
-      alt: "在 shop 建立物件的編輯器，貼上三份 YAML",
     },
     asks: {
       label: "實際用起來",
@@ -90,7 +89,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
         "AI 工具直接用 kubectl 读写标准的 Kubernetes YAML。不用 MCP，也不用读 Zeabur 的 API 文档。",
         "面板的 YAML 和 kubectl 读到的是同一份配置。在面板改，kubectl 查得到；用 kubectl 改，面板也会更新。",
       ],
-      alt: "在 shop 创建对象的编辑器，粘贴了三份 YAML",
     },
     asks: {
       label: "实际用起来",
@@ -145,7 +143,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
         "AI tools read and write standard Kubernetes YAML with kubectl. No MCP, and no Zeabur API docs to read.",
         "The panel's YAML and what kubectl reads are the same settings. Change it in the panel and kubectl sees it; change it with kubectl and the panel updates.",
       ],
-      alt: "Three YAML documents pasted into the object editor in shop",
     },
     asks: {
       label: "In practice",

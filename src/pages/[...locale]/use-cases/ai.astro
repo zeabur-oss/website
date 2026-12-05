@@ -1,4 +1,6 @@
 ---
+import AiChat from "../../../landing/AiChat.astro"
+import { chats } from "../../../landing/ai-chat.ts"
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
@@ -41,7 +43,7 @@ const t = aiCopy[locale]
           </p>
         ))}
       </div>
-      <Shot locale={locale} id="objects-create" alt={t.why.alt} />
+      <AiChat chat={chats[locale]} />
     </div>
   </section>
 

@@ -10,6 +10,8 @@ import grok from "./ai-tools/grok.svg?raw"
 import AiChat from "./AiChat.astro"
 import { chats } from "./ai-chat.ts"
 import type { Case } from "./copy.ts"
+import CommandBlock from "./CommandBlock.astro"
+import { landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
 import { shot } from "./shots.ts"
 
@@ -49,13 +51,23 @@ const tools = [
         <p class="body mt-4">
           <HeadingText text={x.body} />
         </p>
-        <a
-          href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
-          class="button mt-7"
-        >
-          {x.link}
-          <Icon name="arrow_right" class="go" />
-        </a>
+        {x.prompt ? (
+          <CommandBlock
+            id={`case-prompt-${x.slug.replace("/", "-")}`}
+            code={x.prompt}
+            copy={landingCopy[locale].copy}
+            wrap
+            class="mt-7"
+          />
+        ) : (
+          <a
+            href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
+            class="button mt-7"
+          >
+            {x.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        )}
       </div>
       <div class="case-shots">
         {x.slug === "reference/api-tokens" ? (
@@ -82,7 +94,7 @@ const tools = [
             loading="lazy"
           />
         ) : (
-          <AiChat chat={chats[locale]} />
+          <AiChat chat={chats[locale]} class="case-main" />
         )}
         <figure class="case-detail">
           <figcaption>{x.detail.label}</figcaption>

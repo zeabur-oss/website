@@ -3,8 +3,9 @@ import type { Chat } from "./ai-chat.ts"
 
 interface Props {
   chat: Chat
+  class?: string
 }
-const { chat } = Astro.props
+const { chat, class: className } = Astro.props
 // **bold** and `code` only.
 const inline = (s: string) =>
   s
@@ -14,7 +15,7 @@ const inline = (s: string) =>
     .replace(/`(.+?)`/g, "<code>$1</code>")
 ---
 
-<div class="case-main ai-chat">
+<div class:list={["ai-chat", className]}>
   <p class="ai-chat-who">{chat.you}</p>
   <p class="ai-chat-you">{chat.prompt}</p>
   <p class="ai-chat-who">{chat.agent}</p>
@@ -44,3 +45,78 @@ const inline = (s: string) =>
     )}
   </div>
 </div>
+
+<style>
+  .ai-chat {
+    overflow: hidden;
+    padding: 1.75rem;
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px var(--site-line),
+      0 30px 60px -24px rgb(25 24 27 / 0.3);
+    background: var(--site-card);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .ai-chat-who {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--site-muted);
+  }
+  .ai-chat-who:first-child {
+    margin-top: 0;
+  }
+  .ai-chat-you {
+    margin-top: 0.375rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--site-bg-soft);
+  }
+  .ai-chat-ran {
+    margin-top: 0.5rem;
+    padding-left: 0.875rem;
+    border-left: 2px solid var(--site-line);
+    color: var(--site-muted);
+    font-size: 0.8125rem;
+  }
+  .ai-chat-ran li,
+  .ai-chat pre,
+  .ai-chat :global(code) {
+    font-family: var(--font-stack-mono);
+  }
+  .ai-chat-ran li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ai-chat-ran li::before {
+    content: "$ ";
+  }
+  .ai-chat-reply > * {
+    margin-top: 0.625rem;
+  }
+  .ai-chat-reply :global(ul) {
+    padding-left: 1.125rem;
+    list-style: disc;
+  }
+  .ai-chat-reply li + li {
+    margin-top: 0.375rem;
+  }
+  .ai-chat h4 {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .ai-chat :global(code) {
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .ai-chat pre {
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    background: var(--site-bg-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+</style>
