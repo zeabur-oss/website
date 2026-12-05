@@ -32,7 +32,7 @@ export type LandingCopy = {
     source: string
     prompt: string
     promptNote: string
-    hosts: { label: string; needs: string }
+    hosts: { label: string }
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
   /** A leading `*` marks a feature violet, `!` orange. */
@@ -104,7 +104,6 @@ const zhTW: LandingCopy = {
       "複製後貼到 Claude Code 或 Codex。如果還沒有主機，會先列出方案、地區和月費，你同意後才建立。",
     hosts: {
       label: "沒有主機？AI 可以幫你在這些主機商開",
-      needs: "主機需求：Linux · x86-64 或 ARM64 · 公開 IP · 開放 80、443",
     },
   },
   stage: {
@@ -304,7 +303,6 @@ const zhCN: LandingCopy = {
       "复制后粘贴到 Claude Code 或 Codex。如果还没有主机，会先列出方案、地域和月费，你同意后才创建。",
     hosts: {
       label: "没有主机？AI 可以帮你在这些服务商创建",
-      needs: "主机要求：Linux · x86-64 或 ARM64 · 公网 IP · 开放 80、443",
     },
   },
   stage: {
@@ -501,7 +499,6 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       "Paste it into Claude Code or Codex. If you don't have a server, the agent lists plans, regions and monthly prices first, and creates one only after you agree.",
     hosts: {
       label: "No server yet? AI can create one on any of these",
-      needs: "Server: Linux · x86-64 or ARM64 · public IP · ports 80 and 443 open",
     },
   },
   stage: {

@@ -277,7 +277,6 @@
     color: inherit;
     opacity: 0.7;
   }
-  /* The narrowest phones: the logo alone, so the controls stay on screen. */
   @media (max-width: 25rem) {
     .site-brand {
       padding-right: 0;
