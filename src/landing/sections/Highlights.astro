@@ -1,19 +1,43 @@
 ---
-import ItemText from "../blocks/ItemText.astro"
+// The page's highlights: cases when they have pictures, else a bento grid.
+import HeadingText from "../../components/HeadingText.astro"
+import Icon from "../../components/Icon.astro"
+import ProductCases from "../blocks/ProductCases.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
 const { locale, text: t } = Astro.props
+const h = t.highlights
+const pictured = h.items.some((x) => x.main || x.prompt)
 ---
 
-<section class="wrap section reveal" aria-labelledby="highlights">
-  <SectionHead id="highlights" dim={t.highlights.titleDim} title={t.highlights.title} />
-  <ul class="grid gap-x-6 md:grid-cols-3">
-    {t.highlights.items.map((item, i) => (
-      <li class="flex flex-col gap-2 border-t border-site-line pt-5 pb-8" style={`--i:${i}`}>
-        <ItemText mark={item.tag} title={item.title} body={item.body} />
-      </li>
-    ))}
-  </ul>
-</section>
+{pictured ? (
+  <section class="cases" aria-labelledby="highlights">
+    <div class="wrap cases-grid reveal">
+      <SectionHead id="highlights" title={h.titleDim} accent={h.title} />
+      <ProductCases locale={locale} id="highlights" items={h.items} />
+    </div>
+  </section>
+) : (
+  <section class="wrap uc-section reveal" aria-labelledby="highlights">
+    <SectionHead id="highlights" title={h.titleDim} accent={h.title} />
+    <ul class="pp-bento">
+      {h.items.map((x) => (
+        <li>
+          {x.icon && (
+            <span class="pp-bento-icon">
+              <Icon name={x.icon} weight="fill" />
+            </span>
+          )}
+          <h3>
+            <HeadingText text={x.title} />
+          </h3>
+          <p>
+            <HeadingText text={x.body} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

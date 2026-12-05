@@ -14,19 +14,13 @@ import { productUrl, type SiteLocale } from "./urls.ts"
 
 export type NavGroup = "manage" | "install" | "components"
 
-/** The sections of a product page after its hero, in the order the page shows them. */
+/**
+ * The sections of a product page after its hero, in the order the page shows them. `steps` and
+ * `highlights` show as cases when their items have pictures, else as cards.
+ */
 export type Section =
-  /** Zeabur's jobs, each on its own screen. */
-  | "chapters"
-  /** The page's steps beside one stage. */
-  | "steps"
-  | "highlights"
-  /** The steps as a numbered list, for a page whose story is chapters. */
-  | "how"
-  | "features"
-  | "screens"
-  | "details"
-  | "start"
+  /** Zeabur's jobs, each beside its screenshot. */
+  "chapters" | "steps" | "highlights" | "features" | "screens" | "details" | "start"
 
 /** What the start section offers. */
 type Start =
@@ -64,13 +58,14 @@ type Row = {
 }
 
 const steps: Section[] = ["steps", "highlights", "details", "start"]
+const components: Section[] = ["highlights", "steps", "details", "start"]
 
 const siteRows: Row[] = [
   {
     slug: "zeabur",
     repo: "zeabur",
     group: "manage",
-    sections: ["chapters", "highlights", "how", "features", "details", "start"],
+    sections: ["chapters", "highlights", "steps", "features", "details", "start"],
     start: { kind: "ways" },
   },
   {
@@ -104,14 +99,14 @@ const siteRows: Row[] = [
     slug: "builder",
     repo: "builder",
     group: "components",
-    sections: steps,
+    sections: components,
     start: { kind: "file", file: builderExample },
   },
   {
     slug: "catalog",
     repo: "catalog",
     group: "components",
-    sections: steps,
+    sections: components,
     start: { kind: "file", file: catalogExample },
     browse: true,
     monoNames: true,

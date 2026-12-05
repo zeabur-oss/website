@@ -1,0 +1,163 @@
+/* The product pages, built from the home page's cases and the use-case pages' sections. */
+
+.pp-hero {
+  padding-block: 3rem var(--section-space);
+}
+@media (min-width: 768px) {
+  .pp-hero {
+    padding-top: 5rem;
+  }
+}
+.pp-hero h1 {
+  max-width: 20em;
+  font-size: var(--fs-mega);
+  line-height: 1.16;
+  font-weight: 900;
+}
+:lang(zh) .pp-hero h1 {
+  line-height: 1.12;
+}
+.pp-hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+.pp-hero-grid .lead {
+  max-width: 44rem;
+}
+@media (min-width: 1024px) {
+  .pp-hero-grid.has-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.pp-head {
+  max-width: 56rem;
+  margin-bottom: 3rem;
+}
+.pp-head h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+.pp-head + :is(.uc-cards, .uc-steps, .pp-bento) {
+  margin-top: 0;
+}
+.cases-grid > .pp-head {
+  margin-bottom: 0;
+}
+.cases + .uc-section,
+.pp-hero + .uc-section {
+  border-top: 0;
+}
+
+/* Terminal screens show whole. */
+.case-main.whole {
+  aspect-ratio: auto;
+  max-height: none;
+  object-fit: contain;
+  background: var(--site-card);
+}
+/* Tall screens such as a sign-in page get a narrower card. */
+@media (min-width: 1024px) {
+  .case-detail.whole {
+    width: 30%;
+  }
+}
+/* A prompt sits under its text, not beside it. */
+.case.case-prompt {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.case.case-prompt .case-text {
+  grid-column: 1;
+  max-width: 44rem;
+}
+.case-prompt .uc-prompt {
+  max-width: 57.5rem;
+}
+
+.pp-bento {
+  display: grid;
+  gap: 1rem;
+}
+.pp-bento li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background: var(--site-card);
+  box-shadow: 0 0 0 1px var(--site-line);
+}
+.pp-bento h3 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.pp-bento p {
+  line-height: 1.7;
+  color: var(--site-muted);
+}
+.pp-bento-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.875rem;
+  background: var(--site-accent-soft);
+  color: var(--site-accent);
+  font-size: 1.5rem;
+  rotate: -6deg;
+}
+/* The first card is the big one, on violet. */
+.pp-bento li:first-child {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: none;
+}
+.pp-bento li:first-child p {
+  color: rgb(255 255 255 / 0.85);
+}
+.pp-bento li:first-child .pp-bento-icon {
+  background: #fff;
+  color: var(--violet);
+}
+@media (min-width: 768px) {
+  .pp-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pp-bento li:first-child {
+    grid-row: span 2;
+    justify-content: flex-end;
+    padding: 2.5rem;
+  }
+  .pp-bento li:first-child h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .pp-bento li:first-child p {
+    font-size: 1.125rem;
+  }
+  .pp-bento li:first-child .pp-bento-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.25rem;
+    font-size: 2.25rem;
+  }
+}
+
+.pp-file {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--site-card);
+  box-shadow: 0 0 0 1px var(--site-line);
+  font-family: var(--font-stack-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}

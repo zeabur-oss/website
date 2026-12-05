@@ -30,25 +30,45 @@ highlights:
   titleDim: Your cluster stays
   title: the way it was.
   items:
-    - tag: zeabur-local
-      title: Nothing to install in the cluster
+    - title: Nothing to install in the cluster
       body: Zeabur OSS runs on your computer, on the same local service as zeaburctl ui. It installs no components in the cluster, and you need no domain or sign-in service.
-    - tag: Namespace
-      title: Your apps keep running
+      icon: computer
+    - title: Your apps keep running
       body: When you add an existing namespace as a project, Zeabur OSS only adds a project label. The services, data, and security settings inside stay as they were. To stop, remove the label.
-    - tag: RBAC
-      title: Your own permissions
+      icon: cube
+    - title: Your own permissions
       body: Reading, reviewing changes, and applying them all use that context's permissions, so the cluster's RBAC still applies. If your team granted only some permissions, Zeabur Desktop can do only those.
+      icon: user_security
 how:
   titleDim: No changes to your cluster,
   title: and you're in.
   steps:
     - title: Pick a cluster
       body: Zeabur Desktop lists every context in your kubeconfig. A personal server from Zeatend, Kubernetes from a cloud provider, and a kubeconfig from your team all work.
+      icon: computer
+      main:
+        id: "cluster"
+        alt: "The cluster page: Kubernetes 1.34 reaches end of life, a node is at 91% memory and its disk at 88%."
     - title: The Zeabur you know
       body: The new window opens the same Zeabur OSS interface. With admin rights, you can add the apps already running in the cluster as projects without redeploying them.
+      icon: layers
+      main:
+        id: "existing-namespaces"
+        alt: "Other namespaces on the Projects page lists namespaces in the cluster that aren't projects yet"
+      detail:
+        id: "project-services"
+        alt: "Project page listing the imported services"
+        label: "Your projects, the page you know"
     - title: See what needs attention
       body: Home lists the services across the cluster that need attention, says why in plain words, and what you can do next, such as raising a memory limit.
+      icon: first_aid_kit
+      main:
+        id: "home-problems"
+        alt: "Needs you on Home, grouped by cause into node, outside the cluster, settings, errors in the app, and similar groups, with a logs or events button on each item"
+      detail:
+        id: "service-problem"
+        alt: "What's wrong on the service Overview: worker keeps crashing, with What to do and buttons for logs and the terminal"
+        label: "The cause, with what to do"
 details:
   title: How each download installs and updates
   cols:

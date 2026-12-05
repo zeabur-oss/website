@@ -30,25 +30,45 @@ highlights:
   titleDim: 集群原来的样子，
   title: 都会保留
   items:
-    - tag: zeabur-local
-      title: 集群里不用安装 Zeabur 开源版
+    - title: 集群里不用安装 Zeabur 开源版
       body: Zeabur 开源版在你的电脑上运行，和 zeaburctl ui 用的是同一个本地服务。它不会在集群安装组件，也不用准备域名和登录服务。
-    - tag: Namespace
-      title: 现有的应用照常运行
+      icon: computer
+    - title: 现有的应用照常运行
       body: 把已有的 Namespace 添加为项目时，Zeabur 开源版只加上项目标签，里面的服务、数据和安全设置都保持原样。不想用了，去掉标签就行。
-    - tag: RBAC
-      title: 用你自己的权限
+      icon: cube
+    - title: 用你自己的权限
       body: 读取、检查变更和应用，都用那个 context 的权限，集群的 RBAC 照常生效。团队只开放了部分权限，Zeabur Desktop 就只能做那些。
+      icon: user_security
 how:
   titleDim: 不用改集群，
   title: 打开就能上手
   steps:
     - title: 选一个集群
       body: Zeabur Desktop 列出 kubeconfig 里的每个 context。Zeatend 装的个人服务器、云厂商的 Kubernetes、团队给你的 kubeconfig 都能用。
+      icon: computer
+      main:
+        id: "cluster"
+        alt: "集群页：Kubernetes 1.34 即将停止支持，节点内存用到 91%，磁盘用到 88%。"
     - title: 就是你熟悉的 Zeabur
       body: 新窗口打开的是同一套 Zeabur 开源版界面。有管理权限的话，集群里已经在运行的应用可以直接添加为项目，不用重新部署。
+      icon: layers
+      main:
+        id: "existing-namespaces"
+        alt: "“项目”页的“其他 Namespace”列出集群中尚未成为项目的 Namespace"
+      detail:
+        id: "project-services"
+        alt: "项目页列出导入后的各个服务"
+        label: "就是你熟悉的项目页"
     - title: 哪里要处理，一眼就能看到
       body: 首页列出整个集群里需要处理的服务，用直白的话说明原因和接下来能做什么，比如内存不够时直接调整。
+      icon: first_aid_kit
+      main:
+        id: "home-problems"
+        alt: "首页的需要你处理，按原因分为节点、集群外部、配置、应用出错等组，每项附有日志或事件按钮"
+      detail:
+        id: "service-problem"
+        alt: "服务概览的出了什么问题：worker 反复崩溃，附有怎么处理以及打开日志、终端按钮"
+        label: "原因和怎么处理写在一起"
 details:
   title: 各版本怎么安装和更新
   cols:

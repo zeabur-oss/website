@@ -3,16 +3,14 @@ import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { browseUrl } from "../../catalog/data.ts"
-import { chrome } from "../../lib/chrome.ts"
 import { githubOrg } from "../../lib/site.ts"
-import { docsUrl, localeInfo } from "../../lib/urls.ts"
+import { docsUrl } from "../../lib/urls.ts"
 import CommandBlock from "../CommandBlock.astro"
 import { pageDownloads } from "./downloads.ts"
 import { command, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
 const { locale, row, text: t } = Astro.props
-const released = t.status === "released"
 const docs = docsUrl(locale, row.repo, row.docs)
 const download = await pageDownloads(row, t)
 const quick =
@@ -21,27 +19,20 @@ const quick =
     : undefined
 ---
 
-<section class="wrap hero">
-  <p class="eyebrow inline-flex items-center gap-2.5">
-    <Icon name={row.icon} class="size-4" />
-    <span translate="no">{row.name}</span>
-    <span class="pill">{released ? row.tag : chrome[locale].nav.soon}</span>
-  </p>
-  <h1 class="mega heavy max-w-[13em] font-black">
-    <span class="zh:inline-block">
-      <HeadingText text={t.titleDim} />
-    </span>
-    {localeInfo(locale).titleGap}
-    <span class="text-site-accent zh:inline-block">
+<section class="wrap pp-hero">
+  <h1 class="heavy">
+    <HeadingText text={t.titleDim} />
+    <br />
+    <span class="text-site-accent">
       <HeadingText text={t.title} />
     </span>
   </h1>
-  <div class:list={["mt-10 grid items-start gap-10 md:mt-12", quick && "lg:grid-cols-2 lg:gap-14"]}>
-    <div class="flex flex-col items-start gap-8 lg:max-w-[40rem]">
+  <div class:list={["pp-hero-grid", quick && "has-side"]}>
+    <div>
       <p class="lead">
         <HeadingText text={t.sub} />
       </p>
-      <div class="flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap gap-3">
         {download && (
           <a href={download.href} class="button primary large" data-download>
             <Icon name="download_2" />
@@ -65,7 +56,7 @@ const quick =
       </div>
     </div>
     {quick && (
-      <div class="grid w-full gap-3">
+      <div class="grid w-full content-start gap-3">
         <p class="body text-site-muted">{t.start.hero}</p>
         <CommandBlock id="install-quick" code={quick.code} copy={quick.copy} />
       </div>

@@ -9,7 +9,7 @@ const { locale } = Astro.props
 const f = featureCopy[locale]
 ---
 
-<section class="wrap section reveal" id="features" aria-labelledby="features-title">
+<section class="wrap uc-section reveal" id="features" aria-labelledby="features-title">
   <SectionHead id="features-title" title={f.index.title} lead={f.index.lead} />
   <FeatureIndex locale={locale} />
 </section>
