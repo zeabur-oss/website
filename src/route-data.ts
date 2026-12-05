@@ -20,17 +20,16 @@ export const onRequest = defineRouteMiddleware((context) => {
   searchHead(route, context.url.pathname)
   const data = route.entry.data as { repo?: string; sourcePath?: string }
   if (!data.repo) return
+  const here = context.url.pathname.replace(/\/$/, "")
+  // A page without a translation has only the English Markdown copy.
+  const prefix = localePrefix(route.lang)
+  const shown = route.isFallback && prefix ? here.slice(prefix.length) : here
   route.head.push({
     tag: "link",
-    attrs: {
-      rel: "alternate",
-      type: "text/markdown",
-      href: siteOrigin + markdownPath(context.url.pathname.replace(/(.)\/$/, "$1")),
-    },
+    attrs: { rel: "alternate", type: "text/markdown", href: siteOrigin + markdownPath(shown) },
   })
   const repo = site.repos.find((r) => r.name === data.repo)
   if (!repo) return
-  const here = context.url.pathname.replace(/\/$/, "")
   const links: SidebarLink[] = []
   const link = (item: { label: string; href: string }): SidebarLink => {
     const entry: SidebarLink = {
