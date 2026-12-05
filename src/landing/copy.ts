@@ -221,6 +221,21 @@ const zhTW: LandingCopy = {
       detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
     },
     {
+      title: "從現在的 VPS\n搬過來。",
+      body: "VPS 上用 Docker Compose 跑的服務，把 compose.yaml 和 Compose 匯入的文件交給 Claude Code 或 Codex，叫它照文件在你的專案建立服務。PostgreSQL、MySQL 可以換成 Zeabur 開源版管理的資料庫。服務會重新建立，資料不會跟著過來：資料庫和磁碟區要另外搬，叫它動手前先列出來。",
+      link: "匯入 Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "讀取後的服務清單：db 換成 Zeabur 開源版管理的 PostgreSQL，下方列出和原本不同的地方",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "PostgreSQL 資料庫 orders 的概覽與連線資訊",
+        label: "資料庫由 Zeabur 開源版管理",
+      },
+    },
+    {
       title: "已經有叢集，\n一個 Helm chart 裝進去。",
       body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
       link: "裝進既有叢集",
@@ -412,6 +427,21 @@ const zhCN: LandingCopy = {
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 项目的服务列表" },
       detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
+    },
+    {
+      title: "从现在的 VPS\n迁过来。",
+      body: "VPS 上用 Docker Compose 运行的服务，把 compose.yaml 和 Compose 导入的文档交给 Claude Code 或 Codex，让它照文档在你的项目里创建服务。PostgreSQL、MySQL 可以换成 Zeabur 开源版管理的数据库。服务会重新创建，数据不会跟着过来：数据库和卷要另外迁移，让它动手前先列出来。",
+      link: "导入 Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "读取后的服务列表：db 换成 Zeabur 开源版管理的 PostgreSQL，下方列出与原服务的差异",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "PostgreSQL 数据库 orders 的概览和连接信息",
+        label: "数据库由 Zeabur 开源版管理",
+      },
     },
     {
       title: "已经有集群，\n一个 Helm chart 装进去。",
@@ -617,6 +647,21 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         id: "template-list",
         alt: "Template list",
         label: "Common templates have a match",
+      },
+    },
+    {
+      title: "Move over\nfrom your VPS.",
+      body: "Running services with Docker Compose on a VPS? Give Claude Code or Codex your compose.yaml and the Compose import docs, and have it create the services in your project by the docs. PostgreSQL and MySQL can become databases Zeabur OSS manages. The services are recreated, but the data doesn't come along: databases and volumes move separately, so have it list them before it starts.",
+      link: "Import Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "Overview and connection details for the orders PostgreSQL database",
+        label: "Zeabur OSS runs the database",
       },
     },
     {
