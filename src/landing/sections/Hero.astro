@@ -22,7 +22,7 @@ const quick =
 ---
 
 <section class="wrap hero rails">
-  <p class="label inline-flex items-center gap-2.5 text-site-muted" data-reveal>
+  <p class="label inline-flex items-center gap-2.5 text-site-muted">
     <Icon name={row.icon} class="size-4" />
     <span translate="no">{row.name}</span>
     {released ? (
@@ -31,7 +31,7 @@ const quick =
       <span class="pill">{chrome[locale].nav.soon}</span>
     )}
   </p>
-  <h1 class="mega mt-6 max-w-[13em]" data-reveal="text">
+  <h1 class="mega mt-6 max-w-[13em]">
     <span class="text-site-faint zh:inline-block">
       <HeadingText text={t.titleDim} />
     </span>
@@ -40,11 +40,7 @@ const quick =
       <HeadingText text={t.title} />
     </span>
   </h1>
-  <div
-    class="mt-10 flex flex-col items-start gap-8 md:mt-14 lg:max-w-[40rem]"
-    data-reveal
-    style="--i:1"
-  >
+  <div class="mt-10 flex flex-col items-start gap-8 md:mt-14 lg:max-w-[40rem]" style="--i:1">
     <p class="lead">
       <HeadingText text={t.sub} />
     </p>

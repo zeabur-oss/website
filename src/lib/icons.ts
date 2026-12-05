@@ -1,5 +1,5 @@
 // MingCute (mingcute_icon, Apache-2.0) for icons and Simple Icons (simple-icons, CC0) for brand logos,
-// read at build time. Every icon on the site comes from here, Starlight's own included.
+// read at build time. Every icon on the site comes from here, except Starlight's own.
 import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
 import { basename, dirname, join } from "node:path"
@@ -49,62 +49,4 @@ export function iconBody(name: string, weight: IconWeight = "line") {
 export function iconDataUri(name: string, weight: IconWeight = "line") {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${iconBody(name, weight)}</svg>`
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
-}
-
-/** Starlight's built-in icon names, drawn with the site's icons instead. */
-const starlightNames: Record<string, string> = {
-  "up-caret": "up",
-  "down-caret": "down",
-  "right-caret": "right",
-  "left-caret": "left",
-  "up-arrow": "arrow_up",
-  "down-arrow": "arrow_down",
-  "right-arrow": "arrow_right",
-  "left-arrow": "arrow_left",
-  bars: "menu",
-  translate: "translate_2",
-  pencil: "pencil",
-  pen: "pen",
-  document: "document",
-  "add-document": "file_new",
-  setting: "settings_3",
-  external: "external_link",
-  download: "download_2",
-  "cloud-download": "download_3",
-  moon: "moon",
-  sun: "sun",
-  laptop: "computer",
-  "open-book": "book_2",
-  information: "information",
-  magnifier: "search",
-  "forward-slash": "line",
-  close: "close",
-  error: "alert_octagon",
-  warning: "warning",
-  "approve-check-circle": "check_circle",
-  "approve-check": "check",
-  rocket: "bulb",
-  star: "star",
-  puzzle: "plugin",
-  "list-format": "list_ordered",
-  heart: "heart",
-  "seti:folder": "folder",
-  "seti:default": "file",
-  "link-alt": "link_2",
-  github: "si:github",
-  sidebar: "layout_leftbar_open",
-  "right-sidebar": "layout_leftbar_open",
-  header: "rows_2",
-  "comment-alt": "chat_2",
-  "question-circle": "question",
-  "code-branch": "git_branch",
-  "mobile-android": "cellphone",
-  "expressive-code": "code",
-}
-
-/** Starlight's icons, in the same 24 × 24 viewBox. */
-export function starlightIcons() {
-  return Object.fromEntries(
-    Object.entries(starlightNames).map(([name, icon]) => [name, iconBody(icon)]),
-  )
 }

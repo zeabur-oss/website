@@ -23,7 +23,7 @@ const waiting = [
   <text class="img-kind" x="232" y="80" text-anchor="end">
     1 CPU · 1 GiB
   </text>
-  <g class="img-q" style="--i: 0">
+  <g class="img-q">
     <rect class="img-card" x="56" y="96" width="176" height="72"></rect>
     <text class="img-kind img-accent-text" x="70" y="116">
       10:02 · Running
@@ -40,7 +40,7 @@ const waiting = [
   </text>
   <rect class="img-q-lane" x="272" y="56" width="248" height="128"></rect>
   {waiting.map((w, i) => (
-    <g class="img-q" style={`--i: ${i + 1}`}>
+    <g class="img-q">
       <rect class="img-card" x={w.x} y="96" width="96" height="72" />
       <text class="img-kind" x={w.x + 12} y="116">
         {w.at}

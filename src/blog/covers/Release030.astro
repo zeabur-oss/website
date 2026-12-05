@@ -135,7 +135,7 @@ const copy: Record<SiteLocale, Tile[]> = {
 const tiles = copy[Astro.props.locale]
 ---
 
-<div class="cover-frame release-cover" data-reveal>
+<div class="cover-frame release-cover">
   <span class="cross cross-tl" aria-hidden="true"></span>
   <span class="cross cross-tr" aria-hidden="true"></span>
   <span class="cross cross-bl" aria-hidden="true"></span>
@@ -144,7 +144,7 @@ const tiles = copy[Astro.props.locale]
     {tiles.map((t, i) => (
       <li
         class:list={["tile", t.size && `tile-${t.size}`]}
-        style={`grid-area: ${t.area}; --i: ${i}`}
+        style={`grid-area: ${t.area}`}
         data-area={t.area}
       >
         {t.size === "hero" && <Logo class="tile-logo" />}

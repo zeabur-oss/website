@@ -109,14 +109,14 @@ body {
 }
 @media (min-width: 50rem) {
   .sidebar-pane {
-    border-inline-end: 0 !important;
+    border-inline-end: 0;
   }
 }
 .content-panel + .content-panel {
   border-top: 0;
 }
 .right-sidebar {
-  border-inline-start: 0 !important;
+  border-inline-start: 0;
 }
 
 /* The header bar is SiteHeader's; only Starlight's search box inside it is styled here. */
@@ -360,16 +360,11 @@ starlight-toc a[aria-current="true"] {
 .sl-markdown-content .expressive-code {
   --ec-brdRad: var(--radius-lg);
 }
-.expressive-code .frame pre {
-  border: 1px solid var(--site-line) !important;
-  border-radius: var(--radius-lg);
-  background: var(--docs-code-bg) !important;
-}
 .expressive-code .frame pre code {
   line-height: 1.65;
 }
 .expressive-code .copy button {
-  opacity: 0.6 !important;
+  opacity: 0.6;
 }
 
 /* <Steps>: numbered blocks on one rail, each opening with a heading. */
@@ -430,7 +425,7 @@ starlight-toc a[aria-current="true"] {
 
 /* Starlight's menu button, drawn like the other header buttons. The bar's bottom border takes
    1px, so the button centres on the rest. */
-.sl-menu-button.sl-menu-button {
+.sl-menu-button {
   top: calc((var(--sl-nav-height) - 1px - var(--sl-menu-button-size)) / 2);
   padding: 0.625rem;
   border: 0;
@@ -439,10 +434,10 @@ starlight-toc a[aria-current="true"] {
   box-shadow: none;
   color: var(--site-text);
 }
-.sl-menu-button.sl-menu-button:hover {
+.sl-menu-button:hover {
   background: var(--site-hover);
 }
-.sl-menu-button.sl-menu-button svg {
+.sl-menu-button svg {
   width: 1rem;
   height: 1rem;
 }

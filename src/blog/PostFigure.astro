@@ -17,7 +17,7 @@ const { name, label } = Astro.props
 const locale = siteLocale(Astro.params.locale)
 ---
 
-<figure class="post-figure" data-reveal>
+<figure class="post-figure">
   {name === "oss-map" && <OssMap label={label} />}
   {name === "build-queue" && <BuildQueue label={label} />}
   {name === "tested-on" && <TestedOn label={label} />}

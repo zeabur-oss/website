@@ -156,29 +156,3 @@
 .cover-wall .sp-indent {
   padding-left: 2ch;
 }
-
-/* One short sequence when the wall scrolls in: the tiles arrive in reading order. */
-.reveal-ready .cover-frame[data-reveal] {
-  opacity: 1;
-  translate: none;
-  transition: none;
-}
-.cover-wall .tile {
-  transition:
-    opacity 250ms var(--ease-site),
-    translate 250ms var(--ease-site);
-  transition-delay: calc(var(--i) * 40ms);
-}
-.reveal-ready .cover-frame:not(.is-in) .tile {
-  opacity: 0;
-  translate: 0 6px;
-}
-@media print, (prefers-reduced-motion: reduce) {
-  .cover-wall .tile {
-    transition: none;
-  }
-  .reveal-ready .cover-frame:not(.is-in) .tile {
-    opacity: 1;
-    translate: none;
-  }
-}

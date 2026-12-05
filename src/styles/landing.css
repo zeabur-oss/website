@@ -217,9 +217,4 @@ body {
     background: #fff;
     color: #111;
   }
-  .reveal-ready [data-reveal] {
-    opacity: 1 !important;
-    translate: none !important;
-    clip-path: none !important;
-  }
 }

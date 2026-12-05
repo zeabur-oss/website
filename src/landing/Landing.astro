@@ -73,14 +73,14 @@ const [hero1, heroAccent, hero2] = t.hero.title
   }}
 >
   <section class="wrap home-hero" aria-label={heroTitle(t)}>
-    <h1 class="heavy mega" data-reveal="text">
+    <h1 class="heavy mega">
       <Lines text={hero1} />
       <span class="text-site-accent">
         <HeadingText text={heroAccent} />
       </span>
       <HeadingText text={hero2} />
     </h1>
-    <div class="hero-grid" data-reveal style="--i:1">
+    <div class="hero-grid">
       <div>
         <p class="lead">
           <HeadingText text={t.hero.lead} />
@@ -103,7 +103,7 @@ const [hero1, heroAccent, hero2] = t.hero.title
         </p>
       </div>
     </div>
-    <div class="hosts" data-reveal style="--i:2">
+    <div class="hosts">
       <p>{t.hero.hosts.label}</p>
       <ul>
         {hosts.map((name) => (

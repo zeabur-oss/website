@@ -55,9 +55,6 @@ for (const theme of themes) {
       await page.evaluate(async () => {
         for (const img of document.querySelectorAll("img")) img.loading = "eager"
         await Promise.all([...document.images].map((i) => i.decode().catch(() => {})))
-        // Sections that come in on scroll are shown as they end up.
-        for (const el of document.querySelectorAll("[data-reveal], .stagger"))
-          el.classList.add("is-in")
         await new Promise((done) => setTimeout(done, 1200))
       })
       const overflow = await page.evaluate(

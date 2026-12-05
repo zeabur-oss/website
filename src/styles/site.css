@@ -100,8 +100,6 @@
   --track-tight: -0.035em;
 
   --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
-  --reveal-duration: 700ms;
-  --reveal-stagger: 70ms;
 }
 @media (min-width: 768px) {
   :root {
@@ -439,37 +437,6 @@
 }
 
 /* ---------- motion ---------- */
-
-/* Headings and blocks rise once into place as they enter the viewport. Reveal.astro adds
-   .reveal-ready only after its observer runs, so without scripts nothing is hidden. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-ready [data-reveal]:not(.is-in) {
-    opacity: 0;
-    translate: 0 1.25rem;
-  }
-  .reveal-ready [data-reveal] {
-    transition:
-      opacity var(--reveal-duration) var(--ease-site),
-      translate var(--reveal-duration) var(--ease-site);
-    transition-delay: calc(var(--i, 0) * var(--reveal-stagger));
-  }
-
-  /* Text reveal: a heading wipes up from its baseline. It stays unclipped until it is in view, as
-     an observer never sees a fully clipped element intersect. */
-  .reveal-ready [data-reveal="text"]:not(.is-in) {
-    opacity: 0;
-  }
-  .reveal-ready [data-reveal="text"].is-in {
-    animation: text-in var(--reveal-duration) var(--ease-site)
-      calc(var(--i, 0) * var(--reveal-stagger)) both;
-  }
-}
-@keyframes text-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-    translate: 0 0.25em;
-  }
-}
 
 /* Page changes (Astro's view transitions): the header, the sidebar and the footer stay put, the
    page content fades out and the new one rises 4px as it fades in, as in the Zeabur web app.

@@ -560,8 +560,8 @@
   border-radius: 1rem;
   background: var(--site-card);
 }
-.frame-label {
-  margin-bottom: 0.6rem !important;
+.scene .frame-label {
+  margin-bottom: 0.6rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--site-faint);

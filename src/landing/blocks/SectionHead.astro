@@ -23,12 +23,12 @@ const gap = dim && !/[　-鿿＀-￯]$/u.test(dim) ? " " : ""
 
 <header class={cn("mb-10 max-w-[56rem] md:mb-14", align === "center" && "mx-auto text-center")}>
   {(number || kicker) && (
-    <p class="index label mb-6" data-reveal>
+    <p class="index label mb-6">
       {number && <span>{number}</span>}
       {kicker && <span>{kicker}</span>}
     </p>
   )}
-  <h2 id={id} data-reveal="text">
+  <h2 id={id}>
     {tail ? (
       <>
         <HeadingText text={title!} />{" "}
@@ -51,7 +51,7 @@ const gap = dim && !/[　-鿿＀-￯]$/u.test(dim) ? " " : ""
     )}
   </h2>
   {lead && (
-    <p class="lead mt-5" data-reveal style="--i:1">
+    <p class="lead mt-5">
       <HeadingText text={lead} />
     </p>
   )}

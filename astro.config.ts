@@ -1,12 +1,9 @@
-import { createRequire } from "node:module"
-import { dirname } from "node:path"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import starlight from "@astrojs/starlight"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
-import { starlightIcons } from "./src/lib/icons.ts"
 import { chrome } from "./src/lib/chrome.ts"
 import { docsPages, readContent } from "./src/lib/content.ts"
 import { githubOrg } from "./src/lib/site.ts"
@@ -67,35 +64,26 @@ export default defineConfig({
       },
       expressiveCode: {
         defaultProps: { frame: "none" },
-        styleOverrides: { borderRadius: "0.5rem", codeFontSize: "0.8125rem" },
+        styleOverrides: {
+          borderRadius: "0.5rem",
+          borderColor: "var(--site-line)",
+          codeBackground: "var(--docs-code-bg)",
+          codeFontSize: "0.8125rem",
+        },
+        // After Starlight's own theme colours, which set the frame backgrounds.
+        customizeTheme(theme) {
+          theme.styleOverrides.frames = {
+            ...theme.styleOverrides.frames,
+            editorBackground: "var(--docs-code-bg)",
+            terminalBackground: "var(--docs-code-bg)",
+          }
+        },
       },
       lastUpdated: false,
       credits: false,
     }),
   ],
   vite: {
-    plugins: [tailwindcss(), iconsForStarlight()],
-    // Bun links packages from its own cache, outside the project: let the dev server send the font files.
-    server: {
-      fs: {
-        allow: [
-          process.cwd(),
-          dirname(createRequire(import.meta.url).resolve("@fontsource/dm-mono/package.json")),
-        ],
-      },
-    },
+    plugins: [tailwindcss()],
   },
 })
-
-/** Starlight's built-in icons (header, asides, pagination, sidebar carets) drawn with the site's icons. */
-function iconsForStarlight() {
-  const overrides = JSON.stringify(starlightIcons())
-  return {
-    name: "site-icons-for-starlight",
-    enforce: "pre" as const,
-    transform(code: string, id: string) {
-      if (!id.includes("@astrojs/starlight/dist/components-internals/Icons.js")) return
-      return code.replace("...BuiltInIcons,", `...BuiltInIcons, ...${overrides},`)
-    },
-  }
-}
