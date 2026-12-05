@@ -205,7 +205,7 @@ const zhTW: LandingCopy = {
       {
         tab: "在意安全",
         title: "面板沒有權限，\n只做你能做的事。",
-        body: "面板不持有任何叢集權限。你在面板上的每個操作，都用你自己的帳號送給 Kubernetes 檢查，跟你用 kubectl 一樣。用 K3s 或 RKE2 一鍵安裝時，會照 CIS 基準設定，這是資安稽核常用的 Kubernetes 設定清單。新專案預設碰不到主機，也連不到其他專案。",
+        body: "面板不持有任何叢集權限。你在面板上的每個操作，都用你自己的帳號送給 Kubernetes 檢查，跟你用 kubectl 一樣。用 K3s 或 RKE2 一鍵安裝時，會照資安稽核常用的 CIS 基準設定。新專案預設碰不到主機，也連不到其他專案。",
         link: "安全設計",
         slug: "reference/security",
         main: {
@@ -391,7 +391,7 @@ const zhCN: LandingCopy = {
       {
         tab: "在意安全",
         title: "面板没有权限，\n只做你能做的事。",
-        body: "面板不持有任何集群权限。你在面板上的每个操作，都用你自己的账号交给 Kubernetes 检查，跟你用 kubectl 一样。用 K3s 或 RKE2 一键安装时，会按 CIS 基准配置，这是安全审计常用的 Kubernetes 配置清单。新项目默认碰不到主机，也连不到其他项目。",
+        body: "面板不持有任何集群权限。你在面板上的每个操作，都用你自己的账号交给 Kubernetes 检查，跟你用 kubectl 一样。用 K3s 或 RKE2 一键安装时，会按安全审计常用的 CIS 基准配置。新项目默认碰不到主机，也连不到其他项目。",
         link: "安全设计",
         slug: "reference/security",
         main: {
@@ -587,7 +587,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         tab: "You care about security",
         title: "The dashboard can do\nonly what you can.",
-        body: "The dashboard holds no cluster permissions. Everything you do in it goes to Kubernetes under your own account, checked the same way as kubectl. One-command installs set up K3s or RKE2 to the CIS benchmark, the Kubernetes settings checklist that security audits commonly use. New projects can't reach the host or other projects by default.",
+        body: "The dashboard holds no cluster permissions. Everything you do in it goes to Kubernetes under your own account, checked the same way as kubectl. One-command installs set up K3s or RKE2 to the CIS benchmark that security audits commonly use. New projects can't reach the host or other projects by default.",
         link: "Security design",
         slug: "reference/security",
         main: {
