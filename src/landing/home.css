@@ -361,9 +361,7 @@
     grid-row: 1;
   }
   .case:nth-of-type(even) .case-icon {
-    left: auto;
-    right: -2rem;
-    rotate: 8deg;
+    left: -1rem;
   }
   .case-shots {
     padding-bottom: 4rem;
@@ -399,12 +397,6 @@
     z-index: 3;
     width: 45%;
     rotate: 3deg;
-  }
-  .case:nth-of-type(even) .case-detail {
-    align-items: flex-start;
-    right: auto;
-    left: -1rem;
-    rotate: -3deg;
   }
 }
 
