@@ -1,0 +1,123 @@
+---
+// Swiss cheese model: each slice is a layer of defence, each arrow a real attack. An arrow passes
+// through a hole in every layer before `stop` and ends at the slice that stops it.
+interface Props {
+  layers: string[]
+  stops: number[]
+}
+const { layers, stops } = Astro.props
+const top = 30
+const bottom = 330
+const half = 38
+const xs = layers.map((_, i) => 250 + (i * 450) / Math.max(layers.length - 1, 1))
+const ys = stops.map((_, j) => 70 + (j * 240) / Math.max(stops.length - 1, 1))
+// The arrow runs over the slice up to the hole and under it after. Small holes between the arrows, so a blocked arrow never shows through one.
+const spots: [number, number, number][][] = [
+  [
+    [-14, 46, 7],
+    [16, 100, 9],
+    [-18, 162, 8],
+    [14, 222, 7],
+    [-8, 282, 10],
+  ],
+  [
+    [16, 44, 6],
+    [-16, 104, 8],
+    [12, 160, 9],
+    [-14, 226, 8],
+    [10, 284, 7],
+  ],
+  [
+    [-6, 48, 8],
+    [18, 98, 6],
+    [-16, 166, 7],
+    [16, 220, 9],
+    [-12, 280, 8],
+  ],
+  [
+    [12, 50, 7],
+    [-14, 102, 8],
+    [16, 164, 6],
+    [-10, 224, 9],
+    [14, 286, 8],
+  ],
+]
+---
+
+<svg class="uc-cheese-art" viewBox="0 0 760 390" role="img" aria-label={layers.join(" · ")}>
+  <defs>
+    {xs.map((x, i) => (
+      <mask id={`cheese-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="390">
+        <rect width="760" height="390" fill="#fff" />
+        {ys.map((y, j) => i < (stops[j] ?? 0) && <ellipse cx={x} cy={y} rx="17" ry="19" />)}
+        {spots[i % spots.length]!.map(([dx, y, r]) => (
+          <ellipse cx={x + dx} cy={y} rx={r} ry={r * 1.15} />
+        ))}
+      </mask>
+    ))}
+    <marker
+      id="cheese-tip"
+      viewBox="0 0 10 10"
+      refX="4"
+      refY="5"
+      markerWidth="5"
+      markerHeight="5"
+      orient="auto"
+    >
+      <path
+        d="M1 1 9 5 1 9z"
+        fill="var(--orange)"
+        stroke="var(--orange)"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </marker>
+  </defs>
+  {ys.map((y, j) => (
+    <g>
+      <line
+        x1="64"
+        y1={y}
+        x2={(xs[stops[j] ?? 0] ?? 0) - half - 16}
+        y2={y}
+        stroke="var(--orange)"
+        stroke-width="4"
+        stroke-linecap="butt"
+        marker-end="url(#cheese-tip)"
+      />
+      <circle cx="36" cy={y} r="17" fill="var(--orange)" />
+      <text x="36" y={y} class="num">
+        {j + 1}
+      </text>
+    </g>
+  ))}
+  {xs.map((x, i) => (
+    <g>
+      <g
+        mask={`url(#cheese-${i})`}
+        transform={`skewY(-9) translate(0 ${x * Math.tan((9 * Math.PI) / 180)})`}
+      >
+        <rect
+          x={x - half + 9}
+          y={top}
+          width={half * 2}
+          height={bottom - top}
+          rx="16"
+          class="side"
+        />
+        <rect x={x - half} y={top} width={half * 2} height={bottom - top} rx="16" class="face" />
+      </g>
+      <text x={x} y="378" class="layer">
+        {layers[i]}
+      </text>
+    </g>
+  ))}
+  {ys.map((y, j) =>
+    xs.map(
+      (x, i) =>
+        i < (stops[j] ?? 0) && (
+          <line x1={x - half - 1} y1={y} x2={x} y2={y} stroke="var(--orange)" stroke-width="4" />
+        ),
+    ),
+  )}
+</svg>

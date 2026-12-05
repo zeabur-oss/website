@@ -1,7 +1,7 @@
 ---
 import HeadingText from "../../components/HeadingText.astro"
 import { cn } from "cn"
-// A section's heading: an optional label in mono, the title with an optional quiet half, and a lead.
+// A section's heading: the title with an optional quiet half, and a lead.
 interface Props {
   id: string
   title?: string
@@ -10,16 +10,14 @@ interface Props {
   /** A quieter second half, after a space. */
   tail?: string
   lead?: string
-  kicker?: string
   align?: "start" | "center"
 }
-const { id, title, dim, tail, lead, kicker, align = "start" } = Astro.props
+const { id, title, dim, tail, lead, align = "start" } = Astro.props
 // Chinese runs the two halves together; other languages put a space between them.
 const gap = dim && !/[　-鿿＀-￯]$/u.test(dim) ? " " : ""
 ---
 
 <header class={cn("mb-10 max-w-[56rem] md:mb-14", align === "center" && "mx-auto text-center")}>
-  {kicker && <p class="eyebrow">{kicker}</p>}
   <h2 id={id} class="heavy">
     {tail ? (
       <>

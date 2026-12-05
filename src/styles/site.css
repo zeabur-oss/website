@@ -95,7 +95,7 @@
   --fs-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
   --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --fs-label: 0.75rem;
-  --lh-tight: 0.94;
+  --lh-tight: 1.1;
   --lh-tight-zh: 1.14;
   --track-tight: -0.035em;
 

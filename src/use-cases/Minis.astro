@@ -1,0 +1,74 @@
+---
+// Traffic enters the first site's Mac mini; Tailscale joins it to two Mac minis at each other site.
+interface Props {
+  sites: [string, string][]
+  via: string
+  traffic: string
+}
+const { sites, via, traffic } = Astro.props
+const hub = { x: 420, y: 190 }
+const groups = sites.map(([city, note], i) => {
+  const x = i === 0 ? 230 : 600
+  const ys = i === 0 ? [190] : [110, 270]
+  return { city, note, x, ys, labelY: i === 0 ? 262 : 342 }
+})
+---
+
+<svg
+  class="uc-minis"
+  viewBox="0 0 720 390"
+  role="img"
+  aria-label={`${traffic} → ${sites.map((s) => s.join(" ")).join(` · ${via} · `)}`}
+>
+  <defs>
+    <marker
+      id="minis-tip"
+      viewBox="0 0 10 10"
+      refX="4"
+      refY="5"
+      markerWidth="5"
+      markerHeight="5"
+      orient="auto"
+    >
+      <path
+        d="M1 1 9 5 1 9z"
+        fill="var(--orange)"
+        stroke="var(--orange)"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </marker>
+  </defs>
+  <text x="70" y="156" class="traffic">
+    {traffic}
+  </text>
+  <line x1="20" y1="190" x2="138" y2="190" class="in" marker-end="url(#minis-tip)" />
+  {groups
+    .slice(1)
+    .map((g) => g.ys.map((y) => <line x1={hub.x} y1={hub.y} x2={g.x} y2={y} class="link" />))}
+  <line x1={groups[0]!.x} y1={hub.y} x2={hub.x} y2={hub.y} class="link" />
+  <g transform={`translate(${hub.x} ${hub.y})`}>
+    <rect x="-62" y="-22" width="124" height="44" rx="22" class="hub" />
+    <text class="via">{via}</text>
+  </g>
+  {groups.map((g) => (
+    <g>
+      {g.ys.map((y) => (
+        <g transform={`translate(${g.x} ${y})`}>
+          <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+          <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+          <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+          <rect x="-47" y="0" width="5" height="10" rx="2.5" class="port" />
+          <circle cx="-32" cy="5" r="3.5" class="port" />
+          <circle cx="58" cy="5" r="2.5" class="led" />
+        </g>
+      ))}
+      <text x={g.x} y={g.labelY} class="city">
+        {g.city}
+      </text>
+      <text x={g.x} y={g.labelY + 26} class="note">
+        {g.note}
+      </text>
+    </g>
+  ))}
+</svg>

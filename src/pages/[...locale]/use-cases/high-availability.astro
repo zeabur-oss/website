@@ -23,12 +23,11 @@ const t = highAvailabilityCopy[locale]
   description={t.meta.description}
   related={["hosts", "ai", "security"]}
 >
-  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <Nodes t={t.nodes} />
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="story">
-    <p class="eyebrow">{t.story.label}</p>
     <div class="uc-split">
       <Heading id="story" title={t.story.title} accent={t.story.accent} />
       <p class="lead">
@@ -38,7 +37,7 @@ const t = highAvailabilityCopy[locale]
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="how">
-    <Heading id="how" label={t.how.label} title={t.how.title} />
+    <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
       <Prompt slot="step-2" id="ha-prompt" locale={locale} text={t.prompt} />
       <Shot slot="step-3" locale={locale} id="cluster-nodes" alt={t.shot} />

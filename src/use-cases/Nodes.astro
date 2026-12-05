@@ -1,5 +1,6 @@
 ---
 // Three nodes running five services. The button takes node 2 offline and moves its services.
+import Icon from "../components/Icon.astro"
 import type { NodesCopy } from "./page-copy.ts"
 
 interface Props {
@@ -27,6 +28,7 @@ const nodes = [
   <ol>
     {nodes.map((n, i) => (
       <li class:list={["uc-node", n.down && "down"]}>
+        {n.down && <Icon name="forbid_circle" weight="fill" class="uc-node-off" />}
         <h3>
           {t.node} {i + 1}
         </h3>

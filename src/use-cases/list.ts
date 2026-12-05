@@ -174,7 +174,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     },
     label: "Use cases",
     title: "What will you\nrun on it?",
-    lead: "One Zeabur OSS, used in different ways by different people. Find the one closest to you.",
+    lead: "Different people use the same Zeabur OSS in different ways. Find the one closest to you.",
     all: "All use cases",
     related: "Other use cases",
     groups: groups([
@@ -211,7 +211,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       team: {
         tag: "Teams",
-        title: "Host for clients, one project each",
+        title: "Host for clients and give each one a project",
         line: "Invite clients or contractors. Each person sees only their own project.",
       },
       ai: {

@@ -2,17 +2,15 @@
 import HeadingText from "../components/HeadingText.astro"
 
 interface Props {
-  label: string
   title: string
   /** The line after the title, in the accent colour. */
   accent: string
   lead: string
 }
-const { label, title, accent, lead } = Astro.props
+const { title, accent, lead } = Astro.props
 ---
 
 <section class="wrap uc-hero">
-  <p class="eyebrow">{label}</p>
   <h1 class="heavy">
     <HeadingText text={title} />
     <br />

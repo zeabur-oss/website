@@ -1,17 +1,15 @@
 ---
-// A section heading: the label, then the title with its second line in the accent colour.
+// A section heading: the title with its second line in the accent colour.
 import HeadingText from "../components/HeadingText.astro"
 
 interface Props {
   id: string
-  label?: string
   title: string
   accent?: string
 }
-const { id, label, title, accent } = Astro.props
+const { id, title, accent } = Astro.props
 ---
 
-{label && <p class="eyebrow">{label}</p>}
 <h2 id={id} class="heavy">
   <HeadingText text={title} />
   {accent && (

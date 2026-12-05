@@ -95,7 +95,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Build from Git",
-      "Railpack or a Dockerfile, from any folder. Build variables stay out of the image.",
+      "Build with Railpack or a Dockerfile from any folder. Build variables stay out of the image.",
       "Needs Zeabur Builder",
     ],
   },
@@ -179,7 +179,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Create and edit objects with YAML",
-      "Write YAML for any kind the cluster provides, custom resources included.",
+      "Write YAML for any kind the cluster provides. Custom resources work too.",
     ],
   },
   {
@@ -340,7 +340,11 @@ export const features: Feature[] = [
     doc: "zeabur/configure/domains",
     "zh-TW": ["網域轉址", "用 301 或 302 轉到另一個網域，路徑保留。", "只在 Traefik 上"],
     "zh-CN": ["域名重定向", "用 301 或 302 转到另一个域名，路径保留。", "只在 Traefik 上"],
-    en: ["Redirects", "301 or 302 to another domain, keeping the path.", "Traefik only"],
+    en: [
+      "Redirects",
+      "Redirect with 301 or 302 to another domain and keep the path.",
+      "Traefik only",
+    ],
   },
   {
     group: "network",
@@ -443,7 +447,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Databases",
-      "PostgreSQL, MongoDB, MySQL, MariaDB and Dragonfly, each run by its operator.",
+      "PostgreSQL, MongoDB, MySQL, MariaDB and Dragonfly. Each runs under its own operator.",
     ],
   },
   {
@@ -478,7 +482,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Scheduled backups",
-      "Daily or weekly to S3, with each run's result.",
+      "Back up daily or weekly to S3 and see each run's result.",
       "No backup-now for MySQL and Dragonfly",
     ],
   },
@@ -525,7 +529,7 @@ export const features: Feature[] = [
     ],
     en: [
       "S3 object storage",
-      "SeaweedFS and buckets, with the endpoint and keys added to a service.",
+      "Create SeaweedFS and buckets, and add the endpoint and keys to a service.",
       "Beta, one copy of the data",
     ],
   },
@@ -543,7 +547,7 @@ export const features: Feature[] = [
     "zh-CN": ["存储卷备份", "用 K8up 定期备份到 S3，可调保留规则。", "恢复需要管理员自己做"],
     en: [
       "Volume backups",
-      "K8up to S3 on a schedule, with retention.",
+      "K8up backs up to S3 on a schedule. Retention is adjustable.",
       "An admin restores by hand",
     ],
   },
@@ -595,7 +599,7 @@ export const features: Feature[] = [
     "zh-CN": ["出了什么问题", "服务有问题时，一句话说原因和怎么处理，附上依据，按钮直接带你去改。"],
     en: [
       "What went wrong",
-      "One line on the cause and one on what to do, with the evidence and buttons that take you to the fix.",
+      "One line on the cause and one on what to do. The evidence and buttons that take you to the fix sit beside them.",
     ],
   },
   {
@@ -640,7 +644,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Log history",
-      "Logs from every replica, replaced ones too.",
+      "Read the logs every replica wrote. Replaced ones are included.",
       "Needs Zeabur Proxy and a log store",
     ],
   },
@@ -656,7 +660,7 @@ export const features: Feature[] = [
     doc: "zeabur/configure/logs-terminal",
     "zh-TW": ["kubectl 終端機", "內建 kubectl 和 helm 的短暫終端機，用你自己的權限。"],
     "zh-CN": ["kubectl 终端", "内置 kubectl 和 helm 的临时终端，用你自己的权限。"],
-    en: ["kubectl terminal", "A short-lived terminal with kubectl and helm, as you."],
+    en: ["kubectl terminal", "A short-lived terminal with kubectl and helm that runs as you."],
   },
   {
     group: "diagnose",
@@ -692,7 +696,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Events",
-      "Kubernetes events such as scheduling, failed probes and out-of-memory kills, newest first.",
+      "Kubernetes events such as scheduling, failed probes and out-of-memory kills. The newest come first.",
       "Kubernetes keeps about an hour",
     ],
   },
@@ -709,7 +713,7 @@ export const features: Feature[] = [
     ],
     en: [
       "Notifications",
-      "Slack, Discord, Telegram, email, webhooks, ntfy and Gotify, per cluster or project.",
+      "Slack, Discord, Telegram, email, webhooks, ntfy and Gotify. Set them per cluster or project.",
     ],
   },
   {
@@ -894,7 +898,7 @@ export const features: Feature[] = [
     doc: "zeabur/cluster/nodes",
     "zh-TW": ["節點終端機", "管理員在瀏覽器拿到主機 shell，每次開啟都留紀錄。"],
     "zh-CN": ["节点终端", "管理员在浏览器拿到主机 shell，每次打开都留记录。"],
-    en: ["Node shell", "A host shell for admins in the browser, logged on the node each time."],
+    en: ["Node shell", "A host shell for admins in the browser. The node logs each session."],
   },
   {
     group: "cluster",
@@ -946,7 +950,7 @@ export const features: Feature[] = [
     doc: "zeatend",
     "zh-TW": ["主機檢查", "安裝前檢查記憶體、磁碟空間、時鐘、Swap 和連接埠。"],
     "zh-CN": ["主机检查", "安装前检查内存、磁盘空间、时钟、Swap 和端口。"],
-    en: ["Host checks", "Memory, disk space, clock, swap and ports, before installing."],
+    en: ["Host checks", "Checks memory, disk space, clock, swap and ports before installing."],
   },
   {
     group: "install",
@@ -963,14 +967,17 @@ export const features: Feature[] = [
     doc: "zeatend",
     "zh-TW": ["預設就強化安全性", "K3s 和 RKE2 都依 CIS 基準強化安全設定。"],
     "zh-CN": ["加固的默认值", "K3s 和 RKE2 都按 CIS 基准加固。"],
-    en: ["Hardened defaults", "K3s and RKE2, hardened to the CIS benchmark."],
+    en: ["Hardened defaults", "K3s and RKE2 are hardened to the CIS benchmark."],
   },
   {
     group: "install",
     doc: "zeabur/install/one-command",
     "zh-TW": ["不設 DNS 也能裝", "用 sslip.io 網址，HTTPS 憑證向 Let's Encrypt 申請。"],
     "zh-CN": ["不配置 DNS 也能装", "用 sslip.io 地址，HTTPS 证书向 Let's Encrypt 申请。"],
-    en: ["Try without DNS", "An sslip.io address, with an HTTPS certificate from Let's Encrypt."],
+    en: [
+      "Try without DNS",
+      "Use an sslip.io address and get an HTTPS certificate from Let's Encrypt.",
+    ],
   },
   {
     group: "install",
@@ -1109,8 +1116,8 @@ export const chapters: Chapter[] = [
         alt: "数据库页面，显示连接信息和备份记录",
       },
       en: {
-        title: "Databases, backed up and restorable",
-        body: "Create a database such as PostgreSQL or MySQL, with its connection details on the page. Back it up to S3 on a schedule, restore into a new database when you need to, and switch your services over once it looks right.",
+        title: "Back up and restore databases",
+        body: "Create a database such as PostgreSQL or MySQL, and the page shows its connection details. Back it up to S3 on a schedule, restore into a new database when you need to, and switch your services over once it looks right.",
         alt: "A database page with its connection details and backups",
       },
     },
@@ -1132,7 +1139,7 @@ export const chapters: Chapter[] = [
       en: {
         title: "When a service breaks, it tells you why",
         body: "When a service keeps crashing, runs out of memory or cannot pull its image, the top of its overview says why and what to do, with buttons to open the logs or change its memory. When one cause hits many services, the home page groups them.",
-        alt: "A service's diagnosis, saying why it keeps restarting",
+        alt: "A service's diagnosis says why it keeps restarting",
       },
     },
   },
@@ -1216,7 +1223,7 @@ export const featureCopy: Record<
     group: (n) => `${n} features in this group`,
     index: {
       title: "Every feature",
-      lead: "What the main branch of Zeabur OSS has today, one line each. Unfinished ones say what is missing.",
+      lead: "Each feature on the main branch of Zeabur OSS today gets one line. Unfinished ones say what is missing.",
     },
     partial: "Not finished",
   },

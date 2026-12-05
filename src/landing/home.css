@@ -9,7 +9,7 @@
 .features h2,
 .cases-title {
   font-size: var(--fs-h2);
-  line-height: 1.14;
+  line-height: 1.2;
 }
 
 /* ---------- hero ---------- */
@@ -24,7 +24,7 @@
 }
 .home-hero h1 {
   font-size: var(--fs-mega);
-  line-height: 1.06;
+  line-height: 1.16;
   font-weight: 900;
 }
 :lang(zh) .home-hero h1 {
@@ -56,10 +56,28 @@
   }
 }
 
+.points {
+  display: grid;
+  border-top: var(--stroke) solid var(--site-line);
+}
+.points li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.125rem;
+  border-bottom: var(--stroke) solid var(--site-line);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.points .label {
+  opacity: 0.7;
+}
+
 .hosts {
   display: grid;
   gap: 1.25rem;
-  margin-top: 4rem;
+  margin-block: 3rem;
   padding-top: 1.5rem;
   border-top: var(--stroke) solid var(--site-line);
   font-size: 0.875rem;
@@ -296,6 +314,9 @@
 .cases {
   padding-block: var(--section-space) 0;
 }
+.cases-more {
+  padding-top: 0;
+}
 .cases-grid {
   display: grid;
   gap: 0 3.5rem;
@@ -313,7 +334,7 @@
 }
 .case h3 {
   font-size: clamp(2rem, 1.4rem + 1.6vw, 2.875rem);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .case-shots {
   position: relative;
@@ -352,6 +373,11 @@
     0 0 0 1px rgb(0 0 0 / 0.06),
     0 40px 80px -24px rgb(25 24 27 / 0.6);
 }
+/* The AI case crops the chat like a screenshot, below the tool icons. */
+.case .ai-chat.case-main {
+  padding-top: 3rem;
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
 :root[data-theme="dark"] :is(.case-main, .case-detail img, .stage-shot) {
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.08),
@@ -360,6 +386,50 @@
 
 .case-icon {
   display: none;
+}
+
+.case-tools {
+  position: absolute;
+  left: -0.5rem;
+  top: -1rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+.case-tools li {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #19181b;
+  box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.45);
+  rotate: -6deg;
+}
+.case-tools li:nth-child(even) {
+  rotate: 5deg;
+}
+.case-tools svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .case-tools {
+    left: -2rem;
+    top: -2rem;
+    gap: 0.75rem;
+  }
+  .case-tools li {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.45);
+  }
+  .case-tools svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 @media (max-width: 1023.98px) {
@@ -438,6 +508,11 @@
     max-height: 34rem;
     object-fit: cover;
     object-position: top left;
+  }
+  /* Room for the tool icons over the top-left corner. */
+  .case .ai-chat.case-main {
+    height: 34rem;
+    padding-top: 4rem;
   }
   .case-icon {
     position: absolute;

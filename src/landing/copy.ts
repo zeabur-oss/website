@@ -1,4 +1,5 @@
 import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import type { UseCasePage } from "../use-cases/list.ts"
 
 // The home page's words, one key per string. All three locales say the same things.
 
@@ -10,14 +11,18 @@ const docsMarkdown = (locale: SiteLocale, slug: string) =>
 type Shot = { id: string; alt: string }
 
 /** One stop of the use-case section: the tab, its text and two screenshots. */
-type Case = {
-  tab: string
+export type Case = {
+  tab?: string
   title: string
   body: string
   link: string
-  /** The docs page the link opens. */
+  /** The docs page the link opens, unless `page` names a use-case page. */
   slug: string
-  main: Shot
+  page?: UseCasePage
+  /** A prompt to copy, shown above the link. */
+  prompt?: string
+  /** Omitted for the AI case, which shows a chat instead. */
+  main?: Shot
   detail: Shot & { label: string }
 }
 
@@ -28,19 +33,24 @@ export type LandingCopy = {
     /** The heading in three parts; the middle one is set in violet. */
     title: [string, string, string]
     lead: string
+    /** Three facts beside the lead. */
+    points: [string, string, string]
     install: string
     source: string
     prompt: string
     promptNote: string
-    hosts: { label: string }
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; body: string; rows: [string[], string[], string[]] }
   cases: { label: string; title: string; list: Case[] }
+  /** The cases after the comparison. */
+  more: Case[]
   compare: {
     label: string
     title: string
+    body: string
+    hosts: string
     /** Column headings: approach, where deployments live, how AI works with it, leaving. */
     heads: [string, string, string, string]
     rows: [Row, Row, Row]
@@ -79,10 +89,15 @@ export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][
 const zhTW: LandingCopy = {
   title: "Zeabur 開源版",
   description:
-    "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份，裝在你自己的主機上。原始碼採 Apache-2.0 授權。",
+    "AI 拿來就會用的部署平台，裝在你自己的伺服器上。Zeabur 開源版是開源的部署平台，程式碼推上去就上線。服務存成業界通用的格式，部署、查問題、搬家都能交給 AI。只付伺服器的錢，原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["以前的 Zeabur，\n現在裝在", "你的主機", "上。"],
-    lead: "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份。部署設定存在你自己的 Kubernetes 叢集，在面板改或用 kubectl 改都可以。原始碼公開，只要付主機的錢。",
+    title: ["AI 拿來就會用的部署平台，\n裝在", "你自己的伺服器", "上。"],
+    lead: "Zeabur 開源版是開源的部署平台，程式碼推上去就上線。服務存成業界通用的格式，Claude Code、Codex 不用另外學，部署、查問題、升級、搬家，都可以交給 AI。你只付伺服器的錢。",
+    points: [
+      "AI 不用另外學：設定用業界通用的格式，AI 本來就會讀、會改。",
+      "只給它一個專案：權杖只在你勾選的專案有權限，時間到就失效。",
+      "改了什麼你都看得到：AI 改的設定，面板上馬上看得到。",
+    ],
     install: "安裝指南",
     source: "GitHub",
     prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
@@ -91,9 +106,6 @@ const zhTW: LandingCopy = {
 每次改動伺服器之前，先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
     promptNote:
       "複製後貼到 Claude Code 或 Codex。如果還沒有主機，會先列出方案、地區和月費，你同意後才建立。",
-    hosts: {
-      label: "沒有主機？AI 可以幫你在這些主機商開",
-    },
   },
   stage: {
     main: {
@@ -155,78 +167,99 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    label: "使用情境",
-    title: "你是哪一種？",
+    label: "AI 原生",
+    title: "放心交給 AI 的三個理由。",
     list: [
       {
-        tab: "用過以前的 Zeabur",
-        title: "從以前的 Zeabur\n搬到自己的主機。",
-        body: "一樣用面板部署服務、設定網域、建立資料庫和備份。搬家指南一步步帶你準備主機、安裝，再搬服務和資料。可以交給 Claude Code 或 Codex 照著做。",
-        link: "搬家指南",
-        slug: "get-started/from-zeabur-com",
-        main: { id: "project-services", alt: "shop 專案的服務清單" },
-        detail: { id: "template-list", alt: "範本清單", label: "從範本部署" },
-      },
-      {
-        tab: "想自己挑主機商",
-        title: "主機商自己選，\n確認後才開主機。",
-        body: "支援 AWS、GCP、Hetzner、DigitalOcean、Vultr、騰訊雲、阿里雲、Linode 等主機商，照著安裝提示詞，AI 會先列出方案、地區和月費，等你同意後才用主機商的 CLI 開主機。付款由你在主機商網站完成。",
-        link: "安裝指南",
-        slug: "install/one-command",
-        main: { id: "cluster-nodes", alt: "叢集的節點清單" },
-        detail: { id: "notify-channel-add", alt: "新增通知管道", label: "節點離線就通知你" },
-      },
-      {
-        tab: "已經有 Kubernetes",
-        title: "用 Helm chart\n裝進現有叢集。",
-        body: "服務不用搬。裝好之後，原本的 Namespace 直接出現在專案頁。成員用通行密鑰登入，只看得到你授權的專案。",
-        link: "裝進既有叢集",
-        slug: "install/existing-cluster",
-        main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
-        detail: {
-          id: "members-invite-review",
-          alt: "邀請成員前的確認",
-          label: "成員只看得到你授權的專案",
-        },
-      },
-      {
-        tab: "每天用 AI",
-        title: "AI 工具\n直接用 kubectl。",
-        body: "部署設定就是一般的 Kubernetes 資源，不用另外串 Zeabur 的 API。只授權一個專案給 AI，它就只能動那個專案。出問題時按「複製診斷」，貼進對話就好。",
-        link: "API 權杖",
+        title: "平常怎麼跟同事說，\n就怎麼跟 AI 說。",
+        body: "不是 Zeabur 裡有 AI，是你的 AI 會管 Zeabur。跟 Claude Code 或 Codex 說「幫我部署」「為什麼掛了」「照說明升級」，它就會做，不用另外裝外掛，也不用先教它。想先確認，叫它動手前先列出會改哪些地方。",
+        link: "用 AI 工具操作叢集",
         slug: "reference/api-tokens",
-        main: { id: "terminal-connected", alt: "服務的網頁終端機" },
+        page: "ai",
         detail: {
-          id: "diagnosis",
-          alt: "worker 反覆崩潰的診斷，右下有複製診斷按鈕",
-          label: "複製診斷，貼進 AI 對話",
+          id: "api-token-create",
+          alt: "建立 API 權杖：deploy-shop 在 shop 是開發者，有效 30 天",
+          label: "只給一個專案，30 天到期",
         },
       },
       {
-        tab: "在意安全",
-        title: "面板沒有權限，\n只做你能做的事。",
-        body: "面板不持有任何叢集權限。你在面板上的每個操作，都用你自己的帳號送給 Kubernetes 檢查，跟你用 kubectl 一樣。用 K3s 或 RKE2 一鍵安裝時，會照資安稽核常用的 CIS 基準設定。新專案預設碰不到主機，也連不到其他專案。",
-        link: "安全設計",
-        slug: "reference/security",
+        title: "出問題時，\n你和 AI 看到同一個原因。",
+        body: "記憶體不夠、映像檔拉不下來、少了環境變數、健康檢查沒過、沒有主機放得下：服務頁用一句話寫出原因，附上怎麼處理。同一個原因弄壞好幾個服務，首頁會合成一組。按「複製診斷」，同一段文字貼給 AI，它從這裡接手；它改了什麼，面板上也看得到。",
+        link: "看懂狀態與診斷",
+        slug: "cluster/diagnosis",
         main: {
-          id: "members-invite-review",
-          alt: "邀請成員前的確認：erin 只拿到檢視 shop 的 RoleBinding",
+          id: "service-problem",
+          alt: "服務概覽的出了什麼問題：worker 反覆崩潰，附怎麼處理和開啟日誌、終端機按鈕",
         },
         detail: {
-          id: "members-list",
-          alt: "成員清單：每個人的角色和登入方式",
-          label: "每個人只有自己的權限",
+          id: "home-problems",
+          alt: "首頁的需要你處理，依原因分組",
+          label: "同一個原因，合成一組",
+        },
+      },
+      {
+        title: "新版有問題就退回去，\n主機壞了服務照跑。",
+        body: "新版本有問題，從部署紀錄挑一版回滾，套用前先看會改什麼。三台主機組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。",
+        link: "一台主機掛了，網站還在",
+        slug: "cluster/nodes",
+        page: "high-availability",
+        main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
+        detail: {
+          id: "rollback-review",
+          alt: "把 web 回滾到 #2 的檢查畫面",
+          label: "回滾前先看會改什麼",
         },
       },
     ],
   },
+  more: [
+    {
+      tab: "以前的 Zeabur 年底關閉",
+      title: "從以前的 Zeabur\n搬過來。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：你的 Agent 會列出你的服務、變數、資料庫和網域，匯出資料，在新主機上重建，再給你可以公開連線的連結。",
+      link: "搬家指南",
+      slug: "get-started/from-zeabur-com",
+      main: { id: "project-services", alt: "shop 專案的服務清單" },
+      detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
+    },
+    {
+      title: "VPS 懶得自己搬，\n交給 AI。",
+      body: "複製下面這段給 Claude Code 或 Codex，它會照文件把 Docker Compose 的服務和資料庫搬過來，動手前先列給你看。搬完之後，繼續用你習慣的 AI 管理。",
+      prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到我的 Zeabur 開源版，資料庫的資料也一起搬。動手前先列出要建立的服務和要搬的資料，等我確認。`,
+      link: "想自己搬：匯入 Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "讀取後的服務清單：db 換成 Zeabur 開源版管理的 PostgreSQL，下方列出和原本不同的地方",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "PostgreSQL 資料庫 orders 的概覽與連線資訊",
+        label: "資料庫由 Zeabur 開源版管理",
+      },
+    },
+    {
+      title: "已經有叢集，\n一個 Helm chart 裝進去。",
+      body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
+      link: "裝進既有叢集",
+      slug: "install/existing-cluster",
+      main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
+      detail: {
+        id: "members-invite-review",
+        alt: "邀請成員前的確認",
+        label: "每個人只拿到給他的專案",
+      },
+    },
+  ],
   compare: {
-    label: "和其他做法的差別",
-    title: "AI 用得了，\n想走也走得了。",
+    label: "錢和控制權",
+    title: "只付主機的錢，\n想走隨時走。",
+    body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費，也不照用量計費。主機向你選的主機商租，帳單直接從主機商來。升級、備份和照顧主機由你負責，每一步都有文件。不想用了，移除面板，服務照常執行。",
+    hosts: "沒有主機？AI 可以幫你在這些主機商開",
     heads: ["做法", "部署設定存在", "AI 怎麼操作", "不用了的時候"],
     rows: [
       {
-        who: "Coolify、Dokploy",
+        who: "一般的自架面板",
         where: "面板自己的資料庫",
         ai: "透過面板的 API",
         leave: "設定在面板的資料庫裡，要另外搬出來。",
@@ -239,9 +272,9 @@ const zhTW: LandingCopy = {
       },
       {
         who: "Zeabur 開源版",
-        where: "你叢集裡的 Kubernetes 資源",
-        ai: "用 kubectl，只能改你授權的專案",
-        leave: "移除後服務照常執行，改用 kubectl 或 Helm 管理。",
+        where: "你的主機上，用業界通用的格式",
+        ai: "用 AI 本來就會的指令，只能改你授權的專案",
+        leave: "移除後服務照常執行，用通用的工具繼續管理。",
       },
     ],
     scene: { panel: "面板", database: "面板的資料庫" },
@@ -268,10 +301,15 @@ const zhTW: LandingCopy = {
 const zhCN: LandingCopy = {
   title: "Zeabur 开源版",
   description:
-    "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份，装在你自己的主机上。源代码采用 Apache-2.0 许可。",
+    "AI 拿来就会用的部署平台，装在你自己的服务器上。Zeabur 开源版是开源的部署平台，代码推上去就上线。服务存成业界通用的格式，部署、排查问题、迁移都能交给 AI。只付服务器的钱，源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["以前的 Zeabur，\n现在装在", "你的主机", "上。"],
-    lead: "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份。部署配置存在你自己的 Kubernetes 集群里，在面板上改或用 kubectl 改都可以。源代码公开，只要付主机的钱。",
+    title: ["AI 拿来就会用的部署平台，\n装在", "你自己的服务器", "上。"],
+    lead: "Zeabur 开源版是开源的部署平台，代码推上去就上线。服务存成业界通用的格式，Claude Code、Codex 不用另外学，部署、排查问题、升级、迁移，都可以交给 AI。你只付服务器的钱。",
+    points: [
+      "AI 不用另外学：配置用业界通用的格式，AI 本来就会读、会改。",
+      "只给它一个项目：令牌只在你勾选的项目有权限，到期就失效。",
+      "改了什么你都看得到：AI 改的配置，面板上马上就能看到。",
+    ],
     install: "安装指南",
     source: "GitHub",
     prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
@@ -280,9 +318,6 @@ const zhCN: LandingCopy = {
 每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
     promptNote:
       "复制后粘贴到 Claude Code 或 Codex。如果还没有主机，会先列出方案、地域和月费，你同意后才创建。",
-    hosts: {
-      label: "没有主机？AI 可以帮你在这些服务商创建",
-    },
   },
   stage: {
     main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储、数据库和备份" },
@@ -341,78 +376,99 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    label: "使用场景",
-    title: "你是哪一种？",
+    label: "AI 原生",
+    title: "放心交给 AI 的三个理由。",
     list: [
       {
-        tab: "用过以前的 Zeabur",
-        title: "从以前的 Zeabur\n搬到自己的主机。",
-        body: "一样用面板部署服务、设置域名、创建数据库和备份。迁移指南一步步带你准备主机、安装，再迁移服务和数据。可以交给 Claude Code 或 Codex 照着做。",
-        link: "迁移指南",
-        slug: "get-started/from-zeabur-com",
-        main: { id: "project-services", alt: "shop 项目的服务列表" },
-        detail: { id: "template-list", alt: "模板列表", label: "从模板部署" },
-      },
-      {
-        tab: "想自己选服务商",
-        title: "云服务商自己选，\n确认后才创建主机。",
-        body: "支持 AWS、GCP、Hetzner、DigitalOcean、Vultr、腾讯云、阿里云、Linode 等服务商，按照安装提示词，AI 会先列出方案、地域和月费，等你同意后才用服务商的 CLI 创建主机。付款由你在服务商网站完成。",
-        link: "安装指南",
-        slug: "install/one-command",
-        main: { id: "cluster-nodes", alt: "集群的节点列表" },
-        detail: { id: "notify-channel-add", alt: "添加通知渠道", label: "节点离线就通知你" },
-      },
-      {
-        tab: "已经有 Kubernetes",
-        title: "用 Helm chart\n装进现有集群。",
-        body: "服务不用迁移。装好之后，原来的 Namespace 直接出现在项目页。成员用通行密钥登录，只看得到你授权的项目。",
-        link: "装进现有集群",
-        slug: "install/existing-cluster",
-        main: { id: "existing-namespaces", alt: "现有的 Namespace 出现在项目页" },
-        detail: {
-          id: "members-invite-review",
-          alt: "邀请成员前的确认",
-          label: "成员只看得到你授权的项目",
-        },
-      },
-      {
-        tab: "每天用 AI",
-        title: "AI 工具\n直接用 kubectl。",
-        body: "部署配置就是普通的 Kubernetes 资源，不用另外对接 Zeabur 的 API。只授权一个项目给 AI，它就只能改那个项目。出问题时点“复制诊断”，贴进对话就行。",
-        link: "API 令牌",
+        title: "平时怎么跟同事说，\n就怎么跟 AI 说。",
+        body: "不是 Zeabur 里有 AI，是你的 AI 会管 Zeabur。跟 Claude Code 或 Codex 说“帮我部署”“为什么挂了”“按说明升级”，它就会做，不用另外装插件，也不用先教它。想先确认，让它动手前先列出会改哪些地方。",
+        link: "用 AI 工具操作集群",
         slug: "reference/api-tokens",
-        main: { id: "terminal-connected", alt: "服务的网页终端" },
+        page: "ai",
         detail: {
-          id: "diagnosis",
-          alt: "worker 反复崩溃的诊断，右下角有复制诊断按钮",
-          label: "复制诊断，贴进 AI 对话",
+          id: "api-token-create",
+          alt: "创建 API 令牌：deploy-shop 在 shop 是开发者，有效期 30 天",
+          label: "只给一个项目，30 天到期",
         },
       },
       {
-        tab: "在意安全",
-        title: "面板没有权限，\n只做你能做的事。",
-        body: "面板不持有任何集群权限。你在面板上的每个操作，都用你自己的账号交给 Kubernetes 检查，跟你用 kubectl 一样。用 K3s 或 RKE2 一键安装时，会按安全审计常用的 CIS 基准配置。新项目默认碰不到主机，也连不到其他项目。",
-        link: "安全设计",
-        slug: "reference/security",
+        title: "出问题时，\n你和 AI 看到同一个原因。",
+        body: "内存不够、镜像拉不下来、少了环境变量、健康检查没通过、没有服务器放得下：服务页用一句话写出原因，附上怎么处理。同一个原因弄坏好几个服务，首页会合成一组。点“复制诊断”，同一段文字交给 AI，它从这里接手；它改了什么，面板上也看得到。",
+        link: "看懂状态与诊断",
+        slug: "cluster/diagnosis",
         main: {
-          id: "members-invite-review",
-          alt: "邀请成员前的确认：erin 只获得查看 shop 的 RoleBinding",
+          id: "service-problem",
+          alt: "服务概览的出了什么问题：worker 反复崩溃，附有怎么处理以及打开日志、终端按钮",
         },
         detail: {
-          id: "members-list",
-          alt: "成员列表：每个人的角色和登录方式",
-          label: "每个人只有自己的权限",
+          id: "home-problems",
+          alt: "首页的需要你处理，按原因分组",
+          label: "同一个原因，合成一组",
+        },
+      },
+      {
+        title: "新版有问题就退回去，\n服务器坏了服务照跑。",
+        body: "新版本有问题，从部署记录挑一版回滚，应用前先看会改什么。三台服务器组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
+        link: "一台服务器挂了，网站还在",
+        slug: "cluster/nodes",
+        page: "high-availability",
+        main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
+        detail: {
+          id: "rollback-review",
+          alt: "将 web 回滚到 #2 的检查页面",
+          label: "回滚前先看会改什么",
         },
       },
     ],
   },
+  more: [
+    {
+      tab: "以前的 Zeabur 年底关闭",
+      title: "从以前的 Zeabur\n迁过来。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：你的 Agent 会列出你的服务、变量、数据库和域名，导出数据，在新服务器上重建，再给你可以公开访问的链接。",
+      link: "迁移指南",
+      slug: "get-started/from-zeabur-com",
+      main: { id: "project-services", alt: "shop 项目的服务列表" },
+      detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
+    },
+    {
+      title: "VPS 懒得自己迁，\n交给 AI。",
+      body: "复制下面这段给 Claude Code 或 Codex，它会照文档把 Docker Compose 的服务和数据库迁过来，动手前先列给你看。迁完之后，继续用你习惯的 AI 管理。",
+      prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到我的 Zeabur 开源版，数据库的数据也一起迁。动手前先列出要创建的服务和要迁的数据，等我确认。`,
+      link: "想自己迁：导入 Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "读取后的服务列表：db 换成 Zeabur 开源版管理的 PostgreSQL，下方列出与原服务的差异",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "PostgreSQL 数据库 orders 的概览和连接信息",
+        label: "数据库由 Zeabur 开源版管理",
+      },
+    },
+    {
+      title: "已经有集群，\n一个 Helm chart 装进去。",
+      body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
+      link: "装进已有集群",
+      slug: "install/existing-cluster",
+      main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
+      detail: {
+        id: "members-invite-review",
+        alt: "邀请成员前的确认",
+        label: "每个人只拿到分配给他的项目",
+      },
+    },
+  ],
   compare: {
-    label: "和其他做法的区别",
-    title: "AI 用得了，\n想走也走得了。",
+    label: "钱和控制权",
+    title: "只付服务器的钱，\n想走随时走。",
+    body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费，也不按用量计费。服务器向你选的云服务商租，账单直接来自服务商。升级、备份和维护服务器由你负责，每一步都有文档。不想用了，移除面板，服务照常运行。",
+    hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存在", "AI 怎么操作", "不用了的时候"],
     rows: [
       {
-        who: "Coolify、Dokploy",
+        who: "常见的自建面板",
         where: "面板自己的数据库",
         ai: "通过面板的 API",
         leave: "配置在面板的数据库里，要另外迁出来。",
@@ -425,9 +481,9 @@ const zhCN: LandingCopy = {
       },
       {
         who: "Zeabur 开源版",
-        where: "你集群里的 Kubernetes 资源",
-        ai: "用 kubectl，只能改你授权的项目",
-        leave: "移除后服务照常运行，改用 kubectl 或 Helm 管理。",
+        where: "你的服务器上，用业界通用的格式",
+        ai: "用 AI 本来就会的命令，只能改你授权的项目",
+        leave: "移除后服务照常运行，用通用的工具继续管理。",
       },
     ],
     scene: { panel: "面板", database: "面板的数据库" },
@@ -454,10 +510,15 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur Open Source",
   description:
-    "Deploy from Git, Docker Compose or a template, with domains, databases and backups, on servers you own. Apache-2.0 licensed.",
+    "Run a deployment platform AI already knows on servers you own. Zeabur OSS is open source: push your code and it's live. It keeps your services in the industry-standard format, so you can hand deploys, debugging and migration to AI. Pay only for the servers. Apache-2.0 licensed.",
   hero: {
-    title: ["The Zeabur you know,\nnow on ", "your own servers", "."],
-    lead: "Deploy from Git, Docker Compose or a template, with domains, databases and backups as before. Your deployments live in your own Kubernetes cluster, so you can change them in the dashboard or with kubectl. The source is open, and you pay only for the servers.",
+    title: ["Run a deployment platform AI already knows\non ", "servers you own", "."],
+    lead: "Zeabur OSS is an open-source deployment platform: push your code and it's live. It keeps your services in the industry-standard format, so Claude Code and Codex have nothing new to learn. Hand them deploys, debugging, upgrades and migration. You pay only for the servers.",
+    points: [
+      "Nothing new for AI to learn: settings use an industry-standard format it already reads and writes.",
+      "One project, not the keys to everything: a token works only in the projects you pick, and it expires.",
+      "You see what it changed: whatever AI changes shows up in the dashboard right away.",
+    ],
     install: "Install guide",
     source: "GitHub",
     prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
@@ -466,14 +527,11 @@ If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/exis
 Before each change to the server, tell me what you will do and wait for my OK. Give me the link for setting up the admin account; don't open it yourself.`,
     promptNote:
       "Paste it into Claude Code or Codex. If you don't have a server, the agent lists plans, regions and monthly prices first, and creates one only after you agree.",
-    hosts: {
-      label: "No server yet? AI can create one on any of these",
-    },
   },
   stage: {
     main: {
       id: "project-services",
-      alt: "The services of the shop project, with domains, storage, databases and backups on the right",
+      alt: "The shop project's services. Domains, storage, databases and backups are on the right",
     },
     templates: {
       id: "template-list",
@@ -483,7 +541,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     tagProject: "Project page: domains, databases, backups",
   },
   features: {
-    title: "One dashboard,\nfrom deploys to backups.",
+    title: "One dashboard handles everything\nfrom deploys to backups.",
     body: "Databases: PostgreSQL, MySQL, MariaDB, MongoDB and Dragonfly. Every feature has docs.",
     rows: [
       [
@@ -533,82 +591,106 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   cases: {
-    label: "Use cases",
-    title: "Start from where you are.",
+    label: "AI-native",
+    title: "Three reasons to hand it to AI.",
     list: [
       {
-        tab: "You used Zeabur",
-        title: "Move from Zeabur\nto your own servers.",
-        body: "Deploy services, set up domains, and create databases and backups from the dashboard, as before. The migration guide walks you through each step: prepare a server, install, then move services and data. Claude Code or Codex can follow it for you.",
-        link: "Migration guide",
-        slug: "get-started/from-zeabur-com",
-        main: { id: "project-services", alt: "The services of the shop project" },
-        detail: { id: "template-list", alt: "The template list", label: "Deploy from a template" },
-      },
-      {
-        tab: "You pick the provider",
-        title: "Pick a provider.\nNo server until you agree.",
-        body: "Works with AWS, GCP, Hetzner, DigitalOcean, Vultr, Tencent Cloud, Alibaba Cloud, Linode and other providers. The install prompt lists the plan, region and monthly price first, and creates the server with the provider's CLI only after you agree. You pay on the provider's site.",
-        link: "Install guide",
-        slug: "install/one-command",
-        main: { id: "cluster-nodes", alt: "The nodes of a cluster" },
-        detail: {
-          id: "notify-channel-add",
-          alt: "Adding a notification channel",
-          label: "Alerts when a node is down",
-        },
-      },
-      {
-        tab: "You run Kubernetes",
-        title: "Install into your cluster\nwith a Helm chart.",
-        body: "Nothing moves. After the install, your existing namespaces appear on the projects page. Members sign in with passkeys and see only the projects you grant them.",
-        link: "Install into an existing cluster",
-        slug: "install/existing-cluster",
-        main: { id: "existing-namespaces", alt: "Existing namespaces on the projects page" },
-        detail: {
-          id: "members-invite-review",
-          alt: "Reviewing a member invitation",
-          label: "Members see only their projects",
-        },
-      },
-      {
-        tab: "You work with AI",
-        title: "AI tools use\nkubectl directly.",
-        body: "Deployments are standard Kubernetes resources, so there is no separate Zeabur API to connect. Grant the tool one project, and it can change only that project. When something breaks, press Copy diagnosis and paste it into the chat.",
-        link: "API tokens",
+        title: "Talk to AI\nlike you'd talk to a teammate.",
+        body: 'There\'s no AI inside Zeabur; your AI runs Zeabur. Tell Claude Code or Codex "deploy this", "why is it down?" or "upgrade per the notes", and it does it. No plugin to install, nothing to teach it first. To check first, ask it to list what it will change before it acts.',
+        link: "Run a cluster with AI tools",
         slug: "reference/api-tokens",
-        main: { id: "terminal-connected", alt: "A service's web terminal" },
+        page: "ai",
         detail: {
-          id: "diagnosis",
-          alt: "The diagnosis of a crash-looping worker, with the Copy diagnosis button",
-          label: "Copy the diagnosis for AI",
+          id: "api-token-create",
+          alt: "Create API token: deploy-shop is a developer in shop for 30 days",
+          label: "One project, expires in 30 days",
         },
       },
       {
-        tab: "You care about security",
-        title: "The dashboard can do\nonly what you can.",
-        body: "The dashboard holds no cluster permissions. Everything you do in it goes to Kubernetes under your own account, checked the same way as kubectl. One-command installs set up K3s or RKE2 to the CIS benchmark that security audits commonly use. New projects can't reach the host or other projects by default.",
-        link: "Security design",
-        slug: "reference/security",
+        title: "When something breaks,\nyou and AI see the same cause.",
+        body: "Out of memory, image pull failed, missing variable, failing health check, no server with room: the service page names the cause in one sentence and says what to do. When one cause breaks several services, Home groups them. Copy the diagnosis and hand the same text to AI; it picks up from there, and whatever it changes shows on the dashboard too.",
+        link: "Statuses and diagnosis",
+        slug: "cluster/diagnosis",
         main: {
-          id: "members-invite-review",
-          alt: "Reviewing an invitation: erin gets one RoleBinding to view shop",
+          id: "service-problem",
+          alt: "What's wrong on the service Overview: worker keeps crashing, with What to do and buttons for logs and the terminal",
         },
         detail: {
-          id: "members-list",
-          alt: "Members: each person's role and sign-in methods",
-          label: "Access per person",
+          id: "home-problems",
+          alt: "Needs you on Home, grouped by cause",
+          label: "One cause, one group",
+        },
+      },
+      {
+        title: "Roll back a bad release.\nLose a server, keep running.",
+        body: "If a release breaks, pick a version from the deploy history and roll back; you see what changes before it applies. Join three servers into a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
+        link: "One server goes down, the site stays up",
+        slug: "cluster/nodes",
+        page: "high-availability",
+        main: {
+          id: "cluster-nodes",
+          alt: "The cluster's nodes: each server's status, memory and disk use",
+        },
+        detail: {
+          id: "rollback-review",
+          alt: "Review screen for rolling web back to #2",
+          label: "See what a rollback changes",
         },
       },
     ],
   },
+  more: [
+    {
+      tab: "The old Zeabur shuts down this year",
+      title: "Move over\nfrom the old Zeabur.",
+      body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: your agent lists your services, variables, databases and domains, exports the data, rebuilds them on a new server, and gives you public links to open.",
+      link: "Migration guide",
+      slug: "get-started/from-zeabur-com",
+      main: { id: "project-services", alt: "The shop project's services" },
+      detail: {
+        id: "template-list",
+        alt: "Template list",
+        label: "Common templates have a match",
+      },
+    },
+    {
+      title: "Moving off a VPS?\nLet AI do it.",
+      body: "Copy this to Claude Code or Codex. It follows the docs to move your Docker Compose services and databases over, and shows you the list before it starts. After the move, keep running things with the AI you already use.",
+      prompt: `Move the services this VPS runs with Docker Compose to my Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
+      link: "Do it yourself: import Docker Compose",
+      slug: "deploy/compose",
+      main: {
+        id: "compose-services",
+        alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "Overview and connection details for the orders PostgreSQL database",
+        label: "Zeabur OSS runs the database",
+      },
+    },
+    {
+      title: "Already have a cluster?\nOne Helm chart.",
+      body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Install one Helm chart, and your existing namespaces show up as projects. Teammates sign in with their own accounts, with Kubernetes RBAC deciding what they can do.",
+      link: "Install into a cluster",
+      slug: "install/existing-cluster",
+      main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
+      detail: {
+        id: "members-invite-review",
+        alt: "Review before inviting a member",
+        label: "Each person gets only their projects",
+      },
+    },
+  ],
   compare: {
-    label: "How it differs",
-    title: "AI can use it.\nYou can leave it.",
+    label: "Money and control",
+    title: "Pay for servers.\nLeave any time.",
+    body: "Zeabur Open Source is Apache-2.0 licensed: no license fee and no usage billing. You rent servers from the provider you choose, and the bill comes from them. Upgrades, backups and server care are yours, with docs for each step. To stop using it, remove the dashboard; your services keep running.",
+    hosts: "No server yet? AI can create one on any of these",
     heads: ["Approach", "Deployments live in", "How AI changes it", "When you leave"],
     rows: [
       {
-        who: "Coolify, Dokploy",
+        who: "A typical self-hosted panel",
         where: "The panel's own database",
         ai: "Through the panel's API",
         leave: "Settings stay in the panel's database. Move them out yourself.",
@@ -616,14 +698,14 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         who: "AI editing servers directly",
         where: "Config files across servers",
-        ai: "Over SSH, with access to everything",
+        ai: "Full access over SSH",
         leave: "Sign in to each server to see what changed.",
       },
       {
         who: "Zeabur Open Source",
-        where: "Kubernetes resources in your cluster",
-        ai: "With kubectl, only in projects you grant",
-        leave: "Services keep running. Manage them with kubectl or Helm.",
+        where: "Industry-standard files on your servers",
+        ai: "With commands AI already knows, only in projects you grant",
+        leave: "Services keep running. Keep managing them with standard tools.",
       },
     ],
     scene: { panel: "Dashboard", database: "Dashboard database" },

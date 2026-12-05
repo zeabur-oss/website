@@ -2,7 +2,6 @@
 // How to start: the ways to start Zeabur, first steps with commands, a file to copy, or downloads.
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
-import { chrome } from "../../lib/chrome.ts"
 import { docsUrl } from "../../lib/urls.ts"
 import ItemText from "../blocks/ItemText.astro"
 import SectionHead from "../blocks/SectionHead.astro"
@@ -14,7 +13,6 @@ import { command, number, type SectionProps } from "./section.ts"
 type Props = SectionProps
 const { locale, row, text: t } = Astro.props
 const start = row.start
-const label = chrome[locale].sections.start
 const docs = docsUrl(locale, row.repo, row.docs)
 const commands = start.kind === "commands" ? start.commands : undefined
 const steps =
@@ -32,7 +30,6 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
   {start.kind === "file" ? (
     <div class="grid12">
       <div class="flex flex-col items-start gap-4 lg:col-[1/6]">
-        <p class="eyebrow mb-0">{label}</p>
         <h2 id="start" class="heavy">
           <HeadingText text={t.start.title} />
         </h2>
@@ -53,7 +50,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
     </div>
   ) : (
     <>
-      <SectionHead id="start" kicker={label} title={t.start.title} lead={t.start.sub} />
+      <SectionHead id="start" title={t.start.title} lead={t.start.sub} />
       {start.kind === "ways" && <StartWays locale={locale} />}
       {start.kind === "downloads" && <Downloads row={row} text={t} docs={docs} />}
       {steps && (

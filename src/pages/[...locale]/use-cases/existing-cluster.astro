@@ -25,7 +25,7 @@ const blocks = [
   description={t.meta.description}
   related={["ai", "security", "high-availability"]}
 >
-  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
       <Prompt id="cluster-prompt" locale={locale} text={t.prompt} />
       <Shot locale={locale} id="existing-namespaces" alt={t.namespacesAlt} />
@@ -33,7 +33,7 @@ const blocks = [
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="tools">
-    <Heading id="tools" label={t.tools.label} title={t.tools.title} accent={t.tools.accent} />
+    <Heading id="tools" title={t.tools.title} accent={t.tools.accent} />
     <dl class="uc-rows">
       {t.tools.rows.map(([k, v]) => (
         <div class="uc-row">
@@ -52,7 +52,7 @@ const blocks = [
     <section class="wrap uc-section reveal" aria-labelledby={b.id}>
       <div class="uc-split items-center">
         <div>
-          <Heading id={b.id} label={b.t.label} title={b.t.title} accent={b.t.accent} />
+          <Heading id={b.id} title={b.t.title} accent={b.t.accent} />
           <p class="lead mt-6">
             <HeadingText text={b.t.body} />
           </p>

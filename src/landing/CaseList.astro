@@ -1,0 +1,111 @@
+---
+import HeadingText from "../components/HeadingText.astro"
+import Icon from "../components/Icon.astro"
+import { docsUrl, type SiteLocale } from "../lib/urls.ts"
+import { useCaseUrl } from "../use-cases/list.ts"
+import claude from "./ai-tools/claude.svg?raw"
+import codex from "./ai-tools/codex.svg?raw"
+import gemini from "./ai-tools/gemini.svg?raw"
+import grok from "./ai-tools/grok.svg?raw"
+import AiChat from "./AiChat.astro"
+import { chats } from "./ai-chat.ts"
+import type { Case } from "./copy.ts"
+import CommandBlock from "./CommandBlock.astro"
+import { landingCopy } from "./copy.ts"
+import Lines from "./Lines.astro"
+import { shot } from "./shots.ts"
+
+interface Props {
+  locale: SiteLocale
+  list: Case[]
+}
+const { locale, list } = Astro.props
+// The tile on each case's screenshot, by doc page.
+const icons: Record<string, [string, string]> = {
+  "deploy/compose": ["git_branch", "#6300FF"],
+  "cluster/diagnosis": ["first_aid_kit", "#EE430E"],
+  "cluster/nodes": ["server", "#19181B"],
+  "get-started/from-zeabur-com": ["transfer_horizontal", "#6300FF"],
+  "install/existing-cluster": ["layers", "#326CE5"],
+}
+// The AI case shows the tools that run it instead of one tile.
+const tools = [
+  ["Claude Code", claude],
+  ["Codex", codex],
+  ["Gemini CLI", gemini],
+  ["Grok", grok],
+]
+---
+
+{list.map((x) => {
+  const main = x.main && shot(locale, x.main.id)
+  const detail = shot(locale, x.detail.id)
+  const [icon, tile] = icons[x.slug] ?? ["arrow_right", "#6300FF"]
+  return (
+    <article class="case">
+      <div class="case-text">
+        {x.tab && <p class="case-tab">{x.tab}</p>}
+        <h3 class="heavy">
+          <Lines text={x.title} />
+        </h3>
+        <p class="body mt-4">
+          <HeadingText text={x.body} />
+        </p>
+        {x.prompt && (
+          <CommandBlock
+            id={`case-prompt-${x.slug.replace("/", "-")}`}
+            code={x.prompt}
+            copy={landingCopy[locale].copy}
+            wrap
+            class="mt-7"
+          />
+        )}
+        <a
+          href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
+          class:list={["button", x.prompt ? "mt-4" : "mt-7"]}
+        >
+          {x.link}
+          <Icon name="arrow_right" class="go" />
+        </a>
+      </div>
+      <div class="case-shots">
+        {x.slug === "reference/api-tokens" ? (
+          <ul class="case-tools">
+            {tools.map(([name, svg]) => (
+              <li title={name}>
+                <span set:html={svg} />
+                <span class="sr-only">{name}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span class="case-icon" style={`background:${tile}`}>
+            <Icon name={icon} weight="fill" />
+          </span>
+        )}
+        {main && x.main ? (
+          <img
+            class="case-main"
+            src={main.src}
+            alt={x.main.alt}
+            width={main.width / 2}
+            height={main.height / 2}
+            loading="lazy"
+          />
+        ) : (
+          <AiChat chat={chats[locale]} class="case-main" />
+        )}
+        <figure class="case-detail">
+          <figcaption>{x.detail.label}</figcaption>
+          <img
+            src={detail.src}
+            alt={x.detail.alt}
+            width={detail.width / 2}
+            height={detail.height / 2}
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </article>
+  )
+})}

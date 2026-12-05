@@ -44,7 +44,7 @@ body {
   }
   h2 {
     font-size: var(--fs-h2);
-    line-height: 1;
+    line-height: 1.15;
   }
   :lang(zh) h2 {
     line-height: var(--lh-tight-zh);

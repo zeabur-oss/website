@@ -1,5 +1,4 @@
 ---
-import { chrome } from "../../lib/chrome.ts"
 import ItemText from "../blocks/ItemText.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import type { SectionProps } from "./section.ts"
@@ -9,12 +8,7 @@ const { locale, text: t } = Astro.props
 ---
 
 <section class="wrap section reveal" aria-labelledby="highlights">
-  <SectionHead
-    id="highlights"
-    kicker={chrome[locale].sections.highlights}
-    dim={t.highlights.titleDim}
-    title={t.highlights.title}
-  />
+  <SectionHead id="highlights" dim={t.highlights.titleDim} title={t.highlights.title} />
   <ul class="grid gap-x-6 md:grid-cols-3">
     {t.highlights.items.map((item, i) => (
       <li class="flex flex-col gap-2 border-t border-site-line pt-5 pb-8" style={`--i:${i}`}>
