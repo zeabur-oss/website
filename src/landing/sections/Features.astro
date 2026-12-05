@@ -3,17 +3,16 @@ import { chrome } from "../../lib/chrome.ts"
 import FeatureIndex from "../blocks/FeatureIndex.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import { featureCopy } from "../features.ts"
-import { number, type SectionProps } from "./section.ts"
+import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, first } = Astro.props
+const { locale } = Astro.props
 const f = featureCopy[locale]
 ---
 
-<section class="wrap section rails" id="features" aria-labelledby="features-title">
+<section class="wrap section" id="features" aria-labelledby="features-title">
   <SectionHead
     id="features-title"
-    number={number(first)}
     kicker={chrome[locale].sections.features}
     title={f.index.title}
     lead={f.index.lead}

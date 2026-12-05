@@ -1,11 +1,10 @@
 ---
-// A product page: the hero, then the sections its row in site-pages.ts lists, numbered in order.
+// A product page: the hero, then the sections its row in site-pages.ts lists.
 import Site from "../layouts/Site.astro"
 import { organization } from "../lib/seo.ts"
 import { githubOrg } from "../lib/site.ts"
 import { pageRow, pageText, type Section } from "../lib/site-pages.ts"
 import type { SiteLocale } from "../lib/urls.ts"
-import { chapters } from "./features.ts"
 import Chapters from "./sections/Chapters.astro"
 import Details from "./sections/Details.astro"
 import Features from "./sections/Features.astro"
@@ -33,13 +32,7 @@ const components: Record<Section, typeof Highlights> = {
   details: Details,
   start: Start,
 }
-// A story numbers each of its chapters or steps; every other section takes one number.
-const size = (s: Section) =>
-  s === "chapters" ? chapters.length : s === "steps" ? text.how.steps.length : 1
-const sections = row.sections.map((s, i) => ({
-  Part: components[s],
-  first: row.sections.slice(0, i).reduce((n, before) => n + size(before), 0),
-}))
+const sections = row.sections.map((s) => components[s])
 ---
 
 <Site
@@ -61,7 +54,7 @@ const sections = row.sections.map((s, i) => ({
   }}
 >
   <Hero locale={locale} row={row} text={text} />
-  {sections.map(({ Part, first }) => (
-    <Part locale={locale} row={row} text={text} first={first} />
+  {sections.map((Part) => (
+    <Part locale={locale} row={row} text={text} />
   ))}
 </Site>

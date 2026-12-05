@@ -1,8 +1,7 @@
 ---
 import HeadingText from "../../components/HeadingText.astro"
 import { cn } from "cn"
-// A section's heading: an optional number and label in mono, the title with an optional quiet
-// half, and a lead.
+// A section's heading: an optional label in mono, the title with an optional quiet half, and a lead.
 interface Props {
   id: string
   title?: string
@@ -12,23 +11,16 @@ interface Props {
   tail?: string
   lead?: string
   kicker?: string
-  /** The section's place on the page, such as "02". */
-  number?: string
   align?: "start" | "center"
 }
-const { id, title, dim, tail, lead, kicker, number, align = "start" } = Astro.props
+const { id, title, dim, tail, lead, kicker, align = "start" } = Astro.props
 // Chinese runs the two halves together; other languages put a space between them.
 const gap = dim && !/[　-鿿＀-￯]$/u.test(dim) ? " " : ""
 ---
 
 <header class={cn("mb-10 max-w-[56rem] md:mb-14", align === "center" && "mx-auto text-center")}>
-  {(number || kicker) && (
-    <p class="index label mb-6">
-      {number && <span>{number}</span>}
-      {kicker && <span>{kicker}</span>}
-    </p>
-  )}
-  <h2 id={id}>
+  {kicker && <p class="eyebrow">{kicker}</p>}
+  <h2 id={id} class="heavy">
     {tail ? (
       <>
         <HeadingText text={title!} />{" "}

@@ -1,22 +1,5 @@
 /* The home page. Colours come from site.css, so each section also has a dark version. */
 
-.heavy {
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-:lang(zh-TW) .heavy {
-  letter-spacing: -0.02em;
-}
-:lang(zh-CN) .heavy {
-  letter-spacing: 0;
-}
-.eyebrow {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-stack-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  color: var(--site-accent);
-}
 .home-section {
   padding-block: var(--section-space);
 }

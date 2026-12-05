@@ -13,7 +13,7 @@ import type { Panel } from "../stages.ts"
 import { number, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, first } = Astro.props
+const { locale } = Astro.props
 const f = featureCopy[locale]
 const identityCaptions = (await pageText(locale, "identity")).shots?.captions ?? {}
 const homeShots: Record<string, string> = productCopy[locale].shots
@@ -36,11 +36,11 @@ const story = chapters.map((c) => {
   <ProductStage slot="stage" panels={story.map((c) => c.panel)} />
   {story.map((c, i) => (
     <li data-chapter={i} id={`chapter-${c.group}`}>
-      <p class="index label">
-        <span>{number(first + i)}</span>
+      <p class="eyebrow">
+        <span>{number(i)}</span>
         <span>{groupNames[locale][c.group]}</span>
       </p>
-      <h2>
+      <h2 class="heavy">
         <HeadingText text={c.title} />
       </h2>
       <p class="lead">
@@ -53,7 +53,3 @@ const story = chapters.map((c) => {
     </li>
   ))}
 </StoryLayout>
-
-<div class="wrap band" aria-hidden="true">
-  <span class="bg-hatch"></span>
-</div>

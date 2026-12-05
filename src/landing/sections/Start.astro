@@ -12,7 +12,7 @@ import Downloads from "./Downloads.astro"
 import { command, number, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t, first } = Astro.props
+const { locale, row, text: t } = Astro.props
 const start = row.start
 const label = chrome[locale].sections.start
 const docs = docsUrl(locale, row.repo, row.docs)
@@ -28,15 +28,12 @@ const steps =
 if (commands && !steps) throw new Error(`${row.slug} starts with commands but has no steps`)
 ---
 
-<section class="wrap section rails" aria-labelledby="start">
+<section class="wrap section" aria-labelledby="start">
   {start.kind === "file" ? (
     <div class="grid12">
       <div class="flex flex-col items-start gap-4 lg:col-[1/6]">
-        <p class="index label">
-          <span>{number(first)}</span>
-          <span>{label}</span>
-        </p>
-        <h2 id="start">
+        <p class="eyebrow mb-0">{label}</p>
+        <h2 id="start" class="heavy">
           <HeadingText text={t.start.title} />
         </h2>
         <p class="lead">
@@ -56,13 +53,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
     </div>
   ) : (
     <>
-      <SectionHead
-        id="start"
-        number={number(first)}
-        kicker={label}
-        title={t.start.title}
-        lead={t.start.sub}
-      />
+      <SectionHead id="start" kicker={label} title={t.start.title} lead={t.start.sub} />
       {start.kind === "ways" && <StartWays locale={locale} />}
       {start.kind === "downloads" && <Downloads row={row} text={t} docs={docs} />}
       {steps && (
