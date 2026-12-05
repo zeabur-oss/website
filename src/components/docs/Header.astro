@@ -1,10 +1,10 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro"
 import SiteHeader from "../SiteHeader.astro"
-import { homeUrl, isSiteLocale, locales } from "../../lib/urls.ts"
+import { homeUrl, siteLocale, locales } from "../../lib/urls.ts"
 
 const { id, lang } = Astro.locals.starlightRoute
-const locale = isSiteLocale(lang) ? lang : "en"
+const locale = siteLocale(lang)
 // Starlight builds one 404 page, at /404 only.
 const alternates = id === "404" ? Object.fromEntries(locales.map((l) => [l, homeUrl(l)])) : {}
 ---

@@ -1,10 +1,9 @@
 ---
 import Default from "@astrojs/starlight/components/MarkdownContent.astro"
 import { getCollection } from "astro:content"
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import type { SiteNav } from "../../../scripts/sync-docs.ts"
 import StartCards, { type Card } from "./StartCards.astro"
+import { readContent } from "../../lib/content.ts"
 import { docsUrl } from "../../lib/urls.ts"
 
 // A product's first docs page has cards: the pages of the smaller repositories or the sections of
@@ -41,7 +40,7 @@ const iconFor = (slug: string) => icons[slug] ?? icons[slug.split("/").at(0) ?? 
 let cards: Card[] = []
 let after = false
 if (isStart) {
-  const nav: SiteNav = JSON.parse(readFileSync(join(process.cwd(), "content/nav.json"), "utf8"))
+  const nav = readContent<SiteNav>("nav.json")
   const groups = nav[route.lang]?.[repo] ?? []
   cards = groups.flatMap((g) => {
     const [first] = g.items
