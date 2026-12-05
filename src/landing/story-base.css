@@ -33,7 +33,7 @@
     justify-content: flex-start;
     padding-block: 2.5rem;
   }
-  .story-chapters > li > .index {
+  .story-chapters > li > .eyebrow {
     margin: 0;
   }
   @media (min-width: 64rem) {

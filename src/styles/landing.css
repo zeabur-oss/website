@@ -137,64 +137,22 @@ body {
     border-top: var(--stroke) solid var(--site-line);
   }
 
-  /* The page rails, as on zeabur.com: two rails a little outside the content, a cross where a
-     section's rule meets them, and hatched bands between parts. From 768px. */
-  .rails {
-    --rail-pad: 0px;
-    position: relative;
+  /* Headings and the mono label above them, as on the home page. */
+  .heavy {
+    font-weight: 800;
+    letter-spacing: -0.04em;
   }
-  .band {
-    --rail-pad: 0px;
+  :lang(zh-TW) .heavy {
+    letter-spacing: -0.02em;
   }
-  @media (min-width: 768px) {
-    .rails,
-    .band {
-      --rail-pad: 1.5rem;
-    }
-    .rails::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline: calc(var(--gutter) - var(--rail-pad));
-      border-inline: var(--stroke) solid var(--site-line);
-      pointer-events: none;
-    }
-    .rails.section::after {
-      --cross: var(--site-line-strong);
-      content: "";
-      position: absolute;
-      top: -5px;
-      inset-inline: calc(var(--gutter) - var(--rail-pad) - 5px);
-      height: 11px;
-      background:
-        linear-gradient(var(--cross), var(--cross)) left 5px top 0 / 1px 11px no-repeat,
-        linear-gradient(var(--cross), var(--cross)) left 0 top 5px / 11px 1px no-repeat,
-        linear-gradient(var(--cross), var(--cross)) right 5px top 0 / 1px 11px no-repeat,
-        linear-gradient(var(--cross), var(--cross)) right 0 top 5px / 11px 1px no-repeat;
-      pointer-events: none;
-    }
+  :lang(zh-CN) .heavy {
+    letter-spacing: 0;
   }
-  .band > span {
-    display: block;
-    height: 2.5rem;
-    margin-inline: calc(-1 * var(--rail-pad));
-    border-block: var(--stroke) solid var(--site-line);
-    color: var(--site-faint);
-  }
-  @media (min-width: 768px) {
-    .band > span {
-      border-inline: var(--stroke) solid var(--site-line);
-    }
-  }
-
-  /* A section's number and name, in the left column of the grid. */
-  .index {
-    display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
-    color: var(--site-text);
-  }
-  .index > :first-child {
+  .eyebrow {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-stack-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
     color: var(--site-accent);
   }
 }

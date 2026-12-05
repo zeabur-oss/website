@@ -2,16 +2,15 @@
 import { chrome } from "../../lib/chrome.ts"
 import ItemText from "../blocks/ItemText.astro"
 import SectionHead from "../blocks/SectionHead.astro"
-import { number, type SectionProps } from "./section.ts"
+import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, text: t, first } = Astro.props
+const { locale, text: t } = Astro.props
 ---
 
-<section class="wrap section rails" aria-labelledby="highlights">
+<section class="wrap section" aria-labelledby="highlights">
   <SectionHead
     id="highlights"
-    number={number(first)}
     kicker={chrome[locale].sections.highlights}
     dim={t.highlights.titleDim}
     title={t.highlights.title}

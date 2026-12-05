@@ -5,13 +5,12 @@ import SectionHead from "../blocks/SectionHead.astro"
 import { number, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, text: t, first } = Astro.props
+const { locale, text: t } = Astro.props
 ---
 
-<section class="wrap section rails" aria-labelledby="how">
+<section class="wrap section" aria-labelledby="how">
   <SectionHead
     id="how"
-    number={number(first)}
     kicker={chrome[locale].sections.how}
     dim={t.how.titleDim}
     title={t.how.title}

@@ -2,19 +2,14 @@
 import { cn } from "cn"
 import { chrome } from "../../lib/chrome.ts"
 import SectionHead from "../blocks/SectionHead.astro"
-import { number, type SectionProps } from "./section.ts"
+import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t, first } = Astro.props
+const { locale, row, text: t } = Astro.props
 ---
 
-<section class="wrap section rails" aria-labelledby="details">
-  <SectionHead
-    id="details"
-    number={number(first)}
-    kicker={chrome[locale].sections.details}
-    title={t.details.title}
-  />
+<section class="wrap section" aria-labelledby="details">
+  <SectionHead id="details" kicker={chrome[locale].sections.details} title={t.details.title} />
   <div class="-mx-(--gutter) overflow-x-auto px-(--gutter)">
     <table class="w-full min-w-[36rem] border-collapse text-base">
       <thead>

@@ -6,11 +6,9 @@ export type SectionProps = {
   locale: SiteLocale
   row: PageRow
   text: PageText
-  /** The place of the section's first numbered item on the page, from 0. */
-  first: number
 }
 
-/** A place on the page, such as "04". */
+/** A step's place in its list, such as "04". */
 export const number = (i: number) => String(i + 1).padStart(2, "0")
 
 /** The commands named `key`, which a page's text refers to. */

@@ -10,7 +10,7 @@ import CommandBlock from "../CommandBlock.astro"
 import { pageDownloads } from "./downloads.ts"
 import { command, type SectionProps } from "./section.ts"
 
-type Props = Omit<SectionProps, "first">
+type Props = SectionProps
 const { locale, row, text: t } = Astro.props
 const released = t.status === "released"
 const docs = docsUrl(locale, row.repo, row.docs)
@@ -21,50 +21,48 @@ const quick =
     : undefined
 ---
 
-<section class="wrap hero rails">
-  <p class="label inline-flex items-center gap-2.5 text-site-muted">
+<section class="wrap hero">
+  <p class="eyebrow inline-flex items-center gap-2.5">
     <Icon name={row.icon} class="size-4" />
     <span translate="no">{row.name}</span>
-    {released ? (
-      <span class="pill">{row.tag}</span>
-    ) : (
-      <span class="pill">{chrome[locale].nav.soon}</span>
-    )}
+    <span class="pill">{released ? row.tag : chrome[locale].nav.soon}</span>
   </p>
-  <h1 class="mega mt-6 max-w-[13em]">
-    <span class="text-site-faint zh:inline-block">
+  <h1 class="mega heavy max-w-[13em] font-black">
+    <span class="zh:inline-block">
       <HeadingText text={t.titleDim} />
     </span>
     {localeInfo(locale).titleGap}
-    <span class="zh:inline-block">
+    <span class="text-site-accent zh:inline-block">
       <HeadingText text={t.title} />
     </span>
   </h1>
-  <div class="mt-10 flex flex-col items-start gap-8 md:mt-14 lg:max-w-[40rem]" style="--i:1">
-    <p class="lead">
-      <HeadingText text={t.sub} />
-    </p>
-    <div class="flex flex-wrap gap-3">
-      {download && (
-        <a href={download.href} class="button primary" data-download>
-          <Icon name="download_2" />
-          <span data-download-label>{download.words.button}</span>
+  <div class:list={["mt-10 grid items-start gap-10 md:mt-12", quick && "lg:grid-cols-2 lg:gap-14"]}>
+    <div class="flex flex-col items-start gap-8 lg:max-w-[40rem]">
+      <p class="lead">
+        <HeadingText text={t.sub} />
+      </p>
+      <div class="flex flex-wrap gap-3">
+        {download && (
+          <a href={download.href} class="button primary large" data-download>
+            <Icon name="download_2" />
+            <span data-download-label>{download.words.button}</span>
+          </a>
+        )}
+        <a href={docs} class={download ? "button large" : "button primary large"}>
+          {t.docs}
+          <Icon name="arrow_right" class="go" />
         </a>
-      )}
-      <a href={docs} class={download ? "button" : "button primary"}>
-        {t.docs}
-        <Icon name="arrow_right" class="go" />
-      </a>
-      {row.browse && (
-        <a href={browseUrl(locale)} class="button">
-          <Icon name="grid" />
-          {catalogCopy[locale].browse}
+        {row.browse && (
+          <a href={browseUrl(locale)} class="button large">
+            <Icon name="grid" />
+            {catalogCopy[locale].browse}
+          </a>
+        )}
+        <a href={`${githubOrg}/${row.repo}`} class="button large">
+          <Icon name="si:github" />
+          {t.source}
         </a>
-      )}
-      <a href={`${githubOrg}/${row.repo}`} class="button">
-        <Icon name="si:github" />
-        {t.source}
-      </a>
+      </div>
     </div>
     {quick && (
       <div class="grid w-full gap-3">

@@ -11,7 +11,7 @@ import { stageOf } from "../stages.ts"
 import { number, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t, first } = Astro.props
+const { locale, row, text: t } = Astro.props
 const steps = t.how.steps
 const alts = steps.map((s) => s.body)
 const stage = stageOf(row.slug, locale, alts, t.shots?.captions["sign-in"] ?? "")
@@ -31,11 +31,11 @@ const Scenes = scenes[row.slug]
   </ProductStage>
   {steps.map((step, i) => (
     <li data-chapter={i}>
-      <p class="index label">
-        <span>{number(first + i)}</span>
+      <p class="eyebrow">
+        <span>{number(i)}</span>
         <span>{chrome[locale].sections.how}</span>
       </p>
-      <h2>
+      <h2 class="heavy">
         <HeadingText text={step.title} />
       </h2>
       <p class="lead">
@@ -44,7 +44,3 @@ const Scenes = scenes[row.slug]
     </li>
   ))}
 </StoryLayout>
-
-<div class="wrap band" aria-hidden="true">
-  <span class="bg-hatch"></span>
-</div>
