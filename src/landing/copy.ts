@@ -59,13 +59,14 @@ type Row = { who: string; where: string; ai: string; leave: string }
 export const heroTitle = (t: LandingCopy) => t.hero.title.join("")
 
 export const hosts = [
+  "AWS",
+  "GCP",
   "Hetzner",
   "DigitalOcean",
   "Vultr",
   "tencent",
   "alibaba",
   "Linode",
-  "AWS",
 ] as const
 
 const hostNames: Record<SiteLocale, Record<string, string>> = {
@@ -203,8 +204,8 @@ const zhTW: LandingCopy = {
       },
       {
         tab: "在意安全",
-        title: "零信任架構，\n每個請求都驗證。",
-        body: "面板自己沒有任何 Kubernetes 權限，每個請求都帶著登入者的權杖，交給 Kubernetes 檢查。一鍵安裝的 K3s、RKE2 和 KubeSolo 依 CIS 基準強化，新專案預設不能存取主機。",
+        title: "面板沒有權限，\n只做你能做的事。",
+        body: "面板不持有任何叢集權限。你在面板上的每個操作，都用你自己的帳號送給 Kubernetes 檢查，跟你用 kubectl 一樣。用 K3s 或 RKE2 一鍵安裝時，會照 CIS 基準設定，這是資安稽核常用的 Kubernetes 設定清單。新專案預設碰不到主機，也連不到其他專案。",
         link: "安全設計",
         slug: "reference/security",
         main: {
@@ -253,7 +254,7 @@ const zhTW: LandingCopy = {
   members: {
     label: "專案",
     title: "Zeabur 的所有開源專案",
-    lead: "可以整套一起用，也可以只拿其中一個，放進你現有的叢集。",
+    lead: "不一定要整套裝。只想讓每個人用自己的帳號登入 kubectl，裝 Zeabur Identity 就好；只想推程式碼就建置，裝 Zeabur Builder 就好。",
     community: "在 GitHub 上追蹤進度、回報問題，或讀部落格上的設計說明。",
   },
   discord: {
@@ -389,8 +390,8 @@ const zhCN: LandingCopy = {
       },
       {
         tab: "在意安全",
-        title: "零信任架构，\n每个请求都验证。",
-        body: "面板自己没有任何 Kubernetes 权限，每个请求都带着登录者的令牌，交给 Kubernetes 检查。一键安装的 K3s、RKE2 和 KubeSolo 按 CIS 基准加固，新项目默认不能访问主机。",
+        title: "面板没有权限，\n只做你能做的事。",
+        body: "面板不持有任何集群权限。你在面板上的每个操作，都用你自己的账号交给 Kubernetes 检查，跟你用 kubectl 一样。用 K3s 或 RKE2 一键安装时，会按 CIS 基准配置，这是安全审计常用的 Kubernetes 配置清单。新项目默认碰不到主机，也连不到其他项目。",
         link: "安全设计",
         slug: "reference/security",
         main: {
@@ -439,7 +440,7 @@ const zhCN: LandingCopy = {
   members: {
     label: "项目",
     title: "Zeabur 的全部开源项目",
-    lead: "可以整套一起用，也可以只拿其中一个，放进你现有的集群。",
+    lead: "不一定要整套装。只想让每个人用自己的账号登录 kubectl，装 Zeabur Identity 就行；只想推代码就构建，装 Zeabur Builder 就行。",
     community: "在 GitHub 上跟进进度、反馈问题，或者读博客上的设计说明。",
   },
   discord: {
@@ -585,8 +586,8 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
       {
         tab: "You care about security",
-        title: "Zero trust:\nevery request is checked.",
-        body: "The dashboard has no Kubernetes permissions of its own. Each request carries the signed-in user's token, and Kubernetes checks it. One-command installs harden K3s, RKE2 and KubeSolo to the CIS benchmark, and new projects can't reach the host by default.",
+        title: "The dashboard can do\nonly what you can.",
+        body: "The dashboard holds no cluster permissions. Everything you do in it goes to Kubernetes under your own account, checked the same way as kubectl. One-command installs set up K3s or RKE2 to the CIS benchmark, the Kubernetes settings checklist that security audits commonly use. New projects can't reach the host or other projects by default.",
         link: "Security design",
         slug: "reference/security",
         main: {
@@ -635,7 +636,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   members: {
     label: "Projects",
     title: "Every Zeabur open-source project",
-    lead: "Use them together, or pick one and add it to the cluster you already have.",
+    lead: "You don't need all of them. To have everyone sign in to kubectl with their own account, install Zeabur Identity alone. To build on every push, install Zeabur Builder alone.",
     community: "Follow the work and report issues on GitHub, or read the design notes on the blog.",
   },
   discord: {
