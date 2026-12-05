@@ -54,11 +54,11 @@ const nodes = [
 </div>
 
 <script>
-  for (const box of document.querySelectorAll<HTMLElement>("[data-nodes]")) {
-    const button = box.querySelector("[data-toggle]")
-    button?.addEventListener("click", () => {
-      const broken = box.toggleAttribute("data-broken")
-      button.setAttribute("aria-pressed", String(broken))
-    })
-  }
+  // Delegated, so it still works after the client router swaps the page.
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest?.("[data-nodes] [data-toggle]")
+    const box = button?.closest("[data-nodes]")
+    if (!button || !box) return
+    button.setAttribute("aria-pressed", String(box.toggleAttribute("data-broken")))
+  })
 </script>
