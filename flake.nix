@@ -3,6 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # The base shell of every zeabur-oss repository: Bun, the release tools and the shared linters.
+    oss = {
+      url = "github:zeabur-oss/.github/eed14791ec2f21f1a2fc40e8258f3a4b89f7e349";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -29,12 +34,10 @@
         { pkgs, system }:
         {
           default = pkgs.mkShell {
+            inputsFrom = [ inputs.oss.devShells.${system}.base ];
             packages = with pkgs; [
-              bun
               nodejs
               git
-
-              shellcheck
 
               # fontTools, for scripts/line_seed.py.
               (python3.withPackages (p: [
@@ -58,9 +61,9 @@
 
           # .github/actions/docs-check, in the CI of the repositories whose docs the site publishes.
           docs-check = pkgs.mkShellNoCC {
-            packages = with pkgs; [
-              bun
-              git
+            packages = [
+              inputs.oss.inputs.nix-bun.packages.${system}.default
+              pkgs.git
             ];
           };
         }
