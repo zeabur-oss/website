@@ -108,7 +108,6 @@ export const collections = {
     schema: docsSchema({
       extend: z.object({
         repo: z.string(),
-        contentLocale: z.string(),
         sourcePath: z.string(),
       }),
     }),

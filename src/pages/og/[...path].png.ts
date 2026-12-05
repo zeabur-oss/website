@@ -92,7 +92,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }
   for (const entry of await getCollection("docs")) {
     const page = docsPages().get(`/${entry.id}`.toLowerCase())
-    if (!page || page.contentLocale !== page.locale) continue
+    if (!page) continue
     const data = entry.data as { title: string; description?: string }
     const lang = siteLocale(page.locale)
     const words = chrome[lang]

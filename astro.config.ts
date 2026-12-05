@@ -20,12 +20,17 @@ const redirects = Object.fromEntries([
   ...locales.map((locale) => [`${localePrefix(locale)}/docs`, docsUrl(locale, "zeabur")]),
 ])
 
-// Docs pages copied into a language they are not written in (scripts/sync-docs.ts) point their
-// canonical link at the original, so the sitemap leaves them out.
-const copies = new Set(
+// Starlight shows the English page where a translation is missing. Its canonical link points at
+// the English page, so the sitemap leaves it out.
+const fallbacks = new Set(
   [...docsPages().values()]
-    .filter((page) => page.contentLocale !== page.locale)
-    .map((page) => `${siteOrigin}${page.path}`),
+    .filter((page) => page.locale === "en")
+    .flatMap((page) =>
+      locales
+        .map((locale) => docsUrl(locale, page.repo, page.slug))
+        .filter((path) => !docsPages().has(path.toLowerCase())),
+    )
+    .map((path) => `${siteOrigin}${path}`),
 )
 
 export default defineConfig({
@@ -42,7 +47,7 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap({ filter: (page) => !copies.has(page.replace(/\/$/, "")) }),
+    sitemap({ filter: (page) => !fallbacks.has(page.replace(/\/$/, "")) }),
     starlight({
       title: "Zeabur OSS",
       defaultLocale: "root",

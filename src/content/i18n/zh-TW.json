@@ -1,1 +1,4 @@
-{ "aside.note": "附註" }
+{
+  "aside.note": "附註",
+  "i18n.untranslatedContent": "這一頁還沒有繁體中文版，以下是英文原文。"
+}
