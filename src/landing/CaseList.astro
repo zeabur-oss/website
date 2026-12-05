@@ -51,7 +51,7 @@ const tools = [
         <p class="body mt-4">
           <HeadingText text={x.body} />
         </p>
-        {x.prompt ? (
+        {x.prompt && (
           <CommandBlock
             id={`case-prompt-${x.slug.replace("/", "-")}`}
             code={x.prompt}
@@ -59,15 +59,14 @@ const tools = [
             wrap
             class="mt-7"
           />
-        ) : (
-          <a
-            href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
-            class="button mt-7"
-          >
-            {x.link}
-            <Icon name="arrow_right" class="go" />
-          </a>
         )}
+        <a
+          href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
+          class:list={["button", x.prompt ? "mt-4" : "mt-7"]}
+        >
+          {x.link}
+          <Icon name="arrow_right" class="go" />
+        </a>
       </div>
       <div class="case-shots">
         {x.slug === "reference/api-tokens" ? (

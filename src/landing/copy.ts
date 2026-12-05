@@ -19,7 +19,7 @@ export type Case = {
   /** The docs page the link opens, unless `page` names a use-case page. */
   slug: string
   page?: UseCasePage
-  /** A prompt to copy, shown in place of the link. */
+  /** A prompt to copy, shown above the link. */
   prompt?: string
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
@@ -226,7 +226,7 @@ const zhTW: LandingCopy = {
       title: "VPS 懶得自己搬，\n交給 AI。",
       body: "複製下面這段給 Claude Code 或 Codex，它會照文件把 Docker Compose 的服務和資料庫搬過來，動手前先列給你看。搬完之後，繼續用你習慣的 AI 管理。",
       prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到我的 Zeabur 開源版，資料庫的資料也一起搬。動手前先列出要建立的服務和要搬的資料，等我確認。`,
-      link: "匯入 Docker Compose",
+      link: "想自己搬：匯入 Docker Compose",
       slug: "deploy/compose",
       main: {
         id: "compose-services",
@@ -435,7 +435,7 @@ const zhCN: LandingCopy = {
       title: "VPS 懒得自己迁，\n交给 AI。",
       body: "复制下面这段给 Claude Code 或 Codex，它会照文档把 Docker Compose 的服务和数据库迁过来，动手前先列给你看。迁完之后，继续用你习惯的 AI 管理。",
       prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到我的 Zeabur 开源版，数据库的数据也一起迁。动手前先列出要创建的服务和要迁的数据，等我确认。`,
-      link: "导入 Docker Compose",
+      link: "想自己迁：导入 Docker Compose",
       slug: "deploy/compose",
       main: {
         id: "compose-services",
@@ -657,7 +657,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       title: "Moving off a VPS?\nLet AI do it.",
       body: "Copy this to Claude Code or Codex. It follows the docs to move your Docker Compose services and databases over, and shows you the list before it starts. After the move, keep running things with the AI you already use.",
       prompt: `Move the services this VPS runs with Docker Compose to my Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
-      link: "Import Docker Compose",
+      link: "Do it yourself: import Docker Compose",
       slug: "deploy/compose",
       main: {
         id: "compose-services",
