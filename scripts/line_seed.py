@@ -19,6 +19,8 @@ OUT = ROOT / "src/fonts/line-seed"
 NOTO = ROOT / "node_modules/@fontsource/noto-sans-tc/400.css"
 WEIGHTS = (400, 700, 800)
 CJK = 0x2E80
+# Full width in Simplified Chinese text (GB/T 15834): left to the Han font in zh-CN.
+HAN_PUNCTUATION = {0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026}
 
 
 def make(job: tuple[Path, list[int], Path]) -> None:
@@ -55,6 +57,18 @@ def parse_range(text: str) -> list[int]:
     return codes
 
 
+def without_han_punctuation(text: str) -> str:
+    if not HAN_PUNCTUATION & set(parse_range(text)):
+        return text
+    codes = sorted(set(parse_range(text)) - HAN_PUNCTUATION)
+    runs, start = [], codes[0]
+    for prev, code in zip(codes, codes[1:] + [None]):
+        if code != prev + 1:
+            runs.append(f"U+{start:04X}" + (f"-{prev:04X}" if prev != start else ""))
+            start = code
+    return ",".join(runs)
+
+
 def main(source: Path) -> None:
     for old in OUT.glob("*.woff2"):
         old.unlink()
@@ -71,7 +85,7 @@ def main(source: Path) -> None:
             rules.append(face("LINE Seed TW", weight, f"./{name}", text))
             # zh-CN takes only the Latin: LINE Seed TW has no Simplified Han.
             if max(codes) < CJK:
-                latin.append(face("LINE Seed", weight, f"./{name}", text))
+                latin.append(face("LINE Seed", weight, f"./{name}", without_han_punctuation(text)))
     with ProcessPoolExecutor() as pool:
         list(pool.map(make, jobs, chunksize=4))
     head = "/* LINE Seed TW, SIL Open Font License 1.1 (OFL.txt). Made by scripts/line_seed.py. */\n"
