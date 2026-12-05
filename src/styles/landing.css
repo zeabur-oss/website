@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@zeabur-oss/design-system";
+@import "../fonts/line-seed/slices/line-seed.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
 @import "./site.css";
 @import "./imagery.css";
 

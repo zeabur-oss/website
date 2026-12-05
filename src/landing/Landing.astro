@@ -9,6 +9,7 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
+import ClusterArt from "./ClusterArt.astro"
 import CommandBlock from "./CommandBlock.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
@@ -21,8 +22,6 @@ const { locale } = Astro.props
 const t = landingCopy[locale]
 const c = chrome[locale]
 const zeaburDocs = (slug?: string) => docsUrl(locale, "zeabur", slug)
-const nuphos =
-  "https://nuphos.ai/?utm_source=oss.zeabur.com&utm_medium=referral&utm_campaign=landing&utm_content=final-cta"
 
 const members = (await sitePages(locale)).map((p) => ({
   name: p.name,
@@ -39,9 +38,18 @@ const feature = (text: string) =>
       ? { text: text.slice(1), tone: "orange" }
       : { text, tone: "" }
 const img = (id: string) => shot(locale, id)
+// The tile on each case's screenshot, by doc page.
+const caseIcons: Record<string, [string, string]> = {
+  "get-started/from-zeabur-com": ["arrows-left-right", "#6300FF"],
+  "install/one-command": ["hard-drives", "#19181B"],
+  "install/existing-cluster": ["stack", "#326CE5"],
+  "reference/api-tokens": ["terminal", "#19181B"],
+  "reference/security": ["shield-check", "#EE430E"],
+}
 const cases = t.cases.list.map((x, i) => ({
   ...x,
   i,
+  icon: caseIcons[x.slug] ?? ["arrow-right", "#6300FF"],
   href: zeaburDocs(x.slug),
   mainImg: img(x.main.id),
   detailImg: img(x.detail.id),
@@ -98,11 +106,8 @@ const [hero1, heroAccent, hero2] = t.hero.title
     <div class="hosts" data-reveal style="--i:2">
       <p>{t.hero.hosts.label}</p>
       <ul>
-        {hosts.map(([name, cli]) => (
-          <li>
-            <b>{hostName(locale, name)}</b>
-            <code>{cli}</code>
-          </li>
+        {hosts.map((name) => (
+          <li>{hostName(locale, name)}</li>
         ))}
       </ul>
       <p class="hosts-needs">{t.hero.hosts.needs}</p>
@@ -196,6 +201,9 @@ const [hero1, heroAccent, hero2] = t.hero.title
               </a>
             </div>
             <div class="case-shots">
+              <span class="case-icon" style={`background:${x.icon[1]}`}>
+                <Icon name={x.icon[0]} weight="fill" />
+              </span>
               <img
                 class="case-main"
                 src={x.mainImg.src}
@@ -222,21 +230,38 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </section>
 
   <section class="wrap compare" aria-labelledby="compare-title">
-    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
-    <h2 id="compare-title" class="heavy">
-      <Lines text={t.compare.title} />
-    </h2>
-    <dl class="compare-rows">
-      {t.compare.rows.map((row, i) => (
-        <div class={cn("compare-row", i === 2 && "ours")}>
-          <dt>{row.who}</dt>
-          <dd class="where">{row.where}</dd>
-          <dd class="outcome">
-            <HeadingText text={row.outcome} />
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div class="compare-head">
+      <div>
+        <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
+        <h2 id="compare-title" class="heavy">
+          <Lines text={t.compare.title} />
+        </h2>
+      </div>
+      <ClusterArt t={t.compare.art} />
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          {t.compare.heads.map((head) => (
+            <th scope="col">{head}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {t.compare.rows.map((row, i) => (
+          <tr class={cn(i === 2 && "ours")}>
+            <th scope="row">{row.who}</th>
+            <td class="where" data-head={t.compare.heads[1]}>
+              <HeadingText text={row.where} />
+            </td>
+            <td data-head={t.compare.heads[2]}>{row.ai}</td>
+            <td data-head={t.compare.heads[3]}>
+              {i === 2 ? <a href={zeaburDocs("leave/uninstall")}>{row.leave}</a> : row.leave}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </section>
 
   <section class="wrap home-section" id="members" aria-labelledby="members-title">
@@ -312,11 +337,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
             {t.hero.source}
           </a>
         </div>
-        <p class="final-note">
-          {t.final.nuphos[0]}
-          <a href={nuphos}>{t.final.nuphos[1]}</a>
-          {t.final.nuphos[2]}
-        </p>
       </div>
     </div>
   </section>
@@ -332,24 +352,45 @@ const [hero1, heroAccent, hero2] = t.hero.title
     const box = section.getBoundingClientRect()
     const progress = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)))
     const current = Math.round(progress * (cases.length - 1))
-    cases.forEach((c, i) => c.classList.toggle("on", i === current))
+    cases.forEach((c, i) => {
+      c.classList.toggle("on", i === current)
+      c.classList.toggle("past", i < current)
+    })
     nav.forEach((li, i) => li.classList.toggle("on", i === current))
   }
 
-  function update() {
+  // Pin only when the longest case text fits on the screen; otherwise keep the list.
+  function layout() {
     for (const section of document.querySelectorAll<HTMLElement>(".cases")) {
       section.classList.toggle("pinned", wide.matches)
-      if (wide.matches) show(section)
+      if (!wide.matches) continue
+      const inner = section.querySelector(".cases-in")
+      if (!inner) continue
+      const box = inner.getBoundingClientRect()
+      // Measure without the slide-in offset, so the result does not depend on the active case.
+      const fits = [...section.querySelectorAll(".case-text")].every((text) => {
+        const shift = new DOMMatrixReadOnly(getComputedStyle(text).transform).m42
+        return text.getBoundingClientRect().bottom - shift - box.top <= box.height - 24
+      })
+      section.classList.toggle("pinned", fits)
+      if (fits) show(section)
     }
   }
 
-  let frame = 0
-  const schedule = () => {
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(update)
+  function scroll() {
+    for (const section of document.querySelectorAll<HTMLElement>(".cases.pinned")) show(section)
   }
-  addEventListener("scroll", schedule, { passive: true })
-  addEventListener("resize", schedule)
-  wide.addEventListener("change", schedule)
-  document.addEventListener("astro:page-load", update)
+
+  const on = (run: () => void) => {
+    let frame = 0
+    return () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(run)
+    }
+  }
+  addEventListener("scroll", on(scroll), { passive: true })
+  addEventListener("resize", on(layout))
+  wide.addEventListener("change", on(layout))
+  document.addEventListener("astro:page-load", layout)
+  document.fonts.ready.then(layout)
 </script>

@@ -11,7 +11,8 @@
     "@fontsource/geist-sans",
     "@fontsource/noto-sans-sc",
     "@fontsource/noto-sans-tc",
-    "@phosphor-icons/core",
+    "mingcute_icon",
+    "simple-icons",
     // Starlight's components import it in the built pages, which resolve it from the site's root.
     "satteri"
   ],

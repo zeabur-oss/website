@@ -1,0 +1,60 @@
+---
+import Icon from "../components/Icon.astro"
+import type { LandingCopy } from "./copy.ts"
+
+interface Props {
+  t: LandingCopy["compare"]["art"]
+}
+const { t } = Astro.props
+---
+
+<figure class="art">
+  <div class="art-stage" aria-hidden="true">
+    <div class="art-chat">
+      <p class="art-agent">
+        <span class="art-avatar">
+          <Icon name="asterisk" weight="fill" />
+        </span>
+        {t.agent}
+      </p>
+      <p class="art-ask">{t.ask}</p>
+      <p class="art-reply">{t.reply}</p>
+      <code>
+        kubectl -n blog scale deploy/web <span class="nowrap">--replicas=2</span>
+      </code>
+      <p class="art-reply">{t.done}</p>
+    </div>
+    <div class="art-link">
+      <span>kubectl</span>
+    </div>
+    <div class="art-cluster">
+      <p>
+        <Icon name="kubernetes-logo" />
+        {t.cluster}
+      </p>
+      <ul>
+        <li>
+          <b>Namespace</b> blog
+        </li>
+        <li class="changed">
+          <b>Deployment</b> web <i>2/2</i>
+        </li>
+        <li>
+          <b>Service</b> web
+        </li>
+      </ul>
+    </div>
+    <div class="art-link from-right">
+      <span>{t.read}</span>
+    </div>
+    <div class="art-panel">
+      <p class="art-project">{t.project}</p>
+      <div class="art-service">
+        <Icon name="cube" />
+        <b>web</b>
+        <span class="art-pill">{t.replicas}</span>
+        <span class="art-status">{t.running}</span>
+      </div>
+    </div>
+  </div>
+</figure>

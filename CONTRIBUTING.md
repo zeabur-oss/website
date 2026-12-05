@@ -88,6 +88,22 @@ OSI-approved.
 
 `@zeabur-oss/design-system` is an npm package pinned to an exact version.
 
+## Fonts and icons
+
+Every page uses LINE Seed TW (SIL Open Font License, `src/fonts/line-seed/`), DM Mono for code.
+`scripts/line_seed.py` runs during the build, with fontTools from the flake:
+
+- Before the build it cuts the full fonts in `source/` into unicode-range slices (not in git). The
+  docs use them.
+- After the build it gives every other page a font of only the characters that page uses, in
+  `dist/_fonts/`. The slices stay as a fallback for text a script adds.
+
+zh-CN pages take only the Latin letters: LINE Seed TW has no Simplified Han.
+
+Icons are [MingCute](https://www.mingcute.com/) (Apache-2.0); brand logos are
+[Simple Icons](https://simpleicons.org/) (CC0). `src/lib/icons.ts` maps each name the site uses to
+a file in one of them, and refuses a name it does not know.
+
 ## Product documentation
 
 The site takes every repository's docs at its latest full release, served at `/docs/<repo>/`.

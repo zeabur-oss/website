@@ -28,7 +28,9 @@ const others = (await postsFor(locale)).filter((p) => p.id !== post.id).slice(0,
 const date = dateFormat(locale, "long")
 const { title, description, pubDate, updatedDate, draft, cover } = post.data
 const author = authors[post.data.author]
-const Cover = cover && { "open-source": OpenSource, "release-0-2-0": Release020, "release-0-3-0": Release030 }[cover]
+const Cover =
+  cover &&
+  { "open-source": OpenSource, "release-0-2-0": Release020, "release-0-3-0": Release030 }[cover]
 const slug = postSlug(post.id)
 const same = new Set((await getCollection("blog")).map((p) => p.id))
 const languages = locales.filter((l) => same.has(`${l}/${slug}`))

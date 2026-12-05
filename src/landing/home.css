@@ -1,19 +1,10 @@
 /* The home page. Colours come from site.css, so each section also has a dark version. */
 
-/* Only the glyphs of the zh-TW headings: scripts/heading-font.ts. */
-@font-face {
-  font-family: "LINE Seed TW";
-  font-weight: 800;
-  font-display: swap;
-  src: url("./fonts/line-seed-tw-800.woff2") format("woff2");
-}
-
 .heavy {
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 :lang(zh-TW) .heavy {
-  font-family: "Geist", "LINE Seed TW", var(--font-stack-sans);
   letter-spacing: -0.02em;
 }
 :lang(zh-CN) .heavy {
@@ -35,7 +26,7 @@
 .features h2,
 .cases-title {
   font-size: var(--fs-h2);
-  line-height: 1.08;
+  line-height: 1.14;
 }
 
 /* ---------- hero ---------- */
@@ -50,7 +41,7 @@
 }
 .home-hero h1 {
   font-size: var(--fs-mega);
-  line-height: 1.02;
+  line-height: 1.06;
   font-weight: 900;
 }
 :lang(zh) .home-hero h1 {
@@ -97,22 +88,13 @@
   gap: 1rem 2rem;
 }
 .hosts li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-.hosts b {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--site-text);
 }
-.hosts code {
-  font-family: var(--font-stack-mono);
-  font-size: 0.75rem;
-}
 @media (min-width: 1280px) {
   .hosts {
-    grid-template-columns: 9rem minmax(0, 1fr) 11rem;
+    grid-template-columns: 13rem minmax(0, 1fr) 13rem;
     gap: 3rem;
     align-items: center;
   }
@@ -351,6 +333,7 @@
   color: #fff;
   font-size: 0.9375rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .case-detail img {
   display: block;
@@ -393,8 +376,13 @@
   }
 }
 
+.case-icon {
+  display: none;
+}
+
 /* Pinned (set by the script in Landing.astro): the section is as tall as its steps, the content
-   sticks, and the case that matches the scroll position shows. */
+   sticks, and the case that matches the scroll position shows. The screenshots run past the right
+   edge. A case before the current one has `past`; the ones after it have neither class. */
 @media (min-width: 1024px) {
   .cases.pinned {
     --step: 45rem;
@@ -408,24 +396,35 @@
     overflow: hidden;
   }
   .pinned .cases-grid {
+    max-width: none;
     height: 100%;
+    margin-left: max(0px, (100% - var(--container) - 2 * var(--gutter)) / 2);
+    padding-right: 0;
+    grid-template-columns: minmax(0, 28.75rem) minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr;
     padding-top: clamp(2rem, 8vh, 4.5rem);
   }
+  /* English runs longer than Chinese: a wider column keeps every case on one screen. */
+  :lang(en) .pinned .cases-grid {
+    grid-template-columns: minmax(0, 33rem) minmax(0, 1fr);
+  }
   .pinned :is(.cases-label, .cases-title, .cases-nav) {
     grid-column: 1;
+  }
+  .pinned .cases-title {
+    font-size: min(var(--fs-h2), 9vh);
   }
   .pinned .cases-nav {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.375rem;
-    margin-top: 2rem;
+    gap: 0.25rem;
+    margin-top: clamp(1rem, 3.5vh, 2rem);
   }
   .pinned .cases-nav li {
-    padding: 0.5rem 1rem;
+    padding: 0.375rem 1rem;
     border-radius: 999px;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--site-muted);
     transition:
@@ -446,35 +445,113 @@
     grid-column: 1;
     grid-row: 4;
     align-self: start;
-    margin-top: 2.5rem;
+    margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  }
+  .pinned .case h3 {
+    font-size: clamp(2rem, 4.4vh, 2.875rem);
+  }
+  :lang(en) .pinned .case h3 {
+    font-size: clamp(1.75rem, 4vh, 2.5rem);
   }
   .pinned .case-shots {
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: start;
-    margin-top: clamp(2rem, 6vh, 4rem);
+    width: min(56.25rem, calc(100% + 4rem));
+    margin: clamp(2rem, 6vh, 4.5rem) 0 0 2.5rem;
+    padding: 0;
+    transform-origin: 30% 40%;
   }
   .pinned .case-main {
-    max-height: 37.5rem;
+    max-height: min(37.5rem, 66vh);
     object-fit: cover;
     object-position: top left;
   }
-  .pinned .case-detail {
-    width: 42%;
-    right: -2rem;
-    bottom: 0;
+  .pinned .case-icon {
+    position: absolute;
+    left: -2.25rem;
+    top: -1.5rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 1.75rem;
+    color: #fff;
+    font-size: 3.5rem;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.45);
+    rotate: -8deg;
   }
-  .pinned :is(.case-text, .case-shots) {
+  /* Anchored to the right, so the detail stays on screen when the shot column is narrow. */
+  .pinned .case-detail {
+    left: auto;
+    right: 7.5rem;
+    top: min(26rem, 40vh);
+    bottom: auto;
+    width: min(23.75rem, calc(100% - 7.5rem));
+    rotate: 3deg;
+    z-index: 3;
+  }
+
+  /* Each part moves in from below and leaves upward, as in the design. */
+  .pinned :is(.case-text, .case-shots, .case-icon, .case-detail) {
     transition:
       opacity var(--reveal-duration) var(--ease-site),
-      translate var(--reveal-duration) var(--ease-site),
+      transform var(--reveal-duration) var(--ease-site),
       visibility 0s;
   }
-  .pinned .case:not(.on) :is(.case-text, .case-shots) {
+  .pinned .case:not(.on) .case-text,
+  .pinned .case:not(.on) .case-shots {
     visibility: hidden;
     opacity: 0;
-    translate: 0 3rem;
     transition-delay: 0s, 0s, var(--reveal-duration);
+  }
+  .pinned .case:not(.on, .past) .case-text {
+    transform: translateY(3.75rem);
+  }
+  .pinned .case.past .case-text {
+    transform: translateY(-3.75rem);
+  }
+  .pinned .case:not(.on, .past) .case-shots {
+    transform: translateY(5rem) scale(0.86) rotate(-2deg);
+  }
+  .pinned .case.past .case-shots {
+    transform: translateY(-2.5rem) scale(1.14);
+  }
+  .pinned .case:not(.on, .past) .case-icon {
+    transform: translateY(13.75rem) rotate(-22deg) scale(0.6);
+  }
+  .pinned .case.past .case-icon {
+    transform: translateY(-16rem) rotate(28deg) scale(0.8);
+  }
+  .pinned .case:not(.on, .past) .case-detail {
+    transform: translateY(20rem);
+  }
+  .pinned .case.past .case-detail {
+    transform: translateY(-22.5rem);
+  }
+}
+
+/* Short windows: a tighter header keeps every case on one screen. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .pinned .cases-grid {
+    padding-top: max(calc(var(--header-height) + 0.5rem), 8vh);
+  }
+  .pinned .cases-label {
+    margin-bottom: 0.5rem;
+  }
+  .pinned .cases-title {
+    font-size: min(var(--fs-h2), 7vh);
+  }
+  .pinned .cases-nav {
+    margin-top: 0.75rem;
+    gap: 0;
+  }
+  .pinned .cases-nav li {
+    padding-block: 0.2rem;
+  }
+  .pinned .case-text {
+    margin-top: 1rem;
   }
 }
 
@@ -483,48 +560,347 @@
 .compare {
   padding-block: var(--section-space);
 }
-.compare-rows {
-  margin-top: 3.5rem;
-}
-.compare-row {
+/* An agent changes the cluster with kubectl; the dashboard reads the same objects. */
+.compare-head {
   display: grid;
-  gap: 0.5rem;
-  padding: 1.5rem 0;
-  border-top: var(--stroke) solid var(--site-line);
+  gap: 3.5rem;
+}
+.art {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(0.8125rem, 0.7rem + 0.35vw, 0.9375rem);
+}
+.art-stage {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
-.compare-row dt {
+.art-chat,
+.art-cluster,
+.art-panel {
+  width: min(100%, 21em);
+  border-radius: 1.25em;
+  padding: 1.1em;
+}
+.art-chat {
+  rotate: -3deg;
+  background: rgb(var(--zGray-900));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.art-chat p {
+  margin: 0;
+}
+.art-agent {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 700;
+}
+.art-avatar {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 999px;
+  background: #ee430e;
+}
+.art-ask {
+  width: fit-content;
+  margin: 0.9em 0 0.9em auto !important;
+  padding: 0.45em 0.8em;
+  border-radius: 1em 1em 0.25em 1em;
+  background: rgb(var(--zGray-750));
+}
+.art-chat code .nowrap {
+  white-space: nowrap;
+}
+.art-chat code {
+  display: block;
+  margin: 0.45em 0;
+  padding: 0.5em 0.7em;
+  border-radius: 0.6em;
+  background: rgb(255 255 255 / 0.07);
+  color: #cbcbff;
+  font-size: 0.85em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.art-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2px;
+  height: 4.5em;
+  background: repeating-linear-gradient(var(--site-faint) 0 0.3em, transparent 0.3em 0.6em);
+}
+/* The arrowhead points at the cluster. */
+.art-link::after {
+  content: "";
+  position: absolute;
+  bottom: -0.1em;
+  border: 0.4em solid transparent;
+  border-top: 0.55em solid var(--site-faint);
+  border-bottom: 0;
+}
+.art-link.from-right::after {
+  top: -0.1em;
+  bottom: auto;
+  rotate: 180deg;
+}
+.art-link span {
+  position: absolute;
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  background: var(--site-bg);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+  font-family: var(--font-stack-mono);
+  font-size: 0.85em;
+  white-space: nowrap;
+  color: var(--site-text);
+}
+.art-cluster {
+  background: var(--violet);
+  color: #fff;
+}
+.art-cluster p {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0 0 0.8em;
+  font-weight: 800;
+  font-size: 1.15em;
+}
+.art-cluster ul {
+  display: grid;
+  gap: 0.45em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.art-cluster li {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.45em 0.7em;
+  border-radius: 0.6em;
+  background: rgb(255 255 255 / 0.14);
+  font-family: var(--font-stack-mono);
+  font-size: 0.85em;
+}
+.art-cluster li b {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.art-cluster li i {
+  margin-left: auto;
+  font-style: normal;
+}
+.art-cluster li.changed {
+  background: #fff;
+  color: var(--violet);
+}
+.art-cluster li.changed b {
+  opacity: 1;
+}
+.art-panel {
+  rotate: 2.5deg;
+  background: var(--site-card);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+.art-project {
+  margin: 0 0 0.8em;
+  font-weight: 700;
+}
+.art-service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em;
+  border-radius: 0.75em;
+  background: var(--site-bg-soft);
+}
+.art-pill {
+  margin-left: auto;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background: var(--site-accent-soft);
+  color: var(--site-accent);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.art-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.85em;
+  color: var(--site-muted);
+}
+.art-status::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 999px;
+  background: #22a06b;
+}
+.art figcaption {
+  margin-top: 2em;
+  font-size: 0.9375rem;
+  color: var(--site-faint);
+  text-align: center;
+}
+.art figcaption a {
+  color: var(--site-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 56rem) {
+  .art-stage {
+    flex-direction: row;
+  }
+  .art-chat,
+  .art-cluster,
+  .art-panel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .art-cluster {
+    flex-basis: 0;
+  }
+  /* As wide as its label, so the label never covers the cards. */
+  .art-link {
+    flex: none;
+    width: auto;
+    min-width: 5.5em;
+    padding-inline: 1.1em;
+    height: auto;
+    background: repeating-linear-gradient(90deg, var(--site-faint) 0 0.3em, transparent 0.3em 0.6em)
+      center / 100% 2px no-repeat;
+  }
+  .art-link::after {
+    right: -0.1em;
+    bottom: auto;
+    rotate: -90deg;
+  }
+  .art-link span {
+    position: relative;
+  }
+  .art-link.from-right::after {
+    top: auto;
+    right: auto;
+    left: -0.1em;
+    rotate: 90deg;
+  }
+  .art figcaption {
+    text-align: right;
+  }
+}
+
+.compare-table {
+  width: 100%;
+  margin-top: 4rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.compare-table thead {
+  display: none;
+}
+.compare-table :is(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  vertical-align: middle;
+}
+.compare-table tbody tr {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+  border-top: var(--stroke) solid var(--site-line);
+}
+.compare-table tbody th {
   font-size: 0.9375rem;
   color: var(--site-faint);
 }
-.compare-row .where {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.375rem);
+.compare-table .where {
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
-.compare-row .outcome {
-  font-size: 1.0625rem;
+.compare-table td:not(.where) {
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--site-muted);
 }
-.compare-row.ours {
-  padding-inline: 1.25rem;
+.compare-table td:not(.where)::before {
+  content: attr(data-head);
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--site-faint);
+}
+.compare-table tr.ours {
   border: 0;
   border-radius: 0.75rem;
   background: var(--violet);
   color: #fff;
 }
-.compare-row.ours :is(dt, .outcome) {
-  color: rgb(255 255 255 / 0.8);
+.compare-table tr.ours :is(th, td),
+.compare-table tr.ours td::before {
+  color: rgb(255 255 255 / 0.85);
+}
+.compare-table tr.ours .where {
+  color: #fff;
+}
+.compare-table tr.ours a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 @media (min-width: 1024px) {
-  .compare-row {
-    grid-template-columns: 18rem minmax(0, 1fr) auto;
-    gap: 2rem;
-    min-height: 7rem;
-    padding-inline: 2.5rem;
+  /* Fixed columns, so every locale has the same layout. */
+  .compare-table {
+    display: table;
+    table-layout: fixed;
   }
-  .compare-row.ours {
-    padding-inline: 2.5rem;
+  .compare-table thead th:nth-child(2) {
+    width: 36%;
+  }
+  .compare-table thead {
+    display: table-header-group;
+  }
+  .compare-table thead th {
+    padding: 0 1.25rem 1rem;
+    font-size: 0.875rem;
+    color: var(--site-faint);
+  }
+  .compare-table tbody tr {
+    display: table-row;
+  }
+  .compare-table tbody :is(th, td) {
+    padding: 2rem 1.25rem;
+  }
+  .compare-table tbody tr:not(.ours) :is(th, td) {
+    border-top: var(--stroke) solid var(--site-line);
+  }
+  .compare-table thead th:first-child,
+  .compare-table tbody th {
+    width: 13rem;
+  }
+  .compare-table td:not(.where)::before {
+    content: none;
+  }
+  .compare-table tr.ours {
+    background: none;
+  }
+  .compare-table tr.ours > * {
+    background: var(--violet);
+  }
+  .compare-table tr.ours > :first-child {
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+  .compare-table tr.ours > :last-child {
+    border-radius: 0 0.75rem 0.75rem 0;
   }
 }
 
@@ -546,15 +922,4 @@
   border-color: rgb(var(--zGray-750));
   background: rgb(var(--zGray-850));
   color: #fff;
-}
-.final-note {
-  margin-top: 3rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: rgb(var(--zGray-400));
-}
-.final-note a {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }

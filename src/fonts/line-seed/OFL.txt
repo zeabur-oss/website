@@ -1,5 +1,5 @@
 LINE Seed TW, © LY Corporation
-src/landing/fonts/line-seed-tw-800.woff2 is a subset of LINESeedTW_TTF_Eb.ttf.
+The files in this folder are subsets of LINESeedTW_TTF_Rg.ttf, _Bd.ttf and _Eb.ttf.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

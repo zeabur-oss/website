@@ -23,7 +23,11 @@ type Tile = {
 
 const install: Specimen = {
   kind: "mono",
-  lines: ["$ zeatend apply", "$ helm install zeabur \\", "  oci://ghcr.io/zeabur-oss/charts/zeabur"],
+  lines: [
+    "$ zeatend apply",
+    "$ helm install zeabur \\",
+    "  oci://ghcr.io/zeabur-oss/charts/zeabur",
+  ],
 }
 const copy: Record<SiteLocale, Tile[]> = {
   "zh-TW": [
@@ -120,7 +124,11 @@ const copy: Record<SiteLocale, Tile[]> = {
       area: "port",
       big: "Failures say why",
       small: "It offers the port your image declares. One click fixes it.",
-      specimen: { kind: "port", note: "The app isn't listening on port 8080.", button: "Use port 3000" },
+      specimen: {
+        kind: "port",
+        note: "The app isn't listening on port 8080.",
+        button: "Use port 3000",
+      },
     },
   ],
 }
