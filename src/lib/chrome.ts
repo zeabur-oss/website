@@ -28,7 +28,6 @@ type Chrome = {
     stars: (count: string) => string
   }
   groups: { manage: string; install: string; components: string; allInstalls: string }
-  useCases: Record<"team" | "machine", { name: string; line: string }>
   /** `short` fits the docs sidebar's product menu in two lines. */
   products: Record<ProductId, { short: string }>
   footer: { about: string; license: string; products: string; resources: string; source: string }
@@ -58,10 +57,6 @@ const zhTW: Chrome = {
     stars: (count) => `GitHub 上有 ${count} 個星號`,
   },
   groups: { manage: "管理", install: "安裝", components: "元件", allInstalls: "所有安裝方式" },
-  useCases: {
-    team: { name: "團隊的叢集", line: "已經有 Kubernetes，成員各用自己的帳號和權限" },
-    machine: { name: "一台機器", line: "從一台 Linux 伺服器裝好整套" },
-  },
   products: {
     zeabur: {
       short: "部署和管理服務的網頁介面",
@@ -118,10 +113,6 @@ const zhCN: Chrome = {
     stars: (count) => `GitHub 上有 ${count} 个星标`,
   },
   groups: { manage: "管理", install: "安装", components: "组件", allInstalls: "所有安装方式" },
-  useCases: {
-    team: { name: "团队的集群", line: "已经有 Kubernetes，成员各用自己的账号和权限" },
-    machine: { name: "一台机器", line: "从一台 Linux 服务器装好整套" },
-  },
   products: {
     zeabur: {
       short: "部署和管理服务的 Web 界面",
@@ -182,13 +173,6 @@ const en: Chrome = {
     install: "Install",
     components: "Components",
     allInstalls: "All ways to install",
-  },
-  useCases: {
-    team: {
-      name: "A team's cluster",
-      line: "You run Kubernetes; each member uses their own account and rights",
-    },
-    machine: { name: "One machine", line: "Set up everything on one Linux server" },
   },
   products: {
     zeabur: {

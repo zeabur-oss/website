@@ -1,0 +1,64 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Nodes from "../../../use-cases/Nodes.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import Shot from "../../../use-cases/Shot.astro"
+import Steps from "../../../use-cases/Steps.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props as { locale: SiteLocale }
+const t = highAvailabilityCopy[locale]
+---
+
+<UseCasePage
+  locale={locale}
+  page="high-availability"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["hosts", "ai", "security"]}
+>
+  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+    <Nodes t={t.nodes} />
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="story">
+    <p class="eyebrow">{t.story.label}</p>
+    <div class="uc-split">
+      <Heading id="story" title={t.story.title} accent={t.story.accent} />
+      <p class="lead">
+        <HeadingText text={t.story.body} />
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="how">
+    <Heading id="how" label={t.how.label} title={t.how.title} />
+    <Steps steps={t.how.steps}>
+      <Prompt slot="step-2" id="ha-prompt" locale={locale} text={t.prompt} />
+      <Shot slot="step-3" locale={locale} id="cluster-nodes" alt={t.shot} />
+    </Steps>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="rules">
+    <Heading id="rules" title={t.rules.title} accent={t.rules.accent} />
+    <div class="uc-notes">
+      {t.rules.notes.map((n) => (
+        <p class="uc-note">
+          <HeadingText text={n} />
+        </p>
+      ))}
+    </div>
+    <p class="mt-10">
+      <a href={docsUrl(locale, "zeabur", "cluster/nodes")} class="more">
+        {t.nodesDoc}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+  </section>
+</UseCasePage>

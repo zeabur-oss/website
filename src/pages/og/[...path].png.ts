@@ -11,6 +11,13 @@ import { productIds, productName, type ProductId } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
 import { renderOg, type OgCard } from "../../lib/og.ts"
 import { summary } from "../../lib/seo.ts"
+import { aiCopy } from "../../use-cases/copy/ai.ts"
+import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
+import { highAvailabilityCopy } from "../../use-cases/copy/high-availability.ts"
+import { hostsCopy } from "../../use-cases/copy/hosts.ts"
+import { securityCopy } from "../../use-cases/copy/security.ts"
+import { hubCopy, type UseCasePage } from "../../use-cases/list.ts"
+import type { PageBase } from "../../use-cases/page-copy.ts"
 import { localeInfo, locales, siteLocale, type SiteLocale } from "../../lib/urls.ts"
 
 // English cards use the traditional Han font.
@@ -25,7 +32,15 @@ const notFound: Record<SiteLocale, { title: string; sub: string }> = {
   "zh-CN": { title: "找不到这个页面", sub: "页面可能搬走了，可以从文档或博客找找看。" },
 }
 
-// /og/home/<locale>.png, /og/blog/<locale>/index.png, /og/blog/<locale>/<slug>.png,
+const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
+  hosts: hostsCopy,
+  "high-availability": highAvailabilityCopy,
+  "existing-cluster": existingClusterCopy,
+  ai: aiCopy,
+  security: securityCopy,
+}
+
+// /og/home/<locale>.png, /og/use-cases/<locale>.png, /og/use-cases/<page>/<locale>.png, /og/blog/<locale>/index.png, /og/blog/<locale>/<slug>.png,
 // /og/catalog/<locale>/index.png, /og/catalog/<locale>/<templates|components>/<id>.png,
 // /og/<docs page path>.png for each page in the language it is written in, /og/404/<locale>.png.
 // A product page uses its repository's README cover, which scripts/sync-docs.ts copies to
@@ -43,6 +58,23 @@ export const getStaticPaths: GetStaticPaths = async () => {
       sub: home.description,
       han: han(locale),
     })
+    const gap = localeInfo(locale).titleGap
+    const hub = hubCopy[locale]
+    add(`use-cases/${locale}`, {
+      kicker: hub.label,
+      title: hub.title.replaceAll("\n", gap),
+      sub: hub.meta.description,
+      han: han(locale),
+    })
+    for (const [page, copy] of Object.entries(useCases)) {
+      const c = copy[locale]
+      add(`use-cases/${page}/${locale}`, {
+        kicker: c.label,
+        title: `${c.title}${gap}${c.accent}`,
+        sub: c.meta.description,
+        han: han(locale),
+      })
+    }
     add(`404/${locale}`, { kicker: "404", ...notFound[locale], han: han(locale) })
     for (const slug of pageSlugs) {
       const row = pageRow(slug)

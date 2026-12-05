@@ -1,0 +1,103 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { aiCopy } from "../../../use-cases/copy/ai.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import Shot from "../../../use-cases/Shot.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props as { locale: SiteLocale }
+const t = aiCopy[locale]
+---
+
+<UseCasePage
+  locale={locale}
+  page="ai"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["security", "existing-cluster", "hosts"]}
+>
+  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+    <Prompt
+      id="ai-prompt"
+      locale={locale}
+      text={t.prompt}
+      note={t.promptNote}
+      class="mt-10 max-w-[52rem]"
+    />
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="why">
+    <div class="uc-split items-center">
+      <div>
+        <Heading id="why" label={t.why.label} title={t.why.title} accent={t.why.accent} />
+        {t.why.body.map((p) => (
+          <p class="lead mt-6">
+            <HeadingText text={p} />
+          </p>
+        ))}
+      </div>
+      <Shot locale={locale} id="objects-create" alt={t.why.alt} />
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="asks">
+    <Heading id="asks" label={t.asks.label} title={t.asks.title} />
+    <dl class="uc-rows">
+      {t.asks.rows.map(([k, v]) => (
+        <div class="uc-row">
+          <dt>{k}</dt>
+          <dd>
+            <HeadingText text={v} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="guards">
+    <Heading id="guards" label={t.guards.label} title={t.guards.title} accent={t.guards.accent} />
+    <ul class="uc-cards">
+      {t.guards.cards.map(([k, v]) => (
+        <li class="uc-card">
+          <h3>
+            <HeadingText text={k} />
+          </h3>
+          <p>
+            <HeadingText text={v} />
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="uc-note mt-10 max-w-[44rem]">
+      <HeadingText text={t.guards.admin} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="alerts">
+    <div class="uc-split items-center">
+      <div>
+        <Heading
+          id="alerts"
+          label={t.alerts.label}
+          title={t.alerts.title}
+          accent={t.alerts.accent}
+        />
+        <p class="lead mt-6">
+          <HeadingText text={t.alerts.body} />
+        </p>
+        <p class="mt-8">
+          <a href={docsUrl(locale, "zeabur", "cluster/notifications")} class="more">
+            {t.alerts.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
+      </div>
+      <Shot locale={locale} id="notify-channel-add" alt={t.alerts.alt} />
+    </div>
+  </section>
+</UseCasePage>
