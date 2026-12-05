@@ -7,9 +7,10 @@ import Icon from "../Icon.astro"
 const { pagination } = Astro.locals.starlightRoute
 const { prev, next } = pagination
 const link =
-  "flex flex-col gap-0.5 rounded-lg border border-site-line px-3.5 py-2.5 no-underline transition-[border-color] duration-quick ease-(--ease-site) hover:border-site-line-strong"
-const label = "inline-flex items-center gap-1 type-meta text-site-faint"
-const title = "text-sm leading-[1.4] font-medium text-site-text"
+  "group flex flex-col gap-1 rounded-xl bg-site-card px-5 py-4 no-underline shadow-[0_0_0_1px_var(--site-line)] transition-shadow duration-quick ease-(--ease-site) hover:shadow-[0_0_0_1px_var(--site-line-strong)]"
+const label = "inline-flex items-center gap-1 text-sm text-site-faint"
+const title =
+  "text-base leading-[1.4] font-bold text-site-text transition-colors duration-quick ease-(--ease-site) group-hover:text-site-accent"
 ---
 
 <nav
