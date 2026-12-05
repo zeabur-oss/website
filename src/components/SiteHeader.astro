@@ -28,7 +28,6 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const langHref = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
-const navLink = "nav-item aria-[current]:underline aria-[current]:underline-offset-[0.4em]"
 const show = docs ? "docs-nav:flex" : "nav:flex"
 // Each menu shows a screen of what its links lead to.
 const productShot = shot(locale, "project-services")
@@ -125,7 +124,7 @@ const links = [
         </div>
       </details>
       {links.map(({ href, text, on }) => (
-        <a href={href} class={navLink} aria-current={current(on)}>
+        <a href={href} class="nav-item" aria-current={current(on)}>
           {text}
         </a>
       ))}
