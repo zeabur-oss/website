@@ -172,59 +172,52 @@ const [hero1, heroAccent, hero2] = t.hero.title
     </div>
   </section>
 
-  <section class="cases" style={`--n:${cases.length}`} aria-labelledby="cases-title">
-    <div class="cases-in">
-      <div class="wrap cases-grid">
-        <p class="eyebrow cases-label">{t.cases.label}</p>
-        <h2 id="cases-title" class="heavy cases-title">
-          <HeadingText text={t.cases.title} />
-        </h2>
-        <ul class="cases-nav" aria-hidden="true">
-          {cases.map((x) => (
-            <li>{x.tab}</li>
-          ))}
-        </ul>
-        {cases.map((x) => (
-          <article class="case">
-            <div class="case-text">
-              <p class="case-tab">{x.tab}</p>
-              <h3 class="heavy">
-                <Lines text={x.title} />
-              </h3>
-              <p class="body mt-4">
-                <HeadingText text={x.body} />
-              </p>
-              <a href={x.href} class="button mt-7">
-                {x.link}
-                <Icon name="arrow-right" class="go" />
-              </a>
-            </div>
-            <div class="case-shots">
-              <span class="case-icon" style={`background:${x.icon[1]}`}>
-                <Icon name={x.icon[0]} weight="fill" />
-              </span>
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="wrap cases-grid">
+      <p class="eyebrow cases-label">{t.cases.label}</p>
+      <h2 id="cases-title" class="heavy cases-title">
+        <HeadingText text={t.cases.title} />
+      </h2>
+      {cases.map((x) => (
+        <article class="case">
+          <div class="case-text">
+            <p class="case-tab">{x.tab}</p>
+            <h3 class="heavy">
+              <Lines text={x.title} />
+            </h3>
+            <p class="body mt-4">
+              <HeadingText text={x.body} />
+            </p>
+            <a href={x.href} class="button mt-7">
+              {x.link}
+              <Icon name="arrow-right" class="go" />
+            </a>
+          </div>
+          <div class="case-shots">
+            <span class="case-icon" style={`background:${x.icon[1]}`}>
+              <Icon name={x.icon[0]} weight="fill" />
+            </span>
+            <img
+              class="case-main"
+              src={x.mainImg.src}
+              alt={x.main.alt}
+              width={x.mainImg.width / 2}
+              height={x.mainImg.height / 2}
+              loading="lazy"
+            />
+            <figure class="case-detail">
+              <figcaption>{x.detail.label}</figcaption>
               <img
-                class="case-main"
-                src={x.mainImg.src}
-                alt={x.main.alt}
-                width={x.mainImg.width / 2}
-                height={x.mainImg.height / 2}
+                src={x.detailImg.src}
+                alt={x.detail.alt}
+                width={x.detailImg.width / 2}
+                height={x.detailImg.height / 2}
                 loading="lazy"
               />
-              <figure class="case-detail">
-                <figcaption>{x.detail.label}</figcaption>
-                <img
-                  src={x.detailImg.src}
-                  alt={x.detail.alt}
-                  width={x.detailImg.width / 2}
-                  height={x.detailImg.height / 2}
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-          </article>
-        ))}
-      </div>
+            </figure>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -340,56 +333,3 @@ const [hero1, heroAccent, hero2] = t.hero.title
     </div>
   </section>
 </Site>
-
-<script>
-  // Wide screens pin the use cases and show the one that matches the scroll position.
-  const wide = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)")
-
-  function show(section: HTMLElement) {
-    const nav = [...section.querySelectorAll(".cases-nav li")]
-    const cases = [...section.querySelectorAll(".case")]
-    const box = section.getBoundingClientRect()
-    const progress = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)))
-    const current = Math.round(progress * (cases.length - 1))
-    cases.forEach((c, i) => {
-      c.classList.toggle("on", i === current)
-      c.classList.toggle("past", i < current)
-    })
-    nav.forEach((li, i) => li.classList.toggle("on", i === current))
-  }
-
-  // Pin only when the longest case text fits on the screen; otherwise keep the list.
-  function layout() {
-    for (const section of document.querySelectorAll<HTMLElement>(".cases")) {
-      section.classList.toggle("pinned", wide.matches)
-      if (!wide.matches) continue
-      const inner = section.querySelector(".cases-in")
-      if (!inner) continue
-      const box = inner.getBoundingClientRect()
-      // Measure without the slide-in offset, so the result does not depend on the active case.
-      const fits = [...section.querySelectorAll(".case-text")].every((text) => {
-        const shift = new DOMMatrixReadOnly(getComputedStyle(text).transform).m42
-        return text.getBoundingClientRect().bottom - shift - box.top <= box.height - 24
-      })
-      section.classList.toggle("pinned", fits)
-      if (fits) show(section)
-    }
-  }
-
-  function scroll() {
-    for (const section of document.querySelectorAll<HTMLElement>(".cases.pinned")) show(section)
-  }
-
-  const on = (run: () => void) => {
-    let frame = 0
-    return () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(run)
-    }
-  }
-  addEventListener("scroll", on(scroll), { passive: true })
-  addEventListener("resize", on(layout))
-  wide.addEventListener("change", on(layout))
-  document.addEventListener("astro:page-load", layout)
-  document.fonts.ready.then(layout)
-</script>
