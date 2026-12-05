@@ -7,5 +7,3 @@ export const authors = {
     avatar: "/blog/authors/pan93412.avif",
   },
 }
-
-export type AuthorId = keyof typeof authors

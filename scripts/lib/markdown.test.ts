@@ -51,7 +51,6 @@ const markdown = toMarkdown({
   title: "Install",
   description: "Install it.",
   body,
-  mdx: true,
   url: (href, image) =>
     href.startsWith("#")
       ? `https://oss.zeabur.com/docs/demo/page${href}`
@@ -71,18 +70,6 @@ test("every link and image is an absolute URL", () => {
     "https://oss.zeabur.com/docs/demo/page#top",
     "https://oss.zeabur.com/docs-assets/images/form.avif",
   ])
-})
-
-test("links in raw HTML of a Markdown page become absolute", () => {
-  const html = toMarkdown({
-    title: "Readme",
-    body: '<picture><source srcset="docs/dark.avif 2x" /><img src="docs/light.avif" /></picture>\n\n<a href="docs/start.md">Start</a>\n',
-    mdx: false,
-    url: (href, image) => `https://oss.zeabur.com/${image ? "img" : "page"}/${href}`,
-  })
-  expect(html).toContain('srcset="https://oss.zeabur.com/img/docs/dark.avif 2x"')
-  expect(html).toContain('src="https://oss.zeabur.com/img/docs/light.avif"')
-  expect(html).toContain('href="https://oss.zeabur.com/page/docs/start.md"')
 })
 
 test("components keep their words", () => {

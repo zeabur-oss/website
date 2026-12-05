@@ -12,6 +12,7 @@
     ".local",
     "public",
     ".astro",
-    "src/content/docs"
+    "src/content/docs",
+    "src/fonts"
   ]
 }

@@ -1,0 +1,157 @@
+---
+import { cn } from "cn"
+import HeadingText from "../components/HeadingText.astro"
+import Icon from "../components/Icon.astro"
+import type { LandingCopy } from "./copy.ts"
+
+interface Props {
+  t: LandingCopy["compare"]
+  leaveHref: string
+}
+const { t, leaveHref } = Astro.props
+const servers = [
+  ["vps-1", "nginx.conf"],
+  ["vps-2", ".env"],
+  ["vps-3", "crontab"],
+] as const
+---
+
+<ul class="scenes">
+  {t.rows.map((row, i) => (
+    <li class={cn("scene-card", i === 2 && "ours")}>
+      <div class="scene">
+        <div class="frame" aria-hidden="true">
+          <p class="frame-label">{t.heads[2]}</p>
+          <div class="frame-row">
+            <span class="tile agent">
+              <Icon name="asterisk" weight="fill" />
+            </span>
+            <span class="wire">
+              <span>{["API", "SSH", "kubectl"][i]}</span>
+            </span>
+            {i === 0 && (
+              <div class="box">
+                <p>
+                  <Icon name="layout" />
+                  {t.scene.panel}
+                </p>
+                <div class="db">
+                  <p>
+                    <Icon name="storage" weight="fill" />
+                    {t.scene.database}
+                  </p>
+                  <i>web</i>
+                  <i>blog.example.com</i>
+                </div>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="servers">
+                {servers.map(([host], n) => (
+                  <div class="box server" style={`--r:${[-3, 2, -2][n]}deg`}>
+                    <p>
+                      <Icon name="server" />
+                      {host}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {i === 2 && (
+              <div class="box">
+                <p>
+                  <Icon name="si:kubernetes" />
+                  Namespace blog
+                </p>
+                <i>
+                  <b>Deployment</b> web
+                </i>
+                <i>
+                  <b>Service</b> web
+                </i>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="frame" aria-hidden="true">
+          <p class="frame-label">{t.heads[3]}</p>
+          <div class="frame-row">
+            {i === 0 && (
+              <div class="box gone">
+                <span class="tile mark bad">
+                  <Icon name="close" />
+                </span>
+                <p>
+                  <Icon name="layout" />
+                  {t.scene.panel}
+                </p>
+                <div class="db">
+                  <p>
+                    <Icon name="storage" weight="fill" />
+                    {t.scene.database}
+                  </p>
+                  <i>web</i>
+                  <i>blog.example.com</i>
+                </div>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="servers">
+                {servers.map(([host, file], n) => (
+                  <div class="box server" style={`--r:${[-3, 2, -2][n]}deg`}>
+                    <p>
+                      <Icon name="server" />
+                      {host}
+                      <i>{file}</i>
+                      <span class="ask">?</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {i === 2 && (
+              <>
+                <span class="tile panel-off">
+                  <Icon name="layout" />
+                  <span class="tile mark bad">
+                    <Icon name="close" />
+                  </span>
+                </span>
+                <div class="box">
+                  <p>
+                    <Icon name="si:kubernetes" />
+                    Namespace blog
+                  </p>
+                  <i>
+                    <b>Deployment</b> web
+                  </i>
+                  <i>
+                    <b>Service</b> web
+                  </i>
+                  <span class="tile mark ok">
+                    <Icon name="check" />
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+      <p class="scene-who">{row.who}</p>
+      <h3 class="scene-where">
+        <HeadingText text={row.where} />
+      </h3>
+      <dl>
+        <div>
+          <dt>{t.heads[2]}</dt>
+          <dd>{row.ai}</dd>
+        </div>
+        <div>
+          <dt>{t.heads[3]}</dt>
+          <dd>{i === 2 ? <a href={leaveHref}>{row.leave}</a> : row.leave}</dd>
+        </div>
+      </dl>
+    </li>
+  ))}
+</ul>

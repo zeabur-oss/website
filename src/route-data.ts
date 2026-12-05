@@ -20,17 +20,16 @@ export const onRequest = defineRouteMiddleware((context) => {
   searchHead(route, context.url.pathname)
   const data = route.entry.data as { repo?: string; sourcePath?: string }
   if (!data.repo) return
+  const here = context.url.pathname.replace(/\/$/, "")
+  // A page without a translation has only the English Markdown copy.
+  const prefix = localePrefix(route.lang)
+  const shown = route.isFallback && prefix ? here.slice(prefix.length) : here
   route.head.push({
     tag: "link",
-    attrs: {
-      rel: "alternate",
-      type: "text/markdown",
-      href: siteOrigin + markdownPath(context.url.pathname.replace(/(.)\/$/, "$1")),
-    },
+    attrs: { rel: "alternate", type: "text/markdown", href: siteOrigin + markdownPath(shown) },
   })
   const repo = site.repos.find((r) => r.name === data.repo)
   if (!repo) return
-  const here = context.url.pathname.replace(/\/$/, "")
   const links: SidebarLink[] = []
   const link = (item: { label: string; href: string }): SidebarLink => {
     const entry: SidebarLink = {
@@ -70,21 +69,18 @@ export const onRequest = defineRouteMiddleware((context) => {
 })
 
 /**
- * A page shown in another language because it has no translation (scripts/sync-docs.ts copies
- * it in) points search engines at the page in the language it is written in. Every page lists
- * only the languages it is really written in.
+ * A page Starlight shows in English because it has no translation points search engines at the
+ * English page. Every page lists only the languages it is really written in.
  */
 function searchHead(route: StarlightRouteData, pathname: string) {
-  const data = route.entry.data as { title: string; description?: string; contentLocale?: string }
+  const data = route.entry.data as { title: string; description?: string }
   const here = pathname.replace(/\/$/, "")
   const prefix = localePrefix(route.lang)
   const path = prefix && here.startsWith(prefix) ? here.slice(prefix.length) : here
   const at = (lang: string) => `${localePrefix(lang)}${path}`
-  const ownLanguage = (lang: string) =>
-    docsPages().get(at(lang).toLowerCase())?.contentLocale === lang
-  const contentLocale = data.contentLocale ?? route.lang
+  const ownLanguage = (lang: string) => docsPages().has(at(lang).toLowerCase())
+  const contentLocale = route.isFallback ? "en" : route.lang
   const canonical = `${siteOrigin}${at(contentLocale)}`
-  if (data.contentLocale) route.entryMeta = { ...route.entryMeta, lang: contentLocale }
   const languages = locales.filter(ownLanguage)
   const head = route.head.filter(
     (tag) =>

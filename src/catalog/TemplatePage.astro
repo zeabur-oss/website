@@ -34,8 +34,8 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "deploy/te
   title={w.pageTitle(x.name)}
   facts={[{ label: t.facts.version, value: x.version }]}
   actions={[
-    { href: docsUrl(locale, "zeabur", "deploy/templates"), text: w.deploy, icon: "arrow-right" },
-    { href: x.homepage, text: t.about(x.name), icon: "arrow-up-right" },
+    { href: docsUrl(locale, "zeabur", "deploy/templates"), text: w.deploy, icon: "arrow_right" },
+    { href: x.homepage, text: t.about(x.name), icon: "arrow_right_up" },
   ]}
 >
   {intro && (
@@ -90,11 +90,11 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "deploy/te
       {r.id === "getting-started" && (
         <div class="flex flex-wrap gap-x-8 gap-y-4">
           <a href={docsUrl(locale, "zeabur", "deploy/templates")} class="more">
-            <Icon name="arrow-right" />
+            <Icon name="arrow_right" />
             {w.start.deploy}
           </a>
           <a href={x.docs} class="more">
-            <Icon name="arrow-up-right" />
+            <Icon name="arrow_right_up" />
             {w.start.docs(x.name)}
           </a>
         </div>

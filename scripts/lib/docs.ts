@@ -17,7 +17,6 @@ export type Page = {
 }
 
 export type RepoDocs = {
-  hasNav: boolean
   groups: NavGroup[]
   labels: Record<string, NavLabels>
   /** Folders under docs/ that hold translations. */
@@ -28,7 +27,6 @@ export type RepoDocs = {
   redirects: Record<string, string>
 }
 
-const pageExtensions = [".mdx", ".md"]
 /** Names a page or folder may not take: translation folders, and docs/ folders that are not pages. */
 export const reservedNames = ["internal", "images"]
 
@@ -55,7 +53,8 @@ export function splitFrontmatter(text: string): { data: Record<string, unknown>;
 }
 
 export function pageFile(snap: Snapshot, base: string): string | undefined {
-  return pageExtensions.map((ext) => base + ext).find((path) => snap.files.has(path))
+  const path = `${base}.mdx`
+  return snap.files.has(path) ? path : undefined
 }
 
 export function readRepoDocs(snap: Snapshot): RepoDocs {
@@ -93,39 +92,16 @@ export function readRepoDocs(snap: Snapshot): RepoDocs {
   }
   const pages: Page[] = []
   const missing: RepoDocs["missing"] = []
-  const readme = snap.files.has("README.md") ? "README.md" : undefined
   const index = filesOf("index")
-  // A README home page is translated as README.<locale>.md.
-  if (!index.en && readme && !Object.keys(index).length) {
-    index.en = readme
-    for (const locale of locales) {
-      if (snap.files.has(`README.${locale}.md`)) index[locale] = `README.${locale}.md`
-    }
-  }
   if (Object.keys(index).length) pages.push({ slug: "index", files: index })
-  if (nav) {
-    for (const group of groups) {
-      for (const name of group.pages) {
-        const slug = `${group.group}/${name}`
-        const files = filesOf(slug)
-        if (Object.keys(files).length) pages.push({ slug, group: group.group, files })
-        else missing.push({ slug, group: group.group })
-      }
+  for (const group of groups) {
+    for (const name of group.pages) {
+      const slug = `${group.group}/${name}`
+      const files = filesOf(slug)
+      if (Object.keys(files).length) pages.push({ slug, group: group.group, files })
+      else missing.push({ slug, group: group.group })
     }
-  } else {
-    // Without nav.yaml: the README is the home page, then every page directly in docs/, in the
-    // order the README links them.
-    const linked = readme
-      ? [...readText(snap, readme).matchAll(/\]\(docs\/([^)#]+)\.mdx?[)#]/g)]
-      : []
-    const order = linked.map((m) => group(m))
-    const top = [...snap.files]
-      .filter((f) => /^docs\/[^/]+\.mdx?$/.test(f) && !/^docs\/index\.mdx?$/.test(f))
-      .map((f) => f.slice(5).replace(/\.mdx?$/, ""))
-    const rank = (slug: string) => (order.includes(slug) ? order.indexOf(slug) : order.length)
-    top.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
-    for (const slug of new Set(top)) pages.push({ slug, files: filesOf(slug) })
   }
   const redirects = readYaml<Record<string, string>>(snap, "docs/redirects.yaml") ?? {}
-  return { hasNav: !!nav, groups, labels, translations, pages, missing, redirects }
+  return { groups, labels, translations, pages, missing, redirects }
 }

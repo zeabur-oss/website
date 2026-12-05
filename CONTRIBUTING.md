@@ -88,6 +88,23 @@ OSI-approved.
 
 `@zeabur-oss/design-system` is an npm package pinned to an exact version.
 
+## Fonts and icons
+
+Every page uses LINE Seed TW (SIL Open Font License, `src/fonts/line-seed/`), DM Mono for code.
+The font is committed as unicode-range slices, cut along the ranges of Noto Sans TC. When LINE
+releases a new version, download it, convert the three weights to `400.woff2`, `700.woff2` and
+`800.woff2` in one directory, and cut new slices with fontTools from the flake:
+
+```sh
+python3 scripts/line_seed.py DIR
+```
+
+zh-CN pages take only the Latin letters: LINE Seed TW has no Simplified Han.
+
+Icons are [MingCute](https://www.mingcute.com/) (Apache-2.0); brand logos are
+[Simple Icons](https://simpleicons.org/) (CC0). `<Icon name>` takes a MingCute name, such as
+`arrow_right`, or `si:` and a Simple Icons name, such as `si:github`.
+
 ## Product documentation
 
 The site takes every repository's docs at its latest full release, served at `/docs/<repo>/`.
@@ -101,16 +118,17 @@ release is fine.
 Every string is in en, zh-TW and zh-CN, and lives in one of these places. Components hold no
 text of their own.
 
-| Text                                                                      | Where                                                         |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| A product page                                                            | `src/content/pages/<locale>/<slug>.yaml`, one file per locale |
-| The home page                                                             | `src/landing/copy.ts`                                         |
-| The agent page                                                            | `src/landing/agent-copy.ts`                                   |
-| The features of Zeabur OSS on its page, beside their ids and screenshots           | `src/landing/features.ts`                                     |
-| The catalog pages                                                         | `src/catalog/copy.ts`                                         |
-| The blog's own words                                                      | `src/blog/copy.ts`                                            |
-| Words on more than one page: header, footer, product list, section labels | `src/lib/chrome.ts`                                           |
-| Labels quoted from a product's screens, in the drawn scenes               | `src/landing/scenes/ui.ts`                                    |
+| Text                                                                             | Where                                                         |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| A product page                                                                   | `src/content/pages/<locale>/<slug>.yaml`, one file per locale |
+| The home page                                                                    | `src/landing/copy.ts`                                         |
+| Product page words not in the product's docs: screenshot captions, ways to start | `src/landing/product-copy.ts`                                 |
+| The agent page                                                                   | `src/landing/agent-copy.ts`                                   |
+| The features of Zeabur OSS on its page, beside their ids and screenshots         | `src/landing/features.ts`                                     |
+| The catalog pages                                                                | `src/catalog/copy.ts`                                         |
+| The blog's own words                                                             | `src/blog/copy.ts`                                            |
+| Words on more than one page: header, footer, product list, section labels        | `src/lib/chrome.ts`                                           |
+| Labels quoted from a product's screens, in the drawn scenes                      | `src/landing/scenes/ui.ts`                                    |
 
 ### Names
 

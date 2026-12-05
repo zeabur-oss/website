@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@zeabur-oss/design-system";
+@import "../fonts/line-seed/line-seed.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
 @import "./site.css";
 @import "./imagery.css";
 
@@ -194,22 +197,6 @@ body {
   .index > :first-child {
     color: var(--site-accent);
   }
-  /* Text on a violet panel. */
-  .on-violet :is(.index, .index > :first-child, .lead) {
-    color: inherit;
-  }
-
-  /* An image in a plain ruled frame. */
-  .art {
-    padding: 0.75rem;
-    border: var(--stroke) solid var(--site-line);
-    border-radius: var(--radius-lg);
-    background: var(--site-card);
-  }
-}
-/* Outside the layer, to win over the frame colour in imagery.css. */
-.art .imagery .img-frame {
-  fill: var(--site-card);
 }
 
 /* Paper is light whichever theme is on screen (the tokens follow color-scheme), and shows what
@@ -229,10 +216,5 @@ body {
   body {
     background: #fff;
     color: #111;
-  }
-  .reveal-ready [data-reveal] {
-    opacity: 1 !important;
-    translate: none !important;
-    clip-path: none !important;
   }
 }

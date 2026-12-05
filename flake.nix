@@ -33,9 +33,14 @@
               bun
               nodejs
               git
-              jq
 
               shellcheck
+
+              # fontTools, for scripts/line_seed.py.
+              (python3.withPackages (p: [
+                p.fonttools
+                p.brotli
+              ]))
 
               self.formatter.${system}
             ];

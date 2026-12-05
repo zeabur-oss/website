@@ -7,6 +7,7 @@ import { browseUrl } from "../catalog/data.ts"
 import { chrome } from "../lib/chrome.ts"
 import { starCount, starredRepo } from "../lib/github.ts"
 import { siteNav } from "../lib/nav.ts"
+import { shot } from "../landing/shots.ts"
 import { homeUrl, locales, pathInLocale, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
@@ -27,8 +28,10 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const langHref = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
-const navLink = "nav-item aria-[current]:underline aria-[current]:underline-offset-[0.4em]"
 const show = docs ? "docs-nav:flex" : "nav:flex"
+// Each menu shows a screen of what its links lead to.
+const productShot = shot(locale, "project-services")
+const casesShot = shot(locale, "existing-namespaces")
 const links = [
   { href: browseUrl(locale), text: t.nav.templates, on: section === "templates" },
   { href: nav.docs, text: t.nav.docs, on: section === "docs" },
@@ -41,7 +44,7 @@ const links = [
   class={cn(
     docs
       ? "docs-header h-full"
-      : "sticky top-0 z-50 h-(--header-height) border-b border-site-line bg-site-bg print:hidden [view-transition-name:site-header]",
+      : "site-header sticky top-0 z-50 h-(--header-height) border-b border-site-line bg-site-bg print:hidden [view-transition-name:site-header]",
   )}
 >
   <!-- On the landing the bar keeps to the page's container; in the docs, to Starlight's padding. -->
@@ -49,8 +52,10 @@ const links = [
     <a
       href={homeUrl(locale)}
       class={cn(
-        "inline-flex items-center gap-2 whitespace-nowrap text-site-text no-underline",
-        docs && "docs:min-w-[calc(var(--sl-sidebar-width)-2*var(--sl-nav-pad-x))]",
+        "inline-flex items-center gap-2 whitespace-nowrap no-underline",
+        docs
+          ? "text-site-text docs:min-w-[calc(var(--sl-sidebar-width)-2*var(--sl-nav-pad-x))]"
+          : "site-brand",
       )}
       aria-label={`Zeabur ${t.nav.openSource}, ${t.nav.home}`}
     >
@@ -59,13 +64,13 @@ const links = [
         {t.nav.openSource}
       </span>
     </a>
-    <nav class={cn("hidden items-center", show)} aria-label={`Zeabur ${t.nav.openSource}`}>
+    <nav class={cn("site-nav hidden items-center", show)} aria-label={`Zeabur ${t.nav.openSource}`}>
       <details class="menu static" data-menu>
         <summary class="nav-item" aria-current={current(section === "products")}>
           {t.nav.product}
-          <Icon name="caret-down" class="size-3" />
+          <Icon name="down" class="size-3" />
         </summary>
-        <div class="menu-panel inset-x-0 top-full grid border-x-0 border-t-0 md:grid-cols-3">
+        <div class="menu-panel site-menu inset-x-0 top-full grid border-x-0 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(14rem,1.25fr)]">
           {nav.product.map((group) => (
             <div class="border-site-line p-4 not-first:border-l">
               <p class="label px-3 pb-2 text-site-faint">{group.title}</p>
@@ -82,26 +87,44 @@ const links = [
               ))}
             </div>
           ))}
+          <img
+            src={productShot.src}
+            width={productShot.width / 2}
+            height={productShot.height / 2}
+            alt=""
+            loading="lazy"
+            class="menu-shot"
+          />
         </div>
       </details>
       <details class="menu" data-menu>
         <summary class="nav-item">
           {t.nav.useCases}
-          <Icon name="caret-down" class="size-3" />
+          <Icon name="down" class="size-3" />
         </summary>
-        <div class="menu-panel left-0 w-[20rem]">
-          {nav.useCases.map((item) => (
-            <a href={item.href} class="items-start">
-              <span class="grid gap-0.5">
-                <span class="font-semibold">{item.name}</span>
-                <span class="type-body opacity-75">{item.line}</span>
-              </span>
-            </a>
-          ))}
+        <div class="menu-panel site-menu left-0 grid w-[40rem] grid-cols-[20rem_minmax(0,1fr)]">
+          <div class="p-1">
+            {nav.useCases.map((item) => (
+              <a href={item.href} class="items-start">
+                <span class="grid gap-0.5">
+                  <span class="font-semibold">{item.name}</span>
+                  <span class="type-body opacity-75">{item.line}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <img
+            src={casesShot.src}
+            width={casesShot.width / 2}
+            height={casesShot.height / 2}
+            alt=""
+            loading="lazy"
+            class="menu-shot"
+          />
         </div>
       </details>
       {links.map(({ href, text, on }) => (
-        <a href={href} class={navLink} aria-current={current(on)}>
+        <a href={href} class="nav-item" aria-current={current(on)}>
           {text}
         </a>
       ))}
@@ -114,7 +137,7 @@ const links = [
     <div class="ml-auto flex items-center gap-1 [&_.icon]:size-4">
       <details class={cn("menu", docs && "max-docs:hidden")} data-menu>
         <summary class="nav-item" aria-label={t.nav.language}>
-          <Icon name="translate" />
+          <Icon name="translate_2" />
           <span class="max-[30rem]:hidden">{t.lang}</span>
         </summary>
         <div class="menu-panel right-0">
@@ -136,11 +159,12 @@ const links = [
         class={cn("nav-item px-2", docs && "max-docs:hidden")}
         aria-label={stars ? `${t.nav.github}, ${t.nav.stars(stars)}` : t.nav.github}
       >
-        <Icon name="github-logo" />
+        <Icon name="si:github" />
         {stars && <span class="font-mono text-xs max-[30rem]:hidden">{stars}</span>}
       </a>
+      {!docs && <span class="site-sep hidden nav:block" aria-hidden="true" />}
       {!docs && (
-        <a href={nav.start} class="button primary ml-2 hidden min-h-9 px-3 text-sm nav:inline-flex">
+        <a href={nav.start} class="button primary site-start hidden nav:inline-flex">
           {t.nav.start}
         </a>
       )}
@@ -148,7 +172,7 @@ const links = [
         // Small screens: one menu button opens the whole navigation. The docs have Starlight's.
         <details class="menu nav:hidden" data-menu>
           <summary class="icon-button" aria-label={t.nav.menu}>
-            <Icon name="list" />
+            <Icon name="menu" />
           </summary>
           <div class="menu-panel fixed inset-x-0 top-(--header-height) max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-x-0 border-t-0 px-(--gutter) pb-6">
             {nav.product.map((group) => (

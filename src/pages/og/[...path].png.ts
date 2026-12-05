@@ -4,7 +4,7 @@ import { dateFormat, postSlug, postsFor } from "../../blog/blog.ts"
 import { blogCopy } from "../../blog/copy.ts"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { catalog } from "../../catalog/data.ts"
-import { landingCopy } from "../../landing/copy.ts"
+import { heroTitle, landingCopy } from "../../landing/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { docsPages } from "../../lib/content.ts"
 import { productIds, productName, type ProductId } from "../../lib/products.ts"
@@ -39,7 +39,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const date = dateFormat(locale, "long")
     add(`home/${locale}`, {
       kicker: "Zeabur Open Source",
-      title: home.hero.title,
+      title: heroTitle(home),
       sub: home.description,
       han: han(locale),
     })
@@ -92,7 +92,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }
   for (const entry of await getCollection("docs")) {
     const page = docsPages().get(`/${entry.id}`.toLowerCase())
-    if (!page || page.contentLocale !== page.locale) continue
+    if (!page) continue
     const data = entry.data as { title: string; description?: string }
     const lang = siteLocale(page.locale)
     const words = chrome[lang]

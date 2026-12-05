@@ -113,7 +113,7 @@ const allFacts = [
 >
   <section class="wrap hero pb-12 md:pb-16">
     <a href={browseUrl(locale)} class="more">
-      <Icon name="arrow-left" />
+      <Icon name="arrow_left" />
       {t.back}
     </a>
     <p class="label mt-10 text-site-muted md:mt-14">{words.kind}</p>
@@ -127,7 +127,7 @@ const allFacts = [
         tested ? "text-site-accent" : "text-site-faint",
       )}
     >
-      {tested && <Icon name="seal-check" weight="fill" class="size-4.5" />}
+      {tested && <Icon name="certificate" weight="fill" class="size-4.5" />}
       {tested ? <time datetime={tested}>{t.tested(day(tested))}</time> : t.untested}
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
@@ -158,7 +158,7 @@ const allFacts = [
     <summary class="wrap flex cursor-pointer list-none items-center justify-between gap-4 py-8 hover:text-site-accent md:py-10 [&::-webkit-details-marker]:hidden">
       <h2 class="text-(length:--fs-h3)">{t.details}</h2>
       <Icon
-        name="caret-down"
+        name="down"
         class="size-5 transition-transform duration-(--transition-duration-quick) group-open:rotate-180"
       />
     </summary>

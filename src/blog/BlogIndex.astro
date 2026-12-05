@@ -37,13 +37,11 @@ const date = dateFormat(locale, "medium")
 
   <section class="wrap section" aria-label={t.title}>
     {posts.length === 0 ? (
-      <p class="lead max-w-xl" data-reveal>
-        {t.empty}
-      </p>
+      <p class="lead max-w-xl">{t.empty}</p>
     ) : (
       <ol>
         {posts.map((post, i) => (
-          <li data-reveal style={`--i:${Math.min(i, 4)}`}>
+          <li>
             <a
               href={postUrl(post)}
               class={cn(
@@ -65,7 +63,7 @@ const date = dateFormat(locale, "medium")
                 <span class="body">{post.data.description}</span>
               </span>
               <Icon
-                name="arrow-right"
+                name="arrow_right"
                 class="hidden size-4.5 text-site-faint transition-[translate,color] duration-fast ease-(--ease-site) group-hover:translate-x-[3px] group-hover:text-site-text lg:block"
               />
             </a>

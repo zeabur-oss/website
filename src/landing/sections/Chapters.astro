@@ -6,7 +6,7 @@ import { pageText } from "../../lib/site-pages.ts"
 import ProductStage from "../blocks/ProductStage.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import StoryLayout from "../blocks/StoryLayout.astro"
-import { landingCopy } from "../copy.ts"
+import { productCopy } from "../product-copy.ts"
 import { chapters, featureCopy, features, groupNames } from "../features.ts"
 import { identityShot, shot } from "../shots.ts"
 import type { Panel } from "../stages.ts"
@@ -16,7 +16,7 @@ type Props = SectionProps
 const { locale, first } = Astro.props
 const f = featureCopy[locale]
 const identityCaptions = (await pageText(locale, "identity")).shots?.captions ?? {}
-const homeShots: Record<string, string> = landingCopy[locale].shots
+const homeShots: Record<string, string> = productCopy[locale].shots
 const story = chapters.map((c) => {
   const w = c.words[locale]
   const fromIdentity = c.shot.from === "identity"
@@ -48,7 +48,7 @@ const story = chapters.map((c) => {
       </p>
       <a href={`#features-${c.group}`} class="more more-down mt-2">
         {f.group(features.filter((x) => x.group === c.group).length)}
-        <Icon name="arrow-down" class="go" />
+        <Icon name="arrow_down" class="go" />
       </a>
     </li>
   ))}

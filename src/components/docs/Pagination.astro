@@ -19,7 +19,7 @@ const title = "text-sm leading-[1.4] font-medium text-site-text"
   {prev ? (
     <a href={prev.href} rel="prev" class={link}>
       <span class={label}>
-        <Icon name="arrow-left" />
+        <Icon name="arrow_left" />
         {Astro.locals.t("page.previousLink")}
       </span>
       <span class={title}>{prev.label}</span>
@@ -31,7 +31,7 @@ const title = "text-sm leading-[1.4] font-medium text-site-text"
     <a href={next.href} rel="next" class={cn(link, "col-start-2 items-end text-end")}>
       <span class={label}>
         {Astro.locals.t("page.nextLink")}
-        <Icon name="arrow-right" />
+        <Icon name="arrow_right" />
       </span>
       <span class={title}>{next.label}</span>
     </a>

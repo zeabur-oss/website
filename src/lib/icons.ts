@@ -1,97 +1,52 @@
-// Phosphor icons (@phosphor-icons/core, MIT), read at build time. Every icon on the site comes
-// from here, Starlight's own included (see `starlightIcons`).
-import { readFileSync } from "node:fs"
+// MingCute (mingcute_icon, Apache-2.0) for icons and Simple Icons (simple-icons, CC0) for brand logos,
+// read at build time. Every icon on the site comes from here, except Starlight's own.
+import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
-import { dirname, join } from "node:path"
+import { basename, dirname, join } from "node:path"
 
-export type IconWeight = "regular" | "bold" | "fill" | "duotone" | "light" | "thin"
+export type IconWeight = "line" | "fill"
 
-const assets = dirname(
-  dirname(createRequire(import.meta.url).resolve("@phosphor-icons/core/regular/x.svg")),
+const require = createRequire(import.meta.url)
+const mingcute = join(dirname(require.resolve("mingcute_icon/package.json")), "svg")
+const simpleIcons = dirname(require.resolve("simple-icons/icons/github.svg"))
+
+/** MingCute file paths by icon name, such as `arrow_right_line`. */
+const files = new Map(
+  readdirSync(mingcute, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".svg"))
+    .map((file) => [basename(file, ".svg"), join(mingcute, file)]),
 )
+
+function mingcuteFile(id: string, weight: IconWeight) {
+  const file = files.get(`${id}_${weight}`) ?? files.get(`${id}_line`) ?? files.get(id)
+  if (file === undefined) throw new Error(`MingCute has no icon ${id}`)
+  return file
+}
+
 const cache = new Map<string, string>()
 
-/** The inner SVG of a Phosphor icon, in its 256 × 256 viewBox. */
-export function iconBody(name: string, weight: IconWeight = "regular") {
+/** The inner SVG of a MingCute icon (`arrow_right`) or a Simple Icons logo (`si:github`), in a 24 × 24 viewBox. */
+export function iconBody(name: string, weight: IconWeight = "line") {
   const key = `${weight}/${name}`
   let body = cache.get(key)
   if (body === undefined) {
-    const file = join(
-      assets,
-      weight,
-      weight === "regular" ? `${name}.svg` : `${name}-${weight}.svg`,
-    )
-    body = readFileSync(file, "utf8")
-      .replace(/^<svg[^>]*>/, "")
-      .replace(/<\/svg>\s*$/, "")
+    const svg = name.startsWith("si:")
+      ? readFileSync(join(simpleIcons, `${name.slice(3)}.svg`), "utf8").replace(
+          /<title>.*?<\/title>/,
+          "",
+        )
+      : readFileSync(mingcuteFile(name, weight), "utf8")
+          // MingCute's first path is an empty 24 × 24 frame.
+          .replace(/<path d="M24 0v24H0V0h24Z[^"]*"\/>/, "")
+          .replace(/fill="#09244B"/g, 'fill="currentColor"')
+    body = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "")
     cache.set(key, body)
   }
   return body
 }
 
 /** A data URI for CSS masks. */
-export function iconDataUri(name: string, weight: IconWeight = "regular") {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">${iconBody(name, weight)}</svg>`
+export function iconDataUri(name: string, weight: IconWeight = "line") {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${iconBody(name, weight)}</svg>`
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
-}
-
-/** Starlight's built-in icon names, drawn with Phosphor instead. */
-const starlightNames: Record<string, string> = {
-  "up-caret": "caret-up",
-  "down-caret": "caret-down",
-  "right-caret": "caret-right",
-  "left-caret": "caret-left",
-  "up-arrow": "arrow-up",
-  "down-arrow": "arrow-down",
-  "right-arrow": "arrow-right",
-  "left-arrow": "arrow-left",
-  bars: "list",
-  translate: "translate",
-  pencil: "pencil-simple",
-  pen: "pen",
-  document: "file-text",
-  "add-document": "file-plus",
-  setting: "gear-six",
-  external: "arrow-square-out",
-  download: "download-simple",
-  "cloud-download": "cloud-arrow-down",
-  moon: "moon",
-  sun: "sun",
-  laptop: "desktop",
-  "open-book": "book-open",
-  information: "info",
-  magnifier: "magnifying-glass",
-  "forward-slash": "line-segment",
-  close: "x",
-  error: "warning-octagon",
-  warning: "warning",
-  "approve-check-circle": "check-circle",
-  "approve-check": "check",
-  rocket: "lightbulb",
-  star: "star",
-  puzzle: "puzzle-piece",
-  "list-format": "list-bullets",
-  heart: "heart",
-  "seti:folder": "folder",
-  "seti:default": "file",
-  "link-alt": "link-simple",
-  github: "github-logo",
-  sidebar: "sidebar-simple",
-  "right-sidebar": "sidebar-simple",
-  header: "rows",
-  "comment-alt": "chat-centered-text",
-  "question-circle": "question",
-  "code-branch": "git-branch",
-  "mobile-android": "device-mobile",
-  "expressive-code": "code",
-}
-
-/** Starlight draws its icons in a 24 × 24 viewBox: scale Phosphor's 256 down to it. */
-export function starlightIcons() {
-  return Object.fromEntries(
-    Object.entries(starlightNames).map(([name, phosphor]) => [
-      name,
-      `<g transform="scale(0.09375)">${iconBody(phosphor)}</g>`,
-    ]),
-  )
 }

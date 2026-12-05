@@ -1,4 +1,5 @@
 ---
+import "./home.css"
 import HeadingText from "../components/HeadingText.astro"
 import { cn } from "cn"
 import Icon from "../components/Icon.astro"
@@ -8,10 +9,11 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
-import { landingCopy } from "./copy.ts"
-import StartWays from "./StartWays.astro"
-import Story from "./Story.astro"
-import SectionHead from "./blocks/SectionHead.astro"
+import CommandBlock from "./CommandBlock.astro"
+import CompareScenes from "./CompareScenes.astro"
+import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
+import Lines from "./Lines.astro"
+import { shot } from "./shots.ts"
 
 interface Props {
   locale: SiteLocale
@@ -21,10 +23,6 @@ const t = landingCopy[locale]
 const c = chrome[locale]
 const zeaburDocs = (slug?: string) => docsUrl(locale, "zeabur", slug)
 
-const entrances = [
-  { ...t.hero.team, href: zeaburDocs("install/existing-cluster") },
-  { ...t.hero.machine, href: zeaburDocs("install/one-command") },
-]
 const members = (await sitePages(locale)).map((p) => ({
   name: p.name,
   line: p.landingLine,
@@ -33,6 +31,30 @@ const members = (await sitePages(locale)).map((p) => ({
   soon: !p.released,
 }))
 const number = (i: number) => String(i + 1).padStart(2, "0")
+const feature = (text: string) =>
+  text.startsWith("*")
+    ? { text: text.slice(1), tone: "violet" }
+    : text.startsWith("!")
+      ? { text: text.slice(1), tone: "orange" }
+      : { text, tone: "" }
+const img = (id: string) => shot(locale, id)
+// The tile on each case's screenshot, by doc page.
+const caseIcons: Record<string, [string, string]> = {
+  "get-started/from-zeabur-com": ["transfer_horizontal", "#6300FF"],
+  "install/one-command": ["server", "#19181B"],
+  "install/existing-cluster": ["layers", "#326CE5"],
+  "reference/api-tokens": ["terminal", "#19181B"],
+  "reference/security": ["safety_certificate", "#EE430E"],
+}
+const cases = t.cases.list.map((x, i) => ({
+  ...x,
+  i,
+  icon: caseIcons[x.slug] ?? ["arrow_right", "#6300FF"],
+  href: zeaburDocs(x.slug),
+  mainImg: img(x.main.id),
+  detailImg: img(x.detail.id),
+}))
+const [hero1, heroAccent, hero2] = t.hero.title
 ---
 
 <Site
@@ -50,91 +72,176 @@ const number = (i: number) => String(i + 1).padStart(2, "0")
     publisher: organization,
   }}
 >
-  <section class="wrap hero rails">
-    <p class="label text-site-muted" data-reveal>
-      {t.hero.meta}
-    </p>
-    <h1 class="mega mt-6 max-w-[11em]" data-reveal="text">
-      <HeadingText text={t.hero.title} />
+  <section class="wrap home-hero" aria-label={heroTitle(t)}>
+    <h1 class="heavy mega">
+      <Lines text={hero1} />
+      <span class="text-site-accent">
+        <HeadingText text={heroAccent} />
+      </span>
+      <HeadingText text={hero2} />
     </h1>
-    <div
-      class="mt-10 flex flex-col items-start gap-8 md:mt-14 lg:max-w-[40rem]"
-      data-reveal
-      style="--i:1"
-    >
-      <p class="lead">
-        <HeadingText text={t.hero.lead} />
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="#start" class="button primary">
-          {t.hero.start}
-          <Icon name="arrow-down" class="go" />
-        </a>
-        <a href={`${githubOrg}/zeabur`} class="button">
-          <Icon name="github-logo" />
-          {t.hero.source}
-        </a>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">
+          <HeadingText text={t.hero.lead} />
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={zeaburDocs("install/one-command")} class="button primary large">
+            {t.hero.install}
+            <Icon name="arrow_right" class="go" />
+          </a>
+          <a href={`${githubOrg}/zeabur`} class="button large">
+            <Icon name="si:github" />
+            {t.hero.source}
+          </a>
+        </div>
       </div>
+      <div>
+        <CommandBlock id="hero-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
+        <p class="mt-3 text-sm text-site-faint">
+          <HeadingText text={t.hero.promptNote} />
+        </p>
+      </div>
+    </div>
+    <div class="hosts">
+      <p>{t.hero.hosts.label}</p>
+      <ul>
+        {hosts.map((name) => (
+          <li>{hostName(locale, name)}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <Story locale={locale} />
-
-  <div class="wrap band" aria-hidden="true">
-    <span class="bg-hatch"></span>
+  <div class="stage" aria-hidden="false">
+    <div class="stage-bg"></div>
+    <div class="wrap stage-in">
+      <img
+        class="stage-shot stage-main"
+        src={img(t.stage.main.id).src}
+        alt={t.stage.main.alt}
+        width={img(t.stage.main.id).width / 2}
+        height={img(t.stage.main.id).height / 2}
+        fetchpriority="high"
+      />
+      <img
+        class="stage-shot stage-side"
+        src={img(t.stage.templates.id).src}
+        alt={t.stage.templates.alt}
+        width={img(t.stage.templates.id).width / 2}
+        height={img(t.stage.templates.id).height / 2}
+        loading="lazy"
+      />
+      <span class="tag tag-side">
+        <i class="bg-[#EE430E]"></i>
+        {t.stage.tagTemplates}
+      </span>
+      <span class="tag tag-main">
+        <i class="bg-[#2BC46B]"></i>
+        {t.stage.tagProject}
+      </span>
+    </div>
   </div>
 
-  <section class="wrap rails" aria-label={t.hero.start}>
-    <ul class="grid md:grid-cols-2">
-      {entrances.map((e, i) => (
-        <li
-          class="border-site-line max-md:not-first:border-t md:not-first:border-l md:first:*:pl-0"
-          data-reveal
-          style={`--i:${i}`}
-        >
-          <a
-            href={e.href}
-            class="group flex h-full flex-col gap-2 px-4 py-8 -mx-4 text-site-text no-underline transition-colors duration-quick hover:bg-site-hover md:mx-0 md:px-8"
-          >
-            <span class="flex items-center justify-between gap-4 text-2xl font-semibold">
-              {e.title}
-              <Icon
-                name="arrow-right"
-                class="size-6 flex-none transition-transform duration-quick group-hover:translate-x-1"
-              />
+  <section class="features" aria-labelledby="features-title">
+    <div class="wrap features-head">
+      <h2 id="features-title" class="heavy">
+        <Lines text={t.features.title} />
+      </h2>
+      <p>
+        <HeadingText text={t.features.body} />
+      </p>
+    </div>
+    <div class="marquees">
+      {t.features.rows.map((row, r) => {
+        const items = row.map(feature)
+        return (
+          <div class={cn("marquee", r % 2 === 1 && "reverse")} style={`--d:${[80, 95, 75][r]}s`}>
+            <ul class="track">
+              {[0, 1].map((copy) =>
+                items.map((f) => (
+                  <li class={f.tone} aria-hidden={copy === 1 ? "true" : undefined}>
+                    {f.text}
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        )
+      })}
+    </div>
+  </section>
+
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="wrap cases-grid">
+      <p class="eyebrow cases-label">{t.cases.label}</p>
+      <h2 id="cases-title" class="heavy cases-title">
+        <HeadingText text={t.cases.title} />
+      </h2>
+      {cases.map((x) => (
+        <article class="case">
+          <div class="case-text">
+            <p class="case-tab">{x.tab}</p>
+            <h3 class="heavy">
+              <Lines text={x.title} />
+            </h3>
+            <p class="body mt-4">
+              <HeadingText text={x.body} />
+            </p>
+            <a href={x.href} class="button mt-7">
+              {x.link}
+              <Icon name="arrow_right" class="go" />
+            </a>
+          </div>
+          <div class="case-shots">
+            <span class="case-icon" style={`background:${x.icon[1]}`}>
+              <Icon name={x.icon[0]} weight="fill" />
             </span>
-            <span class="body opacity-80">{e.body}</span>
-            <span class="label mt-2">{e.link}</span>
-          </a>
-        </li>
+            <img
+              class="case-main"
+              src={x.mainImg.src}
+              alt={x.main.alt}
+              width={x.mainImg.width / 2}
+              height={x.mainImg.height / 2}
+              loading="lazy"
+            />
+            <figure class="case-detail">
+              <figcaption>{x.detail.label}</figcaption>
+              <img
+                src={x.detailImg.src}
+                alt={x.detail.alt}
+                width={x.detailImg.width / 2}
+                height={x.detailImg.height / 2}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </article>
       ))}
-    </ul>
+    </div>
   </section>
 
-  <section class="wrap section rails" id="start" aria-labelledby="start-title">
-    <SectionHead
-      id="start-title"
-      number="05"
-      kicker={t.start.label}
-      title={t.start.title}
-      lead={t.start.lead}
-    />
-    <StartWays locale={locale} />
+  <section class="wrap compare" aria-labelledby="compare-title">
+    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
+    <h2 id="compare-title" class="heavy">
+      <Lines text={t.compare.title} />
+    </h2>
+    <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
-  <section class="wrap section rails" id="members" aria-labelledby="members-title">
-    <SectionHead
-      id="members-title"
-      number="06"
-      kicker={t.members.label}
-      title={t.members.title}
-      lead={t.members.lead}
-    />
-    <ul class="border-b border-site-line">
+  <section class="wrap home-section" id="members" aria-labelledby="members-title">
+    <p class="eyebrow">{t.members.label}</p>
+    <h2 id="members-title" class="heavy">
+      {t.members.title}
+    </h2>
+    <p class="lead mt-5">
+      <HeadingText text={t.members.lead} />
+    </p>
+    <ul class="mt-12 border-b border-site-line">
       {members.map((m, i) => {
         const Row = m.href ? "a" : "div"
         return (
-          <li class="border-t border-site-line" data-reveal style={`--i:${i % 4}`}>
+          <li class="border-t border-site-line">
             <Row
               href={m.href}
               class={cn(
@@ -161,42 +268,41 @@ const number = (i: number) => String(i + 1).padStart(2, "0")
         )
       })}
     </ul>
-    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
+    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
       <span class="body">{t.members.community}</span>
       <a href={githubOrg} class="more">
         GitHub
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
       </a>
       <a href={blogUrl(locale)} class="more">
         {c.nav.blog}
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
+      </a>
+      <a href="https://zeabur.com/dc" class="more">
+        <Icon name="si:discord" />
+        {t.discord.link}
       </a>
     </p>
   </section>
-  <section class="wrap section rails" id="community" aria-labelledby="community-title">
-    <a
-      href="https://zeabur.com/dc"
-      class="on-violet group grid items-center gap-8 rounded-xl bg-(--violet) p-8 text-white no-underline md:grid-cols-[1fr_auto] md:p-12"
-      data-reveal
-    >
-      <span class="flex flex-col gap-4">
-        <span class="index label">
-          <span>07</span>
-          <span>{t.discord.label}</span>
-        </span>
-        <span id="community-title" class="text-3xl font-semibold md:text-5xl">
-          {t.discord.title}
-        </span>
-        <span class="lead max-w-[36rem]">{t.discord.body}</span>
-      </span>
-      <span class="button justify-self-start">
-        <Icon name="discord-logo" />
-        {t.discord.link}
-        <Icon
-          name="arrow-right"
-          class="go transition-transform duration-quick group-hover:translate-x-1"
-        />
-      </span>
-    </a>
+
+  <section class="final" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title" class="heavy">
+        <Lines text={t.final.title} />
+      </h2>
+      <div class="final-body">
+        <CommandBlock id="final-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={zeaburDocs("install/one-command")} class="button primary large">
+            {t.final.install}
+            <Icon name="arrow_right" class="go" />
+          </a>
+          <a href={`${githubOrg}/zeabur`} class="button large">
+            <Icon name="si:github" />
+            {t.hero.source}
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 </Site>

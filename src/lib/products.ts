@@ -4,11 +4,11 @@ export type ProductId = (typeof productIds)[number]
 
 /** One Phosphor icon per product, the same in the header, the docs and the product pages. */
 export const productIcon: Record<ProductId, string> = {
-  zeabur: "squares-four",
+  zeabur: "grid",
   identity: "fingerprint",
-  builder: "stack",
-  catalog: "check-square-offset",
-  zeatend: "terminal-window",
+  builder: "layers",
+  catalog: "checkbox",
+  zeatend: "terminal_box",
 }
 
 /** Names are not translated. */

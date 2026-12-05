@@ -24,15 +24,15 @@ type Phase = { title: string; icon: string; steps: Step[] }
 const copy = {
   "zh-TW": {
     lanes: [
-      { name: "瀏覽器", icon: "browser" },
-      { name: "Zeabur 開源版", icon: "app-window" },
+      { name: "瀏覽器", icon: "web" },
+      { name: "Zeabur 開源版", icon: "layout" },
       { name: "Zeabur Identity", icon: "fingerprint" },
-      { name: "kube-apiserver", icon: "shield-check" },
+      { name: "kube-apiserver", icon: "safety_certificate" },
     ],
     phases: [
       {
         title: "登入",
-        icon: "sign-in",
+        icon: "enter_door",
         steps: [
           { from: 0, to: 1, text: "開啟 Zeabur 開源版" },
           { from: 1, to: 0, text: "轉到 Zeabur Identity" },
@@ -40,7 +40,7 @@ const copy = {
           { from: 2, to: 0, text: "帶著一次性的 code 轉回" },
           { from: 0, to: 1, text: "交出 code" },
           { from: 1, to: 2, text: "用 code 換權杖", note: "附上 PKCE 和 client secret" },
-          { from: 2, to: 1, text: "存取權杖、更新權杖", icon: "identification-card" },
+          { from: 2, to: 1, text: "存取權杖、更新權杖", icon: "IDcard" },
           {
             from: 1,
             to: 0,
@@ -52,7 +52,7 @@ const copy = {
       },
       {
         title: "每個操作",
-        icon: "cursor-click",
+        icon: "cursor_3",
         steps: [
           { from: 0, to: 1, text: "操作請求", icon: "cookie" },
           {
@@ -60,7 +60,7 @@ const copy = {
             to: 3,
             text: "帶你的存取權杖呼叫 API",
             note: "由 RBAC 決定能不能做",
-            icon: "identification-card",
+            icon: "IDcard",
             token: true,
           },
           { from: 3, to: 1, text: "結果，或 403" },
@@ -68,25 +68,25 @@ const copy = {
       },
       {
         title: "權杖快到期時",
-        icon: "arrows-clockwise",
+        icon: "refresh_2",
         steps: [
           { from: 1, to: 2, text: "用更新權杖換新", note: "到期前 1 分鐘" },
-          { from: 2, to: 1, text: "新的存取權杖、更新權杖", icon: "identification-card" },
+          { from: 2, to: 1, text: "新的存取權杖、更新權杖", icon: "IDcard" },
         ],
       },
     ] satisfies Phase[],
   },
   en: {
     lanes: [
-      { name: "Browser", icon: "browser" },
-      { name: "Zeabur OSS", icon: "app-window" },
+      { name: "Browser", icon: "web" },
+      { name: "Zeabur OSS", icon: "layout" },
       { name: "Zeabur Identity", icon: "fingerprint" },
-      { name: "kube-apiserver", icon: "shield-check" },
+      { name: "kube-apiserver", icon: "safety_certificate" },
     ],
     phases: [
       {
         title: "Sign in",
-        icon: "sign-in",
+        icon: "enter_door",
         steps: [
           { from: 0, to: 1, text: "Open Zeabur OSS" },
           { from: 1, to: 0, text: "Redirect to Zeabur Identity" },
@@ -99,7 +99,7 @@ const copy = {
             text: "Exchange the code for tokens",
             note: "With PKCE and the client secret",
           },
-          { from: 2, to: 1, text: "Access and refresh tokens", icon: "identification-card" },
+          { from: 2, to: 1, text: "Access and refresh tokens", icon: "IDcard" },
           {
             from: 1,
             to: 0,
@@ -111,7 +111,7 @@ const copy = {
       },
       {
         title: "Every action",
-        icon: "cursor-click",
+        icon: "cursor_3",
         steps: [
           { from: 0, to: 1, text: "Request", icon: "cookie" },
           {
@@ -119,7 +119,7 @@ const copy = {
             to: 3,
             text: "Call the API with your access token",
             note: "RBAC decides whether it's allowed",
-            icon: "identification-card",
+            icon: "IDcard",
             token: true,
           },
           { from: 3, to: 1, text: "Result, or 403" },
@@ -127,7 +127,7 @@ const copy = {
       },
       {
         title: "Before the token expires",
-        icon: "arrows-clockwise",
+        icon: "refresh_2",
         steps: [
           {
             from: 1,
@@ -135,22 +135,22 @@ const copy = {
             text: "Trade the refresh token for new ones",
             note: "1 minute before expiry",
           },
-          { from: 2, to: 1, text: "New access and refresh tokens", icon: "identification-card" },
+          { from: 2, to: 1, text: "New access and refresh tokens", icon: "IDcard" },
         ],
       },
     ] satisfies Phase[],
   },
   "zh-CN": {
     lanes: [
-      { name: "浏览器", icon: "browser" },
-      { name: "Zeabur 开源版", icon: "app-window" },
+      { name: "浏览器", icon: "web" },
+      { name: "Zeabur 开源版", icon: "layout" },
       { name: "Zeabur Identity", icon: "fingerprint" },
-      { name: "kube-apiserver", icon: "shield-check" },
+      { name: "kube-apiserver", icon: "safety_certificate" },
     ],
     phases: [
       {
         title: "登录",
-        icon: "sign-in",
+        icon: "enter_door",
         steps: [
           { from: 0, to: 1, text: "打开 Zeabur 开源版" },
           { from: 1, to: 0, text: "跳转到 Zeabur Identity" },
@@ -158,7 +158,7 @@ const copy = {
           { from: 2, to: 0, text: "带着一次性的 code 跳回" },
           { from: 0, to: 1, text: "交出 code" },
           { from: 1, to: 2, text: "用 code 换令牌", note: "附上 PKCE 和 client secret" },
-          { from: 2, to: 1, text: "访问令牌、刷新令牌", icon: "identification-card" },
+          { from: 2, to: 1, text: "访问令牌、刷新令牌", icon: "IDcard" },
           {
             from: 1,
             to: 0,
@@ -170,7 +170,7 @@ const copy = {
       },
       {
         title: "每次操作",
-        icon: "cursor-click",
+        icon: "cursor_3",
         steps: [
           { from: 0, to: 1, text: "操作请求", icon: "cookie" },
           {
@@ -178,7 +178,7 @@ const copy = {
             to: 3,
             text: "带着你的访问令牌调用 API",
             note: "由 RBAC 决定能不能做",
-            icon: "identification-card",
+            icon: "IDcard",
             token: true,
           },
           { from: 3, to: 1, text: "结果，或 403" },
@@ -186,10 +186,10 @@ const copy = {
       },
       {
         title: "令牌快过期时",
-        icon: "arrows-clockwise",
+        icon: "refresh_2",
         steps: [
           { from: 1, to: 2, text: "用刷新令牌换新的", note: "过期前 1 分钟" },
-          { from: 2, to: 1, text: "新的访问令牌、刷新令牌", icon: "identification-card" },
+          { from: 2, to: 1, text: "新的访问令牌、刷新令牌", icon: "IDcard" },
         ],
       },
     ] satisfies Phase[],

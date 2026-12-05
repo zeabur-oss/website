@@ -23,7 +23,11 @@ type Tile = {
 
 const install: Specimen = {
   kind: "mono",
-  lines: ["$ zeatend apply", "$ helm install zeabur \\", "  oci://ghcr.io/zeabur-oss/charts/zeabur"],
+  lines: [
+    "$ zeatend apply",
+    "$ helm install zeabur \\",
+    "  oci://ghcr.io/zeabur-oss/charts/zeabur",
+  ],
 }
 const copy: Record<SiteLocale, Tile[]> = {
   "zh-TW": [
@@ -120,14 +124,18 @@ const copy: Record<SiteLocale, Tile[]> = {
       area: "port",
       big: "Failures say why",
       small: "It offers the port your image declares. One click fixes it.",
-      specimen: { kind: "port", note: "The app isn't listening on port 8080.", button: "Use port 3000" },
+      specimen: {
+        kind: "port",
+        note: "The app isn't listening on port 8080.",
+        button: "Use port 3000",
+      },
     },
   ],
 }
 const tiles = copy[Astro.props.locale]
 ---
 
-<div class="cover-frame release-cover" data-reveal>
+<div class="cover-frame release-cover">
   <span class="cross cross-tl" aria-hidden="true"></span>
   <span class="cross cross-tr" aria-hidden="true"></span>
   <span class="cross cross-bl" aria-hidden="true"></span>
@@ -136,7 +144,7 @@ const tiles = copy[Astro.props.locale]
     {tiles.map((t, i) => (
       <li
         class:list={["tile", t.size && `tile-${t.size}`]}
-        style={`grid-area: ${t.area}; --i: ${i}`}
+        style={`grid-area: ${t.area}`}
         data-area={t.area}
       >
         {t.size === "hero" && <Logo class="tile-logo" />}

@@ -49,7 +49,7 @@ export function fileFor<T extends { name: string }>(
   return v && file ? { file, os: v.os, arch: platform.arch, kind: v.kind, ext: v.ext } : undefined
 }
 
-export type Row<T> = { kind: Kind; ext: string; builds: { arch: Arch; file: T }[] }
+type Row<T> = { kind: Kind; ext: string; builds: { arch: Arch; file: T }[] }
 
 /** The release's files grouped by system, leaving out ways with no file in the release. */
 export function downloadTable<T extends { name: string }>(files: T[]) {

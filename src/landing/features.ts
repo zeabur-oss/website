@@ -961,9 +961,9 @@ export const features: Feature[] = [
   {
     group: "install",
     doc: "zeatend",
-    "zh-TW": ["預設就強化安全性", "K3s、RKE2 和 KubeSolo 都依 CIS 基準強化安全設定。"],
-    "zh-CN": ["加固的默认值", "K3s、RKE2 和 KubeSolo 都按 CIS 基准加固。"],
-    en: ["Hardened defaults", "K3s, RKE2 and KubeSolo, hardened to the CIS benchmark."],
+    "zh-TW": ["預設就強化安全性", "K3s 和 RKE2 都依 CIS 基準強化安全設定。"],
+    "zh-CN": ["加固的默认值", "K3s 和 RKE2 都按 CIS 基准加固。"],
+    en: ["Hardened defaults", "K3s and RKE2, hardened to the CIS benchmark."],
   },
   {
     group: "install",

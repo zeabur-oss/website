@@ -18,11 +18,7 @@ const { locale, text: t, first } = Astro.props
   />
   <ol class="grid gap-x-6 md:grid-cols-3">
     {t.how.steps.map((step, i) => (
-      <li
-        class="flex flex-col gap-2 border-t border-site-line pt-5 pb-8"
-        data-reveal
-        style={`--i:${i}`}
-      >
+      <li class="flex flex-col gap-2 border-t border-site-line pt-5 pb-8" style={`--i:${i}`}>
         <ItemText mark={number(i)} title={step.title} body={step.body} accent />
       </li>
     ))}

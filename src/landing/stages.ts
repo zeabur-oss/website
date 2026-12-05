@@ -52,7 +52,7 @@ status:
     },
   ],
   nodes: [
-    { icon: "git-branch", name: "Git", sub: "main → 3e1a9c2" },
+    { icon: "git_branch", name: "Git", sub: "main → 3e1a9c2" },
     { icon: "hammer", name: "BuildRun", sub: "buildkitd" },
     { icon: "package", name: "Registry", sub: "team-a/whoami" },
   ],
@@ -110,9 +110,9 @@ Verified OK`,
     },
   ],
   nodes: [
-    { icon: "file-text", name: "components/", sub: "traefik/component.yaml" },
+    { icon: "document", name: "components/", sub: "traefik/component.yaml" },
     { icon: "flask", name: "e2e", sub: `${traefikRun.distribution} · ${traefikRun.profile}` },
-    { icon: "seal-check", name: "Release", sub: "Sigstore" },
+    { icon: "certificate", name: "Release", sub: "Sigstore" },
   ],
 }
 
@@ -135,9 +135,9 @@ Groups      [zeabur:dev system:authenticated]`,
     },
   ],
   nodes: [
-    { icon: "terminal-window", name: "kubectl", sub: "get pods" },
+    { icon: "terminal_box", name: "kubectl", sub: "get pods" },
     { icon: "fingerprint", name: "Zeabur Identity", sub: "passkey" },
-    { icon: "shield-check", name: "kube-apiserver", sub: "OpenID Connect" },
+    { icon: "safety_certificate", name: "kube-apiserver", sub: "OpenID Connect" },
   ],
 })
 
@@ -149,9 +149,9 @@ const zeatend = (locale: string, alts: string[]): Stage => ({
     whole: true,
   })),
   nodes: [
-    { icon: "hard-drives", name: "Server", sub: "sudo zeatend" },
-    { icon: "list-checks", name: "Review", sub: "zeatend plan" },
-    { icon: "check-circle", name: "Install", sub: "zeatend apply" },
+    { icon: "server", name: "Server", sub: "sudo zeatend" },
+    { icon: "list_check", name: "Review", sub: "zeatend plan" },
+    { icon: "check_circle", name: "Install", sub: "zeatend apply" },
   ],
 })
 
@@ -159,8 +159,8 @@ const zeatend = (locale: string, alts: string[]): Stage => ({
 const desktop: Stage = {
   panels: [],
   nodes: [
-    { icon: "file-text", name: "kubeconfig", sub: "context" },
-    { icon: "app-window", name: "Zeabur OSS", sub: "zeabur-local" },
+    { icon: "document", name: "kubeconfig", sub: "context" },
+    { icon: "layout", name: "Zeabur OSS", sub: "zeabur-local" },
     { icon: "heartbeat", name: "Home", sub: "attention" },
   ],
 }

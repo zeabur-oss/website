@@ -31,7 +31,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
 <section class="wrap section rails" aria-labelledby="start">
   {start.kind === "file" ? (
     <div class="grid12">
-      <div class="flex flex-col items-start gap-4 lg:col-[1/6]" data-reveal>
+      <div class="flex flex-col items-start gap-4 lg:col-[1/6]">
         <p class="index label">
           <span>{number(first)}</span>
           <span>{label}</span>
@@ -45,13 +45,12 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
         <div class="mt-4 flex flex-wrap gap-3">
           <a href={docs} class="button primary">
             {t.start.cta}
-            <Icon name="arrow-right" class="go" />
+            <Icon name="arrow_right" class="go" />
           </a>
         </div>
       </div>
       <pre
         class="min-w-0 self-start overflow-x-auto rounded-lg border border-site-line bg-site-bg-soft px-5 py-4 type-mono leading-[1.65] lg:col-[6/13]"
-        data-reveal
         style="--i:1"
       ><code>{start.file}</code></pre>
     </div>
@@ -70,11 +69,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
         <>
           <ol class="grid">
             {steps.list.map((step, i) => (
-              <li
-                class="grid12 gap-y-4 border-t border-site-line pt-5 pb-8"
-                data-reveal
-                style={`--i:${i}`}
-              >
+              <li class="grid12 gap-y-4 border-t border-site-line pt-5 pb-8" style={`--i:${i}`}>
                 <div class="flex flex-col gap-2 lg:col-[1/6]">
                   <ItemText mark={number(i)} title={step.title} body={step.body} accent />
                 </div>
@@ -90,7 +85,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
           <div class="mt-4 flex flex-wrap gap-3">
             <a href={steps.docs} class="button primary">
               {t.start.cta}
-              <Icon name="arrow-right" class="go" />
+              <Icon name="arrow_right" class="go" />
             </a>
           </div>
         </>

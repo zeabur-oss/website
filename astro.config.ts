@@ -4,7 +4,6 @@ import starlight from "@astrojs/starlight"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
-import { starlightIcons } from "./src/lib/icons.ts"
 import { chrome } from "./src/lib/chrome.ts"
 import { docsPages, readContent } from "./src/lib/content.ts"
 import { githubOrg } from "./src/lib/site.ts"
@@ -21,12 +20,17 @@ const redirects = Object.fromEntries([
   ...locales.map((locale) => [`${localePrefix(locale)}/docs`, docsUrl(locale, "zeabur")]),
 ])
 
-// Docs pages copied into a language they are not written in (scripts/sync-docs.ts) point their
-// canonical link at the original, so the sitemap leaves them out.
-const copies = new Set(
+// Starlight shows the English page where a translation is missing. Its canonical link points at
+// the English page, so the sitemap leaves it out.
+const fallbacks = new Set(
   [...docsPages().values()]
-    .filter((page) => page.contentLocale !== page.locale)
-    .map((page) => `${siteOrigin}${page.path}`),
+    .filter((page) => page.locale === "en")
+    .flatMap((page) =>
+      locales
+        .map((locale) => docsUrl(locale, page.repo, page.slug))
+        .filter((path) => !docsPages().has(path.toLowerCase())),
+    )
+    .map((path) => `${siteOrigin}${path}`),
 )
 
 export default defineConfig({
@@ -43,7 +47,7 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap({ filter: (page) => !copies.has(page.replace(/\/$/, "")) }),
+    sitemap({ filter: (page) => !fallbacks.has(page.replace(/\/$/, "")) }),
     starlight({
       title: "Zeabur OSS",
       defaultLocale: "root",
@@ -65,24 +69,26 @@ export default defineConfig({
       },
       expressiveCode: {
         defaultProps: { frame: "none" },
-        styleOverrides: { borderRadius: "0.5rem", codeFontSize: "0.8125rem" },
+        styleOverrides: {
+          borderRadius: "0.5rem",
+          borderColor: "var(--site-line)",
+          codeBackground: "var(--docs-code-bg)",
+          codeFontSize: "0.8125rem",
+        },
+        // After Starlight's own theme colours, which set the frame backgrounds.
+        customizeTheme(theme) {
+          theme.styleOverrides.frames = {
+            ...theme.styleOverrides.frames,
+            editorBackground: "var(--docs-code-bg)",
+            terminalBackground: "var(--docs-code-bg)",
+          }
+        },
       },
       lastUpdated: false,
       credits: false,
     }),
   ],
-  vite: { plugins: [tailwindcss(), phosphorForStarlight()] },
+  vite: {
+    plugins: [tailwindcss()],
+  },
 })
-
-/** Starlight's built-in icons (header, asides, pagination, sidebar carets) drawn with Phosphor. */
-function phosphorForStarlight() {
-  const overrides = JSON.stringify(starlightIcons())
-  return {
-    name: "phosphor-for-starlight",
-    enforce: "pre" as const,
-    transform(code: string, id: string) {
-      if (!id.includes("@astrojs/starlight/dist/components-internals/Icons.js")) return
-      return code.replace("...BuiltInIcons,", `...BuiltInIcons, ...${overrides},`)
-    },
-  }
-}

@@ -14,8 +14,8 @@ const { label, icon, dir = "down", accent } = Astro.props
 
 <div class:list={["fig-arrow", `fig-arrow-${dir}`, accent && "fig-arrow-accent"]}>
   <span class="fig-arrow-line" aria-hidden="true">
-    <Icon name="arrow-down" class="fig-arrow-down-icon" />
-    <Icon name="arrow-right" class="fig-arrow-right-icon" />
+    <Icon name="arrow_down" class="fig-arrow-down-icon" />
+    <Icon name="arrow_right" class="fig-arrow-right-icon" />
   </span>
   {label && (
     <span class="fig-arrow-label">

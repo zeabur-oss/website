@@ -79,20 +79,20 @@ const copy: Record<SiteLocale, Copy> = {
 const c = copy[Astro.props.locale]
 ---
 
-<div class="cover-frame open-cover" data-reveal>
+<div class="cover-frame open-cover">
   <span class="cross cross-tl" aria-hidden="true"></span>
   <span class="cross cross-tr" aria-hidden="true"></span>
   <span class="cross cross-bl" aria-hidden="true"></span>
   <span class="cross cross-br" aria-hidden="true"></span>
   <ul class="cover-wall">
-    <li class="tile tile-hero" style="grid-area: hero; --i: 0" data-area="hero">
+    <li class="tile tile-hero" style="grid-area: hero" data-area="hero">
       <Logo class="tile-logo" />
       <p class="version">v0.1.1</p>
       <p class="tile-big">{c.hero.big}</p>
       <p class="tile-small">{c.hero.small}</p>
     </li>
 
-    <li class="tile" style="grid-area: same; --i: 1" data-area="same">
+    <li class="tile" style="grid-area: same" data-area="same">
       <p class="tile-big">{c.same.big}</p>
       <p class="tile-small">{c.same.small}</p>
       <div class="same" aria-hidden="true">
@@ -101,13 +101,13 @@ const c = copy[Astro.props.locale]
           <span class="sp-line sp-indent sp-muted">--replicas=3</span>
           <span class="sp-line">deployment.apps/web scaled</span>
         </div>
-        <span class="wire wire-in"></span>
+        <span class="wire"></span>
         <div class="object">
           <span class="object-kind">Deployment</span>
           <span class="object-name">web</span>
           <span class="object-field">replicas: 3</span>
         </div>
-        <span class="wire wire-out"></span>
+        <span class="wire"></span>
         <div class="specimen same-side plan">
           <span class="plan-field">~ spec.replicas</span>
           <span class="plan-value">2 → 3</span>
@@ -116,7 +116,7 @@ const c = copy[Astro.props.locale]
       </div>
     </li>
 
-    <li class="tile" style="grid-area: sign; --i: 2" data-area="sign">
+    <li class="tile" style="grid-area: sign" data-area="sign">
       <p class="tile-big">{c.signIn.big}</p>
       <p class="tile-small">{c.signIn.small}</p>
       <div class="specimen sp-row" aria-hidden="true">
@@ -159,7 +159,7 @@ const c = copy[Astro.props.locale]
       </div>
     </li>
 
-    <li class="tile" style="grid-area: build; --i: 3" data-area="build">
+    <li class="tile" style="grid-area: build" data-area="build">
       <p class="tile-big">{c.build.big}</p>
       <p class="tile-small">{c.build.small}</p>
       <div class="specimen sp-mono" aria-hidden="true">
@@ -228,11 +228,6 @@ const c = copy[Astro.props.locale]
     width: 0;
     height: 1.25rem;
     border-left: 1.5px dashed var(--site-accent);
-    transform-origin: top center;
-    transition: scale 300ms var(--ease-site) 450ms;
-  }
-  .wire-out {
-    transition-delay: 600ms;
   }
   .object {
     display: grid;
@@ -292,10 +287,6 @@ const c = copy[Astro.props.locale]
       height: 0;
       border-left: 0;
       border-top: 1.5px dashed var(--site-accent);
-      transform-origin: left center;
-    }
-    .wire-out {
-      transform-origin: right center;
     }
   }
 
@@ -312,17 +303,5 @@ const c = copy[Astro.props.locale]
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-  }
-
-  :global(.reveal-ready) .open-cover:not(.is-in) .wire {
-    scale: 0;
-  }
-  @media print, (prefers-reduced-motion: reduce) {
-    .wire {
-      transition: none;
-    }
-    :global(.reveal-ready) .open-cover:not(.is-in) .wire {
-      scale: 1;
-    }
   }
 </style>

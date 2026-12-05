@@ -25,7 +25,7 @@ const mid = (i: number) => y(i) + 21
   </text>
 
   {runs.map((r, i) => (
-    <g style={`--i: ${i}`}>
+    <g>
       <path class="img-fan" pathLength="1" d={`M154 119 C 172 119, 168 ${mid(i)}, 188 ${mid(i)}`} />
       <rect
         class={r.counts ? "img-box img-box-accent" : "img-box"}

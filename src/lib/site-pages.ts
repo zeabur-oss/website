@@ -77,7 +77,7 @@ const siteRows: Row[] = [
     slug: "desktop",
     repo: "zeabur",
     name: "Zeabur Desktop",
-    icon: "desktop",
+    icon: "computer",
     docs: "install/desktop",
     group: "manage",
     sections: steps,

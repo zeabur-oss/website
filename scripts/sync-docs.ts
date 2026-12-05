@@ -10,7 +10,6 @@ import { stringify as toYaml } from "yaml"
 import sharp from "sharp"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
-import { group } from "../src/lib/capture.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
 import { llmsTxt } from "./lib/llms.ts"
 import { toMarkdown } from "./lib/markdown.ts"
@@ -36,8 +35,6 @@ export type SitePage = {
   description?: string
   /** The repository path the content comes from. */
   source: string
-  /** The language the content is written in; differs from `locale` for a fallback. */
-  contentLocale: string
 }
 
 export type SiteData = {
@@ -79,43 +76,21 @@ const publicDir = join(root, "public")
 /** Manifests under docs/ that are not files a page links to. */
 const manifests = /^docs\/([^/]+\/)?(nav|redirects|([a-z]+-)?shots)\.ya?ml$/
 
-function pagePath(locale: string, repo: string, slug: string, ext: string) {
-  return join(pagesDir, locale === "en" ? "" : locale, "docs", repo, slug + ext)
-}
-
-/** The page's file in `locale`, or in the first locale that has one, with that locale. */
-function contentOf(files: Partial<Record<string, string>>, locale: string): [string, string] {
-  for (const l of [locale, ...locales]) {
-    const file = files[l]
-    if (file) return [l, file]
-  }
-  throw new Error("a docs page has no file in any locale")
+function pagePath(locale: string, repo: string, slug: string) {
+  return join(pagesDir, locale === "en" ? "" : locale, "docs", repo, `${slug}.mdx`)
 }
 
 function pageKey(locale: string, repo: string, slug: string) {
   return `${locale}/${repo}/${slug}`
 }
 
-/** Title from the frontmatter, or the first `# ` heading, which is then removed from the body. */
 function normalise(text: string, fallbackTitle: string) {
   const { data, body } = splitFrontmatter(text)
-  let rest = body
-  let title = typeof data.title === "string" ? data.title : undefined
-  if (!title) {
-    // Above a README's title: the cover picture, which repeats the title, and the links to its
-    // translations, which the site's language menu replaces.
-    const heading = /^#\s+(.+)\n/m.exec(rest)
-    const above = rest
-      .slice(0, heading?.index)
-      .replace(/<picture>[\s\S]*?<\/picture>|<!--[\s\S]*?-->|^.*\]\(README[^)]*\.md\).*$/gm, "")
-    if (heading && above.trim() === "") {
-      title = group(heading).trim()
-      rest = rest.slice(heading.index + heading[0].length)
-    }
+  const frontmatter: { title: string; description?: string } = {
+    title: typeof data.title === "string" ? data.title : fallbackTitle,
   }
-  const frontmatter: { title: string; description?: string } = { title: title ?? fallbackTitle }
   if (typeof data.description === "string") frontmatter.description = data.description
-  return { frontmatter, body: rest.replace(/^\n+/, "") }
+  return { frontmatter, body: body.replace(/^\n+/, "") }
 }
 
 function writeFile(path: string, text: string) {
@@ -130,16 +105,13 @@ function navOf(locale: string, repo: Source, docs: RepoDocs, titles: Record<stri
     label: titles[slug] ?? slug,
     href: docsUrl(locale, repo.name, slug),
   })
-  const home: NavGroup = { items: [item("index")] }
+  const shown = docs.pages.filter((p) => p.slug in titles)
+  const home: NavGroup = { items: "index" in titles ? [item("index")] : [] }
   const groups: NavGroup[] = [home]
-  if (docs.hasNav) {
-    for (const group of docs.groups) {
-      const slugs = docs.pages.filter((p) => p.group === group.group).map((p) => p.slug)
-      if (!slugs.length) continue
-      groups.push({ label: labels?.groups[group.group] ?? group.label, items: slugs.map(item) })
-    }
-  } else {
-    home.items.push(...docs.pages.filter((p) => p.slug !== "index").map((p) => item(p.slug)))
+  for (const group of docs.groups) {
+    const slugs = shown.filter((p) => p.group === group.group).map((p) => p.slug)
+    if (!slugs.length) continue
+    groups.push({ label: labels?.groups[group.group] ?? group.label, items: slugs.map(item) })
   }
   return groups
 }
@@ -155,7 +127,7 @@ function copyAssets(snap: Snapshot) {
     const inDocs =
       path.startsWith("docs/") &&
       !path.startsWith("docs/internal/") &&
-      !/\.mdx?$/.test(path) &&
+      !path.endsWith(".mdx") &&
       !manifests.test(path)
     if (!inDocs) continue
     const from = join(snap.dir, path)
@@ -227,17 +199,17 @@ export async function sync() {
     const titles: Record<string, Record<string, string>> = {}
     for (const page of docs.pages) {
       for (const locale of locales) {
-        const [contentLocale, source] = contentOf(page.files, locale)
+        // A page without a translation is left to Starlight, which shows the English one.
+        const source = page.files[locale]
+        if (!source) continue
         const navTitle = docs.labels[locale]?.pages[page.slug]
         const { frontmatter, body } = normalise(readText(snap, source), navTitle ?? page.slug)
-        const ext = source.endsWith(".mdx") ? ".mdx" : ".md"
         const data = {
           ...frontmatter,
           repo: repo.name,
-          contentLocale,
           sourcePath: source,
         }
-        const path = pagePath(locale, repo.name, page.slug, ext)
+        const path = pagePath(locale, repo.name, page.slug)
         writeFile(path, `---\n${toYaml(data).trimEnd()}\n---\n\n${body}`)
         ;(titles[locale] ??= {})[page.slug] = navTitle ?? frontmatter.title
         site.pages[pageKey(locale, repo.name, page.slug)] = {
@@ -247,12 +219,12 @@ export async function sync() {
           title: frontmatter.title,
           description: frontmatter.description,
           source,
-          contentLocale,
         }
       }
     }
     for (const locale of locales) {
-      ;(nav[locale] ??= {})[repo.name] = navOf(locale, repo, docs, titles[locale] ?? {})
+      const shown = { ...titles.en, ...titles[locale] }
+      ;(nav[locale] ??= {})[repo.name] = navOf(locale, repo, docs, shown)
     }
     for (const [from, to] of Object.entries(docs.redirects)) {
       for (const locale of locales) {
@@ -304,15 +276,13 @@ function writeMarkdown(site: SiteData, links: Record<string, RepoLinks>) {
     const context: Context = { page, repo, files: repoFiles }
     const absolute = (url: string) => (url.startsWith("/") ? siteOrigin + url : url)
     const pageUrl = docsUrl(page.locale, page.repo, page.slug)
-    const ext = page.source.endsWith(".mdx") ? ".mdx" : ".md"
     const { body } = splitFrontmatter(
-      readFileSync(pagePath(page.locale, page.repo, page.slug, ext), "utf8"),
+      readFileSync(pagePath(page.locale, page.repo, page.slug), "utf8"),
     )
     const markdown = toMarkdown({
       title: page.title,
       description: page.description,
       body,
-      mdx: ext === ".mdx",
       url: (href, image) =>
         href.startsWith("#")
           ? siteOrigin + pageUrl + href

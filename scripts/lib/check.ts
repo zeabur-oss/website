@@ -31,12 +31,7 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
 
   // nav.yaml
   if (!snap.files.has("docs/nav.yaml")) {
-    add(
-      "warning",
-      "nav-missing",
-      "docs/nav.yaml",
-      "missing: the README is the home page and every page directly in docs/ is published",
-    )
+    add("error", "nav-missing", "docs/nav.yaml", "missing: it lists the pages the site publishes")
   } else {
     const nav = navSchema.safeParse(readYaml(snap, "docs/nav.yaml"))
     if (!nav.success) add("error", "nav-invalid", "docs/nav.yaml", z.prettifyError(nav.error))
@@ -119,6 +114,15 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
   // Pages that nothing publishes
   for (const path of snap.files) {
     if (!/^docs\/.+\.mdx?$/.test(path) || path.startsWith("docs/internal/")) continue
+    if (path.endsWith(".md")) {
+      add(
+        "error",
+        "markdown-page",
+        path,
+        "rename it to .mdx with title and description in frontmatter",
+      )
+      continue
+    }
     const slug = slugOfPath(path, docs.translations)
     if (slug === undefined || !published.has(slug))
       add("warning", "unpublished-file", path, "not in nav.yaml, so not published")
