@@ -1,12 +1,12 @@
 status: released
 lines:
-  nav: Cluster components and app templates, tested in CI
-  landing: Cluster components and app templates, each installed and tested in CI.
+  nav: CI-tested cluster components and app templates
+  landing: CI installs and tests every cluster component and app template.
 meta:
-  title: "Zeabur Catalog: one-click templates, tested before they ship"
+  title: "Zeabur Catalog: one-click templates tested before they ship"
   description: Deploy n8n, WordPress, Dify, OpenClaw and more on your own server in one click. Every template is installed and tested before it ships, with pinned versions and generated passwords.
-titleDim: One-click templates,
-title: tested before they ship.
+titleDim: One-click templates
+title: are tested before they ship.
 sub: "Deploy n8n, WordPress, Dify, OpenClaw and more on your own server in one click. The catalog comes with Zeabur OSS: in a project, choose Add → App template and pick an app."
 docs: About Catalog
 source: Source on GitHub
@@ -28,7 +28,7 @@ how:
   title: components and templates are data you can read.
   steps:
     - title: Write it down
-      body: One file per upstream, such as components/traefik/component.yaml, with the chart, version, values and the reason.
+      body: One file per upstream, such as components/traefik/component.yaml, records the chart, version, values and the reason.
     - title: Test in CI
       body: CI installs and tests every component and template, and records idle memory and CPU.
     - title: Release

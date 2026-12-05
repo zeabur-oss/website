@@ -3,7 +3,6 @@ import { docsUrl, markdownPath, siteOrigin } from "../lib/urls.ts"
 /** What every use-case page has: its title, the hero and the social card take these. */
 export type PageBase = {
   meta: { title: string; description: string }
-  label: string
   title: string
   accent: string
   lead: string

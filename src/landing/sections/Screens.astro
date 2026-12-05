@@ -1,6 +1,5 @@
 ---
 // Identity's sign-in and setup screens.
-import { chrome } from "../../lib/chrome.ts"
 import SectionHead from "../blocks/SectionHead.astro"
 import Shot from "../Shot.astro"
 import { identityShot, sizes } from "../shots.ts"
@@ -18,7 +17,7 @@ const screens = ["sign-in", "setup"].map((name) => {
 ---
 
 <section class="wrap section reveal" aria-labelledby="shots">
-  <SectionHead id="shots" kicker={chrome[locale].sections.screens} title={shots.title} />
+  <SectionHead id="shots" title={shots.title} />
   <div class="grid gap-10 md:grid-cols-2 md:gap-6">
     {screens.map((s, i) => (
       <div>

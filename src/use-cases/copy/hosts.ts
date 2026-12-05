@@ -1,8 +1,6 @@
 import type { SiteLocale } from "../../lib/urls.ts"
 import { docsMarkdown, type NodesCopy, type PageBase } from "../page-copy.ts"
 
-type Issue = { product: string; text: string; links: [string, string][] }
-
 export type HostsCopy = PageBase & {
   prompt: string
   promptNote: string
@@ -22,17 +20,11 @@ export type HostsCopy = PageBase & {
     body: string
     sites: [string, string][]
     via: string
+    traffic: string
   }
-  others: { label: string; title: string; accent: string; body: string; issues: Issue[] }
+  others: { label: string; title: string; accent: string; body: string }
   self: { title: string; body: string; link: string }
 }
-
-const issue = (repo: string, n: number): [string, string] => [
-  `#${n}`,
-  `https://github.com/${repo}/issues/${n}`,
-]
-const dokploy = (n: number) => issue("Dokploy/dokploy", n)
-const coolify = (n: number) => issue("coollabsio/coolify", n)
 
 export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   "zh-TW": {
@@ -41,7 +33,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       description:
         "Hetzner、DigitalOcean、Vultr、阿里雲、騰訊雲，或你自己的機器。AI 工具先列出方案、地區和月費，你同意後才建立主機、裝好 Zeabur 開源版。",
     },
-    label: "使用情境 · 主機商自己選",
     title: "主機商自己選，",
     accent: "確認才開。",
     lead: "Hetzner、DigitalOcean、Vultr、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
@@ -84,42 +75,21 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     remote: {
       label: "也有人這樣用",
-      title: "台北一台，",
-      accent: "高雄一台。",
-      body: "我們和同事用幾台 Mac mini 組了一個叢集。只要一台有公網 IP 當控制節點，其他的用 Tailscale 連起來就好。",
+      title: "把 Mac mini",
+      accent: "變成高可用部署平台。",
+      body: "家裡、辦公室閒著的 Mac mini，可以組成一個叢集，不用另外租雲端主機。只要其中一台有公網 IP，讓流量從這台進來，其他台放在哪個城市都行，用 Tailscale 串起來。",
       sites: [
-        ["台北", "有公網 IP · 控制節點"],
-        ["高雄", "在 VPN 後面 · 一般節點"],
+        ["台北", "有公網 IP，流量從這台進來"],
+        ["高雄", "不用公網 IP"],
       ],
-      via: "Tailscale · 約 300 公里",
+      via: "Tailscale",
+      traffic: "訪客",
     },
     others: {
-      label: "和 Coolify、Dokploy 的差別",
+      label: "設定存在哪裡",
       title: "設定存在你的叢集，",
       accent: "不在面板裡。",
-      body: "Coolify、Dokploy 把設定存在面板自己的資料庫。Zeabur 開源版沒有資料庫，畫面上的一切都從叢集讀取；拿掉 Zeabur 開源版，服務和資料都留著。",
-      issues: [
-        {
-          product: "Dokploy",
-          text: "面板反覆自己重開，它的 PostgreSQL 資料損毀，要刪掉資料再還原，面板才起得來。",
-          links: [dokploy(2436)],
-        },
-        {
-          product: "Dokploy",
-          text: "升級到 v0.7.0 後，打開頁面要重新註冊，所有專案都不見了。",
-          links: [dokploy(366)],
-        },
-        {
-          product: "Coolify",
-          text: "更新套件、重開主機後，內建的 Traefik 起不來，所有應用程式都連不到。面板本身還能用。",
-          links: [coolify(7193)],
-        },
-        {
-          product: "Dokploy",
-          text: "沒辦法把應用程式移到另一台主機，只能在那台重建，再手動複製檔案。",
-          links: [dokploy(812)],
-        },
-      ],
+      body: "Zeabur 開源版沒有自己的資料庫，畫面上的一切都從叢集讀取；拿掉 Zeabur 開源版，服務和資料都留著。",
     },
     self: {
       title: "想自己裝？",
@@ -133,7 +103,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       description:
         "Hetzner、DigitalOcean、Vultr、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
     },
-    label: "使用场景 · 云服务商自己选",
     title: "云服务商自己选，",
     accent: "确认才开。",
     lead: "Hetzner、DigitalOcean、Vultr、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
@@ -176,42 +145,21 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     remote: {
       label: "也有人这样用",
-      title: "台北一台，",
-      accent: "高雄一台。",
-      body: "我们和同事用几台 Mac mini 组了一个集群。只要一台有公网 IP 作为控制节点，其他的用 Tailscale 连起来就行。",
+      title: "把 Mac mini",
+      accent: "变成高可用部署平台。",
+      body: "家里、办公室闲置的 Mac mini，可以组成一个集群，不用另外租云服务器。只要其中一台有公网 IP，让流量从这台进来，其他的放在哪个城市都行，用 Tailscale 串起来。",
       sites: [
-        ["台北", "有公网 IP · 控制节点"],
-        ["高雄", "在 VPN 后面 · 普通节点"],
+        ["台北", "有公网 IP，流量从这台进来"],
+        ["高雄", "不用公网 IP"],
       ],
-      via: "Tailscale · 约 300 公里",
+      via: "Tailscale",
+      traffic: "访客",
     },
     others: {
-      label: "和 Coolify、Dokploy 的区别",
+      label: "配置存在哪里",
       title: "配置存在你的集群，",
       accent: "不在面板里。",
-      body: "Coolify、Dokploy 把配置存在面板自己的数据库。Zeabur 开源版没有数据库，界面上的一切都从集群读取；卸载 Zeabur 开源版，服务和数据都留着。",
-      issues: [
-        {
-          product: "Dokploy",
-          text: "面板反复自行重启，它的 PostgreSQL 数据损坏，要删掉数据再还原，面板才能启动。",
-          links: [dokploy(2436)],
-        },
-        {
-          product: "Dokploy",
-          text: "升级到 v0.7.0 后，打开页面要重新注册，所有项目都不见了。",
-          links: [dokploy(366)],
-        },
-        {
-          product: "Coolify",
-          text: "更新软件包、重启服务器后，内置的 Traefik 起不来，所有应用都访问不了。面板本身还能用。",
-          links: [coolify(7193)],
-        },
-        {
-          product: "Dokploy",
-          text: "没办法把应用迁移到另一台服务器，只能在那台重建，再手动复制文件。",
-          links: [dokploy(812)],
-        },
-      ],
+      body: "Zeabur 开源版没有自己的数据库，界面上的一切都从集群读取；卸载 Zeabur 开源版，服务和数据都留着。",
     },
     self: {
       title: "想自己装？",
@@ -226,13 +174,12 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       description:
         "Hetzner, DigitalOcean, Vultr, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
     },
-    label: "Use case · Pick your provider",
     title: "Pick your provider.",
     accent: "Approve before it buys.",
     lead: "Hetzner, DigitalOcean, Vultr, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
     prompt: "",
     promptNote:
-      "Paste it into Claude Code or Codex, on your own computer. Coming from the old Zeabur, it moves your services too.",
+      "Paste it into Claude Code or Codex running on your own computer. Coming from the old Zeabur, it moves your services too.",
     plan: {
       label: "It stops and waits for you",
       title: "Before it spends or changes anything,",
@@ -258,7 +205,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "You set up the account and payment method on the provider's own site, and pay there. Zeabur OSS is free.",
     },
     nodes: {
-      up: "Three servers, five services, spread across the nodes.",
+      up: "Five services run across three servers.",
       down: "Node 2 is offline. api and worker moved to the other two, and the site still works.",
       breakIt: "Take node 2 offline",
       fixIt: "Fix node 2",
@@ -275,42 +222,21 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     remote: {
       label: "Another way to use it",
-      title: "One in Taipei,",
-      accent: "one in Kaohsiung.",
-      body: "Our colleagues and we built a cluster from a few Mac minis. One with a public IP runs the control plane, and Tailscale connects the rest.",
+      title: "Turn Mac minis",
+      accent: "into a highly available platform.",
+      body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join over Tailscale.",
       sites: [
-        ["Taipei", "Public IP · control plane"],
-        ["Kaohsiung", "Behind the VPN · worker"],
+        ["Taipei", "Public IP; traffic comes in here"],
+        ["Kaohsiung", "No public IP needed"],
       ],
-      via: "Tailscale · about 300 km",
+      via: "Tailscale",
+      traffic: "Visitors",
     },
     others: {
-      label: "How it differs from Coolify and Dokploy",
+      label: "Where settings live",
       title: "Your settings live in your cluster,",
       accent: "not in a panel.",
-      body: "Coolify and Dokploy keep settings in the panel's own database. Zeabur OSS has no database: everything on screen is read from the cluster, and if you remove Zeabur OSS, your services and data stay.",
-      issues: [
-        {
-          product: "Dokploy",
-          text: "The panel kept restarting itself until its PostgreSQL data was corrupted. It would not start until the data was dropped and restored.",
-          links: [dokploy(2436)],
-        },
-        {
-          product: "Dokploy",
-          text: "After the upgrade to v0.7.0, the page asked to sign up again, and every project was gone.",
-          links: [dokploy(366)],
-        },
-        {
-          product: "Coolify",
-          text: "After a package update and a reboot, the bundled Traefik would not start, and no app could be reached. The panel itself still worked.",
-          links: [coolify(7193)],
-        },
-        {
-          product: "Dokploy",
-          text: "There was no way to move an app to another server: rebuild it there and copy the files by hand.",
-          links: [dokploy(812)],
-        },
-      ],
+      body: "Zeabur OSS has no database of its own: everything on screen is read from the cluster, and if you remove Zeabur OSS, your services and data stay.",
     },
     self: {
       title: "Rather install it yourself?",

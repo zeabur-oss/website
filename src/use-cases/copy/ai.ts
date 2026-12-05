@@ -23,7 +23,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
       description:
         "Zeabur 開源版的部署設定是標準的 Kubernetes 資源。Claude Code、Codex 用 kubectl 就能部署、查問題、改設定，只授權需要的專案。",
     },
-    label: "使用情境 · 用 AI 管理叢集",
     title: "不是 Zeabur 裡有 AI，",
     accent: "是你的 AI 會管 Zeabur。",
     lead: "Zeabur 開源版的部署設定是標準的 Kubernetes 資源。Claude Code、Codex 用 kubectl 就能部署、查問題、改設定，不需要另外接 Zeabur 的 API。",
@@ -78,7 +77,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
       description:
         "Zeabur 开源版的部署配置是标准的 Kubernetes 资源。Claude Code、Codex 用 kubectl 就能部署、排查问题、改配置，只授权需要的项目。",
     },
-    label: "使用场景 · 用 AI 管理集群",
     title: "不是 Zeabur 里有 AI，",
     accent: "是你的 AI 会管 Zeabur。",
     lead: "Zeabur 开源版的部署配置是标准的 Kubernetes 资源。Claude Code、Codex 用 kubectl 就能部署、排查问题、改配置，不需要另外对接 Zeabur 的 API。",
@@ -133,7 +131,6 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
       description:
         "Zeabur OSS stores deployments as standard Kubernetes resources. Claude Code and Codex deploy, debug and change settings with kubectl, with access to only the projects they need.",
     },
-    label: "Use case · Run the cluster with AI",
     title: "Zeabur has no AI inside.",
     accent: "Your AI runs Zeabur.",
     lead: "Zeabur OSS stores deployments as standard Kubernetes resources. Claude Code and Codex deploy, debug and change settings with kubectl, with no Zeabur API to wire up.",
@@ -148,13 +145,13 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
         "AI tools read and write standard Kubernetes YAML with kubectl. No MCP, and no Zeabur API docs to read.",
         "The panel's YAML and what kubectl reads are the same settings. Change it in the panel and kubectl sees it; change it with kubectl and the panel updates.",
       ],
-      alt: "The object editor in shop, with three YAML documents pasted in",
+      alt: "Three YAML documents pasted into the object editor in shop",
     },
     asks: {
       label: "In practice",
       title: "Just ask it like this.",
       rows: [
-        ["Deploy", "“Deploy this repo to the shop project, on the domain shop.example.com.”"],
+        ["Deploy", "“Deploy this repo to the shop project and serve it at shop.example.com.”"],
         [
           "Debug",
           "“worker keeps restarting. Read its logs and events and tell me why. Don't change anything yet.”",
@@ -192,7 +189,7 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
       title: "When a server breaks,",
       accent: "let a notification tell you.",
       body: "You ask AI only when something comes to mind. Once the metrics component is installed, Zeabur OSS sends a node that is not ready, a crash-looping service or a failed backup to Slack, Telegram or email.",
-      alt: "Add a notification channel: send to Slack, with three events ticked",
+      alt: "Add a notification channel: send three ticked events to Slack",
       link: "Set up notifications",
     },
   },

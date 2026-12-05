@@ -128,7 +128,7 @@ const en: AgentCopy = {
     title: "What the agent does",
     steps: [
       "Lists the projects, services, variables, databases and domains on Zeabur, and exports the data.",
-      "Suggests a server, with the plan, region and monthly price.",
+      "Suggests a server and lists its plan, region and monthly price.",
       "Sets up Kubernetes on the new server with Zeatend, then installs Zeabur OSS with one helm install.",
       "Creates each service again in Zeabur OSS, restores the data, and tests each service at an sslip.io address.",
       "When you agree, switches over: stops the services on Zeabur and syncs the data one last time.",

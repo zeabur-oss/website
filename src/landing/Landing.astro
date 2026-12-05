@@ -124,7 +124,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
 
   <section class="cases" aria-labelledby="cases-title">
     <div class="wrap cases-grid reveal">
-      <p class="eyebrow cases-label">{t.cases.label}</p>
       <h2 id="cases-title" class="heavy cases-title">
         <HeadingText text={t.cases.title} />
       </h2>
@@ -133,7 +132,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </section>
 
   <section class="wrap compare reveal" aria-labelledby="compare-title">
-    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
     <h2 id="compare-title" class="heavy">
       <Lines text={t.compare.title} />
     </h2>
@@ -151,7 +149,10 @@ const [hero1, heroAccent, hero2] = t.hero.title
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
-  <section class="cases cases-more" aria-label={t.more.map((x) => x.tab).join(" · ")}>
+  <section
+    class="cases cases-more"
+    aria-label={t.more.map((x) => x.title.replace("\n", "")).join(" · ")}
+  >
     <div class="wrap cases-grid reveal">
       <CaseList locale={locale} list={t.more} />
     </div>
@@ -187,7 +188,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </section>
 
   <section class="wrap home-section reveal" id="members" aria-labelledby="members-title">
-    <p class="eyebrow">{t.members.label}</p>
     <h2 id="members-title" class="heavy">
       {t.members.title}
     </h2>

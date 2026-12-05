@@ -4,9 +4,9 @@ lines:
   landing: Installs and manages K3s, RKE2 or KubeSolo clusters on Linux servers.
 meta:
   title: "Zeatend: turn a Linux server into a cluster from your terminal"
-  description: Zeatend installs K3s, RKE2 or KubeSolo, hardened to the CIS benchmark, on a Linux server. Pick your settings on its terminal screens and review the install plan before it runs; later, add nodes, check and upgrade the cluster with it.
-titleDim: One Linux server,
-title: a cluster ready to use.
+  description: Zeatend installs K3s, RKE2 or KubeSolo on a Linux server and hardens it to the CIS benchmark. Pick your settings on its terminal screens and review the install plan before it runs; later, add nodes, check and upgrade the cluster with it.
+titleDim: Turn one Linux server
+title: into a cluster ready to use.
 sub: Run sudo zeatend on the server, choose K3s, RKE2 or KubeSolo, and fill in the API server's address and the node name. Zeatend shows the install plan first and installs once you confirm it.
 docs: Read the Zeatend docs
 source: Source on GitHub
@@ -28,7 +28,7 @@ how:
   title: review the plan, then install.
   steps:
     - title: Choose a distribution
-      body: The screen shows the host and the results of its checks. Choose K3s, RKE2 or KubeSolo, each hardened to the CIS benchmark.
+      body: The screen shows the host and the results of its checks. Choose K3s, RKE2 or KubeSolo. All three are hardened to the CIS benchmark.
     - title: Review the install plan
       body: Fill in the API server's address, its DNS name and the node name. The screen lists the release and the settings to install, and the install starts only once you confirm.
     - title: Install
@@ -40,7 +40,7 @@ details:
     - What it does
   rows:
     - - sudo zeatend
-      - Opens the install screens, in English, 繁體中文 or 简体中文
+      - Opens the install screens in English, 繁體中文 or 简体中文
     - - zeatend plan
       - Shows what apply will install and runs the host checks; --json prints the plan as JSON
     - - zeatend apply

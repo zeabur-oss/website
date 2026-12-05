@@ -45,7 +45,7 @@ details:
       - None; spec.triggers.pollInterval changes it
     - - Push webhooks
       - GitHub, GitLab, Gitea, Forgejo, Bitbucket and Standard Webhooks
-      - Enable webhooks in the chart, one secret per Build
+      - Enable webhooks in the chart and give each Build a secret
     - - GitHub App
       - Private repositories with a short-lived installation token, and a commit status per commit
       - A cluster admin creates the App once

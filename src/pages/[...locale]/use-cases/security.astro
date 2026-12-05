@@ -2,7 +2,8 @@
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
-import { dokployIssue, securityCopy } from "../../../use-cases/copy/security.ts"
+import { securityCopy } from "../../../use-cases/copy/security.ts"
+import Cheese from "../../../use-cases/Cheese.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
@@ -11,7 +12,19 @@ import UseCasePage from "../../../use-cases/UseCasePage.astro"
 export const getStaticPaths = localePaths
 const { locale } = Astro.props as { locale: SiteLocale }
 const t = securityCopy[locale]
-const a = t.attack
+const c = t.cheese
+// Icon and status tone of each attack, in the order of `t.table.rows`.
+const attacks: [string, "on" | "opt" | "you"][] = [
+  ["key_2", "on"],
+  ["dashboard", "on"],
+  ["box_3", "on"],
+  ["route", "on"],
+  ["safe_lock", "on"],
+  ["radar", "opt"],
+  ["chip", "opt"],
+  ["bug", "opt"],
+  ["world", "you"],
+]
 ---
 
 <UseCasePage
@@ -21,7 +34,7 @@ const a = t.attack
   description={t.meta.description}
   related={["ai", "existing-cluster", "high-availability"]}
 >
-  <Hero label={t.label} title={t.title} accent={t.accent} lead={t.lead}>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <ul class="uc-stats">
       {t.stats.map((s) => (
         <li class="uc-stat">
@@ -37,79 +50,56 @@ const a = t.attack
     </ul>
   </Hero>
 
-  <section class="wrap uc-section reveal" aria-labelledby="attack">
-    <Heading id="attack" label={a.label} title={a.title} accent={a.accent} />
+  <section class="wrap uc-section reveal" aria-labelledby="cheese">
+    <Heading id="cheese" title={c.title} accent={c.accent} />
     <p class="lead mt-6 max-w-[48rem]">
-      <HeadingText text={a.body} />{" "}
-      <a href={dokployIssue} rel="noopener" class="underline underline-offset-4">
-        {a.issue}
-      </a>
+      <HeadingText text={c.body} />
     </p>
-    <div class="uc-attack">
-      <div class="uc-attack-head" aria-hidden="true">
-        <span></span>
-        <span>{a.them}</span>
-        <span>{a.us}</span>
-      </div>
-      {a.steps.map((s, i) => (
-        <div class="uc-attack-row">
-          <h3>
-            <span>{i + 1}</span>
-            <HeadingText text={s.title} />
-          </h3>
-          <p>
-            <span class="who">{a.them}</span>
-            <span class="uc-mark bad">{a.themMark}</span>
-            <br />
-            <HeadingText text={s.them} />
-          </p>
-          <p>
-            <span class="who">{a.us}</span>
-            <span class={i === 0 ? "uc-mark good" : "uc-mark"}>
-              {i === 0 ? a.usMarks[0] : a.usMarks[1]}
+    <div class="uc-cheese">
+      <Cheese layers={c.layers} stops={c.lanes.map((x) => x.stop)} />
+      <ol>
+        {c.lanes.map((x, i) => (
+          <li>
+            <span class="num" aria-hidden="true">
+              {i + 1}
             </span>
-            <br />
-            <HeadingText text={s.us} />
-          </p>
-        </div>
-      ))}
-    </div>
-    <div class="uc-verdicts">
-      <p class="uc-note">
-        <HeadingText text={a.themVerdict} />
-      </p>
-      <p class="uc-note">
-        <HeadingText text={a.usVerdict} />
-      </p>
+            <h3>
+              <HeadingText text={x.title} />
+            </h3>
+            <a href={x.href} rel="noopener">
+              {x.source}
+            </a>
+            <p>
+              <b>{c.stopped.replace("{layer}", c.layers[x.stop] ?? "")}</b>
+              <HeadingText text={x.why} />
+            </p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="table">
-    <Heading id="table" label={t.table.label} title={t.table.title} accent={t.table.accent} />
-    <div class="uc-table-wrap">
-      <table class="uc-table">
-        <thead>
-          <tr>
-            {t.table.head.map((h) => (
-              <th scope="col">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {t.table.rows.map(([attack, how, state]) => (
-            <tr>
-              <th scope="row">
-                <HeadingText text={attack} />
-              </th>
-              <td>
-                <HeadingText text={how} />
-              </td>
-              <td>{state}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Heading id="table" title={t.table.title} accent={t.table.accent} />
+    <ul class="uc-bento">
+      {t.table.rows.map(([attack, how, state], i) => {
+        const [icon, tone] = attacks[i] ?? ["shield", "on"]
+        return (
+          <li class={`uc-bento-card ${tone}`}>
+            <span class="uc-bento-icon">
+              <Icon name={icon} weight="fill" />
+            </span>
+            <h3>
+              <HeadingText text={attack} />
+            </h3>
+            <p>
+              <HeadingText text={how} />
+            </p>
+            <span class="uc-bento-state">{state}</span>
+          </li>
+        )
+      })}
+    </ul>
     <p class="uc-note mt-8 max-w-[44rem]">
       <HeadingText text={t.table.note} />
     </p>
@@ -118,7 +108,7 @@ const a = t.attack
   <section class="wrap uc-section reveal" aria-labelledby="check">
     <div class="uc-split">
       <div>
-        <Heading id="check" label={t.check.label} title={t.check.title} accent={t.check.accent} />
+        <Heading id="check" title={t.check.title} accent={t.check.accent} />
         <p class="lead mt-6">
           <HeadingText text={t.check.body} />
         </p>
@@ -128,7 +118,7 @@ const a = t.attack
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="tips">
-    <Heading id="tips" label={t.tips.label} title={t.tips.title} accent={t.tips.accent} />
+    <Heading id="tips" title={t.tips.title} accent={t.tips.accent} />
     <dl class="uc-rows">
       {t.tips.items.map(([k, v]) => (
         <div class="uc-row">

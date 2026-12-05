@@ -79,7 +79,7 @@ const en: ProductCopy = {
     project:
       "The shop project as a map. worker keeps crashing, so it is first under Needs attention.",
     diagnosis:
-      "worker has restarted 14 times. The error is in the logs of the run before the restart, with a button next to it that opens them.",
+      "worker has restarted 14 times. The error is in the logs of the run before the restart, and a button next to it opens them.",
     "change-review":
       "Before the change to web is saved, the YAML diff shows NODE_ENV going from production to staging.",
     database:

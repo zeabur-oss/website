@@ -21,7 +21,7 @@ highlights:
       title: Domains, variables and logs
       body: Add a domain to a service, change its variables and read its logs on the service page. If a new version has a problem, roll back.
     - tag: server
-      title: Your server, your upkeep
+      title: You maintain your server
       body: You pay for the server you chose. You or your team upgrade Zeabur OSS, back up data and look after the server.
 how:
   titleDim: Before your change applies,
@@ -30,7 +30,7 @@ how:
     - title: Grouped into projects
       body: Zeabur OSS reads the cluster directly and puts each service's app, database, domains and storage together. It has no database of its own to back up, and every read and write uses your own rights.
     - title: Problems in plain words
-      body: Services that need attention come first, with the cause, what to do next and the logs beside them.
+      body: Services that need attention come first. The cause, what to do next and the logs sit beside each one.
     - title: Applied when you confirm
       body: A change first lists what it will create, change or delete, and writes only when you confirm. If someone just changed the same service, you review again.
 details:

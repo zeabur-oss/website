@@ -162,7 +162,7 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
         default: "Default",
         generated: "Made for you",
         generatedBody:
-          "These values are generated at deploy and kept in a Kubernetes Secret, shown as Secret/key.",
+          "These values are generated at deploy and kept in a Kubernetes Secret. They show up as Secret/key.",
       },
       resources: {
         title: "Resources",

@@ -20,7 +20,6 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       title: "一台主機掛了，網站還在：三台主機組成 Zeabur 開源版叢集",
       description: "把三台主機組成一個叢集。其中一台斷網、當機或要維修，服務會換到另外兩台繼續跑。",
     },
-    label: "使用情境 · 主機下線也不怕",
     title: "一台主機掛了，",
     accent: "網站還在。",
     lead: "把三台主機組成一個叢集。其中一台斷網、當機或要維修，服務會換到另外兩台繼續跑。",
@@ -73,7 +72,6 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       description:
         "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
     },
-    label: "使用场景 · 服务器下线也不怕",
     title: "一台服务器挂了，",
     accent: "网站还在。",
     lead: "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
@@ -129,12 +127,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       description:
         "Run three servers as one cluster. When one loses its network, crashes or needs maintenance, its services move to the other two.",
     },
-    label: "Use case · Survive a server going down",
-    title: "One server goes down.",
+    title: "Lose a server.",
     accent: "The site stays up.",
     lead: "Run three servers as one cluster. When one loses its network, crashes or needs maintenance, its services move to the other two.",
     nodes: {
-      up: "Three servers, five services, spread across the nodes.",
+      up: "Five services run across three servers.",
       down: "Node 2 is offline. api and worker moved to the other two, and the site still works.",
       breakIt: "Take node 2 offline",
       fixIt: "Fix node 2",
@@ -154,7 +151,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       steps: [
         {
           title: "Get three servers",
-          body: "From one provider, in one region. Latency between regions slows the cluster down.",
+          body: "Rent them from one provider in one region. Latency between regions slows the cluster down.",
         },
         {
           title: "Let AI install it",

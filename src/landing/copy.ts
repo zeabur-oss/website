@@ -12,14 +12,15 @@ type Shot = { id: string; alt: string }
 
 /** One stop of the use-case section: the tab, its text and two screenshots. */
 export type Case = {
-  tab: string
+  tab?: string
   title: string
   body: string
   link: string
   /** The docs page the link opens, unless `page` names a use-case page. */
   slug: string
   page?: UseCasePage
-  main: Shot
+  /** Omitted for the AI case, which shows a chat instead. */
+  main?: Shot
   detail: Shot & { label: string }
 }
 
@@ -86,14 +87,14 @@ export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][
 const zhTW: LandingCopy = {
   title: "Zeabur 開源版",
   description:
-    "推上去就上線，跑在你自己的伺服器上。從 Git、Docker 映像檔、compose 檔或範本部署，有網址和 HTTPS，只付伺服器的錢。原始碼採 Apache-2.0 授權。",
+    "AI 拿來就會用的部署平台，裝在你自己的伺服器上。Zeabur 開源版是開源的部署平台，程式碼推上去就上線。服務存成業界通用的格式，部署、查問題、搬家都能交給 AI。只付伺服器的錢，原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["推上去就上線，\n跑在", "你自己的伺服器", "上。"],
-    lead: "Git 儲存庫、Docker 映像檔、compose 檔或範本，幾分鐘就有網址和 HTTPS。你只付伺服器的錢。",
+    title: ["AI 拿來就會用的部署平台，\n裝在", "你自己的伺服器", "上。"],
+    lead: "Zeabur 開源版是開源的部署平台，程式碼推上去就上線。服務存成業界通用的格式，Claude Code、Codex 不用另外學，部署、查問題、升級、搬家，都可以交給 AI。你只付伺服器的錢。",
     points: [
-      "從 Git、映像檔、compose.yaml（最多 50 個服務）或 n8n、Ollama、Open WebUI 等範本部署。",
-      "服務出問題時，畫面直接寫出原因和下一步。",
-      "三台主機組成叢集，一台壞了，服務換到另外兩台繼續跑。",
+      "AI 不用另外學：設定用業界通用的格式，AI 本來就會讀、會改。",
+      "只給它一個專案：權杖只在你勾選的專案有權限，時間到就失效。",
+      "改了什麼你都看得到：AI 改的設定，面板上馬上看得到。",
     ],
     install: "安裝指南",
     source: "GitHub",
@@ -164,29 +165,24 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    label: "用起來",
-    title: "裝之前，你大概想知道這三件事。",
+    label: "AI 原生",
+    title: "放心交給 AI 的三個理由。",
     list: [
       {
-        tab: "帶你已經有的東西來",
-        title: "已經有 compose 檔，\n直接匯入。",
-        body: "貼上 compose.yaml，最多 50 個服務一次匯入。裡面的 PostgreSQL、MySQL、Redis 可以換成有備份的資料庫，畫面會先列出換掉之後哪裡不一樣。也可以從 Git 儲存庫建置、部署現成的映像檔，或從 n8n、Ollama、Open WebUI、Dify 這些範本開始。",
-        link: "匯入 Docker Compose",
-        slug: "deploy/compose",
-        main: {
-          id: "compose-services",
-          alt: "讀取 compose 檔後的服務清單：db 換成 operator 管理的 PostgreSQL，下方列出和原本不同的地方",
-        },
+        title: "平常怎麼跟同事說，\n就怎麼跟 AI 說。",
+        body: "不是 Zeabur 裡有 AI，是你的 AI 會管 Zeabur。跟 Claude Code 或 Codex 說「幫我部署」「為什麼掛了」「照說明升級」，它就會做，不用另外裝外掛，也不用先教它。想先確認，叫它動手前先列出會改哪些地方。",
+        link: "用 AI 工具操作叢集",
+        slug: "reference/api-tokens",
+        page: "ai",
         detail: {
-          id: "git-builds",
-          alt: "服務的建置分頁，列出最新映像檔和建置紀錄",
-          label: "推上 Git 就建置",
+          id: "api-token-create",
+          alt: "建立 API 權杖：deploy-shop 在 shop 是開發者，有效 30 天",
+          label: "只給一個專案，30 天到期",
         },
       },
       {
-        tab: "壞掉的時候",
-        title: "多一層面板，\n反而先告訴你原因。",
-        body: "記憶體不夠、映像檔拉不下來、少了環境變數、健康檢查沒過、沒有主機放得下：服務頁用一句話寫出原因，附上怎麼處理。同一個原因弄壞好幾個服務，首頁會合成一組。按「複製診斷」，可以整段貼進 AI 對話。",
+        title: "出問題時，\n你和 AI 看到同一個原因。",
+        body: "記憶體不夠、映像檔拉不下來、少了環境變數、健康檢查沒過、沒有主機放得下：服務頁用一句話寫出原因，附上怎麼處理。同一個原因弄壞好幾個服務，首頁會合成一組。按「複製診斷」，同一段文字貼給 AI，它從這裡接手；它改了什麼，面板上也看得到。",
         link: "看懂狀態與診斷",
         slug: "cluster/diagnosis",
         main: {
@@ -200,9 +196,8 @@ const zhTW: LandingCopy = {
         },
       },
       {
-        tab: "之後一定會需要的",
-        title: "多一台主機、\n回到上一版、\n找人一起管。",
-        body: "三台主機組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。新版本有問題，從部署紀錄回滾。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。成員用通行密鑰登入，只看得到你給的專案。",
+        title: "新版有問題就退回去，\n主機壞了服務照跑。",
+        body: "新版本有問題，從部署紀錄挑一版回滾，套用前先看會改什麼。三台主機組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。",
         link: "一台主機掛了，網站還在",
         slug: "cluster/nodes",
         page: "high-availability",
@@ -217,18 +212,17 @@ const zhTW: LandingCopy = {
   },
   more: [
     {
-      tab: "從以前的 Zeabur 搬過來",
-      title: "以前的 Zeabur\n年底關閉。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：它列出你的服務、變數、資料庫和網域，匯出資料，在新主機上重建，再用 sslip.io 網址逐一測試。開主機、寫入新叢集、改 DNS 之前，都會停下來等你。舊服務刪掉之前，隨時可以切回去。",
+      tab: "以前的 Zeabur 年底關閉",
+      title: "從以前的 Zeabur\n搬過來。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：你的 Agent 會列出你的服務、變數、資料庫和網域，匯出資料，在新主機上重建，再給你可以公開連線的連結。",
       link: "搬家指南",
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 專案的服務清單" },
       detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
     },
     {
-      tab: "給懂 Kubernetes 的人",
-      title: "底下是\n標準的 Kubernetes。",
-      body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。AI 工具直接用 kubectl，只授權一個專案，它就只能動那個專案。",
+      title: "已經有叢集，\n一個 Helm chart 裝進去。",
+      body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
       link: "裝進既有叢集",
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
@@ -247,7 +241,7 @@ const zhTW: LandingCopy = {
     heads: ["做法", "部署設定存在", "AI 怎麼操作", "不用了的時候"],
     rows: [
       {
-        who: "Coolify、Dokploy",
+        who: "一般的自架面板",
         where: "面板自己的資料庫",
         ai: "透過面板的 API",
         leave: "設定在面板的資料庫裡，要另外搬出來。",
@@ -260,9 +254,9 @@ const zhTW: LandingCopy = {
       },
       {
         who: "Zeabur 開源版",
-        where: "你叢集裡的 Kubernetes 資源",
-        ai: "用 kubectl，只能改你授權的專案",
-        leave: "移除後服務照常執行，改用 kubectl 或 Helm 管理。",
+        where: "你的主機上，用業界通用的格式",
+        ai: "用 AI 本來就會的指令，只能改你授權的專案",
+        leave: "移除後服務照常執行，用通用的工具繼續管理。",
       },
     ],
     scene: { panel: "面板", database: "面板的資料庫" },
@@ -289,14 +283,14 @@ const zhTW: LandingCopy = {
 const zhCN: LandingCopy = {
   title: "Zeabur 开源版",
   description:
-    "推上去就上线，跑在你自己的服务器上。从 Git、Docker 镜像、compose 文件或模板部署，有网址和 HTTPS，只付服务器的钱。源代码采用 Apache-2.0 许可。",
+    "AI 拿来就会用的部署平台，装在你自己的服务器上。Zeabur 开源版是开源的部署平台，代码推上去就上线。服务存成业界通用的格式，部署、排查问题、迁移都能交给 AI。只付服务器的钱，源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["推上去就上线，\n跑在", "你自己的服务器", "上。"],
-    lead: "Git 仓库、Docker 镜像、compose 文件或模板，几分钟就有网址和 HTTPS。你只付服务器的钱。",
+    title: ["AI 拿来就会用的部署平台，\n装在", "你自己的服务器", "上。"],
+    lead: "Zeabur 开源版是开源的部署平台，代码推上去就上线。服务存成业界通用的格式，Claude Code、Codex 不用另外学，部署、排查问题、升级、迁移，都可以交给 AI。你只付服务器的钱。",
     points: [
-      "从 Git、镜像、compose.yaml（最多 50 个服务）或 n8n、Ollama、Open WebUI 等模板部署。",
-      "服务出问题时，页面直接写出原因和下一步。",
-      "三台服务器组成集群，一台坏了，服务转移到另外两台继续运行。",
+      "AI 不用另外学：配置用业界通用的格式，AI 本来就会读、会改。",
+      "只给它一个项目：令牌只在你勾选的项目有权限，到期就失效。",
+      "改了什么你都看得到：AI 改的配置，面板上马上就能看到。",
     ],
     install: "安装指南",
     source: "GitHub",
@@ -364,29 +358,24 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    label: "用起来",
-    title: "装之前，你大概想知道这三件事。",
+    label: "AI 原生",
+    title: "放心交给 AI 的三个理由。",
     list: [
       {
-        tab: "带上你已有的东西",
-        title: "已经有 compose 文件，\n直接导入。",
-        body: "粘贴 compose.yaml，最多 50 个服务一次导入。里面的 PostgreSQL、MySQL、Redis 可以换成带备份的数据库，页面会先列出换掉之后哪里不一样。也可以从 Git 仓库构建、部署现成的镜像，或从 n8n、Ollama、Open WebUI、Dify 这些模板开始。",
-        link: "导入 Docker Compose",
-        slug: "deploy/compose",
-        main: {
-          id: "compose-services",
-          alt: "读取 compose 文件后的服务列表：db 换成 operator 管理的 PostgreSQL，下方列出与原来不同的地方",
-        },
+        title: "平时怎么跟同事说，\n就怎么跟 AI 说。",
+        body: "不是 Zeabur 里有 AI，是你的 AI 会管 Zeabur。跟 Claude Code 或 Codex 说“帮我部署”“为什么挂了”“按说明升级”，它就会做，不用另外装插件，也不用先教它。想先确认，让它动手前先列出会改哪些地方。",
+        link: "用 AI 工具操作集群",
+        slug: "reference/api-tokens",
+        page: "ai",
         detail: {
-          id: "git-builds",
-          alt: "服务的构建标签页，列出最新镜像和构建记录",
-          label: "推送到 Git 就构建",
+          id: "api-token-create",
+          alt: "创建 API 令牌：deploy-shop 在 shop 是开发者，有效期 30 天",
+          label: "只给一个项目，30 天到期",
         },
       },
       {
-        tab: "出问题的时候",
-        title: "多一层面板，\n反而先告诉你原因。",
-        body: "内存不够、镜像拉不下来、少了环境变量、健康检查没通过、没有服务器放得下：服务页用一句话写出原因，附上怎么处理。同一个原因弄坏好几个服务，首页会合成一组。点“复制诊断”，可以整段粘贴到 AI 对话里。",
+        title: "出问题时，\n你和 AI 看到同一个原因。",
+        body: "内存不够、镜像拉不下来、少了环境变量、健康检查没通过、没有服务器放得下：服务页用一句话写出原因，附上怎么处理。同一个原因弄坏好几个服务，首页会合成一组。点“复制诊断”，同一段文字交给 AI，它从这里接手；它改了什么，面板上也看得到。",
         link: "看懂状态与诊断",
         slug: "cluster/diagnosis",
         main: {
@@ -400,9 +389,8 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        tab: "以后一定会用到的",
-        title: "多一台服务器、\n回到上一版、\n找人一起管。",
-        body: "三台服务器组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。新版本有问题，从部署记录回滚。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。成员用通行密钥登录，只看得到你分配的项目。",
+        title: "新版有问题就退回去，\n服务器坏了服务照跑。",
+        body: "新版本有问题，从部署记录挑一版回滚，应用前先看会改什么。三台服务器组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
         link: "一台服务器挂了，网站还在",
         slug: "cluster/nodes",
         page: "high-availability",
@@ -417,18 +405,17 @@ const zhCN: LandingCopy = {
   },
   more: [
     {
-      tab: "从以前的 Zeabur 迁过来",
-      title: "以前的 Zeabur\n年底关闭。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：它列出你的服务、变量、数据库和域名，导出数据，在新服务器上重建，再用 sslip.io 网址逐个测试。创建服务器、写入新集群、修改 DNS 之前，都会停下来等你。旧服务删除之前，随时可以切回去。",
+      tab: "以前的 Zeabur 年底关闭",
+      title: "从以前的 Zeabur\n迁过来。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：你的 Agent 会列出你的服务、变量、数据库和域名，导出数据，在新服务器上重建，再给你可以公开访问的链接。",
       link: "迁移指南",
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 项目的服务列表" },
       detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
     },
     {
-      tab: "给懂 Kubernetes 的人",
-      title: "底下是\n标准的 Kubernetes。",
-      body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。AI 工具直接用 kubectl，只授权一个项目，它就只能动那个项目。",
+      title: "已经有集群，\n一个 Helm chart 装进去。",
+      body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
       link: "装进已有集群",
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
@@ -447,7 +434,7 @@ const zhCN: LandingCopy = {
     heads: ["做法", "部署配置存在", "AI 怎么操作", "不用了的时候"],
     rows: [
       {
-        who: "Coolify、Dokploy",
+        who: "常见的自建面板",
         where: "面板自己的数据库",
         ai: "通过面板的 API",
         leave: "配置在面板的数据库里，要另外迁出来。",
@@ -460,9 +447,9 @@ const zhCN: LandingCopy = {
       },
       {
         who: "Zeabur 开源版",
-        where: "你集群里的 Kubernetes 资源",
-        ai: "用 kubectl，只能改你授权的项目",
-        leave: "移除后服务照常运行，改用 kubectl 或 Helm 管理。",
+        where: "你的服务器上，用业界通用的格式",
+        ai: "用 AI 本来就会的命令，只能改你授权的项目",
+        leave: "移除后服务照常运行，用通用的工具继续管理。",
       },
     ],
     scene: { panel: "面板", database: "面板的数据库" },
@@ -489,14 +476,14 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur Open Source",
   description:
-    "Push it, it's live, on servers you own. Deploy from Git, a Docker image, a compose file or a template, with a URL and HTTPS, and pay only for the servers. Apache-2.0 licensed.",
+    "Run a deployment platform AI already knows on servers you own. Zeabur OSS is open source: push your code and it's live. It keeps your services in the industry-standard format, so you can hand deploys, debugging and migration to AI. Pay only for the servers. Apache-2.0 licensed.",
   hero: {
-    title: ["Push it, it's live,\non ", "servers you own", "."],
-    lead: "A Git repo, a Docker image, a compose file or a template gets a URL with HTTPS in minutes. You pay only for the servers.",
+    title: ["Run a deployment platform AI already knows\non ", "servers you own", "."],
+    lead: "Zeabur OSS is an open-source deployment platform: push your code and it's live. It keeps your services in the industry-standard format, so Claude Code and Codex have nothing new to learn. Hand them deploys, debugging, upgrades and migration. You pay only for the servers.",
     points: [
-      "Deploy from Git, an image, a compose.yaml (up to 50 services), or templates such as n8n, Ollama and Open WebUI.",
-      "When a service fails, the screen says why and what to do next.",
-      "Join three servers into a cluster. If one dies, services move to the other two.",
+      "Nothing new for AI to learn: settings use an industry-standard format it already reads and writes.",
+      "One project, not the keys to everything: a token works only in the projects you pick, and it expires.",
+      "You see what it changed: whatever AI changes shows up in the dashboard right away.",
     ],
     install: "Install guide",
     source: "GitHub",
@@ -510,7 +497,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   stage: {
     main: {
       id: "project-services",
-      alt: "The services of the shop project, with domains, storage, databases and backups on the right",
+      alt: "The shop project's services. Domains, storage, databases and backups are on the right",
     },
     templates: {
       id: "template-list",
@@ -520,7 +507,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     tagProject: "Project page: domains, databases, backups",
   },
   features: {
-    title: "One dashboard,\nfrom deploys to backups.",
+    title: "One dashboard handles everything\nfrom deploys to backups.",
     body: "Databases: PostgreSQL, MySQL, MariaDB, MongoDB and Dragonfly. Every feature has docs.",
     rows: [
       [
@@ -570,29 +557,24 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   cases: {
-    label: "Using it",
-    title: "Three things you'll want to know first.",
+    label: "AI-native",
+    title: "Three reasons to hand it to AI.",
     list: [
       {
-        tab: "Bring what you have",
-        title: "Already have a compose file?\nImport it.",
-        body: "Paste a compose.yaml with up to 50 services. Swap its PostgreSQL, MySQL or Redis for a database with backups; the screen lists what changes first. Or build from a Git repo, deploy an existing image, or start from a template such as n8n, Ollama, Open WebUI or Dify.",
-        link: "Import Docker Compose",
-        slug: "deploy/compose",
-        main: {
-          id: "compose-services",
-          alt: "Service list after reading a compose file: db uses operator-managed PostgreSQL, with differences listed below",
-        },
+        title: "Talk to AI\nlike you'd talk to a teammate.",
+        body: 'There\'s no AI inside Zeabur; your AI runs Zeabur. Tell Claude Code or Codex "deploy this", "why is it down?" or "upgrade per the notes", and it does it. No plugin to install, nothing to teach it first. To check first, ask it to list what it will change before it acts.',
+        link: "Run a cluster with AI tools",
+        slug: "reference/api-tokens",
+        page: "ai",
         detail: {
-          id: "git-builds",
-          alt: "The service's Builds tab, showing the latest image and build history",
-          label: "Push to Git, it builds",
+          id: "api-token-create",
+          alt: "Create API token: deploy-shop is a developer in shop for 30 days",
+          label: "One project, expires in 30 days",
         },
       },
       {
-        tab: "When it breaks",
-        title: "One more layer,\nand it tells you why.",
-        body: "Out of memory, image pull failed, missing variable, failing health check, no server with room: the service page says the cause in one sentence, with what to do. When one cause breaks several services, Home groups them. Copy the diagnosis and paste it into an AI chat.",
+        title: "When something breaks,\nyou and AI see the same cause.",
+        body: "Out of memory, image pull failed, missing variable, failing health check, no server with room: the service page names the cause in one sentence and says what to do. When one cause breaks several services, Home groups them. Copy the diagnosis and hand the same text to AI; it picks up from there, and whatever it changes shows on the dashboard too.",
         link: "Statuses and diagnosis",
         slug: "cluster/diagnosis",
         main: {
@@ -606,10 +588,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        tab: "What you'll need later",
-        title: "Another server,\nthe last version,\na teammate.",
-        body: "Join three servers into a cluster; if one dies, web apps and APIs move to the other two. If a release breaks, roll back from the deploy history. Databases have their own backups, and Velero backs up the whole cluster to S3. Teammates sign in with passkeys and see only the projects you give them.",
-        link: "One server down, site still up",
+        title: "Roll back a bad release.\nLose a server, keep running.",
+        body: "If a release breaks, pick a version from the deploy history and roll back; you see what changes before it applies. Join three servers into a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
+        link: "One server goes down, the site stays up",
         slug: "cluster/nodes",
         page: "high-availability",
         main: {
@@ -626,22 +607,21 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   },
   more: [
     {
-      tab: "Moving off the old Zeabur",
-      title: "The old Zeabur\nshuts down this year.",
-      body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: it lists your services, variables, databases and domains, exports the data, rebuilds everything on a new server, and tests each service on an sslip.io URL. It stops for your OK before it creates a server, writes to the new cluster or changes DNS. Until you delete the old services, you can switch back.",
+      tab: "The old Zeabur shuts down this year",
+      title: "Move over\nfrom the old Zeabur.",
+      body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: your agent lists your services, variables, databases and domains, exports the data, rebuilds them on a new server, and gives you public links to open.",
       link: "Migration guide",
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "The shop project's services" },
       detail: {
         id: "template-list",
         alt: "Template list",
-        label: "Common templates, mapped",
+        label: "Common templates have a match",
       },
     },
     {
-      tab: "If you know Kubernetes",
-      title: "Underneath,\nplain Kubernetes.",
-      body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Already have a cluster? Install one Helm chart, and your existing namespaces show up as projects. AI tools use kubectl directly: grant one project, and that's all they can change.",
+      title: "Already have a cluster?\nOne Helm chart.",
+      body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Install one Helm chart, and your existing namespaces show up as projects. Teammates sign in with their own accounts, with Kubernetes RBAC deciding what they can do.",
       link: "Install into a cluster",
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
@@ -660,7 +640,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     heads: ["Approach", "Deployments live in", "How AI changes it", "When you leave"],
     rows: [
       {
-        who: "Coolify, Dokploy",
+        who: "A typical self-hosted panel",
         where: "The panel's own database",
         ai: "Through the panel's API",
         leave: "Settings stay in the panel's database. Move them out yourself.",
@@ -668,14 +648,14 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         who: "AI editing servers directly",
         where: "Config files across servers",
-        ai: "Over SSH, with access to everything",
+        ai: "Full access over SSH",
         leave: "Sign in to each server to see what changed.",
       },
       {
         who: "Zeabur Open Source",
-        where: "Kubernetes resources in your cluster",
-        ai: "With kubectl, only in projects you grant",
-        leave: "Services keep running. Manage them with kubectl or Helm.",
+        where: "Industry-standard files on your servers",
+        ai: "With commands AI already knows, only in projects you grant",
+        leave: "Services keep running. Keep managing them with standard tools.",
       },
     ],
     scene: { panel: "Dashboard", database: "Dashboard database" },

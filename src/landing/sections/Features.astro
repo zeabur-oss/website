@@ -1,5 +1,4 @@
 ---
-import { chrome } from "../../lib/chrome.ts"
 import FeatureIndex from "../blocks/FeatureIndex.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import { featureCopy } from "../features.ts"
@@ -11,11 +10,6 @@ const f = featureCopy[locale]
 ---
 
 <section class="wrap section reveal" id="features" aria-labelledby="features-title">
-  <SectionHead
-    id="features-title"
-    kicker={chrome[locale].sections.features}
-    title={f.index.title}
-    lead={f.index.lead}
-  />
+  <SectionHead id="features-title" title={f.index.title} lead={f.index.lead} />
   <FeatureIndex locale={locale} />
 </section>

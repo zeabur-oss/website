@@ -69,7 +69,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     for (const [page, copy] of Object.entries(useCases)) {
       const c = copy[locale]
       add(`use-cases/${page}/${locale}`, {
-        kicker: c.label,
+        kicker: hub.label,
         title: `${c.title}${gap}${c.accent}`,
         sub: c.meta.description,
         han: han(locale),

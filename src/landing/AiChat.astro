@@ -1,0 +1,46 @@
+---
+import type { Chat } from "./ai-chat.ts"
+
+interface Props {
+  chat: Chat
+}
+const { chat } = Astro.props
+// **bold** and `code` only.
+const inline = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`(.+?)`/g, "<code>$1</code>")
+---
+
+<div class="case-main ai-chat">
+  <p class="ai-chat-who">{chat.you}</p>
+  <p class="ai-chat-you">{chat.prompt}</p>
+  <p class="ai-chat-who">{chat.agent}</p>
+  <div class="ai-chat-ran">
+    <p>{chat.ran}</p>
+    <ul>
+      {chat.commands.map((c) => (
+        <li>{c}</li>
+      ))}
+    </ul>
+  </div>
+  <div class="ai-chat-reply">
+    {chat.reply.map((b) =>
+      b.h ? (
+        <h4>{b.h}</h4>
+      ) : b.li ? (
+        <ul>
+          {b.li.map((x) => (
+            <li set:html={inline(x)} />
+          ))}
+        </ul>
+      ) : b.code ? (
+        <pre>{b.code}</pre>
+      ) : (
+        <p set:html={inline(b.p ?? "")} />
+      ),
+    )}
+  </div>
+</div>

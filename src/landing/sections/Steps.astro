@@ -1,7 +1,6 @@
 ---
 // The page's steps beside one stage that shows each step.
 import HeadingText from "../../components/HeadingText.astro"
-import { chrome } from "../../lib/chrome.ts"
 import { localeInfo } from "../../lib/urls.ts"
 import ProductStage from "../blocks/ProductStage.astro"
 import SectionHead from "../blocks/SectionHead.astro"
@@ -33,7 +32,6 @@ const Scenes = scenes[row.slug]
     <li data-chapter={i}>
       <p class="eyebrow">
         <span>{number(i)}</span>
-        <span>{chrome[locale].sections.how}</span>
       </p>
       <h2 class="heavy">
         <HeadingText text={step.title} />
