@@ -8,7 +8,7 @@ import { chrome } from "../lib/chrome.ts"
 import { starCount, starredRepo } from "../lib/github.ts"
 import { siteNav } from "../lib/nav.ts"
 import { shot } from "../landing/shots.ts"
-import { homeUrl, locales, pathInLocale, type SiteLocale } from "../lib/urls.ts"
+import { homeUrl, localeInfo, locales, pathInLocale, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
   locale: SiteLocale
@@ -145,7 +145,7 @@ const links = [
             <a
               href={langHref(l)}
               hreflang={l}
-              lang={l}
+              lang={localeInfo(l).lang}
               aria-current={l === locale ? "page" : undefined}
             >
               {chrome[l].lang}

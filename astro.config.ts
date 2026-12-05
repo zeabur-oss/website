@@ -10,7 +10,7 @@ import { starlightIcons } from "./src/lib/icons.ts"
 import { chrome } from "./src/lib/chrome.ts"
 import { docsPages, readContent } from "./src/lib/content.ts"
 import { githubOrg } from "./src/lib/site.ts"
-import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
+import { docsUrl, localePrefix, localeTable, locales, siteOrigin } from "./src/lib/urls.ts"
 import { rehypeReferences } from "./src/blog/rehype-references.ts"
 import { remarkTerms } from "./src/blog/remark-terms.ts"
 import { rehypeDocsHtml } from "./src/mdx/rehype-docs-html.ts"
@@ -50,7 +50,10 @@ export default defineConfig({
       title: "Zeabur OSS",
       defaultLocale: "root",
       locales: Object.fromEntries(
-        locales.map((lang) => [lang === "en" ? "root" : lang, { label: chrome[lang].lang, lang }]),
+        locales.map((locale) => [
+          locale === "en" ? "root" : locale,
+          { label: chrome[locale].lang, lang: localeTable[locale].lang },
+        ]),
       ),
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: githubOrg }],

@@ -7,7 +7,7 @@
 :lang(zh-TW) .heavy {
   letter-spacing: -0.02em;
 }
-:lang(zh-CN) .heavy {
+:lang(zh-Hans) .heavy {
   letter-spacing: 0;
 }
 .eyebrow {

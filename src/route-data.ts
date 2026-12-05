@@ -2,7 +2,14 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data"
 import type { StarlightRouteData } from "@astrojs/starlight/route-data"
 import type { SiteData, SiteNav } from "../scripts/sync-docs.ts"
 import { docsPages, readContent } from "./lib/content.ts"
-import { localePrefix, locales, markdownPath, siteOrigin } from "./lib/urls.ts"
+import {
+  localeInfo,
+  localePrefix,
+  locales,
+  markdownPath,
+  siteLocale,
+  siteOrigin,
+} from "./lib/urls.ts"
 import { jsonLd, OG_HEIGHT, OG_WIDTH, ogLocale, organization, summary } from "./lib/seo.ts"
 
 type SidebarEntry = StarlightRouteData["sidebar"][number]
@@ -45,7 +52,7 @@ export const onRequest = defineRouteMiddleware((context) => {
     return entry
   }
   const sidebar: SidebarEntry[] = []
-  for (const group of nav[route.lang]?.[repo.name] ?? []) {
+  for (const group of nav[siteLocale(route.lang)]?.[repo.name] ?? []) {
     const entries = group.items.map(link)
     if (group.label) {
       sidebar.push({
@@ -82,9 +89,10 @@ function searchHead(route: StarlightRouteData, pathname: string) {
   const at = (lang: string) => `${localePrefix(lang)}${path}`
   const ownLanguage = (lang: string) =>
     docsPages().get(at(lang).toLowerCase())?.contentLocale === lang
-  const contentLocale = data.contentLocale ?? route.lang
+  const contentLocale = data.contentLocale ?? siteLocale(route.lang)
   const canonical = `${siteOrigin}${at(contentLocale)}`
-  if (data.contentLocale) route.entryMeta = { ...route.entryMeta, lang: contentLocale }
+  if (data.contentLocale)
+    route.entryMeta = { ...route.entryMeta, lang: localeInfo(contentLocale).lang }
   const languages = locales.filter(ownLanguage)
   const head = route.head.filter(
     (tag) =>
@@ -131,7 +139,8 @@ function searchHead(route: StarlightRouteData, pathname: string) {
       publisher: organization,
     }),
   )
-  const image = route.entry.id === "404" ? `/og/404/${route.lang}` : `/og${at(contentLocale)}`
+  const image =
+    route.entry.id === "404" ? `/og/404/${siteLocale(route.lang)}` : `/og${at(contentLocale)}`
   head.push(
     {
       tag: "meta",
