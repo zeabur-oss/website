@@ -93,7 +93,7 @@ const zhTW: LandingCopy = {
     "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份，裝在你自己的主機上。原始碼採 Apache-2.0 授權。",
   hero: {
     title: ["以前的 Zeabur，\n現在裝在", "你的主機", "上。"],
-    lead: "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份。部署設定存在你自己的 Kubernetes 叢集，在面板改或用 kubectl 改都可以。原始碼公開，費用只有主機。",
+    lead: "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份。部署設定存在你自己的 Kubernetes 叢集，在面板改或用 kubectl 改都可以。原始碼公開，只要付主機的錢。",
     install: "安裝指南",
     source: "GitHub",
     prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
@@ -292,7 +292,7 @@ const zhCN: LandingCopy = {
     "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份，装在你自己的主机上。源代码采用 Apache-2.0 许可。",
   hero: {
     title: ["以前的 Zeabur，\n现在装在", "你的主机", "上。"],
-    lead: "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份。部署配置存在你自己的 Kubernetes 集群里，在面板上改或用 kubectl 改都可以。源代码公开，费用只有主机。",
+    lead: "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份。部署配置存在你自己的 Kubernetes 集群里，在面板上改或用 kubectl 改都可以。源代码公开，只要付主机的钱。",
     install: "安装指南",
     source: "GitHub",
     prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
