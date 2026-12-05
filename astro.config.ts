@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
-import { join } from "node:path"
+import { createRequire } from "node:module"
+import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
@@ -86,7 +87,18 @@ export default defineConfig({
     }),
     lineSeed(),
   ],
-  vite: { plugins: [tailwindcss(), iconsForStarlight()] },
+  vite: {
+    plugins: [tailwindcss(), iconsForStarlight()],
+    // Bun links packages from its own cache, outside the project: let the dev server send the font files.
+    server: {
+      fs: {
+        allow: [
+          process.cwd(),
+          dirname(createRequire(import.meta.url).resolve("@fontsource/dm-mono/package.json")),
+        ],
+      },
+    },
+  },
 })
 
 /** LINE Seed TW: slices for the docs, and a font of only its own characters for every other page. */
