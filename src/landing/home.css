@@ -400,6 +400,12 @@
     width: 45%;
     rotate: 3deg;
   }
+  .case:nth-of-type(even) .case-detail {
+    align-items: flex-start;
+    right: auto;
+    left: -1rem;
+    rotate: -3deg;
+  }
 }
 
 /* ---------- where deployments live ---------- */
