@@ -110,7 +110,7 @@ const kinds = [
           <label class="relative block w-full md:max-w-md">
             <span class="sr-only">{t.search}</span>
             <Icon
-              name="magnifying-glass"
+              name="search"
               class="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-site-faint"
             />
             <input
@@ -185,7 +185,7 @@ const kinds = [
                       c.tested ? "text-site-accent" : "text-site-faint",
                     )}
                   >
-                    {c.tested && <Icon name="seal-check" weight="fill" class="size-3.5" />}
+                    {c.tested && <Icon name="certificate" weight="fill" class="size-3.5" />}
                     {c.tested
                       ? t.tested(date.format(new Date(`${c.tested}T12:00:00Z`)))
                       : t.untested}

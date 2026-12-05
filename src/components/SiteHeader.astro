@@ -69,7 +69,7 @@ const links = [
       <details class="menu static" data-menu>
         <summary class="nav-item" aria-current={current(section === "products")}>
           {t.nav.product}
-          <Icon name="caret-down" class="size-3" />
+          <Icon name="down" class="size-3" />
         </summary>
         <div class="menu-panel site-menu inset-x-0 top-full grid border-x-0 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(14rem,1.25fr)]">
           {nav.product.map((group) => (
@@ -101,7 +101,7 @@ const links = [
       <details class="menu" data-menu>
         <summary class="nav-item">
           {t.nav.useCases}
-          <Icon name="caret-down" class="size-3" />
+          <Icon name="down" class="size-3" />
         </summary>
         <div class="menu-panel site-menu left-0 grid w-[40rem] grid-cols-[20rem_minmax(0,1fr)]">
           <div class="p-1">
@@ -138,7 +138,7 @@ const links = [
     <div class="ml-auto flex items-center gap-1 [&_.icon]:size-4">
       <details class={cn("menu", docs && "max-docs:hidden")} data-menu>
         <summary class="nav-item" aria-label={t.nav.language}>
-          <Icon name="translate" />
+          <Icon name="translate_2" />
           <span class="max-[30rem]:hidden">{t.lang}</span>
         </summary>
         <div class="menu-panel right-0">
@@ -160,7 +160,7 @@ const links = [
         class={cn("nav-item px-2", docs && "max-docs:hidden")}
         aria-label={stars ? `${t.nav.github}, ${t.nav.stars(stars)}` : t.nav.github}
       >
-        <Icon name="github-logo" />
+        <Icon name="si:github" />
         {stars && <span class="font-mono text-xs max-[30rem]:hidden">{stars}</span>}
       </a>
       {!docs && <span class="site-sep hidden nav:block" aria-hidden="true" />}
@@ -173,7 +173,7 @@ const links = [
         // Small screens: one menu button opens the whole navigation. The docs have Starlight's.
         <details class="menu nav:hidden" data-menu>
           <summary class="icon-button" aria-label={t.nav.menu}>
-            <Icon name="list" />
+            <Icon name="menu" />
           </summary>
           <div class="menu-panel fixed inset-x-0 top-(--header-height) max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-x-0 border-t-0 px-(--gutter) pb-6">
             {nav.product.map((group) => (

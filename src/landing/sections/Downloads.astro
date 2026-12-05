@@ -16,9 +16,9 @@ const { row, text: t, docs } = Astro.props
 const download = await pageDownloads(row, t)
 if (!download) throw new Error(`${row.slug} offers no downloads`)
 const osNames: Record<Os, { name: string; icon: string }> = {
-  macos: { name: "macOS", icon: "apple-logo" },
-  windows: { name: "Windows", icon: "windows-logo" },
-  linux: { name: "Linux", icon: "linux-logo" },
+  macos: { name: "macOS", icon: "si:apple" },
+  windows: { name: "Windows", icon: "windows" },
+  linux: { name: "Linux", icon: "si:linux" },
 }
 ---
 
@@ -26,12 +26,12 @@ const osNames: Record<Os, { name: string; icon: string }> = {
   <div class="grid justify-items-start gap-3">
     <div class="flex flex-wrap gap-3">
       <a href={download.href} class="button primary" data-download>
-        <Icon name="download-simple" />
+        <Icon name="download_2" />
         <span data-download-label>{download.words.button}</span>
       </a>
       <a href={docs} class="button">
         {t.docs}
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
       </a>
     </div>
     <p class="text-sm text-site-muted" data-download-caption hidden />
@@ -60,7 +60,7 @@ const osNames: Record<Os, { name: string; icon: string }> = {
                         title={build.file.name}
                         class="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-site-line px-2.5 text-sm text-site-text no-underline transition-colors duration-quick hover:bg-site-hover"
                       >
-                        <Icon name="download-simple" class="size-4" />
+                        <Icon name="download_2" class="size-4" />
                         {download.archName(group.os, build.arch)}
                       </a>
                     ))}
@@ -84,7 +84,7 @@ const osNames: Record<Os, { name: string; icon: string }> = {
         class="inline-flex items-center gap-1.5 justify-self-start text-sm text-site-muted hover:text-site-text"
       >
         {download.words.releasePage}
-        <Icon name="arrow-up-right" class="size-4" />
+        <Icon name="arrow_right_up" class="size-4" />
       </a>
     </div>
   )}

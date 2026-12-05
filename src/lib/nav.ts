@@ -36,14 +36,14 @@ export async function siteNav(locale: SiteLocale) {
       title: t.groups.install,
       items: [
         ...group("install"),
-        { name: t.groups.allInstalls, href: homeSection(locale, "start"), icon: "arrow-down" },
+        { name: t.groups.allInstalls, href: homeSection(locale, "start"), icon: "arrow_down" },
       ],
     },
     { title: t.groups.components, items: group("components") },
   ]
   const useCases: NavItem[] = [
-    { ...t.useCases.team, href: zeaburDocs("install/existing-cluster"), icon: "users-three" },
-    { ...t.useCases.machine, href: zeaburDocs("install/one-command"), icon: "hard-drives" },
+    { ...t.useCases.team, href: zeaburDocs("install/existing-cluster"), icon: "group_3" },
+    { ...t.useCases.machine, href: zeaburDocs("install/one-command"), icon: "server" },
   ]
   return {
     product,

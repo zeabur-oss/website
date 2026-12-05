@@ -87,7 +87,7 @@ const issues = [
       {others.map((o) => (
         <span class:list={["dtable-row dlist", o.menu && "on"]}>
           <span class="dname">
-            <Icon name="folder-dashed" />
+            <Icon name="folder_open" />
             {o.name}
           </span>
           <span class="dstate">
@@ -96,7 +96,7 @@ const issues = [
           </span>
           {o.menu && (
             <span class="dmenu">
-              <Icon name="plus" />
+              <Icon name="add" />
               {u.adopt}
             </span>
           )}
@@ -123,7 +123,7 @@ const issues = [
       {issues.map((i) => (
         <span class:list={["dissue", i.hint && "on"]}>
           <span class="dname">
-            <Icon name="warning-circle" />
+            <Icon name="alert" />
             {i.name}
             <span class="dscene-muted">{i.project}</span>
             <span class="dchip dbad">{i.reason}</span>

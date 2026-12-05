@@ -25,7 +25,7 @@ const copy = {
         toPlatform: "請求",
         platform: { kind: "平台", name: "自己判斷 Alice 能做什麼" },
         toApi: "平台自己的權杖",
-        toApiIcon: "key",
+        toApiIcon: "key_2",
         api: { name: "看到的是平台", note: "ServiceAccount 能操作所有 Namespace" },
         production: true,
         note: "平台的檢查一出錯或被入侵，什麼都擋不住",
@@ -36,7 +36,7 @@ const copy = {
         toPlatform: "Alice 的權杖",
         platform: { kind: "Zeabur 開源版", name: "原封不動轉交" },
         toApi: "同一份權杖",
-        toApiIcon: "identification-card",
+        toApiIcon: "IDcard",
         api: { name: "看到的是 Alice", note: "驗過簽章，依 Alice 和 dev 群組的 RBAC 判斷" },
         production: false,
         note: "dev 群組沒有 production 的 RoleBinding",
@@ -55,7 +55,7 @@ const copy = {
         toPlatform: "Request",
         platform: { kind: "Platform", name: "Decides on its own what Alice can do" },
         toApi: "The platform's own token",
-        toApiIcon: "key",
+        toApiIcon: "key_2",
         api: { name: "Sees the platform", note: "The ServiceAccount can act on every Namespace" },
         production: true,
         note: "If the platform's check is wrong or the platform is breached, nothing stops the request",
@@ -66,7 +66,7 @@ const copy = {
         toPlatform: "Alice's token",
         platform: { kind: "Zeabur OSS", name: "Passes it on unchanged" },
         toApi: "The same token",
-        toApiIcon: "identification-card",
+        toApiIcon: "IDcard",
         api: {
           name: "Sees Alice",
           note: "Checks the signature, then RBAC for Alice and the dev group",
@@ -88,7 +88,7 @@ const copy = {
         toPlatform: "请求",
         platform: { kind: "平台", name: "自己判断 Alice 能做什么" },
         toApi: "平台自己的令牌",
-        toApiIcon: "key",
+        toApiIcon: "key_2",
         api: { name: "看到的是平台", note: "ServiceAccount 能操作所有 Namespace" },
         production: true,
         note: "平台的检查一旦出错或被入侵，什么都拦不住",
@@ -99,7 +99,7 @@ const copy = {
         toPlatform: "Alice 的令牌",
         platform: { kind: "Zeabur 开源版", name: "原样转交" },
         toApi: "同一个令牌",
-        toApiIcon: "identification-card",
+        toApiIcon: "IDcard",
         api: { name: "看到的是 Alice", note: "验证签名后，按 Alice 和 dev 组的 RBAC 判断" },
         production: false,
         note: "dev 组在 production 没有 RoleBinding",
@@ -115,10 +115,10 @@ const t = figureCopy(copy, Astro.props.locale)
     {t.columns.map((c, i) => (
       <div class="trust-col">
         <div class="fig-title trust-title">{c.title}</div>
-        <FigNode icon="user" kind={t.userKind} name={c.user.name} note={c.user.note} />
-        <FigArrow label={c.toPlatform} icon={i === 1 ? "identification-card" : undefined} />
+        <FigNode icon="user_3" kind={t.userKind} name={c.user.name} note={c.user.note} />
+        <FigArrow label={c.toPlatform} icon={i === 1 ? "IDcard" : undefined} />
         <FigNode
-          icon="app-window"
+          icon="layout"
           kind={c.platform.kind}
           name={c.platform.name}
           accent={i === 0}
@@ -126,7 +126,7 @@ const t = figureCopy(copy, Astro.props.locale)
         />
         <FigArrow label={c.toApi} icon={c.toApiIcon} />
         <FigNode
-          icon="shield-check"
+          icon="safety_certificate"
           kind="kube-apiserver"
           mono
           name={c.api.name}
@@ -143,7 +143,7 @@ const t = figureCopy(copy, Astro.props.locale)
             <span class="trust-row">
               <span class="fig-mono">{ns}</span>
               <span class:list={["fig-verdict", ok ? "fig-verdict-yes" : "fig-verdict-no"]}>
-                <Icon name={ok ? "check-circle" : "x-circle"} />
+                <Icon name={ok ? "check_circle" : "close_circle"} />
                 {ok ? t.allow : t.deny}
               </span>
             </span>

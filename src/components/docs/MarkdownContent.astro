@@ -15,28 +15,28 @@ const here = Astro.url.pathname.replace(/\/$/, "")
 const isStart = repo !== undefined && here === docsUrl(route.lang, repo)
 
 const icons: Record<string, string> = {
-  "get-started": "rocket-launch",
-  install: "download-simple",
-  upgrade: "arrow-circle-up",
-  deploy: "cloud-arrow-up",
-  configure: "sliders-horizontal",
-  cluster: "hard-drives",
-  reference: "book-open-text",
-  leave: "sign-out",
-  "github-sign-in": "github-logo",
-  "google-sign-in": "google-logo",
-  clients: "plugs-connected",
-  "managing-users": "users",
-  "provisioning-users": "users-three",
-  architecture: "tree-structure",
-  conformance: "list-checks",
+  "get-started": "rocket",
+  install: "download_2",
+  upgrade: "arrow_up_circle",
+  deploy: "upload_3",
+  configure: "settings_6",
+  cluster: "server",
+  reference: "book_6",
+  leave: "exit_door",
+  "github-sign-in": "si:github",
+  "google-sign-in": "si:google",
+  clients: "plugin_2",
+  "managing-users": "group",
+  "provisioning-users": "group_3",
+  architecture: "sitemap",
+  conformance: "list_check",
   releases: "tag",
-  operations: "wrench",
-  "release-installation": "download-simple",
-  "deploy-a-template": "rocket-launch",
+  operations: "tool",
+  "release-installation": "download_2",
+  "deploy-a-template": "rocket",
   "template-standards": "ruler",
 }
-const iconFor = (slug: string) => icons[slug] ?? icons[slug.split("/").at(0) ?? slug] ?? "file-text"
+const iconFor = (slug: string) => icons[slug] ?? icons[slug.split("/").at(0) ?? slug] ?? "document"
 
 let cards: Card[] = []
 let after = false
@@ -67,7 +67,7 @@ if (isStart) {
     } else {
       cards = route.headings
         .filter((h) => h.depth === 2)
-        .map((h) => ({ icon: "hash", title: h.text, href: `#${h.slug}` }))
+        .map((h) => ({ icon: "hashtag", title: h.text, href: `#${h.slug}` }))
     }
   }
 }

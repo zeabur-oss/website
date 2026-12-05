@@ -51,22 +51,22 @@ const quick =
     <div class="flex flex-wrap gap-3">
       {download && (
         <a href={download.href} class="button primary" data-download>
-          <Icon name="download-simple" />
+          <Icon name="download_2" />
           <span data-download-label>{download.words.button}</span>
         </a>
       )}
       <a href={docs} class={download ? "button" : "button primary"}>
         {t.docs}
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
       </a>
       {row.browse && (
         <a href={browseUrl(locale)} class="button">
-          <Icon name="squares-four" />
+          <Icon name="grid" />
           {catalogCopy[locale].browse}
         </a>
       )}
       <a href={`${githubOrg}/${row.repo}`} class="button">
-        <Icon name="github-logo" />
+        <Icon name="si:github" />
         {t.source}
       </a>
     </div>

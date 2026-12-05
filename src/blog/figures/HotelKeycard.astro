@@ -15,34 +15,34 @@ interface Props {
 const copy = {
   "zh-TW": {
     actors: [
-      { icon: "user", name: "客人", kind: "使用者", note: "帶著通行密鑰" },
+      { icon: "user_3", name: "客人", kind: "使用者", note: "帶著通行密鑰" },
       { icon: "fingerprint", name: "櫃檯", kind: "Zeabur Identity", note: "核對身分，發房卡" },
       {
-        icon: "person-simple-walk",
+        icon: "walk",
         name: "跑腿的人",
         kind: "Zeabur 開源版",
         note: "拿你的房卡去開門",
       },
-      { icon: "lock-key", name: "門鎖", kind: "kube-apiserver", note: "驗卡後依 RBAC 開門" },
+      { icon: "lock", name: "門鎖", kind: "kube-apiserver", note: "驗卡後依 RBAC 開門" },
     ],
     hands: [
       { label: "通行密鑰", icon: "fingerprint" },
-      { label: "房卡", icon: "identification-card" },
-      { label: "出示房卡", icon: "identification-card" },
+      { label: "房卡", icon: "IDcard" },
+      { label: "出示房卡", icon: "IDcard" },
     ],
     card: {
       title: "房卡就是存取權杖",
       note: "卡上只寫「這是 Alice，屬於 dev 群組」",
       items: [
-        { icon: "timer", kind: "一般帳號", name: "10 分鐘到期" },
-        { icon: "timer", kind: "管理員帳號", name: "5 分鐘到期", note: "多帶 admins 群組" },
+        { icon: "stopwatch", kind: "一般帳號", name: "10 分鐘到期" },
+        { icon: "stopwatch", kind: "管理員帳號", name: "5 分鐘到期", note: "多帶 admins 群組" },
       ],
     },
     rooms: {
       title: "門鎖開哪些房間",
       note: "依卡上的群組查 RBAC",
       items: [
-        { icon: "door-open", kind: "dev 的房間", name: "開門", note: "dev Namespace 裡的服務" },
+        { icon: "open_door", kind: "dev 的房間", name: "開門", note: "dev Namespace 裡的服務" },
         {
           icon: "door",
           kind: "production 的房間",
@@ -59,7 +59,7 @@ const copy = {
   },
   en: {
     actors: [
-      { icon: "user", name: "Guest", kind: "User", note: "Has a passkey" },
+      { icon: "user_3", name: "Guest", kind: "User", note: "Has a passkey" },
       {
         icon: "fingerprint",
         name: "Front desk",
@@ -67,13 +67,13 @@ const copy = {
         note: "Checks who you are, issues the key card",
       },
       {
-        icon: "person-simple-walk",
+        icon: "walk",
         name: "Runner",
         kind: "Zeabur OSS",
         note: "Opens doors with your key card",
       },
       {
-        icon: "lock-key",
+        icon: "lock",
         name: "Door lock",
         kind: "kube-apiserver",
         note: "Checks the card, then opens by RBAC",
@@ -81,16 +81,16 @@ const copy = {
     ],
     hands: [
       { label: "Passkey", icon: "fingerprint" },
-      { label: "Key card", icon: "identification-card" },
-      { label: "Shows the key card", icon: "identification-card" },
+      { label: "Key card", icon: "IDcard" },
+      { label: "Shows the key card", icon: "IDcard" },
     ],
     card: {
       title: "The key card is the access token",
       note: "All it says is “Alice, dev group”",
       items: [
-        { icon: "timer", kind: "Regular account", name: "Expires in 10 minutes" },
+        { icon: "stopwatch", kind: "Regular account", name: "Expires in 10 minutes" },
         {
-          icon: "timer",
+          icon: "stopwatch",
           kind: "Admin account",
           name: "Expires in 5 minutes",
           note: "Also carries the admins group",
@@ -102,7 +102,7 @@ const copy = {
       note: "Looks up RBAC for the card's groups",
       items: [
         {
-          icon: "door-open",
+          icon: "open_door",
           kind: "dev rooms",
           name: "Opens",
           note: "Services in the dev Namespace",
@@ -123,34 +123,34 @@ const copy = {
   },
   "zh-CN": {
     actors: [
-      { icon: "user", name: "客人", kind: "用户", note: "带着通行密钥" },
+      { icon: "user_3", name: "客人", kind: "用户", note: "带着通行密钥" },
       { icon: "fingerprint", name: "前台", kind: "Zeabur Identity", note: "核对身份，发房卡" },
       {
-        icon: "person-simple-walk",
+        icon: "walk",
         name: "跑腿的人",
         kind: "Zeabur 开源版",
         note: "拿你的房卡去开门",
       },
-      { icon: "lock-key", name: "门锁", kind: "kube-apiserver", note: "验卡后按 RBAC 开门" },
+      { icon: "lock", name: "门锁", kind: "kube-apiserver", note: "验卡后按 RBAC 开门" },
     ],
     hands: [
       { label: "通行密钥", icon: "fingerprint" },
-      { label: "房卡", icon: "identification-card" },
-      { label: "出示房卡", icon: "identification-card" },
+      { label: "房卡", icon: "IDcard" },
+      { label: "出示房卡", icon: "IDcard" },
     ],
     card: {
       title: "房卡就是访问令牌",
       note: "卡上只写“这是 Alice，属于 dev 组”",
       items: [
-        { icon: "timer", kind: "普通账号", name: "10 分钟过期" },
-        { icon: "timer", kind: "管理员账号", name: "5 分钟过期", note: "多带 admins 组" },
+        { icon: "stopwatch", kind: "普通账号", name: "10 分钟过期" },
+        { icon: "stopwatch", kind: "管理员账号", name: "5 分钟过期", note: "多带 admins 组" },
       ],
     },
     rooms: {
       title: "门锁开哪些房间",
       note: "按卡上的组查 RBAC",
       items: [
-        { icon: "door-open", kind: "dev 的房间", name: "开门", note: "dev Namespace 里的服务" },
+        { icon: "open_door", kind: "dev 的房间", name: "开门", note: "dev Namespace 里的服务" },
         {
           icon: "door",
           kind: "production 的房间",

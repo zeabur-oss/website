@@ -22,7 +22,7 @@ const current = productIds.find((id) => id === repo)
         <Icon name={productIcon[current]} class="size-4" />
       </span>
       <span class="flex-1">{productName[current]}</span>
-      <Icon name="caret-up-down" class="size-3.5 text-site-faint" />
+      <Icon name="selector_vertical" class="size-3.5 text-site-faint" />
     </summary>
     <div class="menu-panel right-0 left-0 grid gap-0.5">
       {productIds.map((id) => (
@@ -43,8 +43,8 @@ const current = productIds.find((id) => id === repo)
   aria-label="Zeabur Open Source"
 >
   {[
-    { href: homeUrl(locale), icon: "house", text: t.nav.home },
-    { href: blogUrl(locale), icon: "article", text: t.nav.blog },
+    { href: homeUrl(locale), icon: "home_4", text: t.nav.home },
+    { href: blogUrl(locale), icon: "news", text: t.nav.blog },
   ].map(({ href, icon, text }) => (
     <a href={href} class="inline-flex items-center gap-1.5 text-site-muted no-underline">
       <Icon name={icon} />

@@ -40,16 +40,16 @@ const feature = (text: string) =>
 const img = (id: string) => shot(locale, id)
 // The tile on each case's screenshot, by doc page.
 const caseIcons: Record<string, [string, string]> = {
-  "get-started/from-zeabur-com": ["arrows-left-right", "#6300FF"],
-  "install/one-command": ["hard-drives", "#19181B"],
-  "install/existing-cluster": ["stack", "#326CE5"],
+  "get-started/from-zeabur-com": ["transfer_horizontal", "#6300FF"],
+  "install/one-command": ["server", "#19181B"],
+  "install/existing-cluster": ["layers", "#326CE5"],
   "reference/api-tokens": ["terminal", "#19181B"],
-  "reference/security": ["shield-check", "#EE430E"],
+  "reference/security": ["safety_certificate", "#EE430E"],
 }
 const cases = t.cases.list.map((x, i) => ({
   ...x,
   i,
-  icon: caseIcons[x.slug] ?? ["arrow-right", "#6300FF"],
+  icon: caseIcons[x.slug] ?? ["arrow_right", "#6300FF"],
   href: zeaburDocs(x.slug),
   mainImg: img(x.main.id),
   detailImg: img(x.detail.id),
@@ -88,10 +88,10 @@ const [hero1, heroAccent, hero2] = t.hero.title
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={zeaburDocs("install/one-command")} class="button primary large">
             {t.hero.install}
-            <Icon name="arrow-right" class="go" />
+            <Icon name="arrow_right" class="go" />
           </a>
           <a href={`${githubOrg}/zeabur`} class="button large">
-            <Icon name="github-logo" />
+            <Icon name="si:github" />
             {t.hero.source}
           </a>
         </div>
@@ -190,7 +190,7 @@ const [hero1, heroAccent, hero2] = t.hero.title
             </p>
             <a href={x.href} class="button mt-7">
               {x.link}
-              <Icon name="arrow-right" class="go" />
+              <Icon name="arrow_right" class="go" />
             </a>
           </div>
           <div class="case-shots">
@@ -299,14 +299,14 @@ const [hero1, heroAccent, hero2] = t.hero.title
       <span class="body">{t.members.community}</span>
       <a href={githubOrg} class="more">
         GitHub
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
       </a>
       <a href={blogUrl(locale)} class="more">
         {c.nav.blog}
-        <Icon name="arrow-right" class="go" />
+        <Icon name="arrow_right" class="go" />
       </a>
       <a href="https://zeabur.com/dc" class="more">
-        <Icon name="discord-logo" />
+        <Icon name="si:discord" />
         {t.discord.link}
       </a>
     </p>
@@ -322,10 +322,10 @@ const [hero1, heroAccent, hero2] = t.hero.title
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={zeaburDocs("install/one-command")} class="button primary large">
             {t.final.install}
-            <Icon name="arrow-right" class="go" />
+            <Icon name="arrow_right" class="go" />
           </a>
           <a href={`${githubOrg}/zeabur`} class="button large">
-            <Icon name="github-logo" />
+            <Icon name="si:github" />
             {t.hero.source}
           </a>
         </div>
