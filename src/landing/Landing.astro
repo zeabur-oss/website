@@ -9,7 +9,6 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
-import ClusterArt from "./ClusterArt.astro"
 import CommandBlock from "./CommandBlock.astro"
 import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
@@ -223,15 +222,10 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </section>
 
   <section class="wrap compare" aria-labelledby="compare-title">
-    <div class="compare-head">
-      <div>
-        <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
-        <h2 id="compare-title" class="heavy">
-          <Lines text={t.compare.title} />
-        </h2>
-      </div>
-      <ClusterArt t={t.compare.art} />
-    </div>
+    <p class="eyebrow text-[#EE430E]">{t.compare.label}</p>
+    <h2 id="compare-title" class="heavy">
+      <Lines text={t.compare.title} />
+    </h2>
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 

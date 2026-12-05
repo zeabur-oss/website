@@ -44,7 +44,6 @@ export type LandingCopy = {
     /** Column headings: approach, where deployments live, how AI works with it, leaving. */
     heads: [string, string, string, string]
     rows: [Row, Row, Row]
-    art: Art
     /** Words inside the three pictures; the rest are file and object names. */
     scene: { panel: string; database: string }
   }
@@ -55,19 +54,6 @@ export type LandingCopy = {
 }
 
 type Row = { who: string; where: string; ai: string; leave: string }
-
-/** The compare section's picture: an agent changes the cluster, the dashboard reads the same objects. */
-interface Art {
-  agent: string
-  ask: string
-  reply: string
-  done: string
-  cluster: string
-  read: string
-  project: string
-  replicas: string
-  running: string
-}
 
 /** The heading as one line, for the social image. */
 export const heroTitle = (t: LandingCopy) => t.hero.title.join("")
@@ -258,17 +244,6 @@ const zhTW: LandingCopy = {
       },
     ],
     scene: { panel: "面板", database: "面板的資料庫" },
-    art: {
-      agent: "Server Manager",
-      ask: "把 web 調成 2 個副本",
-      reply: "好，用 kubectl 改：",
-      done: "改好了，2 個都在執行。",
-      cluster: "你的叢集",
-      read: "同一份資源",
-      project: "專案 blog",
-      replicas: "2 個副本",
-      running: "執行中",
-    },
   },
   final: {
     title: "複製提示詞，\n開始安裝。",
@@ -455,17 +430,6 @@ const zhCN: LandingCopy = {
       },
     ],
     scene: { panel: "面板", database: "面板的数据库" },
-    art: {
-      agent: "Server Manager",
-      ask: "把 web 扩到 2 个副本",
-      reply: "好，用 kubectl 改：",
-      done: "改好了，2 个都在运行。",
-      cluster: "你的集群",
-      read: "同一份资源",
-      project: "项目 blog",
-      replicas: "2 个副本",
-      running: "运行中",
-    },
   },
   final: {
     title: "复制提示词，\n开始安装。",
@@ -662,17 +626,6 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     ],
     scene: { panel: "Dashboard", database: "Dashboard database" },
-    art: {
-      agent: "Server Manager",
-      ask: "Scale web to 2 replicas",
-      reply: "Sure, with kubectl:",
-      done: "Done. Both are running.",
-      cluster: "Your cluster",
-      read: "Same objects",
-      project: "Project blog",
-      replicas: "2 replicas",
-      running: "Running",
-    },
   },
   final: {
     title: "Copy the prompt\nand start installing.",

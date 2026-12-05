@@ -197,18 +197,6 @@ body {
   .index > :first-child {
     color: var(--site-accent);
   }
-
-  /* An image in a plain ruled frame. */
-  .art {
-    padding: 0.75rem;
-    border: var(--stroke) solid var(--site-line);
-    border-radius: var(--radius-lg);
-    background: var(--site-card);
-  }
-}
-/* Outside the layer, to win over the frame colour in imagery.css. */
-.art .imagery .img-frame {
-  fill: var(--site-card);
 }
 
 /* Paper is light whichever theme is on screen (the tokens follow color-scheme), and shows what
