@@ -15,7 +15,7 @@ const site = readContent<SiteData>("site.json")
  * Each repository is its own section: the sidebar and the previous and next links stay inside it,
  * and "Edit page" opens the page's source in its repository.
  */
-export const onRequest = defineRouteMiddleware(async (context) => {
+export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute
   searchHead(route, context.url.pathname)
   const data = route.entry.data as { repo?: string; sourcePath?: string }
