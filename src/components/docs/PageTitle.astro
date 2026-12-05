@@ -1,15 +1,19 @@
 ---
+import HeadingText from "../HeadingText.astro"
+
 // The title and the description as the lead.
-const { entry } = Astro.locals.starlightRoute
+const { entry, lang } = Astro.locals.starlightRoute
 const data = entry.data as { title: string; description?: string }
 ---
 
 <h1
   id="_top"
-  class="mt-4 text-[clamp(1.75rem,1.5rem+1vw,2.25rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance text-(--sl-color-white)"
+  class="mt-4 text-[clamp(2rem,1.55rem+1.8vw,3rem)] leading-[1.15] font-extrabold tracking-(--track-tight) text-balance text-(--sl-color-white) zh:leading-[1.25] zh:tracking-normal"
 >
-  {data.title}
+  <HeadingText text={data.title} locale={lang} />
 </h1>
 {data.description && (
-  <p class="mt-3 max-w-[40rem] text-lg leading-[1.7] text-secondary">{data.description}</p>
+  <p class="mt-4 max-w-[40rem] text-(length:--fs-lead) leading-[1.6] text-site-muted text-pretty zh:leading-[1.8]">
+    {data.description}
+  </p>
 )}

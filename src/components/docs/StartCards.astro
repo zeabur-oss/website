@@ -13,10 +13,10 @@ interface Props {
 }
 const { cards } = Astro.props
 const cardClass =
-  "flex h-full flex-col gap-1.5 rounded-lg border border-site-line bg-site-card px-4.5 py-4 text-site-muted no-underline transition-[border-color] duration-quick ease-(--ease-site) hover:border-site-line-strong"
+  "flex h-full flex-col gap-2 rounded-xl bg-site-card p-5 text-site-muted no-underline shadow-[0_0_0_1px_var(--site-line)] transition-shadow duration-quick ease-(--ease-site) hover:shadow-[0_0_0_1px_var(--site-line-strong)]"
 const headClass =
-  "flex items-center gap-2.5 text-sm leading-[1.4] font-semibold text-site-text no-underline"
-const iconClass = "size-4.5 text-site-accent"
+  "flex items-center gap-2.5 text-lg leading-[1.35] font-bold text-site-text no-underline transition-colors duration-quick ease-(--ease-site) hover:text-site-accent group-hover:text-site-accent"
+const iconClass = "size-5 text-site-accent"
 ---
 
 {cards.length > 0 && (
@@ -28,7 +28,7 @@ const iconClass = "size-4.5 text-site-accent"
             <Icon name={card.icon} class={iconClass} />
             {card.title}
           </a>
-          <ul class="mt-1 grid list-none gap-0.5 p-0 pl-7 type-body">
+          <ul class="mt-1 grid list-none gap-1 p-0 pl-7.5 type-body">
             {card.links.map((l) => (
               <li>
                 <a href={l.href} class="text-site-muted no-underline hover:text-site-text">
@@ -40,7 +40,7 @@ const iconClass = "size-4.5 text-site-accent"
         </li>
       ) : (
         <li>
-          <a href={card.href} class={cardClass}>
+          <a href={card.href} class={`group ${cardClass}`}>
             <span class={headClass}>
               <Icon name={card.icon} class={iconClass} />
               {card.title}
