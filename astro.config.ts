@@ -73,7 +73,7 @@ export default defineConfig({
           borderRadius: "0.5rem",
           borderColor: "var(--site-line)",
           codeBackground: "var(--docs-code-bg)",
-          codeFontSize: "0.8125rem",
+          codeFontSize: "0.875rem",
         },
         // After Starlight's own theme colours, which set the frame backgrounds.
         customizeTheme(theme) {
