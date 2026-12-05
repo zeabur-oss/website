@@ -1,0 +1,16 @@
+---
+// A heading with fixed line breaks (`\n` in the copy); each line still breaks between words.
+import HeadingText from "../components/HeadingText.astro"
+
+interface Props {
+  text: string
+}
+const lines = Astro.props.text.split("\n")
+---
+
+{lines.map((line, i) => (
+  <Fragment>
+    {i > 0 && <br />}
+    <HeadingText text={line} />
+  </Fragment>
+))}

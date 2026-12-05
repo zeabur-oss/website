@@ -37,6 +37,12 @@
 
               shellcheck
 
+              # pyftsubset, for scripts/heading-font.ts.
+              (python3.withPackages (p: [
+                p.fonttools
+                p.brotli
+              ]))
+
               self.formatter.${system}
             ];
 

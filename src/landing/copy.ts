@@ -1,155 +1,252 @@
-import { releaseTag } from "../lib/releases.ts"
-import type { SiteLocale } from "../lib/urls.ts"
+import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 
-// The home page's words, one key per string. zh-TW is written first, then zh-CN and English;
-// all three say the same things.
+// The home page's words, one key per string. All three locales say the same things.
 
-const zeaburVersion = releaseTag("zeabur")
+/** A docs page as the Markdown copy an agent reads. */
+const docsMarkdown = (locale: SiteLocale, slug: string) =>
+  siteOrigin + markdownPath(docsUrl(locale, "zeabur", slug))
 
-type Entrance = { title: string; body: string; link: string }
-type Point = { title: string; body: string; link: string }
-type Step = { title: string; body: string }
+/** A screenshot from Zeabur's docs, its text alternative, and the label beside it. */
+type Shot = { id: string; alt: string }
+
+/** One stop of the use-case section: the tab, its text and two screenshots. */
+type Case = {
+  tab: string
+  title: string
+  body: string
+  link: string
+  /** The docs page the link opens. */
+  slug: string
+  main: Shot
+  detail: Shot & { label: string }
+}
 
 export type LandingCopy = {
   title: string
   description: string
   hero: {
-    meta: string
-    title: string
+    /** The heading in three parts; the middle one is set in violet. */
+    title: [string, string, string]
     lead: string
-    start: string
+    install: string
     source: string
-    team: Entrance
-    machine: Entrance
+    prompt: string
+    promptNote: string
+    hosts: { label: string; needs: string }
   }
-  shots: Record<"project" | "diagnosis" | "change-review" | "database" | "cluster", string>
-  deploy: { label: string; title: string; body: string }
-  trace: { label: string; title: string; steps: [Step, Step, Step] }
-  roles: { label: string; title: string; points: [Point, Point, Point] }
-  leave: { label: string; title: string; body: string; link: string }
-  start: {
+  stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
+  /** A leading `*` marks a feature violet, `!` orange. */
+  features: { title: string; body: string; rows: [string[], string[], string[]] }
+  cases: { label: string; title: string; list: Case[] }
+  compare: {
     label: string
     title: string
-    lead: string
-    agent: { title: string; body: string; link: string }
-    zeatend: { title: string; body: string; steps: string; cluster: string }
-    manual: { title: string; body: string; server: string; cluster: string; laptop: string }
+    rows: [Row, Row, Row]
   }
-  members: {
-    label: string
-    title: string
-    lead: string
-    community: string
-  }
+  final: { title: string; install: string; nuphos: [string, string, string] }
+  copy: { label: string; done: string; failed: string }
+  members: { label: string; title: string; lead: string; community: string }
   discord: { label: string; title: string; body: string; link: string }
 }
 
+type Row = { who: string; where: string; outcome: string }
+
+/** The heading as one line, for the social image. */
+export const heroTitle = (t: LandingCopy) => t.hero.title.join("")
+
+/** The text set in `.heavy`, which src/landing/fonts/line-seed-tw-800.woff2 must cover in zh-TW. */
+export const headings = (t: LandingCopy) => [
+  heroTitle(t),
+  t.features.title,
+  t.cases.title,
+  ...t.cases.list.map((c) => c.title),
+  t.compare.title,
+  t.members.title,
+  t.final.title,
+]
+
+/** Providers whose own CLI the install prompt uses to create a server. */
+export const hosts = [
+  ["Hetzner", "hcloud"],
+  ["DigitalOcean", "doctl"],
+  ["Vultr", "vultr-cli"],
+  ["tencent", "tccli"],
+  ["alibaba", "aliyun"],
+  ["Linode", "linode-cli"],
+  ["AWS", "aws"],
+] as const
+
+const hostNames: Record<SiteLocale, Record<string, string>> = {
+  "zh-TW": { tencent: "騰訊雲", alibaba: "阿里雲" },
+  "zh-CN": { tencent: "腾讯云", alibaba: "阿里云" },
+  en: { tencent: "Tencent Cloud", alibaba: "Alibaba Cloud" },
+}
+export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][name] ?? name
+
 const zhTW: LandingCopy = {
-  title: "Zeabur 開源專案",
+  title: "Zeabur 開源版",
   description:
-    "在自己的 Kubernetes 上部署和管理服務。Zeabur 的開源專案都採 Apache-2.0 授權，包括新加入的 Zeatend。",
+    "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份，裝在你自己的主機上。原始碼採 Apache-2.0 授權。",
   hero: {
-    meta: `Apache-2.0 · Zeabur ${zeaburVersion}`,
-    title: "你熟悉的 Zeabur，裝在自己的伺服器上",
-    lead: "一樣用 Git、Docker Compose 或範本部署，一樣的專案和服務。差別是伺服器是你的：費用只有主機，資料留在自己的機器，原始碼全部公開。",
-    start: "開始使用",
-    source: "GitHub 上的原始碼",
-    team: {
-      title: "已經有 Kubernetes 叢集",
-      body: "用 Helm chart 裝進去，成員各用自己的帳號和權限操作。",
-      link: "裝進既有叢集",
+    title: ["以前的 Zeabur，\n現在裝在", "你的主機", "上。"],
+    lead: "一樣用 Git、Docker Compose 或範本部署，一樣有網域、資料庫和備份。部署設定存在你自己的 Kubernetes 叢集，在面板改或用 kubectl 改都可以。原始碼公開，費用只有主機。",
+    install: "安裝指南",
+    source: "GitHub",
+    prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
+我還沒有伺服器的話，先問我預算和想用的主機商，再比較方案。列出方案、地區和月費，等我同意後，再用主機商自己的 CLI 開主機。付款方式我自己在服務商網站設定。
+如果伺服器已經在跑 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
+每次改動伺服器之前，先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
+    promptNote:
+      "複製後貼到 Claude Code 或 Codex。沒有主機的話，會先列出方案、地區和月費，你同意後才建立。",
+    hosts: {
+      label: "用服務商自己的 CLI 建立主機",
+      needs: "Linux · x86-64 或 ARM64 · 開放 80、443",
     },
-    machine: {
-      title: "只有一臺 Linux 伺服器",
-      body: "Zeatend 先裝好 Kubernetes，再一次 helm install 裝好 Zeabur 開源版。",
-      link: "在一臺伺服器安裝",
+  },
+  stage: {
+    main: {
+      id: "project-services",
+      alt: "shop 專案的服務清單，右邊是網域、儲存空間、資料庫和備份",
     },
+    templates: { id: "template-list", alt: "應用程式範本：搜尋 n8n，列出可以直接部署的版本" },
+    tagTemplates: "範本：搜尋 n8n，選一個部署",
+    tagProject: "專案頁：網域、資料庫、備份",
   },
-  shots: {
-    project: "shop 專案的地圖。worker 反覆崩潰，所以排在「需要處理」的第一列。",
-    diagnosis:
-      "worker 重新啟動了 14 次。錯誤在重新啟動前那一次執行的日誌裡，旁邊就是開啟日誌的按鈕。",
-    "change-review": "儲存 web 的變更前，先看 YAML 差異：NODE_ENV 從 production 改成 staging。",
-    database:
-      "只有一個執行個體的 PostgreSQL。它故障時沒有其他執行個體接手，所以 Zeabur 開源版提醒你設定備份。",
-    cluster: "叢集頁：Kubernetes 1.34 即將停止支援、節點記憶體用到 91%、磁碟用到 88%。",
-  },
-  deploy: {
-    label: "部署",
-    title: "按下部署，服務就上線",
-    body: "選一個 Git 儲存庫、Docker Compose 檔或範本。Zeabur 開源版建置好就啟動，把服務放上架構圖，連線也一起畫出來。",
-  },
-  trace: {
-    label: "出問題時",
-    title: "服務出錯，三步找到原因",
-    steps: [
-      {
-        title: "看到哪裡出錯",
-        body: "首頁把叢集裡每個問題依原因分組：叢集本身、叢集外部、設定，或應用程式自己出錯。worker 反覆崩潰，列在「應用程式出錯」。",
-      },
-      {
-        title: "找到原因",
-        body: "worker 重新啟動了 14 次。錯誤在重新啟動前那一次執行的日誌裡，按一下就能開啟。",
-      },
-      {
-        title: "確認後才套用",
-        body: "儲存之前，先列出這次會寫入的欄位。看過差異、按下確認，變更才會寫回叢集。",
-      },
+  features: {
+    title: "一個面板，\n從部署管到備份。",
+    body: "資料庫支援 PostgreSQL、MySQL、MariaDB、MongoDB 和 Dragonfly。每項功能都有文件。",
+    rows: [
+      [
+        "從 Git 部署",
+        "上傳資料夾部署",
+        "容器映像檔",
+        "匯入 Docker Compose",
+        "*套用範本",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "MongoDB",
+        "Dragonfly（相容 Redis）",
+        "S3 物件儲存",
+        "排程工作",
+        "映像檔自動更新",
+      ],
+      [
+        "自訂網域與 HTTPS",
+        "網域訪客密碼",
+        "限制進出 IP",
+        "維護頁面",
+        "回滾到先前版本",
+        "健康檢查",
+        "共用環境變數",
+        "即時日誌",
+        "網頁終端機",
+        "磁碟區",
+        "檔案備份到 S3",
+        "*複製診斷，貼給 AI",
+      ],
+      [
+        "多臺主機組成叢集",
+        "!節點離線就通知你",
+        "整個叢集備份",
+        "通行密鑰登入",
+        "*成員只看得到被授權的專案",
+        "會過期的 API 權杖",
+        "GitHub 私有儲存庫",
+        "從 Vault、1Password 同步機密變數",
+        "CrowdSec",
+        "Falco",
+        "Trivy",
+        "裝進既有的 Kubernetes 叢集",
+        "移除面板，服務照常執行",
+      ],
     ],
   },
-  roles: {
-    label: "權限",
-    title: "每個人用自己的權限",
-    points: [
+  cases: {
+    label: "使用情境",
+    title: "從你的情況開始。",
+    list: [
       {
-        title: "用登入者自己的憑證",
-        body: "每個請求都帶著你自己的憑證，能做什麼由 Kubernetes RBAC 決定。",
-        link: "Zeabur 開源版需要的權限",
+        tab: "用過以前的 Zeabur",
+        title: "從以前的 Zeabur\n搬到自己的主機。",
+        body: "一樣用面板部署服務、設定網域、建立資料庫和備份。搬家指南寫好了每一步：準備主機、安裝，再搬服務和資料。可以交給 Claude Code 或 Codex 照著做。",
+        link: "搬家指南",
+        slug: "get-started/from-zeabur-com",
+        main: { id: "project-services", alt: "shop 專案的服務清單" },
+        detail: { id: "template-list", alt: "範本清單", label: "從範本部署" },
       },
       {
-        title: "用通行密鑰登入",
-        body: "成員用 Zeabur Identity 的通行密鑰登入，kubectl 拿到的 token 幾分鐘就到期。",
-        link: "Zeabur Identity",
+        tab: "想自己挑主機商",
+        title: "主機商自己選，\n確認後才開主機。",
+        body: "Hetzner、DigitalOcean、Vultr、騰訊雲、阿里雲，也可以用 Linode 或 AWS。安裝提示詞要求先列出方案、地區和月費，你同意後才用服務商的 CLI 建立。付款在服務商網站完成。",
+        link: "安裝指南",
+        slug: "install/one-command",
+        main: { id: "cluster-nodes", alt: "叢集的節點清單" },
+        detail: { id: "notify-channel-add", alt: "新增通知管道", label: "節點離線就通知你" },
       },
       {
-        title: "沒有自己的資料庫",
-        body: "所有狀態都在 Kubernetes 物件裡。一個專案就是一個 Namespace。",
+        tab: "已經有 Kubernetes",
+        title: "用 Helm chart\n裝進現有叢集。",
+        body: "服務不用搬，裝好之後，原本的 Namespace 會出現在專案頁。成員用通行密鑰登入，只看得到被授權的專案。",
+        link: "裝進既有叢集",
+        slug: "install/existing-cluster",
+        main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
+        detail: {
+          id: "members-invite-review",
+          alt: "邀請成員前的確認",
+          label: "成員只看得到被授權的專案",
+        },
+      },
+      {
+        tab: "每天用 AI",
+        title: "AI 工具\n直接用 kubectl。",
+        body: "部署設定是標準的 Kubernetes 資源，不需要另外接 Zeabur 的 API。只授權一個專案，工具就只能修改那個專案。出問題時，按「複製診斷」，把結果貼進對話。",
+        link: "API 權杖",
+        slug: "reference/api-tokens",
+        main: { id: "terminal-connected", alt: "服務的網頁終端機" },
+        detail: {
+          id: "diagnosis",
+          alt: "worker 反覆崩潰的診斷，右下有複製診斷按鈕",
+          label: "複製診斷，貼給 AI",
+        },
+      },
+      {
+        tab: "在意安全",
+        title: "每個操作，\n都用自己的身分。",
+        body: "面板用登入者自己的權杖呼叫 Kubernetes，沒有共用的管理金鑰。新專案預設不能存取主機，管理員只能用通行密鑰登入。",
         link: "安全設計",
+        slug: "reference/security",
+        main: { id: "project-new-review", alt: "建立專案前的確認：Pod Security baseline" },
+        detail: { id: "service-security", alt: "服務的安全性設定", label: "預設不能存取主機" },
       },
     ],
   },
-  leave: {
-    label: "移除",
-    title: "移除 Zeabur 開源版，服務照常執行",
-    body: "Zeabur 開源版自己不存資料。移除 chart 後，Deployment、Service、Ingress 和資料都留在叢集裡，可以繼續用 kubectl、Helm、Argo CD 或 Flux 管理。",
-    link: "移除 Zeabur 開源版的步驟",
+  compare: {
+    label: "和其他做法的差別",
+    title: "部署設定，\n存在哪裡？",
+    rows: [
+      {
+        who: "用 Coolify、Dokploy",
+        where: "面板自己的資料庫",
+        outcome: "要另外備份面板，才還原得回來。",
+      },
+      { who: "直接讓 AI 改主機", where: "散在主機上的設定檔", outcome: "要登入主機，一個一個查。" },
+      {
+        who: "用 Zeabur 開源版",
+        where: "你自己的叢集",
+        outcome: "Kubernetes 資源，面板和 kubectl 都查得到。",
+      },
+    ],
   },
-  start: {
-    label: "開始",
-    title: "選一種方式開始",
-    lead: "依你想自己動手的程度選擇。三種方式裝好的是同一套 Zeabur 開源版。",
-    agent: {
-      title: "交給 Agent",
-      body: "把一句話貼給 Claude Code 或 Codex 這類 Coding Agent，它會照著文件安裝 Zeabur 開源版，或把 Zeabur 上的專案搬過來。",
-      link: "看看怎麼交給 Agent",
-    },
-    zeatend: {
-      title: "用 Zeatend 一步步安裝",
-      body: "在伺服器上執行 Zeatend，照著終端機畫面選好發行版和設定，就能把這台伺服器裝成 Kubernetes 叢集。叢集裝好後，再用 Helm chart 裝上 Zeabur 開源版。",
-      steps: "Zeatend 的安裝步驟",
-      cluster: "用 Helm chart 裝上 Zeabur",
-    },
-    manual: {
-      title: "自己動手安裝",
-      body: "給想看清楚每個物件的叢集管理員。這幾種方式現在就能用：",
-      server: "在一臺伺服器安裝",
-      cluster: "用 Helm chart 裝進既有叢集",
-      laptop: "用 zeaburctl 在自己的電腦開啟",
-    },
+  final: {
+    title: "複製提示詞，\n開始安裝。",
+    install: "安裝指南",
+    nuphos: ["需要監控伺服器、收到異常通知，可以搭配 ", "Nuphos", "。"],
   },
+  copy: { label: "複製", done: "已複製", failed: "無法複製" },
   members: {
     label: "專案",
-    title: "Zeabur 開源版的所有專案",
+    title: "Zeabur 的所有開源專案",
     lead: "可以整套一起用，也可以只拿其中一個，放進你現有的叢集。",
     community: "在 GitHub 上追蹤進度、回報問題，或讀部落格上的設計說明。",
   },
@@ -162,109 +259,170 @@ const zhTW: LandingCopy = {
 }
 
 const zhCN: LandingCopy = {
-  title: "Zeabur 开源项目",
+  title: "Zeabur 开源版",
   description:
-    "在自己的 Kubernetes 上部署和管理服务。Zeabur 的开源项目都采用 Apache-2.0 许可证，包括新加入的 Zeatend。",
+    "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份，装在你自己的主机上。源代码采用 Apache-2.0 许可。",
   hero: {
-    meta: `Apache-2.0 · Zeabur ${zeaburVersion}`,
-    title: "你熟悉的 Zeabur，装在自己的服务器上",
-    lead: "一样用 Git、Docker Compose 或模板部署，一样的项目和服务。区别是服务器是你的：费用只有主机，数据留在自己的机器上，源代码全部公开。",
-    start: "开始使用",
-    source: "GitHub 上的源代码",
-    team: {
-      title: "已经有 Kubernetes 集群",
-      body: "用 Helm chart 装进去，成员各用自己的账号和权限操作。",
-      link: "装进现有集群",
+    title: ["以前的 Zeabur，\n现在装在", "你的主机", "上。"],
+    lead: "一样用 Git、Docker Compose 或模板部署，一样有域名、数据库和备份。部署配置存在你自己的 Kubernetes 集群里，在面板上改或用 kubectl 改都可以。源代码公开，费用只有主机。",
+    install: "安装指南",
+    source: "GitHub",
+    prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
+如果我还没有服务器，先问我预算和想用的云服务商，再比较方案。列出方案、地域和月费，等我同意后，再用服务商自己的 CLI 创建主机。付款方式我自己在服务商网站设置。
+如果服务器上已经在运行 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
+每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
+    promptNote:
+      "复制后粘贴到 Claude Code 或 Codex。如果还没有主机，会先列出方案、地域和月费，你同意后才创建。",
+    hosts: {
+      label: "用服务商自己的 CLI 创建主机",
+      needs: "Linux · x86-64 或 ARM64 · 开放 80、443",
     },
-    machine: {
-      title: "只有一台 Linux 服务器",
-      body: "Zeatend 先装好 Kubernetes，再运行一次 helm install 装好 Zeabur 开源版。",
-      link: "在一台服务器上安装",
-    },
   },
-  shots: {
-    project: "shop 项目的地图。worker 反复崩溃，所以排在“需要处理”的第一行。",
-    diagnosis: "worker 重启了 14 次。错误在重启前那一次运行的日志里，旁边就是打开日志的按钮。",
-    "change-review": "保存 web 的变更前，先看 YAML 差异：NODE_ENV 从 production 改成 staging。",
-    database: "只有一个实例的 PostgreSQL。它出故障时没有其他实例接手，所以 Zeabur 开源版提醒你设置备份。",
-    cluster: "集群页：Kubernetes 1.34 即将停止支持，节点内存用到 91%，磁盘用到 88%。",
+  stage: {
+    main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储、数据库和备份" },
+    templates: { id: "template-list", alt: "应用模板：搜索 n8n，列出可以直接部署的版本" },
+    tagTemplates: "模板：搜索 n8n，选一个部署",
+    tagProject: "项目页：域名、数据库、备份",
   },
-  deploy: {
-    label: "部署",
-    title: "按下部署，服务就上线",
-    body: "选一个 Git 仓库、Docker Compose 文件或模板。Zeabur 开源版构建好就启动，把服务放上架构图，连接也一起画出来。",
-  },
-  trace: {
-    label: "出问题时",
-    title: "服务出错，三步找到原因",
-    steps: [
-      {
-        title: "看到哪里出错",
-        body: "首页把集群里每个问题按原因分组：集群本身、集群外部、配置，或应用自己出错。worker 反复崩溃，列在“应用出错”。",
-      },
-      {
-        title: "找到原因",
-        body: "worker 重启了 14 次。错误在重启前那一次运行的日志里，点一下就能打开。",
-      },
-      {
-        title: "确认后才应用",
-        body: "保存之前，先列出这次会写入的字段。看过差异、点了确认，变更才会写回集群。",
-      },
+  features: {
+    title: "一个面板，\n从部署管到备份。",
+    body: "数据库支持 PostgreSQL、MySQL、MariaDB、MongoDB 和 Dragonfly。每项功能都有文档。",
+    rows: [
+      [
+        "从 Git 部署",
+        "上传文件夹部署",
+        "容器镜像",
+        "导入 Docker Compose",
+        "*套用模板",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "MongoDB",
+        "Dragonfly（兼容 Redis）",
+        "S3 对象存储",
+        "定时任务",
+        "镜像自动更新",
+      ],
+      [
+        "自定义域名与 HTTPS",
+        "域名访问密码",
+        "限制进出 IP",
+        "维护页面",
+        "回滚到之前的版本",
+        "健康检查",
+        "共享环境变量",
+        "实时日志",
+        "网页终端",
+        "卷",
+        "文件备份到 S3",
+        "*复制诊断，贴给 AI",
+      ],
+      [
+        "多台主机组成集群",
+        "!节点离线就通知你",
+        "整个集群备份",
+        "通行密钥登录",
+        "*成员只看得到被授权的项目",
+        "会过期的 API 令牌",
+        "GitHub 私有仓库",
+        "从 Vault、1Password 同步机密变量",
+        "CrowdSec",
+        "Falco",
+        "Trivy",
+        "装进现有的 Kubernetes 集群",
+        "移除面板，服务照常运行",
+      ],
     ],
   },
-  roles: {
-    label: "权限",
-    title: "每个人用自己的权限",
-    points: [
+  cases: {
+    label: "使用场景",
+    title: "从你的情况开始。",
+    list: [
       {
-        title: "用登录者自己的凭据",
-        body: "每个请求都带着你自己的凭据，能做什么由 Kubernetes RBAC 决定。",
-        link: "Zeabur 开源版需要的权限",
+        tab: "用过以前的 Zeabur",
+        title: "从以前的 Zeabur\n搬到自己的主机。",
+        body: "一样用面板部署服务、设置域名、创建数据库和备份。迁移指南写好了每一步：准备主机、安装，再迁移服务和数据。可以交给 Claude Code 或 Codex 照着做。",
+        link: "迁移指南",
+        slug: "get-started/from-zeabur-com",
+        main: { id: "project-services", alt: "shop 项目的服务列表" },
+        detail: { id: "template-list", alt: "模板列表", label: "从模板部署" },
       },
       {
-        title: "用通行密钥登录",
-        body: "成员用 Zeabur Identity 的通行密钥登录，kubectl 拿到的 token 几分钟就过期。",
-        link: "Zeabur Identity",
+        tab: "想自己选服务商",
+        title: "云服务商自己选，\n确认后才创建主机。",
+        body: "Hetzner、DigitalOcean、Vultr、腾讯云、阿里云，也可以用 Linode 或 AWS。安装提示词要求先列出方案、地域和月费，你同意后才用服务商的 CLI 创建。付款在服务商网站完成。",
+        link: "安装指南",
+        slug: "install/one-command",
+        main: { id: "cluster-nodes", alt: "集群的节点列表" },
+        detail: { id: "notify-channel-add", alt: "添加通知渠道", label: "节点离线就通知你" },
       },
       {
-        title: "没有自己的数据库",
-        body: "所有状态都在 Kubernetes 对象里。一个项目就是一个 Namespace。",
+        tab: "已经有 Kubernetes",
+        title: "用 Helm chart\n装进现有集群。",
+        body: "服务不用迁移，装好之后，原来的 Namespace 会出现在项目页。成员用通行密钥登录，只看得到被授权的项目。",
+        link: "装进现有集群",
+        slug: "install/existing-cluster",
+        main: { id: "existing-namespaces", alt: "现有的 Namespace 出现在项目页" },
+        detail: {
+          id: "members-invite-review",
+          alt: "邀请成员前的确认",
+          label: "成员只看得到被授权的项目",
+        },
+      },
+      {
+        tab: "每天用 AI",
+        title: "AI 工具\n直接用 kubectl。",
+        body: "部署配置是标准的 Kubernetes 资源，不需要另外对接 Zeabur 的 API。只授权一个项目，工具就只能修改那个项目。出问题时，点“复制诊断”，把结果贴进对话。",
+        link: "API 令牌",
+        slug: "reference/api-tokens",
+        main: { id: "terminal-connected", alt: "服务的网页终端" },
+        detail: {
+          id: "diagnosis",
+          alt: "worker 反复崩溃的诊断，右下角有复制诊断按钮",
+          label: "复制诊断，贴给 AI",
+        },
+      },
+      {
+        tab: "在意安全",
+        title: "每个操作，\n都用自己的身份。",
+        body: "面板用登录者自己的令牌调用 Kubernetes，没有共用的管理密钥。新项目默认不能访问主机，管理员只能用通行密钥登录。",
         link: "安全设计",
+        slug: "reference/security",
+        main: { id: "project-new-review", alt: "创建项目前的确认：Pod Security baseline" },
+        detail: { id: "service-security", alt: "服务的安全设置", label: "默认不能访问主机" },
       },
     ],
   },
-  leave: {
-    label: "移除",
-    title: "移除 Zeabur 开源版，服务照常运行",
-    body: "Zeabur 开源版自己不存数据。卸载 chart 后，Deployment、Service、Ingress 和数据都留在集群里，可以继续用 kubectl、Helm、Argo CD 或 Flux 管理。",
-    link: "移除 Zeabur 开源版的步骤",
+  compare: {
+    label: "和其他做法的区别",
+    title: "部署配置，\n存在哪里？",
+    rows: [
+      {
+        who: "用 Coolify、Dokploy",
+        where: "面板自己的数据库",
+        outcome: "要另外备份面板，才能还原。",
+      },
+      {
+        who: "直接让 AI 改主机",
+        where: "散落在主机上的配置文件",
+        outcome: "要登录主机，一个一个查。",
+      },
+      {
+        who: "用 Zeabur 开源版",
+        where: "你自己的集群",
+        outcome: "Kubernetes 资源，面板和 kubectl 都查得到。",
+      },
+    ],
   },
-  start: {
-    label: "开始",
-    title: "选一种方式开始",
-    lead: "按你想自己动手的程度来选。三种方式装好的是同一套 Zeabur 开源版。",
-    agent: {
-      title: "交给 Agent",
-      body: "把一句话粘贴给 Claude Code 或 Codex 这类 Coding Agent，它会按照文档安装 Zeabur 开源版，或者把 Zeabur 上的项目迁移过来。",
-      link: "看看怎么交给 Agent",
-    },
-    zeatend: {
-      title: "用 Zeatend 一步步安装",
-      body: "在服务器上运行 Zeatend，在终端界面里选好发行版和配置，就能把这台服务器装成 Kubernetes 集群。集群装好后，再用 Helm chart 装上 Zeabur 开源版。",
-      steps: "Zeatend 的安装步骤",
-      cluster: "用 Helm chart 装上 Zeabur",
-    },
-    manual: {
-      title: "自己动手安装",
-      body: "给想看清每个对象的集群管理员。下面几种方式现在就能用：",
-      server: "在一台服务器上安装",
-      cluster: "用 Helm chart 装进现有集群",
-      laptop: "用 zeaburctl 在自己的电脑上打开",
-    },
+  final: {
+    title: "复制提示词，\n开始安装。",
+    install: "安装指南",
+    nuphos: ["需要监控服务器、收到异常通知，可以搭配 ", "Nuphos", "。"],
   },
+  copy: { label: "复制", done: "已复制", failed: "无法复制" },
   members: {
     label: "项目",
-    title: "Zeabur 开源版的全部项目",
+    title: "Zeabur 的全部开源项目",
     lead: "可以整套一起用，也可以只拿其中一个，放进你现有的集群。",
     community: "在 GitHub 上跟进进度、反馈问题，或者读博客上的设计说明。",
   },
@@ -279,109 +437,179 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur Open Source",
   description:
-    "Deploy and run services on your own Kubernetes. Every Zeabur open-source project is Apache-2.0 licensed, including the new Zeatend.",
+    "Deploy from Git, Docker Compose or a template, with domains, databases and backups, on servers you own. Apache-2.0 licensed.",
   hero: {
-    meta: `Apache-2.0 · Zeabur OSS ${zeaburVersion}`,
-    title: "The Zeabur you know, on your own server",
-    lead: "Deploy from Git, Docker Compose or a template, with the same projects and services. The difference is that the server is yours: you pay only for the machine, your data stays on it, and all the code is public.",
-    start: "Get started",
-    source: "Source on GitHub",
-    team: {
-      title: "You already run Kubernetes",
-      body: "Install the Helm chart. Each member works with their own account and rights.",
-      link: "Install on a cluster",
+    title: ["The Zeabur you know,\nnow on ", "your own servers", "."],
+    lead: "Deploy from Git, Docker Compose or a template, with domains, databases and backups as before. Your deployments live in your own Kubernetes cluster, so you can change them in the dashboard or with kubectl. The source is open, and you pay only for the servers.",
+    install: "Install guide",
+    source: "GitHub",
+    prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
+If I don't have a server yet, ask me for my budget and preferred provider, then compare plans. List the plan, region and monthly price, and wait for my OK before you create it with the provider's own CLI. I set up payment on the provider's site myself.
+If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
+Before each change to the server, tell me what you will do and wait for my OK. Give me the link for setting up the admin account; don't open it yourself.`,
+    promptNote:
+      "Paste it into Claude Code or Codex. If you don't have a server, the agent lists plans, regions and monthly prices first, and creates one only after you agree.",
+    hosts: {
+      label: "Creates servers with the provider's own CLI",
+      needs: "Linux · x86-64 or ARM64 · ports 80 and 443 open",
     },
-    machine: {
-      title: "You have one Linux server",
-      body: "Zeatend sets up Kubernetes, then one helm install adds Zeabur OSS.",
-      link: "Install on one server",
+  },
+  stage: {
+    main: {
+      id: "project-services",
+      alt: "The services of the shop project, with domains, storage, databases and backups on the right",
     },
+    templates: {
+      id: "template-list",
+      alt: "App templates: a search for n8n lists versions ready to deploy",
+    },
+    tagTemplates: "Templates: search n8n and deploy one",
+    tagProject: "Project page: domains, databases, backups",
   },
-  shots: {
-    project:
-      "The shop project as a map. worker keeps crashing, so it is first under Needs attention.",
-    diagnosis:
-      "worker has restarted 14 times. The error is in the logs of the run before the restart, and the button to open them is right there.",
-    "change-review":
-      "Before the change to web is saved, the YAML diff shows NODE_ENV going from production to staging.",
-    database:
-      "A PostgreSQL database with one instance. Nothing takes over if it fails, so Zeabur OSS asks you to set up backups.",
-    cluster:
-      "The cluster page: Kubernetes 1.34 reaches end of life, a node is at 91% memory and its disk at 88%.",
-  },
-  deploy: {
-    label: "Deploy",
-    title: "Press deploy and the service is up",
-    body: "Pick a Git repository, a Docker Compose file or a template. Zeabur OSS builds it, starts it and puts the service on the map with its connections.",
-  },
-  trace: {
-    label: "When it breaks",
-    title: "A failing service, traced in three steps",
-    steps: [
-      {
-        title: "See what's wrong",
-        body: "Home groups every problem in the cluster by cause: the cluster, something outside it, a setting, or the app itself. worker keeps crashing, so it is under Errors in the app.",
-      },
-      {
-        title: "Find the cause",
-        body: "worker has restarted 14 times. The error is in the logs of the run before the restart, one click away.",
-      },
-      {
-        title: "Confirm, then apply",
-        body: "Before anything is saved, you see the fields it writes. The change reaches the cluster only after you've read the diff and confirmed.",
-      },
+  features: {
+    title: "One dashboard,\nfrom deploys to backups.",
+    body: "Databases: PostgreSQL, MySQL, MariaDB, MongoDB and Dragonfly. Every feature has docs.",
+    rows: [
+      [
+        "Deploy from Git",
+        "Deploy an uploaded folder",
+        "Container images",
+        "Import Docker Compose",
+        "*Deploy a template",
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "MongoDB",
+        "Dragonfly (Redis-compatible)",
+        "S3 object storage",
+        "Scheduled jobs",
+        "Image auto-updates",
+      ],
+      [
+        "Custom domains with HTTPS",
+        "Domain passwords",
+        "Inbound and outbound IP limits",
+        "Maintenance pages",
+        "Roll back to an earlier version",
+        "Health checks",
+        "Shared variables",
+        "Live logs",
+        "Web terminal",
+        "Volumes",
+        "File backups to S3",
+        "*Copy a diagnosis for your AI",
+      ],
+      [
+        "Clusters of several servers",
+        "!Alerts when a node goes offline",
+        "Whole-cluster backups",
+        "Passkey sign-in",
+        "*Members see only the projects they are given",
+        "Expiring API tokens",
+        "Private GitHub repositories",
+        "Secrets synced from Vault or 1Password",
+        "CrowdSec",
+        "Falco",
+        "Trivy",
+        "Install into an existing cluster",
+        "Remove the dashboard, services keep running",
+      ],
     ],
   },
-  roles: {
-    label: "Access",
-    title: "Everyone works with their own rights",
-    points: [
+  cases: {
+    label: "Use cases",
+    title: "Start from where you are.",
+    list: [
       {
-        title: "Your own credential",
-        body: "Every request carries the signed-in person's credential, and Kubernetes RBAC decides what they can do.",
-        link: "What Zeabur OSS needs",
+        tab: "You used Zeabur",
+        title: "Move from Zeabur\nto your own servers.",
+        body: "Deploy services, set up domains, and create databases and backups from the dashboard, as before. The migration guide covers every step: prepare a server, install, then move services and data. Claude Code or Codex can follow it for you.",
+        link: "Migration guide",
+        slug: "get-started/from-zeabur-com",
+        main: { id: "project-services", alt: "The services of the shop project" },
+        detail: { id: "template-list", alt: "The template list", label: "Deploy from a template" },
       },
       {
-        title: "Passkey sign-in",
-        body: "Members sign in with a passkey through Zeabur Identity, and kubectl gets a token that expires in minutes.",
-        link: "Zeabur Identity",
+        tab: "You pick the provider",
+        title: "Pick a provider.\nNothing is created until you agree.",
+        body: "Hetzner, DigitalOcean, Vultr, Tencent Cloud, Alibaba Cloud, Linode or AWS. The install prompt lists the plan, region and monthly price first, and creates the server with the provider's CLI only after you agree. You pay on the provider's site.",
+        link: "Install guide",
+        slug: "install/one-command",
+        main: { id: "cluster-nodes", alt: "The nodes of a cluster" },
+        detail: {
+          id: "notify-channel-add",
+          alt: "Adding a notification channel",
+          label: "Alerts when a node goes offline",
+        },
       },
       {
-        title: "No database of its own",
-        body: "All state lives in Kubernetes objects. A project is a namespace.",
+        tab: "You run Kubernetes",
+        title: "Install into your cluster\nwith a Helm chart.",
+        body: "Nothing moves. After the install, your existing namespaces appear on the projects page. Members sign in with passkeys and see only the projects they are given.",
+        link: "Install into an existing cluster",
+        slug: "install/existing-cluster",
+        main: { id: "existing-namespaces", alt: "Existing namespaces on the projects page" },
+        detail: {
+          id: "members-invite-review",
+          alt: "Reviewing a member invitation",
+          label: "Members see only the projects they are given",
+        },
+      },
+      {
+        tab: "You work with AI",
+        title: "AI tools use\nkubectl directly.",
+        body: "Deployments are standard Kubernetes resources, so there is no separate Zeabur API to connect. Grant the tool one project, and it can change only that project. When something breaks, press Copy diagnosis and paste it into the chat.",
+        link: "API tokens",
+        slug: "reference/api-tokens",
+        main: { id: "terminal-connected", alt: "A service's web terminal" },
+        detail: {
+          id: "diagnosis",
+          alt: "The diagnosis of a crash-looping worker, with the Copy diagnosis button",
+          label: "Copy a diagnosis for your AI",
+        },
+      },
+      {
+        tab: "You care about security",
+        title: "Every action runs\nas the person who took it.",
+        body: "The dashboard calls Kubernetes with the signed-in user's own token. There is no shared admin key. New projects can't reach the host by default, and admins sign in only with passkeys.",
         link: "Security design",
+        slug: "reference/security",
+        main: { id: "project-new-review", alt: "Reviewing a new project: Pod Security baseline" },
+        detail: {
+          id: "service-security",
+          alt: "A service's security settings",
+          label: "No host access by default",
+        },
       },
     ],
   },
-  leave: {
-    label: "Leaving",
-    title: "Remove Zeabur OSS, and your services keep running",
-    body: "It keeps no data of its own. Uninstall the chart and your Deployments, Services, Ingresses and data stay in the cluster, ready for kubectl, Helm, Argo CD or Flux.",
-    link: "How to remove Zeabur OSS",
+  compare: {
+    label: "How it differs",
+    title: "Where do your\ndeployments live?",
+    rows: [
+      {
+        who: "Coolify, Dokploy",
+        where: "The panel's own database",
+        outcome: "Back up the panel separately, or you can't restore.",
+      },
+      {
+        who: "AI editing servers directly",
+        where: "Config files across servers",
+        outcome: "Sign in to each server to find them.",
+      },
+      {
+        who: "Zeabur Open Source",
+        where: "Your own cluster",
+        outcome: "Kubernetes resources, readable from the dashboard and kubectl.",
+      },
+    ],
   },
-  start: {
-    label: "Start",
-    title: "Pick a way to start",
-    lead: "Choose by how hands-on you want to be. All three end with the same Zeabur OSS.",
-    agent: {
-      title: "Hand it to an agent",
-      body: "Paste one prompt into a coding agent such as Claude Code or Codex. It follows the docs to install Zeabur OSS, or to move your projects over from Zeabur.",
-      link: "See how it works",
-    },
-    zeatend: {
-      title: "Step through it with Zeatend",
-      body: "Run Zeatend on the server and pick a distribution and settings on its terminal screens. It turns the server into a Kubernetes cluster, and then you install Zeabur OSS with the Helm chart.",
-      steps: "Zeatend's install steps",
-      cluster: "Install Zeabur OSS with the Helm chart",
-    },
-    manual: {
-      title: "Install it yourself",
-      body: "For cluster admins who want to see every object. These work today:",
-      server: "Install on one server",
-      cluster: "Install the Helm chart on a cluster",
-      laptop: "Open it on your own machine with zeaburctl",
-    },
+  final: {
+    title: "Copy the prompt\nand start installing.",
+    install: "Install guide",
+    nuphos: ["To monitor servers and get alerts when something goes wrong, add ", "Nuphos", "."],
   },
+  copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },
   members: {
     label: "Projects",
     title: "Every Zeabur open-source project",

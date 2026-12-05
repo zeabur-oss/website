@@ -4,7 +4,7 @@ import { dateFormat, postSlug, postsFor } from "../../blog/blog.ts"
 import { blogCopy } from "../../blog/copy.ts"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { catalog } from "../../catalog/data.ts"
-import { landingCopy } from "../../landing/copy.ts"
+import { heroTitle, landingCopy } from "../../landing/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { productIds, productName, type ProductId } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
@@ -38,7 +38,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const date = dateFormat(locale, "long")
     add(`home/${locale}`, {
       kicker: "Zeabur Open Source",
-      title: home.hero.title,
+      title: heroTitle(home),
       sub: home.description,
       han: han(locale),
     })

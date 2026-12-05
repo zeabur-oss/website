@@ -3,13 +3,13 @@
 // the Zeabur page. Each way names the other two in one line.
 import Icon from "../components/Icon.astro"
 import { docsUrl, productUrl, type SiteLocale } from "../lib/urls.ts"
-import { landingCopy } from "./copy.ts"
+import { productCopy } from "./product-copy.ts"
 
 interface Props {
   locale: SiteLocale
 }
 const { locale } = Astro.props
-const t = landingCopy[locale].start
+const t = productCopy[locale].start
 const zeaburDocs = (slug: string) => docsUrl(locale, "zeabur", slug)
 const ways = [
   {

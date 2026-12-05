@@ -35,8 +35,8 @@
    violet, hairlines and its radii, as on zeabur.com. The docs diagrams in zeabur-oss/zeabur use
    the same colours (docs/internal/diagrams.md). */
 :root {
-  --paper: light-dark(rgb(var(--white)), rgb(var(--zGray-900)));
-  --paper-2: light-dark(rgb(var(--zGray-50)), rgb(var(--zGray-850)));
+  --paper: light-dark(rgb(var(--zGray-50)), rgb(var(--zGray-900)));
+  --paper-2: light-dark(rgb(var(--zGray-100)), rgb(var(--zGray-850)));
   --ink: light-dark(rgb(var(--zGray-950)), rgb(var(--zGray-50)));
   --ink-2: var(--text-secondary);
   --ink-3: light-dark(rgb(var(--zGray-500)), rgb(var(--zGray-400)));
@@ -246,37 +246,51 @@
     height: 1.125rem;
   }
 
-  /* Buttons as in the web app: a violet primary and a bordered secondary. */
+  /* The design system's button-secondary and button-primary, at the site's sizes. */
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.125rem;
-    border: var(--stroke) solid var(--site-line-strong);
-    border-radius: var(--radius-lg);
-    background: var(--site-card);
-    color: var(--site-text);
+    min-height: 2.5rem;
+    padding: 0.375rem 1.125rem;
+    border: 2px solid var(--secondary-edge);
+    border-bottom: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-image: linear-gradient(to bottom, var(--secondary-from), var(--secondary-to));
+    background-origin: border-box;
+    color: var(--text-main);
     font-size: var(--text-base);
     font-weight: 500;
     text-decoration: none;
-    box-shadow: var(--shadow-raised);
+    white-space: nowrap;
+    box-shadow: 0 0 0 1px var(--secondary-outline);
     cursor: pointer;
-    transition:
-      background-color var(--transition-duration-quick) var(--ease-site),
-      border-color var(--transition-duration-quick) var(--ease-site);
   }
   .button:hover {
-    background: var(--site-card-hover);
+    background-image: linear-gradient(
+      to bottom,
+      var(--secondary-hover-from),
+      var(--secondary-hover-to)
+    );
   }
   .button.primary {
-    border-color: transparent;
-    background: var(--site-accent-fill);
-    color: var(--site-on-accent);
+    border-color: var(--button-edge);
+    border-bottom-color: transparent;
+    background-image: linear-gradient(to bottom, var(--primary-from), var(--primary-to));
+    color: var(--on-primary);
+    box-shadow: 0 0 0 1px var(--button-outline);
   }
   .button.primary:hover {
-    background: var(--primary-hover);
+    background-image: linear-gradient(
+      to bottom,
+      var(--primary-hover-from),
+      var(--primary-hover-to)
+    );
+  }
+  .button.large {
+    min-height: 3rem;
+    padding-inline: 1.5rem;
   }
   .button .icon {
     width: 1.125rem;

@@ -101,16 +101,17 @@ release is fine.
 Every string is in en, zh-TW and zh-CN, and lives in one of these places. Components hold no
 text of their own.
 
-| Text                                                                      | Where                                                         |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| A product page                                                            | `src/content/pages/<locale>/<slug>.yaml`, one file per locale |
-| The home page                                                             | `src/landing/copy.ts`                                         |
-| The agent page                                                            | `src/landing/agent-copy.ts`                                   |
-| The features of Zeabur OSS on its page, beside their ids and screenshots           | `src/landing/features.ts`                                     |
-| The catalog pages                                                         | `src/catalog/copy.ts`                                         |
-| The blog's own words                                                      | `src/blog/copy.ts`                                            |
-| Words on more than one page: header, footer, product list, section labels | `src/lib/chrome.ts`                                           |
-| Labels quoted from a product's screens, in the drawn scenes               | `src/landing/scenes/ui.ts`                                    |
+| Text                                                                             | Where                                                         |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| A product page                                                                   | `src/content/pages/<locale>/<slug>.yaml`, one file per locale |
+| The home page                                                                    | `src/landing/copy.ts`                                         |
+| Product page words not in the product's docs: screenshot captions, ways to start | `src/landing/product-copy.ts`                                 |
+| The agent page                                                                   | `src/landing/agent-copy.ts`                                   |
+| The features of Zeabur OSS on its page, beside their ids and screenshots         | `src/landing/features.ts`                                     |
+| The catalog pages                                                                | `src/catalog/copy.ts`                                         |
+| The blog's own words                                                             | `src/blog/copy.ts`                                            |
+| Words on more than one page: header, footer, product list, section labels        | `src/lib/chrome.ts`                                           |
+| Labels quoted from a product's screens, in the drawn scenes                      | `src/landing/scenes/ui.ts`                                    |
 
 ### Names
 
