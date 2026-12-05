@@ -10,7 +10,6 @@ import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
 import CommandBlock from "./CommandBlock.astro"
-import { caseMotion } from "./case-motion.ts"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
 import { shot } from "./shots.ts"
@@ -47,7 +46,6 @@ const cases = t.cases.list.map((x, i) => ({
   mainImg: img(x.main.id),
   detailImg: img(x.detail.id),
 }))
-const motion = caseMotion(cases.length)
 const [hero1, heroAccent, hero2] = t.hero.title
 ---
 
@@ -171,7 +169,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </section>
 
   <section class="cases" style={`--n:${cases.length}`} aria-labelledby="cases-title">
-    <style is:inline set:html={motion}></style>
     <div class="cases-in">
       <div class="wrap cases-grid">
         <p class="eyebrow cases-label">{t.cases.label}</p>
@@ -180,12 +177,12 @@ const [hero1, heroAccent, hero2] = t.hero.title
         </h2>
         <ul class="cases-nav" aria-hidden="true">
           {cases.map((x) => (
-            <li class={`k${x.i}`}>{x.tab}</li>
+            <li>{x.tab}</li>
           ))}
         </ul>
         {cases.map((x) => (
           <article class="case">
-            <div class={`case-text k${x.i}`}>
+            <div class="case-text">
               <p class="case-tab">{x.tab}</p>
               <h3 class="heavy">
                 <Lines text={x.title} />
@@ -198,7 +195,7 @@ const [hero1, heroAccent, hero2] = t.hero.title
                 <Icon name="arrow-right" class="go" />
               </a>
             </div>
-            <div class={`case-shots k${x.i}`}>
+            <div class="case-shots">
               <img
                 class="case-main"
                 src={x.mainImg.src}
@@ -324,3 +321,35 @@ const [hero1, heroAccent, hero2] = t.hero.title
     </div>
   </section>
 </Site>
+
+<script>
+  // Wide screens pin the use cases and show the one that matches the scroll position.
+  const wide = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)")
+
+  function show(section: HTMLElement) {
+    const nav = [...section.querySelectorAll(".cases-nav li")]
+    const cases = [...section.querySelectorAll(".case")]
+    const box = section.getBoundingClientRect()
+    const progress = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)))
+    const current = Math.round(progress * (cases.length - 1))
+    cases.forEach((c, i) => c.classList.toggle("on", i === current))
+    nav.forEach((li, i) => li.classList.toggle("on", i === current))
+  }
+
+  function update() {
+    for (const section of document.querySelectorAll<HTMLElement>(".cases")) {
+      section.classList.toggle("pinned", wide.matches)
+      if (wide.matches) show(section)
+    }
+  }
+
+  let frame = 0
+  const schedule = () => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(update)
+  }
+  addEventListener("scroll", schedule, { passive: true })
+  addEventListener("resize", schedule)
+  wide.addEventListener("change", schedule)
+  document.addEventListener("astro:page-load", update)
+</script>

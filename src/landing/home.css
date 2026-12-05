@@ -393,81 +393,88 @@
   }
 }
 
-/* Pinned: the section is as tall as its steps, the content sticks, and the scroll position picks
-   the case (case-motion.ts). */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .cases {
-      --step: 45rem;
-      height: calc(100vh + (var(--n) - 1) * var(--step));
-      padding: 0;
-      view-timeline: --cases block;
-    }
-    .cases-in {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .cases-grid {
-      height: 100%;
-      grid-template-rows: auto auto auto 1fr;
-      padding-top: clamp(2rem, 8vh, 4.5rem);
-    }
-    .cases-label,
-    .cases-title,
-    .cases-nav {
-      grid-column: 1;
-    }
-    .cases-nav {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.375rem;
-      margin-top: 2rem;
-    }
-    .cases-nav li {
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--site-muted);
-    }
-    .case {
-      display: contents;
-    }
-    .case-tab {
-      display: none;
-    }
-    .case-text {
-      grid-column: 1;
-      grid-row: 4;
-      align-self: start;
-      margin-top: 2.5rem;
-    }
-    .case-shots {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      align-self: start;
-      margin-top: clamp(2rem, 6vh, 4rem);
-    }
-    .case-main {
-      max-height: 37.5rem;
-      object-fit: cover;
-      object-position: top left;
-    }
-    .case-detail {
-      width: 42%;
-      right: -2rem;
-      bottom: 0;
-    }
-    .case-text,
-    .case-shots,
-    .cases-nav li {
-      animation: linear both;
-      animation-timeline: --cases;
-      animation-range: contain 0% contain 100%;
-    }
+/* Pinned (set by the script in Landing.astro): the section is as tall as its steps, the content
+   sticks, and the case that matches the scroll position shows. */
+@media (min-width: 1024px) {
+  .cases.pinned {
+    --step: 45rem;
+    height: calc(100vh + (var(--n) - 1) * var(--step));
+    padding: 0;
+  }
+  .pinned .cases-in {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .pinned .cases-grid {
+    height: 100%;
+    grid-template-rows: auto auto auto 1fr;
+    padding-top: clamp(2rem, 8vh, 4.5rem);
+  }
+  .pinned :is(.cases-label, .cases-title, .cases-nav) {
+    grid-column: 1;
+  }
+  .pinned .cases-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    margin-top: 2rem;
+  }
+  .pinned .cases-nav li {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--site-muted);
+    transition:
+      background-color var(--reveal-duration) var(--ease-site),
+      color var(--reveal-duration) var(--ease-site);
+  }
+  .pinned .cases-nav li.on {
+    background: var(--site-accent-soft);
+    color: var(--site-accent);
+  }
+  .pinned .case {
+    display: contents;
+  }
+  .pinned .case-tab {
+    display: none;
+  }
+  .pinned .case-text {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: start;
+    margin-top: 2.5rem;
+  }
+  .pinned .case-shots {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: clamp(2rem, 6vh, 4rem);
+  }
+  .pinned .case-main {
+    max-height: 37.5rem;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .pinned .case-detail {
+    width: 42%;
+    right: -2rem;
+    bottom: 0;
+  }
+  .pinned :is(.case-text, .case-shots) {
+    transition:
+      opacity var(--reveal-duration) var(--ease-site),
+      translate var(--reveal-duration) var(--ease-site),
+      visibility 0s;
+  }
+  .pinned .case:not(.on) :is(.case-text, .case-shots) {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 3rem;
+    transition-delay: 0s, 0s, var(--reveal-duration);
   }
 }
 
