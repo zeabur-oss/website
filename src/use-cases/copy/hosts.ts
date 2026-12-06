@@ -31,11 +31,11 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     meta: {
       title: "主機商自己選，確認後才開：用 Claude Code 建立 Zeabur 開源版叢集",
       description:
-        "Hetzner、DigitalOcean、Vultr、阿里雲、騰訊雲，或你自己的機器。AI 工具先列出方案、地區和月費，你同意後才建立主機、裝好 Zeabur 開源版。",
+        "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。AI 工具先列出方案、地區和月費，你同意後才建立主機、裝好 Zeabur 開源版。",
     },
     title: "主機商自己選，",
     accent: "確認才開。",
-    lead: "Hetzner、DigitalOcean、Vultr、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
+    lead: "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
     prompt: "",
     promptNote:
       "貼到 Claude Code 或 Codex，在你自己的電腦上執行。從以前的 Zeabur 搬過來時，它也會一起搬服務。",
@@ -47,7 +47,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         { title: "列出方案", body: "建議主機的方案、地區和每月價格，等你確認。" },
         {
           title: "建立主機",
-          body: "只用服務商自己的 CLI 或 MCP 伺服器建立，例如 hcloud、doctl、vultr-cli、aliyun、tccli。",
+          body: "只用服務商自己的 CLI 或 MCP 伺服器建立，例如 aws、doctl、linode-cli、aliyun、tccli。",
         },
         {
           title: "安裝",
@@ -101,11 +101,11 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     meta: {
       title: "云服务商自己选，确认后才开：用 Claude Code 创建 Zeabur 开源版集群",
       description:
-        "Hetzner、DigitalOcean、Vultr、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
+        "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
     },
     title: "云服务商自己选，",
     accent: "确认才开。",
-    lead: "Hetzner、DigitalOcean、Vultr、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
+    lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
     prompt: "",
     promptNote:
       "粘贴到 Claude Code 或 Codex，在你自己的电脑上运行。从以前的 Zeabur 迁移时，它也会一起迁移服务。",
@@ -117,7 +117,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         { title: "列出套餐", body: "建议服务器的套餐、地域和每月价格，等你确认。" },
         {
           title: "创建服务器",
-          body: "只用服务商自己的 CLI 或 MCP 服务器创建，例如 hcloud、doctl、vultr-cli、aliyun、tccli。",
+          body: "只用服务商自己的 CLI 或 MCP 服务器创建，例如 aws、doctl、linode-cli、aliyun、tccli。",
         },
         {
           title: "安装",
@@ -172,11 +172,11 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       title:
         "Pick your provider, approve before it buys: build a Zeabur OSS cluster with Claude Code",
       description:
-        "Hetzner, DigitalOcean, Vultr, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
+        "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
     },
     title: "Pick your provider.",
     accent: "Approve before it buys.",
-    lead: "Hetzner, DigitalOcean, Vultr, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
+    lead: "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
     prompt: "",
     promptNote:
       "Paste it into Claude Code or Codex running on your own computer. Coming from the old Zeabur, it moves your services too.",
@@ -191,7 +191,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "Create servers",
-          body: "Only through the provider's own CLI or MCP server, such as hcloud, doctl, vultr-cli, aliyun or tccli.",
+          body: "Only through the provider's own CLI or MCP server, such as aws, doctl, linode-cli, aliyun or tccli.",
         },
         {
           title: "Install",
