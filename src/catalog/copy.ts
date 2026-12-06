@@ -1,8 +1,6 @@
 // The catalog list (/catalog/browse) and the page of each template and component.
 import type { SiteLocale } from "../lib/urls.ts"
 
-type Default = "recommended" | "optional"
-
 type CatalogCopy = {
   title: string
   description: (templates: number, components: number) => string
@@ -84,7 +82,6 @@ type CatalogCopy = {
     pageTitle: (name: string) => string
     install: string
     list: string
-    defaults: { title: string; value: (oneMachine: Default, severalMachines: Default) => string }
     needs: string
     capability: (name: string) => string
     releases: string
@@ -180,13 +177,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
       pageTitle: (name) => `${name} for your own Kubernetes cluster · Zeabur Catalog`,
       install: "Install with Zeabur OSS",
       list: "Every component",
-      defaults: {
-        title: "Installed by default",
-        value: (one, several) =>
-          one === several
-            ? { recommended: "Recommended", optional: "Optional" }[one]
-            : `${one === "recommended" ? "Recommended" : "Optional"} on one machine, ${several} on several`,
-      },
       needs: "Needs",
       capability: (name) => `any ${name} component`,
       releases: "What it installs",
@@ -278,13 +268,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
       pageTitle: (name) => `在自己的 Kubernetes 叢集安裝 ${name} · Zeabur Catalog`,
       install: "用 Zeabur 開源版安裝",
       list: "所有元件",
-      defaults: {
-        title: "預設是否安裝",
-        value: (one, several) => {
-          const word = { recommended: "建議安裝", optional: "選用" }
-          return one === several ? word[one] : `一台機器${word[one]}，多台機器${word[several]}`
-        },
-      },
       needs: "需要",
       capability: (name) => `任一個提供 ${name} 的元件`,
       releases: "會安裝的內容",
@@ -376,13 +359,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
       pageTitle: (name) => `在自己的 Kubernetes 集群安装 ${name} · Zeabur Catalog`,
       install: "用 Zeabur 开源版安装",
       list: "所有组件",
-      defaults: {
-        title: "默认是否安装",
-        value: (one, several) => {
-          const word = { recommended: "建议安装", optional: "可选" }
-          return one === several ? word[one] : `一台机器${word[one]}，多台机器${word[several]}`
-        },
-      },
       needs: "需要",
       capability: (name) => `任一个提供 ${name} 的组件`,
       releases: "会安装的内容",
