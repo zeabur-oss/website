@@ -1,18 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/v3.33.1/schema.json",
-  // astro.config.ts names route-data.ts as Starlight's route middleware, and remark-docs.ts imports
-  // src/docs-components/index.ts into each docs page by path.
-  "entry": ["scripts/*.ts", "src/route-data.ts", "src/docs-components/index.ts"],
+  // remark-docs.ts imports src/docs-components/index.ts into each docs page by path.
+  "entry": ["scripts/*.ts", "src/docs-components/index.ts"],
   "ignoreDependencies": [
-    // Starlight adds the MDX and sitemap integrations itself.
-    "@astrojs/mdx",
-    "@astrojs/sitemap",
-    // Read by path: noto-sans-tc in scripts/line_seed.py, the icons in src/lib/icons.ts.
+    // scripts/line_seed.py reads its CSS by path.
     "@fontsource/noto-sans-tc",
-    "mingcute_icon",
-    "simple-icons",
-    // Starlight's components import it in the built pages, which resolve it from the site's root.
-    "satteri"
+    // Analytics.astro imports it in a page script, which fallow does not read.
+    "posthog-js"
   ],
   "rules": {
     // The docs pages that render src/docs-components/ come from the product repositories.
