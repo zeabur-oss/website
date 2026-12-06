@@ -44,18 +44,31 @@ const t = docsCopy[Astro.props.locale]
   }
   type Pagefind = {
     init: () => Promise<void>
+    destroy: () => Promise<void>
     debouncedSearch: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] } | null>
   }
 
   let pagefind: Promise<Pagefind> | undefined
-  // The index exists only in a build, at /pagefind/.
-  const load = () =>
-    (pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`).then(
+  let indexLang = ""
+  // The index exists only in a build, at /pagefind/. Pagefind picks the index by <html lang> in
+  // init(), and the client router keeps this module across a language switch.
+  const load = () => {
+    const lang = document.documentElement.lang
+    if (pagefind && indexLang !== lang) {
+      pagefind = pagefind.then(async (m) => {
+        await m.destroy()
+        await m.init()
+        return m
+      })
+    }
+    indexLang = lang
+    return (pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`).then(
       async (m: Pagefind) => {
         await m.init()
         return m
       },
     ))
+  }
 
   const clean = (url: string) => (url.length > 1 ? url.replace(/\/(?=$|#)/, "") : url)
 
