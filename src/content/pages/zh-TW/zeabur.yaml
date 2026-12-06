@@ -60,5 +60,5 @@ details:
       - 管理員權限
 start:
   title: 從手邊的環境開始
-  sub: 三種裝法開啟的是同一套介面，差別在 Zeabur 開源版跑在哪裡、用誰的憑證。
+  sub: 把符合你環境的那段貼給 Claude Code 或 Codex。
   cta: 在一台伺服器安裝

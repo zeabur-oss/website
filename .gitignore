@@ -7,8 +7,8 @@ node_modules
 /content
 /src/content/docs
 /public/docs
-/public/zh-TW
-/public/zh-CN
+/public/zh-TW/docs
+/public/zh-CN/docs
 /public/llms.txt
 /public/docs-assets
 /dist

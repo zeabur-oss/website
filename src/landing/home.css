@@ -30,16 +30,33 @@
 :lang(zh) .home-hero h1 {
   line-height: 1.12;
 }
+/* Phones read the lead, the prompt, then the note and links. Wide screens put the prompt on the
+   right, with the note and links at the bottom of the left column. */
 .hero-grid {
   display: grid;
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   margin-top: 3rem;
-  align-items: start;
+}
+.hero-prompt {
+  margin-top: 1rem;
 }
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    gap: 2rem 3.5rem;
+  }
+  .hero-lead {
+    grid-area: 1 / 1;
+  }
+  .hero-prompt {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-top: 0;
+  }
+  .hero-more {
+    grid-area: 2 / 1;
+    align-self: end;
   }
 }
 .prompt pre {

@@ -1,4 +1,4 @@
-import { docsUrl, localePrefix, productUrl, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, localePrefix, type SiteLocale } from "../lib/urls.ts"
 
 // The use cases: the hub's groups and cards, and the pages each use case has.
 
@@ -230,7 +230,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
 
 /** Where each card of the hub goes. */
 export function cardUrl(locale: SiteLocale, id: CardId) {
-  if (id === "migrate") return productUrl(locale, "agent")
+  if (id === "migrate") return docsUrl(locale, "zeabur", "get-started/from-zeabur-com")
   if (id === "kubesolo") return docsUrl(locale, "zeabur", "install/one-command")
   if (id === "team") return docsUrl(locale, "zeabur", "cluster/members")
   return useCaseUrl(locale, id)

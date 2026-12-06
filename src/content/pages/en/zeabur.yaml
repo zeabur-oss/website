@@ -60,5 +60,5 @@ details:
       - Admin rights
 start:
   title: Start with what you have
-  sub: All three open the same interface. They differ in where Zeabur OSS runs and whose credential it uses.
+  sub: Paste the prompt that matches your setup into Claude Code or Codex.
   cta: Install on one server

@@ -6,6 +6,7 @@ import { docsUrl } from "../../lib/urls.ts"
 import SectionHead from "../blocks/SectionHead.astro"
 import CommandBlock from "../CommandBlock.astro"
 import { landingCopy } from "../copy.ts"
+import { productCopy } from "../product-copy.ts"
 import StartWays from "../StartWays.astro"
 import Downloads from "./Downloads.astro"
 import { command, type SectionProps } from "./section.ts"
@@ -15,6 +16,7 @@ const { locale, row, text: t } = Astro.props
 const start = row.start
 const docs = docsUrl(locale, row.repo, row.docs)
 const home = landingCopy[locale]
+const ways = productCopy[locale].start
 const commands = start.kind === "commands" ? start.commands : undefined
 const steps =
   commands && t.start.steps && t.start.copy
@@ -44,6 +46,15 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
       <SectionHead id="start" title={t.start.title} lead={t.start.sub} />
       {start.kind === "ways" && (
         <>
+          <h3 class="mt-10 mb-4">
+            <a
+              href={docsUrl(locale, "zeabur", "install/one-command")}
+              class="flex items-center gap-2 text-site-text no-underline hover:underline"
+            >
+              {ways.one}
+              <Icon name="arrow_right" class="size-4" />
+            </a>
+          </h3>
           <div class="uc-prompt prompt max-w-[57.5rem]">
             <CommandBlock id="start-prompt" code={home.hero.prompt} copy={home.copy} wrap />
             <p class="mt-3 text-sm text-site-faint">

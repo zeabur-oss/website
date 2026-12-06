@@ -60,6 +60,7 @@ const t = hostsCopy[locale]
         <p class="lead mt-6">
           <HeadingText text={t.cluster.body} />
         </p>
+        <Prompt id="cluster-prompt" locale={locale} text={t.cluster.prompt} class="mt-8" />
         <p class="mt-8">
           <a href={useCaseUrl(locale, "high-availability")} class="more">
             {t.cluster.link}
@@ -78,6 +79,7 @@ const t = hostsCopy[locale]
         <p class="lead mt-6">
           <HeadingText text={t.remote.body} />
         </p>
+        <Prompt id="remote-prompt" locale={locale} text={t.remote.prompt} class="mt-8" />
       </div>
       <Minis sites={t.remote.sites} via={t.remote.via} traffic={t.remote.traffic} />
     </div>
