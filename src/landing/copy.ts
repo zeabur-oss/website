@@ -39,8 +39,12 @@ export type LandingCopy = {
     promptNote: string
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
-  /** What a deployment platform does. */
-  intro: { title: string; body: string; cells: (Shot & { title: string; body: string })[] }
+  /** What a deployment platform does; `before` is the chore it replaces, struck out. */
+  intro: {
+    title: string
+    body: string
+    cells: (Shot & { before: string; title: string; body: string })[]
+  }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; body: string; rows: [string[], string[], string[]] }
   cases: { label: string; title: string; list: Case[] }
@@ -118,36 +122,42 @@ const zhTW: LandingCopy = {
       {
         id: "git-github",
         alt: "從 GitHub 部署：用搜尋選儲存庫",
+        before: "SSH 進去 git pull",
         title: "推上 GitHub 就上線",
         body: "不用再 SSH 進主機拉程式碼、重啟服務。推上新的提交，自動建置、上線。",
       },
       {
         id: "template-list",
         alt: "範本清單：搜尋 n8n，列出每個範本需要的 CPU 和記憶體",
+        before: "自己寫 docker-compose.yml",
         title: "n8n 挑了就能用",
         body: "範本寫好設定和需要的資源，不用自己研究 Docker Compose。",
       },
       {
         id: "domain-cert",
         alt: "網域旁邊寫著憑證狀態",
+        before: "certbot renew",
         title: "網域綁上就有 HTTPS",
         body: "不用設定 nginx 和 certbot，憑證自動申請、自動更新。",
       },
       {
         id: "database-overview",
         alt: "資料庫的連線資訊和備份",
+        before: "自己寫備份腳本",
         title: "資料庫每天備份到 S3",
         body: "設好 S3，PostgreSQL、MySQL 這些資料庫每天自動備份，出事從備份還原。",
       },
       {
         id: "service-problem",
         alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
+        before: "翻日誌猜原因",
         title: "壞了，直接寫出原因",
         body: "不用翻日誌猜。服務頁用一句話寫出哪裡出錯、怎麼處理。",
       },
       {
         id: "release-compare",
         alt: "部署紀錄比較兩個版本，映像檔從 1.4.1 換成 1.4.2",
+        before: "git revert 再部署一次",
         title: "新版有問題，退回上一版",
         body: "從部署紀錄挑一版退回去，套用前先看會改什麼。",
       },
@@ -364,36 +374,42 @@ const zhCN: LandingCopy = {
       {
         id: "git-github",
         alt: "从 GitHub 部署：搜索选择仓库",
+        before: "SSH 进去 git pull",
         title: "推上 GitHub 就上线",
         body: "不用再 SSH 进服务器拉代码、重启服务。推送新的提交，自动构建、上线。",
       },
       {
         id: "template-list",
         alt: "模板列表：搜索 n8n，列出每个模板需要的 CPU 和内存",
+        before: "自己写 docker-compose.yml",
         title: "n8n 选了就能用",
         body: "模板写好配置和需要的资源，不用自己研究 Docker Compose。",
       },
       {
         id: "domain-cert",
         alt: "域名旁边显示证书状态",
+        before: "certbot renew",
         title: "域名绑上就有 HTTPS",
         body: "不用配置 nginx 和 certbot，证书自动申请、自动续期。",
       },
       {
         id: "database-overview",
         alt: "数据库的连接信息和备份",
+        before: "自己写备份脚本",
         title: "数据库每天备份到 S3",
         body: "配好 S3，PostgreSQL、MySQL 这些数据库每天自动备份，出事从备份还原。",
       },
       {
         id: "service-problem",
         alt: "服务概览写出 worker 反复崩溃，并附上怎么处理",
+        before: "翻日志猜原因",
         title: "坏了，直接写出原因",
         body: "不用翻日志猜。服务页用一句话写出哪里出错、怎么处理。",
       },
       {
         id: "release-compare",
         alt: "部署记录对比两个版本，镜像从 1.4.1 换成 1.4.2",
+        before: "git revert 再部署一次",
         title: "新版有问题，回到上一版",
         body: "从部署记录挑一版回滚，应用前先看会改什么。",
       },
@@ -616,36 +632,42 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         id: "git-github",
         alt: "Deploy from GitHub: pick a repository by search",
+        before: "ssh in, git pull",
         title: "Push to GitHub, it's live",
         body: "No more SSH-ing in to pull code and restart. Push a commit and it builds and goes live.",
       },
       {
         id: "template-list",
         alt: "The template list for n8n, with the CPU and memory each one needs",
+        before: "Writing docker-compose.yml",
         title: "n8n, ready when you pick it",
         body: "Templates come with the settings and resources filled in. No Docker Compose to work out.",
       },
       {
         id: "domain-cert",
         alt: "A domain with its certificate status",
+        before: "certbot renew",
         title: "Add a domain, get HTTPS",
         body: "No nginx or certbot to set up. Certificates are issued and renewed for you.",
       },
       {
         id: "database-overview",
         alt: "A database with its connection details and backups",
+        before: "Writing backup scripts",
         title: "Daily database backups to S3",
         body: "Point it at S3 and PostgreSQL, MySQL and the rest back up every day. Restore from a backup when something goes wrong.",
       },
       {
         id: "service-problem",
         alt: "The service overview says worker keeps crashing and what to do",
+        before: "Guessing from the logs",
         title: "Broken? It tells you why",
         body: "No digging through logs. The service page says what went wrong and how to fix it in one sentence.",
       },
       {
         id: "release-compare",
         alt: "Two releases compared in the deploy history, image 1.4.1 to 1.4.2",
+        before: "git revert, deploy again",
         title: "Bad release? Go back",
         body: "Pick an earlier release from the deploy history and see what changes before you apply it.",
       },

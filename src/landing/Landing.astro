@@ -40,6 +40,15 @@ const feature = (text: string) =>
       : { text, tone: "" }
 const img = (id: string) => shot(locale, id)
 const [hero1, heroAccent, hero2] = t.hero.title
+// The part of each bento screenshot to show: left and top as percentages, and how far to zoom in.
+const focus: Record<string, [number, number, number]> = {
+  "git-github": [0, 15, 1],
+  "template-list": [4, 48, 1.5],
+  "domain-cert": [4, 44, 1.7],
+  "database-overview": [12, 30, 3],
+  "service-problem": [14, 70, 2.4],
+  "release-compare": [6, 62, 1.25],
+}
 ---
 
 <Site
@@ -124,13 +133,17 @@ const [hero1, heroAccent, hero2] = t.hero.title
     <ul class="bento">
       {t.intro.cells.map((cell) => {
         const image = img(cell.id)
+        const [x, y, zoom] = focus[cell.id] ?? [0, 0, 1]
         return (
           <li>
+            <p class="bento-before">
+              <s>{cell.before}</s>
+            </p>
             <h3>{cell.title}</h3>
             <p>
               <HeadingText text={cell.body} />
             </p>
-            <div class="bento-shot">
+            <div class="bento-shot" style={`--x: ${x}%; --y: ${y}%; --zoom: ${zoom}`}>
               <img
                 src={image.src}
                 alt={cell.alt}

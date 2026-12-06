@@ -71,38 +71,86 @@
   margin-top: 3rem;
 }
 .bento li {
+  --tone: var(--site-accent);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 1.75rem 1.75rem 0;
+  padding: 1.75rem 0 0 1.75rem;
   border-radius: 1rem;
   box-shadow: 0 0 0 1px var(--site-line);
   background: var(--site-bg-soft);
 }
+.bento li > :not(.bento-shot) {
+  padding-right: 1.75rem;
+}
+.bento li:nth-child(2) {
+  --tone: #ee430e;
+}
+.bento li:nth-child(3),
+.bento li:nth-child(6) {
+  --tone: #2bc46b;
+}
+.bento li:nth-child(5) {
+  --tone: #e5484d;
+}
+.bento li:first-child {
+  box-shadow: none;
+  background: var(--site-accent);
+  color: #fff;
+}
+.bento-before {
+  font-family: var(--font-stack-mono);
+  font-size: 0.8125rem;
+  color: var(--tone);
+}
+.bento li:first-child .bento-before,
+.bento li:first-child p {
+  color: rgb(255 255 255 / 0.8);
+}
+.bento s {
+  text-decoration-thickness: 2px;
+}
 .bento h3 {
+  margin-top: 0.5rem;
   font-size: 1.25rem;
   font-weight: 700;
 }
-.bento p {
+.bento p:not(.bento-before) {
   margin-top: 0.5rem;
   color: var(--site-muted);
   line-height: 1.6;
 }
-/* The top-left corner of the screenshot, cut off by the card's edge. */
+/* Zoomed in on the part of the screenshot that matters, cut off by the card's edges. */
 .bento-shot {
-  max-height: 18rem;
-  margin-top: 1.5rem;
-  margin-right: -6rem;
+  position: relative;
+  flex: 1 0 15rem;
   overflow: hidden;
-}
-.bento-shot img {
-  display: block;
-  width: 100%;
-  min-width: 32rem;
-  height: auto;
-  border: 1px solid var(--site-line);
+  border-top: 1px solid var(--site-line);
+  border-left: 1px solid var(--site-line);
   border-top-left-radius: 0.625rem;
   background: var(--site-card);
+  translate: 0 1.5rem;
+}
+.bento li > p:last-of-type {
+  margin-bottom: 1.5rem;
+}
+.bento-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--x) var(--y);
+  transform: scale(var(--zoom));
+  transform-origin: var(--x) var(--y);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento-shot {
+    transition: translate 0.4s var(--ease-site);
+  }
+  .bento li:hover .bento-shot {
+    translate: 0 0;
+  }
 }
 @media (min-width: 768px) {
   .bento {
