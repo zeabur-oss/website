@@ -3,7 +3,7 @@
 
 .prose {
   max-width: 44rem;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.75;
   color: var(--site-text);
 }
@@ -20,8 +20,9 @@
 }
 .prose h2 {
   margin-top: 2.2em;
-  font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);
   line-height: 1.25;
+  font-weight: 800;
 }
 .prose h3 {
   margin-top: 1.8em;
@@ -83,6 +84,12 @@
 }
 .prose .post-figure {
   margin-block: 2em;
+}
+/* Diagrams and lone screenshots widen into the left gutter, up to 56rem, clear of the contents. */
+@media (min-width: 1200px) {
+  .prose > :is(.post-figure, p:has(> img:only-child)) {
+    margin-left: calc(-1 * min(var(--post-rail) + var(--post-gap), 12rem));
+  }
 }
 .prose table {
   width: 100%;

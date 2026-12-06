@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content"
+import "./blog.css"
 import "./prose.css"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
@@ -16,7 +17,7 @@ import Release030 from "./covers/Release030.astro"
 import PostToc from "./PostToc.astro"
 import TermNote from "./TermNote.astro"
 
-// Title, dates, the text in one 44rem column with its contents beside it, then the other posts.
+// Back link, title, byline, cover, then the text in a 44rem column with its contents beside it.
 interface Props {
   post: Post
 }
@@ -24,7 +25,7 @@ const { post } = Astro.props
 const locale = postLocale(post.id)
 const t = blogCopy[locale]
 const { Content, headings } = await render(post)
-const others = (await postsFor(locale)).filter((p) => p.id !== post.id).slice(0, 4)
+const others = (await postsFor(locale)).filter((p) => p.id !== post.id).slice(0, 3)
 const date = dateFormat(locale, "long")
 const { title, description, pubDate, updatedDate, draft, cover } = post.data
 const author = authors[post.data.author]
@@ -61,52 +62,44 @@ const image = `/og/blog/${locale}/${slug}.png`
     publisher: organization,
   }}
 >
-  <header class="wrap hero grid justify-items-start gap-5 pb-0 print:mb-[8mm] print:max-w-none print:gap-[3mm] print:border-b-[0.5pt] print:border-b-[#ccc] print:p-0 print:pb-[5mm]">
-    <a
-      class="inline-flex items-center gap-1.5 text-sm text-site-muted no-underline hover:text-site-text print:hidden"
-      href={blogUrl(locale)}
-    >
+  <article class="wrap post">
+    <a class="post-back" href={blogUrl(locale)}>
       <Icon name="arrow_left" />
       {t.back}
     </a>
-    <h1 class="display max-w-[18em] text-[clamp(2rem,1.6rem+1.8vw,3.25rem)] print:max-w-none print:text-[20pt] print:leading-[1.35]">
-      <HeadingText text={title} locale={locale} />
-    </h1>
-    <p class="lead max-w-[40rem] print:max-w-none print:text-[11pt] print:leading-[1.7] print:text-[#444]">
-      <HeadingText text={description} locale={locale} />
-    </p>
-    <p class="flex flex-wrap items-center gap-x-6 gap-y-1 type-body text-site-faint print:text-[8.5pt] print:text-[#666]">
-      <a
-        class="inline-flex items-center gap-2 text-site-muted no-underline hover:text-site-text"
-        href={author.url}
-        rel="author"
-      >
-        <img class="size-6 rounded-full" src={author.avatar} alt="" width="24" height="24" />
-        {author.handle}
-      </a>
-      <span>
-        {t.published} <time datetime={pubDate.toISOString()}>{date.format(pubDate)}</time>
-      </span>
-      {updatedDate && (
+    <header class="post-head">
+      <h1 class="heavy">
+        <HeadingText text={title} locale={locale} />
+      </h1>
+      <p class="lead">
+        <HeadingText text={description} locale={locale} />
+      </p>
+      <p class="post-byline">
+        <a href={author.url} rel="author">
+          <img src={author.avatar} alt="" width="28" height="28" />
+          {author.name}
+        </a>
         <span>
-          {t.updated} <time datetime={updatedDate.toISOString()}>{date.format(updatedDate)}</time>
+          {t.published} <time datetime={pubDate.toISOString()}>{date.format(pubDate)}</time>
         </span>
-      )}
-      {draft && <span class="pill">{t.draft}</span>}
-    </p>
-  </header>
-
-  {Cover && (
-    <div class="wrap pt-10 print:hidden">
-      <Cover locale={locale} />
-    </div>
-  )}
-
-  <article class="wrap grid grid-cols-[minmax(0,1fr)] items-start gap-12 pt-12 pb-(--section-space) min-[1100px]:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] print:max-w-none print:p-0">
-    <div class="prose">
+        {updatedDate && (
+          <span>
+            {t.updated} <time datetime={updatedDate.toISOString()}>{date.format(updatedDate)}</time>
+          </span>
+        )}
+        {draft && <span class="pill">{t.draft}</span>}
+      </p>
+      <PostToc headings={headings} label={t.toc} variant="inline" />
+    </header>
+    {Cover && (
+      <div class="post-cover">
+        <Cover locale={locale} />
+      </div>
+    )}
+    <div class="prose post-body">
       <Content components={{ TermNote }} />
     </div>
-    <PostToc headings={headings} label={t.toc} />
+    <PostToc headings={headings} label={t.toc} variant="side" />
   </article>
 
   <MorePosts posts={others} locale={locale} />

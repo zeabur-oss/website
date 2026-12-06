@@ -23,6 +23,8 @@ const blog = defineCollection({
     author: z.enum(["pan93412"]),
     /** A cover under the title, from src/blog/covers. */
     cover: z.enum(["open-source", "release-0-2-0", "release-0-3-0"]).optional(),
+    /** A screenshot from the post, shown when it leads the blog index. */
+    image: z.object({ src: z.string(), alt: z.string() }).optional(),
   }),
 })
 
