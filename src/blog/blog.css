@@ -312,7 +312,7 @@
   font-weight: 600;
 }
 
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .post {
     grid-template-columns: var(--post-rail) minmax(0, 44rem) minmax(12.5rem, 1fr);
     column-gap: var(--post-gap);
@@ -358,7 +358,7 @@
     color: var(--site-muted);
   }
 }
-@media (min-width: 1440px) {
+@media screen and (min-width: 1440px) {
   .post {
     --post-gap: 3.5rem;
   }

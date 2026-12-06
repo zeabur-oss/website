@@ -86,7 +86,7 @@
   margin-block: 2em;
 }
 /* Diagrams and lone screenshots widen into the left gutter, up to 56rem, clear of the contents. */
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .prose > :is(.post-figure, p:has(> img:only-child)) {
     margin-left: calc(-1 * min(var(--post-rail) + var(--post-gap), 12rem));
   }
