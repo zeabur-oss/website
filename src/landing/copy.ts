@@ -102,7 +102,7 @@ const zhTW: LandingCopy = {
   hero: {
     title: ["點幾下就上線，\n跑在", "你自己的伺服器", "上。"],
     lead: "Zeabur 開源版是開源的部署平台。推上程式碼，或從範本挑一個 n8n，它就變成一個有網址的服務。之後的部署、查問題、升級，也能交給 Claude Code 或 Codex。你只付伺服器的錢。",
-    install: "安裝指南",
+    install: "自己動手安裝",
     source: "GitHub",
     prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
 如果我還沒有伺服器，先問我預算和想用的主機商，再比較 2 vCPU、4 GiB 記憶體以上的方案。列出方案、地區和月費，等我同意後，再用主機商自己的 CLI 建立伺服器。付款方式我自己在主機商網站設定。
@@ -271,6 +271,7 @@ const zhTW: LandingCopy = {
       title: "從以前的 Zeabur\n搬過來。",
       body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：它會列出你的服務、變數、資料庫和網域，在新主機上重建，連資料庫和磁碟的資料一起還原，再用臨時網址測過。等你同意才切換，網域的 DNS 由你自己到網域商改。舊的服務會留到你刪除，或以前的 Zeabur 方案到期為止。",
       link: "搬家指南",
+      prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己的伺服器上，用 Zeabur 開源版管理。`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 專案的服務清單" },
       detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
@@ -295,6 +296,7 @@ const zhTW: LandingCopy = {
       title: "已經有叢集，\n一個 Helm chart 裝進去。",
       body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
       link: "裝進既有叢集",
+      prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立什麼，等我同意。`,
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
       detail: {
@@ -358,7 +360,7 @@ const zhCN: LandingCopy = {
   hero: {
     title: ["点几下就上线，\n跑在", "你自己的服务器", "上。"],
     lead: "Zeabur 开源版是开源的部署平台。推上代码，或从模板里挑一个 n8n，它就变成一个有网址的服务。之后的部署、排查问题、升级，也能交给 Claude Code 或 Codex。你只付服务器的钱。",
-    install: "安装指南",
+    install: "自己动手安装",
     source: "GitHub",
     prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
 如果我还没有服务器，先问我预算和想用的云服务商，再比较 2 vCPU、4 GiB 内存以上的方案。列出方案、地域和月费，等我同意后，再用服务商自己的 CLI 创建服务器。付款方式我自己在服务商网站设置。
@@ -524,6 +526,7 @@ const zhCN: LandingCopy = {
       title: "从以前的 Zeabur\n迁过来。",
       body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：它会列出你的服务、变量、数据库和域名，在新服务器上重建，连数据库和磁盘的数据一起恢复，再用临时网址测试。等你同意才切换，域名的 DNS 由你自己到域名服务商那里改。旧的服务会保留到你删除，或以前的 Zeabur 套餐到期为止。",
       link: "迁移指南",
+      prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己的服务器上，用 Zeabur 开源版管理。`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 项目的服务列表" },
       detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
@@ -548,6 +551,7 @@ const zhCN: LandingCopy = {
       title: "已经有集群，\n一个 Helm chart 装进去。",
       body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
       link: "装进已有集群",
+      prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建什么，等我同意。`,
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
       detail: {
@@ -611,7 +615,7 @@ const en: LandingCopy = {
   hero: {
     title: ["Deploy in a few clicks\non ", "servers you own", "."],
     lead: "Zeabur OSS is an open-source deployment platform. Push your code, or pick n8n from the templates, and it becomes a service with its own URL. Later deploys, debugging and upgrades can go to Claude Code or Codex. You pay only for the servers.",
-    install: "Install guide",
+    install: "Install it yourself",
     source: "GitHub",
     prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
 If I don't have a server yet, ask me for my budget and preferred provider, then compare plans with at least 2 vCPUs and 4 GiB of memory. List the plan, region and monthly price, and wait for my OK before you create it with the provider's own CLI. I set up payment on the provider's site myself.
@@ -791,6 +795,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       title: "Move over\nfrom the old Zeabur.",
       body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: it lists your services, variables, databases and domains, rebuilds them on a new server, restores the database and disk data, and tests them on a temporary URL. It switches over only when you agree, and you change your domain's DNS at your registrar yourself. Your old services stay until you delete them or your old Zeabur plan ends.",
       link: "Migration guide",
+      prompt: `Read ${docsMarkdown("en", "get-started/from-zeabur-com")} and move my services off the old Zeabur onto my own server, managed by Zeabur OSS.`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "The shop project's services" },
       detail: {
@@ -819,6 +824,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       title: "Already have a cluster?\nOne Helm chart.",
       body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Install one Helm chart, and your existing namespaces show up as projects. Teammates sign in with their own accounts, with Kubernetes RBAC deciding what they can do.",
       link: "Install into a cluster",
+      prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create in the cluster, and wait for my OK.`,
       slug: "install/existing-cluster",
       main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
       detail: {

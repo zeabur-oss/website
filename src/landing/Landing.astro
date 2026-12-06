@@ -82,16 +82,26 @@ const crops: Record<
         <p class="lead">
           <HeadingText text={t.hero.lead} />
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={zeaburDocs("install/one-command")} class="button primary large">
+        <CommandBlock
+          id="hero-prompt"
+          code={t.hero.prompt}
+          copy={t.copy}
+          wrap
+          class="prompt mt-8"
+        />
+        <p class="mt-3 text-sm text-site-faint">
+          <HeadingText text={t.hero.promptNote} />
+        </p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={zeaburDocs("install/one-command")} class="more">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
           </a>
-          <a href={`${githubOrg}/zeabur`} class="button large">
+          <a href={`${githubOrg}/zeabur`} class="more">
             <Icon name="si:github" />
             {t.hero.source}
           </a>
-        </div>
+        </p>
       </div>
     </div>
   </section>

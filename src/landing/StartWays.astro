@@ -1,8 +1,11 @@
 ---
-// The three ways to start, ordered by how hands-on the reader wants to be, on the home page and on
-// the Zeabur page. Each way names the other two in one line.
+// The other ways to start, each with a prompt to paste, then the links for installing by hand.
 import Icon from "../components/Icon.astro"
-import { docsUrl, productUrl, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, type SiteLocale } from "../lib/urls.ts"
+import { hostsCopy } from "../use-cases/copy/hosts.ts"
+import { useCaseUrl } from "../use-cases/list.ts"
+import CommandBlock from "./CommandBlock.astro"
+import { landingCopy } from "./copy.ts"
 import { productCopy } from "./product-copy.ts"
 
 interface Props {
@@ -10,55 +13,69 @@ interface Props {
 }
 const { locale } = Astro.props
 const t = productCopy[locale].start
+const home = landingCopy[locale]
+const hosts = hostsCopy[locale]
 const zeaburDocs = (slug: string) => docsUrl(locale, "zeabur", slug)
+const casePrompt = (slug: string) => {
+  const prompt = [...home.cases.list, ...home.more].find((x) => x.slug === slug)?.prompt
+  if (!prompt) throw new Error(`the home page has no prompt for ${slug}`)
+  return prompt
+}
 const ways = [
+  { id: "vps", title: t.vps, prompt: hosts.cluster.prompt, href: useCaseUrl(locale, "hosts") },
+  { id: "mac", title: t.mac, prompt: hosts.remote.prompt, href: useCaseUrl(locale, "hosts") },
   {
-    id: "start-agent",
-    ...t.agent,
-    links: [{ href: productUrl(locale, "agent"), text: t.agent.link }],
+    id: "cluster",
+    title: t.cluster,
+    prompt: casePrompt("install/existing-cluster"),
+    href: zeaburDocs("install/existing-cluster"),
   },
   {
-    id: "start-zeatend",
-    ...t.zeatend,
-    links: [
-      { href: docsUrl(locale, "zeatend"), text: t.zeatend.steps },
-      { href: zeaburDocs("install/existing-cluster"), text: t.zeatend.cluster },
-    ],
+    id: "migrate",
+    title: t.migrate,
+    prompt: casePrompt("get-started/from-zeabur-com"),
+    href: zeaburDocs("get-started/from-zeabur-com"),
   },
-  {
-    id: "start-manual",
-    ...t.manual,
-    links: [
-      { href: zeaburDocs("install/one-command"), text: t.manual.server },
-      { href: zeaburDocs("install/existing-cluster"), text: t.manual.cluster },
-      { href: zeaburDocs("reference/zeaburctl"), text: t.manual.laptop },
-    ],
-  },
+]
+const manual = [
+  { href: zeaburDocs("install/one-command"), text: t.manual.server },
+  { href: docsUrl(locale, "zeatend"), text: t.manual.zeatend },
+  { href: zeaburDocs("install/existing-cluster"), text: t.manual.cluster },
+  { href: zeaburDocs("reference/zeaburctl"), text: t.manual.laptop },
 ]
 ---
 
-<ol class="grid border-site-line lg:grid-cols-3 lg:border-l">
-  {ways.map((way, i) => (
+<ul class="grid gap-x-10 border-site-line lg:grid-cols-2">
+  {ways.map((way) => (
     <li
-      id={way.id}
-      class="flex scroll-mt-24 flex-col gap-4 border-t border-site-line py-8 lg:border-r lg:border-b lg:px-6"
+      id={`start-${way.id}`}
+      class="flex min-w-0 scroll-mt-24 flex-col gap-4 border-t border-site-line py-8"
     >
-      <p class="label text-site-accent">{String(i + 1).padStart(2, "0")}</p>
-      <h3>{way.title}</h3>
-      <p class="body">{way.body}</p>
-      <ul class="mt-auto grid border-t border-site-line">
-        {way.links.map(({ href, text }) => (
-          <li class="border-b border-site-line">
-            <a
-              href={href}
-              class="-mx-2 flex min-h-12 items-center justify-between gap-3 px-2 py-2 font-semibold text-site-text no-underline transition-colors duration-quick hover:bg-site-hover"
-            >
-              {text}
-              <Icon name="arrow_right" class="size-4" />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h3>
+        <a
+          href={way.href}
+          class="flex items-center gap-2 text-site-text no-underline hover:underline"
+        >
+          {way.title}
+          <Icon name="arrow_right" class="size-4" />
+        </a>
+      </h3>
+      <CommandBlock
+        id={`start-${way.id}-prompt`}
+        code={way.prompt}
+        copy={home.copy}
+        wrap
+        class="prompt"
+      />
     </li>
   ))}
-</ol>
+</ul>
+<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-site-line pt-8">
+  <span class="body font-semibold">{t.manual.title}</span>
+  {manual.map(({ href, text }) => (
+    <a href={href} class="more">
+      {text}
+      <Icon name="arrow_right" class="go" />
+    </a>
+  ))}
+</div>

@@ -1,4 +1,4 @@
-import type { SiteLocale } from "../../lib/urls.ts"
+import { promptUrl, type SiteLocale } from "../../lib/urls.ts"
 import { docsMarkdown, type NodesCopy, type PageBase } from "../page-copy.ts"
 
 export type HostsCopy = PageBase & {
@@ -12,7 +12,14 @@ export type HostsCopy = PageBase & {
     you: string
   }
   nodes: NodesCopy
-  cluster: { label: string; title: string; accent: string; body: string; link: string }
+  cluster: {
+    label: string
+    title: string
+    accent: string
+    body: string
+    link: string
+    prompt: string
+  }
   remote: {
     label: string
     title: string
@@ -21,6 +28,7 @@ export type HostsCopy = PageBase & {
     sites: [string, string][]
     via: string
     traffic: string
+    prompt: string
   }
   others: { label: string; title: string; accent: string; body: string }
   self: { title: string; body: string; link: string }
@@ -72,6 +80,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "網站換到別台跑。",
       body: "真的發生過：三台主機裡，有一台網路壞了。把它隔離掉，網站在另外兩台繼續跑。重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
+      prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，用我的 VPS 建立叢集，裝好 Zeabur 開源版。`,
     },
     remote: {
       label: "也有人這樣用",
@@ -84,6 +93,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "訪客",
+      prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，把我的 Mac mini 變成叢集，裝好 Zeabur 開源版。`,
     },
     others: {
       label: "設定存在哪裡",
@@ -142,6 +152,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "网站转到别台运行。",
       body: "真实发生过：三台服务器里，有一台网络坏了。把它隔离掉，网站在另外两台继续运行。重要的环境，建议选大厂的服务器。",
       link: "三台服务器的做法",
+      prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，用我的 VPS 创建集群，装好 Zeabur 开源版。`,
     },
     remote: {
       label: "也有人这样用",
@@ -154,6 +165,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "访客",
+      prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，把我的 Mac mini 变成集群，装好 Zeabur 开源版。`,
     },
     others: {
       label: "配置存在哪里",
@@ -219,6 +231,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "the site moves to another.",
       body: "It happened to us: one of three servers lost its network. We isolated it, and the site kept running on the other two. For an environment that matters, use servers from a major provider.",
       link: "How to run three servers",
+      prompt: `Read ${promptUrl("en", "vps-cluster")} and build a cluster on my VPSes with Zeabur OSS installed.`,
     },
     remote: {
       label: "Another way to use it",
@@ -231,6 +244,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "Visitors",
+      prompt: `Read ${promptUrl("en", "mac-mini")} and turn my Mac mini into a cluster with Zeabur OSS installed.`,
     },
     others: {
       label: "Where settings live",

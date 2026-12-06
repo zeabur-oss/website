@@ -28,6 +28,16 @@
     }
   }
 
+  function commandBlock(code: HTMLElement, by: CodeBlock["by"]): CodeBlock {
+    const blocks = [...document.querySelectorAll("main .command code[id]")]
+    return {
+      by,
+      heading: code.id,
+      index: blocks.indexOf(code),
+      first_line: firstLine(code.textContent ?? ""),
+    }
+  }
+
   function selectedBlock(): { block: Element; code: string } | undefined {
     const selection = document.getSelection()
     const node = selection?.anchorNode
@@ -76,17 +86,25 @@
       if (!(event.target instanceof Element)) return
       const copy = event.target.closest<HTMLElement>(".expressive-code .copy button")
       const block = copy?.closest(".expressive-code")
+      // A prompt or command outside the docs (CommandBlock): its code element's id names it.
+      const command = event.target.closest<HTMLElement>(".command .copy-button")
+      const code = command && document.getElementById(command.getAttribute("commandfor") ?? "")
       const found: SiteEvent | undefined =
         copy && block
           ? { name: "code_copied", props: codeBlock(block, copy.dataset.code ?? "", "button") }
-          : linkEvent(event.target.closest("a")?.href ?? "")
+          : code
+            ? { name: "code_copied", props: commandBlock(code, "button") }
+            : linkEvent(event.target.closest("a")?.href ?? "")
       if (found) void sender.then((send) => send(found))
     })
 
     document.addEventListener("copy", () => {
       const selected = selectedBlock()
       if (!selected) return
-      const props = codeBlock(selected.block, selected.code, "selection")
+      const code = selected.block.querySelector<HTMLElement>(".command code[id]")
+      const props = code
+        ? { ...commandBlock(code, "selection"), first_line: firstLine(selected.code) }
+        : codeBlock(selected.block, selected.code, "selection")
       void sender.then((send) => send({ name: "code_copied", props }))
     })
 
