@@ -73,12 +73,12 @@ const runJson = `{
   "id": "traefik",
   "measurements": [{
     "distribution": ${json(traefikRun.distribution)},
-    "profile": ${json(traefikRun.profile)},
+    "nodes": ${traefikRun.nodes},
     "result": "passed",
     "pods": [
 ${traefikRun.pods.map((p) => `      {"workload": ${json(p.workload)}, "memory": ${json(p.memory)}, "cpu": ${json(p.cpu)}}`).join(",\n")}
     ],
-    "measuredAt": ${json(traefikRun.date)}
+    "measuredOn": ${json(traefikRun.date)}
   }]
 }`
 // Lines whose start the panels light.
@@ -93,14 +93,14 @@ const catalogStage: Stage = {
       marks: marked(traefikYaml, /^provides:|^ {4}version:/),
     },
     {
-      title: "v1/components/traefik.json",
+      title: "v2/components/traefik.json",
       code: runJson,
       marks: marked(runJson, /"(distribution|memory)":/),
     },
     {
       title: "github.com/zeabur-oss/catalog/releases",
       code: `bundle.tar.gz
-api-v1.tar.gz
+api-v2.tar.gz
 SHA256SUMS
 SHA256SUMS.sigstore.json
 
@@ -111,7 +111,11 @@ Verified OK`,
   ],
   nodes: [
     { icon: "document", name: "components/", sub: "traefik/component.yaml" },
-    { icon: "flask", name: "e2e", sub: `${traefikRun.distribution} · ${traefikRun.profile}` },
+    {
+      icon: "flask",
+      name: "e2e",
+      sub: `${traefikRun.distribution} · ${traefikRun.nodes === 1 ? "1 node" : `${traefikRun.nodes} nodes`}`,
+    },
     { icon: "certificate", name: "Release", sub: "Sigstore" },
   ],
 }

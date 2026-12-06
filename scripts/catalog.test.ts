@@ -6,7 +6,7 @@ import { releaseTag } from "../src/lib/releases.ts"
 import { root } from "./lib/repos.ts"
 
 const dist = join(root, "dist")
-const api = join(root, ".cache/assets", `catalog-${releaseTag("catalog")}-api-v1.tar.gz`, "v1")
+const api = join(root, ".cache/assets", `catalog-${releaseTag("catalog")}-api-v2.tar.gz`, "v2")
 
 type Entry = { id: string; sourceDigest: string }
 type Run = { result: string; sourceDigest: string }
