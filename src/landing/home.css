@@ -627,13 +627,15 @@
   right: -0.25rem;
   width: max-content;
   max-width: 14rem;
-  padding: 0.375rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   background: var(--site-text);
   color: var(--site-bg);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.4;
+  /* Trim the font's own space above and below so the padding looks even in every script. */
+  text-box: trim-both cap alphabetic;
   rotate: -5deg;
   box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
   opacity: 0;
