@@ -364,7 +364,7 @@ const zhTW: LandingCopy = {
     migrate: { label: "用 AI 搬家", copy: "複製搬家指令" },
     hand: { label: "交給 AI", copy: "複製指令" },
   },
-  nuphos: "把工作交給 Nuphos 的小 Bot 吧",
+  nuphos: "把工作交給 Nuphos 的 Bot 吧",
   members: {
     label: "專案",
     title: "Zeabur 的所有開源專案",
@@ -631,7 +631,7 @@ const zhCN: LandingCopy = {
     migrate: { label: "用 AI 迁移", copy: "复制迁移指令" },
     hand: { label: "交给 AI", copy: "复制指令" },
   },
-  nuphos: "把工作交给 Nuphos 的小 Bot 吧",
+  nuphos: "把工作交给 Nuphos 的 Bot 吧",
   members: {
     label: "项目",
     title: "Zeabur 的全部开源项目",
