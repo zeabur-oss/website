@@ -1,16 +1,23 @@
 ---
 import Icon from "../components/Icon.astro"
-import type { SiteLocale } from "../lib/urls.ts"
+import { localePrefix, type SiteLocale } from "../lib/urls.ts"
 import { docsCopy } from "./copy.ts"
 
 interface Props {
   locale: SiteLocale
 }
-const t = docsCopy[Astro.props.locale]
+const { locale } = Astro.props
+const t = docsCopy[locale]
 ---
 
-<!-- Searches the Pagefind index of the docs in this page's language; results list under the field. -->
-<div class="docs-search" data-search data-empty={t.noResults}>
+<!-- Searches the docs in this page's language; results list under the field. -->
+<div
+  class="docs-search"
+  data-search
+  data-locale={locale}
+  data-index={`${localePrefix(locale)}/docs/search.json`}
+  data-empty={t.noResults}
+>
   <label class="docs-search-field">
     <Icon name="search" />
     <input
@@ -36,41 +43,40 @@ const t = docsCopy[Astro.props.locale]
 </div>
 
 <script>
-  type Result = {
-    url: string
-    excerpt: string
-    meta: { title?: string; section?: string }
-    sub_results?: { title: string; url: string; excerpt: string; locations: number[] }[]
-  }
-  type Pagefind = {
-    init: () => Promise<void>
-    destroy: () => Promise<void>
-    debouncedSearch: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] } | null>
+  import MiniSearch from "minisearch"
+  import { searchOptions, type SearchSection } from "./search.ts"
+
+  type Hit = Pick<SearchSection, "url" | "title" | "heading" | "section" | "excerpt"> & {
+    terms: string[]
   }
 
-  let pagefind: Promise<Pagefind> | undefined
-  let indexLang = ""
-  // The index exists only in a build, at /pagefind/. Pagefind picks the index by <html lang> in
-  // init(), and the client router keeps this module across a language switch.
-  const load = () => {
-    const lang = document.documentElement.lang
-    if (pagefind && indexLang !== lang) {
-      pagefind = pagefind.then(async (m) => {
-        await m.destroy()
-        await m.init()
-        return m
-      })
+  // One index per language, kept across pages: the client router keeps this module.
+  const indexes = new Map<string, Promise<MiniSearch<SearchSection>>>()
+  function load(root: HTMLElement) {
+    const url = root.dataset.index ?? ""
+    let index = indexes.get(url)
+    if (!index) {
+      const options = searchOptions(root.dataset.locale ?? "en")
+      index = fetch(url)
+        .then((r) => r.text())
+        .then((json) => MiniSearch.loadJSON<SearchSection>(json, options))
+      index.catch(() => indexes.delete(url))
+      indexes.set(url, index)
     }
-    indexLang = lang
-    return (pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`).then(
-      async (m: Pagefind) => {
-        await m.init()
-        return m
-      },
-    ))
+    return index
   }
 
-  const clean = (url: string) => (url.length > 1 ? url.replace(/\/(?=$|#)/, "") : url)
+  /** The excerpt with each matched word in a <mark>. */
+  function marked(text: string, terms: string[]) {
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean)
+    if (escaped.length === 0) return [document.createTextNode(text)]
+    return text.split(new RegExp(`(${escaped.join("|")})`, "i")).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part)
+      const mark = document.createElement("mark")
+      mark.textContent = part
+      return mark
+    })
+  }
 
   function setup(root: HTMLElement) {
     const input = root.querySelector("input")
@@ -100,46 +106,59 @@ const t = docsCopy[Astro.props.locale]
       const q = input.value.trim()
       query = q
       if (!q) return open(false)
-      const found = await (await load()).debouncedSearch(q)
-      if (!found || q !== query) return
-      const results = await Promise.all(found.results.slice(0, 8).map((r) => r.data()))
+      const index = await load(root)
+      if (q !== query) return
+      // The stored fields come back untyped on each result.
+      // At most two sections of one page, so other pages still show.
+      const perPage = new Map<string, number>()
+      const hits = index
+        .search(q)
+        .filter((r) => {
+          const page = String(r.url).split("#")[0] ?? ""
+          const n = (perPage.get(page) ?? 0) + 1
+          perPage.set(page, n)
+          return n <= 2
+        })
+        .slice(0, 8)
+        .map((r): Hit => ({
+          url: r.url,
+          title: r.title,
+          heading: r.heading,
+          section: r.section,
+          excerpt: r.excerpt,
+          terms: r.terms,
+        }))
       list.replaceChildren()
-      if (results.length === 0) {
+      if (hits.length === 0) {
         const empty = document.createElement("p")
         empty.className = "docs-search-empty"
         empty.textContent = root.dataset.empty ?? ""
         list.append(empty)
       }
-      results.forEach((r, i) => {
-        // The section with the most matches; the page itself when that is the text before the first heading.
-        const best = r.sub_results?.reduce((a, b) =>
-          b.locations.length > a.locations.length ? b : a,
-        )
-        const sub = best && !best.url.endsWith("#_top") ? best : undefined
+      hits.forEach((hit, i) => {
         const a = document.createElement("a")
         a.id = `docs-search-${i}`
         a.setAttribute("role", "option")
-        a.href = clean(sub?.url ?? r.url)
+        a.href = hit.url
         const title = document.createElement("b")
-        title.textContent = r.meta.title ?? ""
-        if (sub && sub.title !== r.meta.title) {
+        title.textContent = hit.title
+        if (hit.heading) {
           const heading = document.createElement("em")
-          heading.textContent = ` › ${sub.title}`
+          heading.textContent = ` › ${hit.heading}`
           title.append(heading)
         }
         const section = document.createElement("small")
-        section.textContent = r.meta.section ?? ""
+        section.textContent = hit.section
         const excerpt = document.createElement("span")
-        // Pagefind escapes the page text and adds only <mark> around the matches.
-        excerpt.innerHTML = sub?.excerpt ?? r.excerpt
+        excerpt.append(...marked(hit.excerpt, hit.terms))
         a.append(section, title, excerpt)
         list.append(a)
       })
       open(true)
-      select(results.length > 0 ? 0 : -1)
+      select(hits.length > 0 ? 0 : -1)
     }
 
-    input.addEventListener("focus", () => void load().catch(() => {}))
+    input.addEventListener("focus", () => void load(root).catch(() => {}))
     input.addEventListener("input", () => void search().catch(() => open(false)))
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {

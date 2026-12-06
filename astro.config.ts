@@ -3,10 +3,7 @@ import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
 import expressiveCode from "astro-expressive-code"
-import type { AstroIntegration } from "astro"
 import { defineConfig } from "astro/config"
-import { fileURLToPath } from "node:url"
-import { createIndex } from "pagefind"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { readContent } from "./src/lib/content.ts"
 import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
@@ -37,7 +34,6 @@ export default defineConfig({
   },
   integrations: [
     sitemap(),
-    searchIndex(),
     expressiveCode({
       themes: ["github-dark", "github-light"],
       themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
@@ -63,21 +59,3 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 })
-
-/** Writes the Pagefind index of the docs pages (the ones with `data-pagefind-body`) to `dist/pagefind/`. */
-function searchIndex(): AstroIntegration {
-  return {
-    name: "search-index",
-    hooks: {
-      "astro:build:done": async ({ dir, logger }) => {
-        const site = fileURLToPath(dir)
-        const { index } = await createIndex({})
-        if (!index) throw new Error("pagefind could not start")
-        const { page_count, errors } = await index.addDirectory({ path: site })
-        if (errors.length > 0) throw new Error(errors.join("\n"))
-        await index.writeFiles({ outputPath: `${site}pagefind` })
-        logger.info(`indexed ${page_count} pages`)
-      },
-    },
-  }
-}
