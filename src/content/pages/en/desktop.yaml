@@ -47,8 +47,8 @@ how:
       body: Zeabur Desktop lists every context in your kubeconfig. A personal server from Zeatend, Kubernetes from a cloud provider, and a kubeconfig from your team all work.
       icon: computer
       main:
-        id: "cluster"
-        alt: "The cluster page: Kubernetes 1.34 reaches end of life, a node is at 91% memory and its disk at 88%."
+        id: "desktop:list"
+        alt: "Choose a cluster lists six contexts and marks the current one. A context with a missing certificate or without kubelogin says why it can't open."
     - title: The Zeabur you know
       body: The new window opens the same Zeabur OSS interface. With admin rights, you can add the apps already running in the cluster as projects without redeploying them.
       icon: layers

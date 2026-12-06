@@ -42,11 +42,20 @@ export const sizes = {
   half: "(min-width: 1440px) 668px, (min-width: 768px) calc(50vw - 52px), calc(100vw - 32px)",
 }
 
-/** A screenshot by id: `zeatend:<screen>`, `identity:<page>` or a shot from Zeabur's docs. */
+/** A screen of Zeabur Desktop's own window, from Zeabur's docs. */
+export const desktopShot = (locale: string, name: string) =>
+  image(
+    "zeabur",
+    `${locale}/images/desktop/desktop-${name}-light.avif`,
+    `images/desktop/desktop-${name}-light.avif`,
+  )
+
+/** A screenshot by id: `zeatend:<screen>`, `identity:<page>`, `desktop:<screen>` or a shot from Zeabur's docs. */
 export function anyShot(locale: string, id: string): ShotImage {
   const [from, name] = id.split(":")
   if (name === undefined) return shot(locale, id)
   if (from === "zeatend") return zeatendScreen(locale, name)
   if (from === "identity") return identityShot(name)
+  if (from === "desktop") return desktopShot(locale, name)
   throw new Error(`unknown screenshot source in ${id}`)
 }

@@ -18,7 +18,7 @@ if (!download) throw new Error(`${row.slug} offers no downloads`)
 const osNames: Record<Os, { name: string; icon: string }> = {
   macos: { name: "macOS", icon: "si:apple" },
   windows: { name: "Windows", icon: "windows" },
-  linux: { name: "Linux", icon: "si:linux" },
+  linux: { name: "Linux", icon: "linux" },
 }
 ---
 
@@ -43,7 +43,7 @@ const osNames: Record<Os, { name: string; icon: string }> = {
         {download.table.map((group) => (
           <div class="grid content-start gap-2">
             <h4 class="flex items-center gap-2 font-semibold">
-              <Icon name={osNames[group.os].icon} class="size-5" />
+              <Icon name={osNames[group.os].icon} weight="fill" class="size-5" />
               {osNames[group.os].name}
             </h4>
             <ul class="grid border-t border-site-line">
