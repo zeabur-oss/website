@@ -43,7 +43,12 @@ export type LandingCopy = {
   intro: {
     title: string
     body: string
-    cells: (Shot & { before: string; title: string; body: string })[]
+    cells: (Shot & {
+      before: string
+      title: string
+      body: string
+      scene?: { every: string; keep: string; today: string; yesterday: string }
+    })[]
   }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; body: string; rows: [string[], string[], string[]] }
@@ -143,6 +148,7 @@ const zhTW: LandingCopy = {
       {
         id: "backup-schedule-form",
         alt: "備份排程：每天 03:00 UTC",
+        scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
         before: "自己寫備份腳本",
         title: "資料庫每天備份到 S3",
         body: "設好 S3，PostgreSQL、MySQL 這些資料庫每天自動備份，出事從備份還原。",
@@ -395,6 +401,7 @@ const zhCN: LandingCopy = {
       {
         id: "backup-schedule-form",
         alt: "备份计划：每天 03:00 UTC",
+        scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
         before: "自己写备份脚本",
         title: "数据库每天备份到 S3",
         body: "配好 S3，PostgreSQL、MySQL 这些数据库每天自动备份，出事从备份还原。",
@@ -653,6 +660,12 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         id: "backup-schedule-form",
         alt: "Backup schedule: every day at 03:00 UTC",
+        scene: {
+          every: "Every day 03:00",
+          keep: "Kept 7 days",
+          today: "Today",
+          yesterday: "Yesterday",
+        },
         before: "Writing backup scripts",
         title: "Daily database backups to S3",
         body: "Point it at S3 and PostgreSQL, MySQL and the rest back up every day. Restore from a backup when something goes wrong.",

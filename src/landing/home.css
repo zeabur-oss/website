@@ -71,7 +71,7 @@
   gap: 1rem;
   margin-top: 3rem;
 }
-.bento li {
+.bento > li {
   --tone: var(--site-accent);
   display: flex;
   flex-direction: column;
@@ -82,20 +82,20 @@
   box-shadow: 0 0 0 1px var(--site-line);
   background: var(--site-bg-soft);
 }
-.bento li > :not(.bento-shot) {
+.bento > li > :not(.bento-shot, .bento-scene) {
   padding-right: 1.75rem;
 }
-.bento li:nth-child(2) {
+.bento > li:nth-child(2) {
   --tone: #ee430e;
 }
-.bento li:nth-child(3),
-.bento li:nth-child(6) {
+.bento > li:nth-child(3),
+.bento > li:nth-child(6) {
   --tone: #2bc46b;
 }
-.bento li:nth-child(5) {
+.bento > li:nth-child(5) {
   --tone: #e5484d;
 }
-.bento li:first-child {
+.bento > li:first-child {
   box-shadow: none;
   background: var(--site-accent);
   color: #fff;
@@ -105,8 +105,8 @@
   font-size: 0.8125rem;
   color: var(--tone);
 }
-.bento li:first-child .bento-before,
-.bento li:first-child p {
+.bento > li:first-child .bento-before,
+.bento > li:first-child p {
   color: rgb(255 255 255 / 0.8);
 }
 .bento s {
@@ -122,7 +122,7 @@
   color: var(--site-muted);
   line-height: 1.6;
 }
-.bento li > p:last-of-type {
+.bento > li > p:last-of-type {
   margin-bottom: 1.5rem;
 }
 /* Crops are in image pixels. --s is CSS px per image pixel: fit to the slot, never past half size
@@ -154,6 +154,84 @@
   --slot: calc(100cqw - 3.5rem - 2px);
   margin-bottom: 1.75rem;
   border-radius: 0.625rem;
+}
+/* Backups in S3: today's copies arrive as the card scrolls in. */
+.bento-scene {
+  margin: auto 1.75rem 1.75rem 0;
+  padding: 1rem;
+  border-radius: 0.625rem;
+  box-shadow: 0 0 0 1px var(--site-line);
+  background: var(--site-card);
+  font-size: 0.8125rem;
+}
+.bento p.bk-head {
+  display: flex;
+  margin-top: 0;
+  color: var(--site-text);
+  line-height: 1.5;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.bk-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: auto;
+  font-weight: 700;
+}
+.bk-head i {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--site-bg-soft);
+  font: 0.75rem/1.5 var(--font-stack-mono);
+  font-style: normal;
+  white-space: nowrap;
+}
+.bento-scene ul {
+  display: grid;
+  gap: 0.35rem;
+}
+.bento-scene li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--site-bg);
+  box-shadow: 0 0 0 1px var(--site-line);
+}
+.bento-scene li:nth-child(n + 3) {
+  opacity: 0.6;
+}
+.bento-scene li span {
+  margin-left: auto;
+  color: var(--site-muted);
+  font-family: var(--font-stack-mono);
+  white-space: nowrap;
+}
+.bento-scene .bk-ok {
+  flex: none;
+  color: #2bc46b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bento-scene .bk-new {
+      animation: bk-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+    .bento-scene .bk-new + .bk-new {
+      animation-range: entry 80% cover 55%;
+    }
+  }
+}
+@keyframes bk-arrive {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
 }
 @media (min-width: 768px) {
   .bento {

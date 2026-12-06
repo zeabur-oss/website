@@ -49,7 +49,6 @@ const crops: Record<
   "git-github": { fit: "bleed", x: 48, y: 244, w: 1344, h: 744, max: 0.42 },
   "template-list": { fit: "inset", x: 80, y: 232, w: 1280, h: 626 },
   "domain-cert": { fit: "bleed", x: 48, y: 48, w: 1344, h: 535 },
-  "backup-schedule-form": { fit: "bleed", x: 48, y: 120, w: 1152, h: 360 },
   "service-problem": { fit: "inset", x: 288, y: 376, w: 1952, h: 862 },
   "rollback-review": { fit: "inset", x: 48, y: 48, w: 1536, h: 716 },
 }
@@ -136,10 +135,8 @@ const crops: Record<
     </p>
     <ul class="bento">
       {t.intro.cells.map((cell) => {
-        const image = img(cell.id)
-        const c = crops[cell.id] ?? { fit: "inset", x: 0, y: 0, w: image.width, h: image.height }
-        return (
-          <li>
+        const head = (
+          <>
             <p class="bento-before">
               <s>{cell.before}</s>
             </p>
@@ -147,6 +144,41 @@ const crops: Record<
             <p>
               <HeadingText text={cell.body} />
             </p>
+          </>
+        )
+        if (cell.scene)
+          return (
+            <li>
+              {head}
+              <div class="bento-scene" role="img" aria-label={cell.alt}>
+                <p class="bk-head">
+                  <span>
+                    <Icon name="storage" weight="fill" />
+                    S3
+                  </span>
+                  <i>{cell.scene.every}</i>
+                  <i>{cell.scene.keep}</i>
+                </p>
+                <ul>
+                  {[cell.scene.today, cell.scene.yesterday].flatMap((day, n) =>
+                    ["PostgreSQL", "MySQL"].map((db) => (
+                      <li class:list={[n === 0 && "bk-new"]}>
+                        <Icon name="storage" />
+                        <b>{db}</b>
+                        <span>{day} 03:00</span>
+                        <Icon name="check_circle" weight="fill" class="bk-ok" />
+                      </li>
+                    )),
+                  )}
+                </ul>
+              </div>
+            </li>
+          )
+        const image = img(cell.id)
+        const c = crops[cell.id] ?? { fit: "inset", x: 0, y: 0, w: image.width, h: image.height }
+        return (
+          <li>
+            {head}
             <div
               class:list={["bento-shot", c.fit]}
               style={`--iw: ${image.width}; --x: ${c.x}; --y: ${c.y}; --w: ${c.w}; --h: ${c.h}${c.max ? `; --max: ${c.max}px` : ""}`}
