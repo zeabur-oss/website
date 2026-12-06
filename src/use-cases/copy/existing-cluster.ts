@@ -22,15 +22,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "裝一個 Helm chart，叢集就有一個像以前的 Zeabur 的介面。不搬任何東西，同事用通行密鑰登入，只看得到你給他的專案。",
     },
-    title: "叢集架好了，",
-    accent: "大小事卻都得找你。",
+    title: "替自己的叢集加上面板，",
+    accent: "同事也能自己部署。",
     lead: "裝一個 Helm chart，叢集就有一個像以前的 Zeabur 的介面。不搬任何東西，原本的 Namespace 直接出現在專案頁。同事用通行密鑰登入，只看得到你給他的專案。",
     prompt: "",
     namespacesAlt: "專案頁：下方列出還不是專案的 Namespace",
     tools: {
       label: "不會換掉你的工具",
-      title: "Argo CD、Helm、kubectl",
-      accent: "照用。",
+      title: "Argo CD、Helm、kubectl 都能繼續用。",
+      accent: "",
       rows: [
         [
           "不存自己的資料",
@@ -49,15 +49,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     team: {
       label: "給團隊用",
-      title: "邀請一個人，",
-      accent: "只給一個專案。",
+      title: "邀請同事，只給他需要的專案。",
+      accent: "",
       body: "傳一個設定連結，同事用通行密鑰登入。送出前，畫面列出要新增的帳號和每個專案的權限，你確認了才套用。",
       alt: "檢查邀請的視窗，列出新帳號和專案權限",
     },
     attention: {
       label: "出事時",
-      title: "叢集哪裡不對，",
-      accent: "列在同一個地方。",
+      title: "磁碟快滿、版本快過期，都會先提醒你。",
+      accent: "",
       body: "Kubernetes 版本快要停止支援、主機的記憶體或磁碟快滿、節點未就緒，都列在叢集概覽的「需要處理」。",
       alt: "叢集概覽的「需要處理」",
     },
@@ -77,15 +77,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，同事用通行密钥登录，只看得到你给他的项目。",
     },
-    title: "集群搭好了，",
-    accent: "大小事却都得找你。",
+    title: "给现有集群加一个控制台，",
+    accent: "同事也能自助部署。",
     lead: "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，原有的 Namespace 直接出现在项目页。同事用通行密钥登录，只看得到你给他的项目。",
     prompt: "",
     namespacesAlt: "项目页：下方列出还不是项目的 Namespace",
     tools: {
       label: "不会换掉你的工具",
-      title: "Argo CD、Helm、kubectl",
-      accent: "照用。",
+      title: "Argo CD、Helm、kubectl 都能继续用。",
+      accent: "",
       rows: [
         [
           "不存自己的数据",
@@ -104,15 +104,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     team: {
       label: "给团队用",
-      title: "邀请一个人，",
-      accent: "只给一个项目。",
+      title: "邀请同事，只给他需要的项目。",
+      accent: "",
       body: "发一个设置链接，同事用通行密钥登录。提交前，界面列出要新增的账号和每个项目的权限，你确认后才应用。",
       alt: "检查邀请的窗口，列出新账号和项目权限",
     },
     attention: {
       label: "出问题时",
-      title: "集群哪里不对，",
-      accent: "列在同一个地方。",
+      title: "磁盘快满、版本快过期，都会先提醒你。",
+      accent: "",
       body: "Kubernetes 版本快要停止支持、服务器的内存或磁盘快满、节点未就绪，都列在集群概览的“需要处理”。",
       alt: "集群概览的“需要处理”",
     },
@@ -132,15 +132,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "Install one Helm chart and your cluster gets an interface like the old Zeabur. Nothing moves. Teammates sign in with a passkey and see only the projects you give them.",
     },
-    title: "Your cluster is up.",
-    accent: "Yet every request comes to you.",
+    title: "Put a dashboard on your cluster",
+    accent: "so your team can deploy.",
     lead: "Install one Helm chart and your cluster gets an interface like the old Zeabur. Nothing moves: your Namespaces show up on the projects page. Teammates sign in with a passkey and see only the projects you give them.",
     prompt: "",
     namespacesAlt: "The projects page: Namespaces that are not projects yet are listed below",
     tools: {
       label: "Your tools stay",
-      title: "Argo CD, Helm, kubectl:",
-      accent: "keep using them.",
+      title: "Keep using Argo CD, Helm, and kubectl.",
+      accent: "",
       rows: [
         [
           "No data of its own",
@@ -159,15 +159,15 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     team: {
       label: "For your team",
-      title: "Invite one person",
-      accent: "to one project.",
+      title: "Invite teammates to only the projects they need.",
+      accent: "",
       body: "Send a setup link, and your teammate signs in with a passkey. Before it is sent, the screen lists the account to add and its rights in each project, and nothing applies until you confirm.",
       alt: "The invite review lists the new account and its project rights",
     },
     attention: {
       label: "When something is wrong",
-      title: "Every cluster problem",
-      accent: "shows up in one place.",
+      title: "Get a warning before a disk fills up or a version reaches end of life.",
+      accent: "",
       body: "A Kubernetes version near end of support, a server running out of memory or disk, a node that is not ready: Needs attention on the cluster overview lists them all.",
       alt: "Needs attention on the cluster overview",
     },

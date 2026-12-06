@@ -34,17 +34,17 @@ export type HostsCopy = PageBase & {
 export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   "zh-TW": {
     meta: {
-      title: "主機商自己選，確認後才開：用 Claude Code 建立 Zeabur 開源版叢集",
+      title: "先看方案和月費，再開主機：用 Claude Code 建立 Zeabur 開源版叢集",
       description:
         "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。AI 工具先列出方案、地區和月費，你同意後才建立主機、裝好 Zeabur 開源版。",
     },
-    title: "主機商自己選，",
-    accent: "確認才開。",
+    title: "先看方案和月費，",
+    accent: "再開主機。",
     lead: "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
     plan: {
       label: "它會停下來等你",
-      title: "花錢和改動之前，",
-      accent: "都先問你。",
+      title: "怎麼做",
+      accent: "",
       steps: [
         { title: "列出方案", body: "建議主機的方案、地區和每月價格，等你確認。" },
         {
@@ -70,16 +70,16 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     cluster: {
       label: "不只一台",
-      title: "一台主機壞了，",
-      accent: "網站換到別台跑。",
-      body: "真的發生過：三台主機裡，有一台網路壞了。把它隔離掉，網站在另外兩台繼續跑。重要的環境，建議選大廠的主機。",
+      title: "用三台主機組叢集。",
+      accent: "",
+      body: "其中一台壞了，網站還能在另外兩台運作。重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
       prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，在我的幾台 VPS 上裝好 Zeabur 開源版。`,
     },
     remote: {
       label: "也有人這樣用",
-      title: "把 Mac mini",
-      accent: "變成高可用部署平台。",
+      title: "把閒置的 Mac mini 組成一個叢集。",
+      accent: "",
       body: "家裡、辦公室閒著的 Mac mini，可以組成一個叢集，不用另外租雲端主機。只要其中一台有公網 IP，讓流量從這台進來，其他台放在哪個城市都行，用 Tailscale 串起來。",
       sites: [
         ["台北", "有公網 IP，流量從這台進來"],
@@ -91,24 +91,24 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     others: {
       label: "設定存在哪裡",
-      title: "設定存在你的叢集，",
-      accent: "不在面板裡。",
+      title: "不用面板，網站也能正常運作。",
+      accent: "",
       body: "Zeabur 開源版沒有自己的資料庫，畫面上的一切都從叢集讀取；拿掉 Zeabur 開源版，服務和資料都留著。",
     },
   },
   "zh-CN": {
     meta: {
-      title: "云服务商自己选，确认后才开：用 Claude Code 创建 Zeabur 开源版集群",
+      title: "先确认配置和月费，再开通服务器：用 Claude Code 创建 Zeabur 开源版集群",
       description:
         "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
     },
-    title: "云服务商自己选，",
-    accent: "确认才开。",
+    title: "先确认配置和月费，",
+    accent: "再开通服务器。",
     lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
     plan: {
       label: "它会停下来等你",
-      title: "花钱和改动之前，",
-      accent: "都先问你。",
+      title: "怎么做",
+      accent: "",
       steps: [
         { title: "列出套餐", body: "建议服务器的套餐、地域和每月价格，等你确认。" },
         {
@@ -134,16 +134,16 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     cluster: {
       label: "不止一台",
-      title: "一台服务器坏了，",
-      accent: "网站转到别台运行。",
-      body: "真实发生过：三台服务器里，有一台网络坏了。把它隔离掉，网站在另外两台继续运行。重要的环境，建议选大厂的服务器。",
+      title: "用三台服务器组成集群。",
+      accent: "",
+      body: "其中一台出故障，网站还能在另外两台运行。重要的环境，建议选大厂的服务器。",
       link: "三台服务器的做法",
       prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，在我的几台 VPS 上装好 Zeabur 开源版。`,
     },
     remote: {
       label: "也有人这样用",
-      title: "把 Mac mini",
-      accent: "变成高可用部署平台。",
+      title: "把闲置的 Mac mini 组成一个集群。",
+      accent: "",
       body: "家里、办公室闲置的 Mac mini，可以组成一个集群，不用另外租云服务器。只要其中一台有公网 IP，让流量从这台进来，其他的放在哪个城市都行，用 Tailscale 串起来。",
       sites: [
         ["台北", "有公网 IP，流量从这台进来"],
@@ -155,25 +155,25 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     others: {
       label: "配置存在哪里",
-      title: "配置存在你的集群，",
-      accent: "不在面板里。",
+      title: "不用面板，网站也能正常运行。",
+      accent: "",
       body: "Zeabur 开源版没有自己的数据库，界面上的一切都从集群读取；卸载 Zeabur 开源版，服务和数据都留着。",
     },
   },
   en: {
     meta: {
       title:
-        "Pick your provider, approve before it buys: build a Zeabur OSS cluster with Claude Code",
+        "Check the plan and price before any server is created: build a Zeabur OSS cluster with Claude Code",
       description:
         "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
     },
-    title: "Pick your provider.",
-    accent: "Approve before it buys.",
+    title: "Check the plan and price",
+    accent: "before any server is created.",
     lead: "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
     plan: {
       label: "It stops and waits for you",
-      title: "Before it spends or changes anything,",
-      accent: "it asks.",
+      title: "How it works",
+      accent: "",
       steps: [
         {
           title: "List the plan",
@@ -205,16 +205,16 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     cluster: {
       label: "More than one",
-      title: "One server fails,",
-      accent: "the site moves to another.",
-      body: "It happened to us: one of three servers lost its network. We isolated it, and the site kept running on the other two. For an environment that matters, use servers from a major provider.",
+      title: "Build a cluster from three servers.",
+      accent: "",
+      body: "If one fails, your sites keep running on the other two. For an environment that matters, use servers from a major provider.",
       link: "How to run three servers",
       prompt: `Read ${promptUrl("en", "vps-cluster")} and set up Zeabur OSS across my VPSes.`,
     },
     remote: {
       label: "Another way to use it",
-      title: "Turn Mac minis",
-      accent: "into a highly available platform.",
+      title: "Put spare Mac minis to work as one cluster.",
+      accent: "",
       body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join over Tailscale.",
       sites: [
         ["Taipei", "Public IP; traffic comes in here"],
@@ -226,8 +226,8 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     others: {
       label: "Where settings live",
-      title: "Your settings live in your cluster,",
-      accent: "not in a panel.",
+      title: "Your sites run without the dashboard.",
+      accent: "",
       body: "Zeabur OSS has no database of its own: everything on screen is read from the cluster, and if you remove Zeabur OSS, your services and data stay.",
     },
   },

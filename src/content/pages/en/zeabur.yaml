@@ -11,8 +11,8 @@ sub: Deploy from Git, Docker Compose or a template, add a domain and change vari
 docs: Read the Zeabur OSS docs
 source: Source on GitHub
 highlights:
-  titleDim: Used a deployment platform?
-  title: Most of it is the same.
+  titleDim: Works like other deployment platforms.
+  title: ""
   items:
     - title: The same ways to deploy
       body: Deploy from Git, Docker Compose, a Docker image or a template, or upload a folder.
@@ -24,8 +24,8 @@ highlights:
       body: You pay for the server you chose. You or your team upgrade Zeabur OSS, back up data and look after the server.
       icon: server
 how:
-  titleDim: Before your change applies,
-  title: you see it first.
+  titleDim: Preview changes before they apply.
+  title: ""
   steps:
     - title: Grouped into projects
       body: Zeabur OSS reads the cluster directly and puts each service's app, database, domains and storage together. It has no database of its own to back up, and every read and write uses your own rights.

@@ -115,25 +115,9 @@ const attacks: [string, "on" | "opt" | "you"][] = [
       </div>
       <Prompt id="security-prompt" locale={locale} text={t.check.prompt} />
     </div>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="tips">
-    <Heading id="tips" title={t.tips.title} accent={t.tips.accent} />
-    <dl class="uc-rows">
-      {t.tips.items.map(([k, v]) => (
-        <div class="uc-row">
-          <dt>
-            <HeadingText text={k} />
-          </dt>
-          <dd>
-            <HeadingText text={v} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-    <p class="mt-8">
+    <p class="mt-10">
       <a href={docsUrl(locale, "zeabur", "reference/security")} class="more">
-        {t.tips.more}
+        {t.more}
         <Icon name="arrow_right" class="go" />
       </a>
     </p>

@@ -27,15 +27,6 @@ const t = highAvailabilityCopy[locale]
     <Nodes t={t.nodes} />
   </Hero>
 
-  <section class="wrap uc-section reveal" aria-labelledby="story">
-    <div class="uc-split">
-      <Heading id="story" title={t.story.title} accent={t.story.accent} />
-      <p class="lead">
-        <HeadingText text={t.story.body} />
-      </p>
-    </div>
-  </section>
-
   <section class="wrap uc-section reveal" aria-labelledby="how">
     <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
@@ -44,20 +35,19 @@ const t = highAvailabilityCopy[locale]
     </Steps>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="rules">
-    <Heading id="rules" title={t.rules.title} accent={t.rules.accent} />
-    <div class="uc-notes">
+  <aside class="wrap uc-fine reveal">
+    <ul>
       {t.rules.notes.map((n) => (
-        <p class="uc-note">
+        <li>
           <HeadingText text={n} />
-        </p>
+        </li>
       ))}
-    </div>
-    <p class="mt-10">
+    </ul>
+    <p class="mt-6">
       <a href={docsUrl(locale, "zeabur", "cluster/nodes")} class="more">
         {t.nodesDoc}
         <Icon name="arrow_right" class="go" />
       </a>
     </p>
-  </section>
+  </aside>
 </UseCasePage>

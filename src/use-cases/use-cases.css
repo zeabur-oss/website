@@ -102,6 +102,22 @@
   line-height: 1.75;
   color: var(--site-muted);
 }
+.uc-fine {
+  padding-bottom: var(--section-space);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--site-faint);
+}
+.uc-fine ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 48rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--site-line);
+}
+.uc-fine li::before {
+  content: "※ ";
+}
 
 .uc-rows {
   margin-top: 3rem;
@@ -348,11 +364,6 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.uc-group-who {
-  margin-top: 0.625rem;
-  line-height: 1.6;
-  color: var(--site-faint);
-}
 .uc-hub-cards {
   display: grid;
   gap: 1rem;
@@ -402,6 +413,7 @@
 }
 .uc-hub-card b {
   display: block;
+  text-wrap: balance;
   font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
   line-height: 1.2;
   font-weight: 800;

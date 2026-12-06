@@ -22,21 +22,13 @@ const t = hubCopy[locale]
     <h1 class="heavy">
       <Lines text={t.title} />
     </h1>
-    <p class="lead">
-      <HeadingText text={t.lead} />
-    </p>
   </section>
   <section class="wrap pb-[var(--section-space)] reveal">
     {t.groups.map((g) => (
       <div class="uc-group">
-        <div>
-          <h2>
-            <HeadingText text={g.title} />
-          </h2>
-          <p class="uc-group-who">
-            <HeadingText text={g.who} />
-          </p>
-        </div>
+        <h2>
+          <HeadingText text={g.title} />
+        </h2>
         <div class="uc-hub-cards">
           {g.cards.map((id) => (
             <a href={cardUrl(locale, id)} class:list={["uc-hub-card", cardTone[id]]}>

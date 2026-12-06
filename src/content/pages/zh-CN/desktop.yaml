@@ -27,8 +27,8 @@ download:
 docs: 阅读安装说明
 source: GitHub 上的源代码
 highlights:
-  titleDim: 集群原来的样子，
-  title: 都会保留
+  titleDim: 集群里不用装任何东西
+  title: ""
   items:
     - title: 集群里不用安装 Zeabur 开源版
       body: Zeabur 开源版在你的电脑上运行，和 zeaburctl ui 用的是同一个本地服务。它不会在集群安装组件，也不用准备域名和登录服务。
@@ -40,8 +40,8 @@ highlights:
       body: 读取、检查变更和应用，都用那个 context 的权限，集群的 RBAC 照常生效。团队只开放了部分权限，Zeabur Desktop 就只能做那些。
       icon: user_security
 how:
-  titleDim: 不用改集群，
-  title: 打开就能上手
+  titleDim: 怎么做
+  title: ""
   steps:
     - title: 选一个集群
       body: Zeabur Desktop 列出 kubeconfig 里的每个 context。Zeatend 装的个人服务器、云厂商的 Kubernetes、团队给你的 kubeconfig 都能用。

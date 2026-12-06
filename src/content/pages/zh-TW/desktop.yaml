@@ -27,8 +27,8 @@ download:
 docs: 閱讀安裝說明
 source: GitHub 上的原始碼
 highlights:
-  titleDim: 叢集原本的樣子，
-  title: 都會保留
+  titleDim: 叢集裡不用裝任何東西
+  title: ""
   items:
     - title: 叢集裡不用安裝 Zeabur 開源版
       body: Zeabur 開源版在你的電腦上執行，和 zeaburctl ui 用的是同一個本機服務。它不會在叢集安裝元件，也不用準備網域和登入服務。
@@ -40,8 +40,8 @@ highlights:
       body: 讀取、檢查變更和套用，都用那個 context 的權限，叢集的 RBAC 照常生效。團隊只開了部分權限，Zeabur Desktop 就只做得到那些。
       icon: user_security
 how:
-  titleDim: 不用改叢集，
-  title: 打開就能上手
+  titleDim: 怎麼做
+  title: ""
   steps:
     - title: 選一個叢集
       body: Zeabur Desktop 列出 kubeconfig 裡的每個 context。Zeatend 裝的個人伺服器、雲端廠商的 Kubernetes、團隊給你的 kubeconfig 都能用。

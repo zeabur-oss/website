@@ -22,7 +22,7 @@ export type SecurityCopy = PageBase & {
     note: string
   }
   check: { label: string; title: string; accent: string; body: string; prompt: string }
-  tips: { label: string; title: string; accent: string; items: [string, string][]; more: string }
+  more: string
 }
 
 const microsoft =
@@ -44,7 +44,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI 攻擊工具，",
     accent: "一分鐘試 2,900 次密碼。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 公開的滲透測試工具。它讓語言模型看著已經找到的主機和漏洞決定下一步，再用 nmap、curl、hydra、sqlmap 這些現成工具去做：掃連接埠、從網頁的 JavaScript 找出 API、試 SQL 注入和登入繞過、猜密碼、讀 .env 和私鑰。招式都不新，只是不用人盯著，從掃描到拿到權限可能只要幾分鐘。",
+    lead: "ARTEX 是 2026 年 7 月在 GitHub 公開的滲透測試工具。它讓語言模型看著已經找到的主機和漏洞決定下一步，再用 nmap、curl、hydra、sqlmap 這些現成工具去做：掃連接埠、從網頁的 JavaScript 找出 API、試 SQL 注入和登入繞過、猜密碼、讀 .env 和私鑰。每一步都是常見的攻擊手法，差別在全程不用人操作，從掃描到拿到權限可能只要幾分鐘。",
     stats: [
       {
         value: "2,900",
@@ -68,7 +68,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "自架面板出過的五次入侵，",
       accent: "在 Zeabur 開源版會停在哪裡。",
-      body: "資安常用瑞士起司模型解釋防護：每一層都有漏洞，但疊上幾層，攻擊就很難每層都剛好穿過。",
+      body: "瑞士起司模型把每層防護比作一片有洞的起司：洞的位置各不相同，疊上幾片，攻擊就很難一路穿過。",
       layers: ["登入", "權限", "容器", "警示"],
       stopped: "停在{layer}",
       lanes: [
@@ -152,34 +152,13 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     check: {
       label: "用 AI 工具做檢查",
-      title: "叫你的 AI",
-      accent: "先巡一遍。",
-      body: "攻擊者用 AI 找破綻，你也可以。把這段貼給 Claude Code 或 Codex，它會照安全文件檢查主機和叢集，先列出要改的地方，你說好才動手。",
+      title: "讓 AI 工具照安全文件檢查一遍。",
+      accent: "",
+      body: "把這段貼給 Claude Code 或 Codex，它會照安全文件檢查主機和叢集，先列出要改的地方，你說好才動手。",
       prompt:
         "讀 {doc}，幫我加固我的主機和 Zeabur 開源版。\n先列出要改的地方和原因，等我說好再改。",
     },
-    tips: {
-      label: "安全小技巧",
-      title: "裝好之後，",
-      accent: "再做這五件事。",
-      items: [
-        ["平常用一般帳號", "管理員帳號有整個叢集的權限。日常部署改用只有專案權限的一般帳號。"],
-        [
-          "面板不要直接對外",
-          "照文件把面板放到 Tailscale 或 Cloudflare Zero Trust 後面，6443 只開給節點和管理員。",
-        ],
-        ["裝上 CrowdSec、Falco、Trivy", "這三個預設沒有裝，在「叢集 → 元件」安裝。"],
-        [
-          "應用程式的漏洞照樣要修",
-          "你部署的程式被攻破時，Pod Security 和網路政策限制它能碰到的範圍；裝了 Falco 會馬上收到通知。",
-        ],
-        [
-          "多人共用，不要用 KubeSolo",
-          "KubeSolo 的專案之間網路不隔離，也沒有稽核紀錄和 Secret 加密。",
-        ],
-      ],
-      more: "完整的安全說明",
-    },
+    more: "完整的安全說明",
   },
   "zh-CN": {
     meta: {
@@ -189,7 +168,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI 攻击工具，",
     accent: "一分钟试 2,900 次密码。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。招数都不新，只是不用人盯着，从扫描到拿到权限可能只要几分钟。",
+    lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。每一步都是常见的攻击手法，区别在于全程不用人操作，从扫描到拿到权限可能只要几分钟。",
     stats: [
       {
         value: "2,900",
@@ -213,7 +192,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "自建面板出过的五次入侵，",
       accent: "在 Zeabur 开源版会停在哪里。",
-      body: "安全领域常用瑞士奶酪模型解释防护：每一层都有漏洞，但叠上几层，攻击就很难每层都刚好穿过。",
+      body: "瑞士奶酪模型把每层防护比作一片有洞的奶酪：洞的位置各不相同，叠上几片，攻击就很难一路穿过。",
       layers: ["登录", "权限", "容器", "告警"],
       stopped: "停在{layer}",
       lanes: [
@@ -301,34 +280,13 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     check: {
       label: "用 AI 工具做检查",
-      title: "让你的 AI",
-      accent: "先巡检一遍。",
-      body: "攻击者用 AI 找漏洞，你也可以。把这段粘贴给 Claude Code 或 Codex，它会按安全文档检查服务器和集群，先列出要改的地方，你同意了才动手。",
+      title: "让 AI 工具按安全文档检查一遍。",
+      accent: "",
+      body: "把这段粘贴给 Claude Code 或 Codex，它会按安全文档检查服务器和集群，先列出要改的地方，你同意了才动手。",
       prompt:
         "读 {doc}，帮我加固我的服务器和 Zeabur 开源版。\n先列出要改的地方和原因，等我同意再改。",
     },
-    tips: {
-      label: "安全小技巧",
-      title: "装好之后，",
-      accent: "再做这五件事。",
-      items: [
-        ["平时用普通账号", "管理员账号有整个集群的权限。日常部署改用只有项目权限的普通账号。"],
-        [
-          "面板不要直接对外",
-          "按文档把面板放到 Tailscale 或 Cloudflare Zero Trust 后面，6443 只开放给节点和管理员。",
-        ],
-        ["装上 CrowdSec、Falco、Trivy", "这三个默认没有装，在“集群 → 组件”安装。"],
-        [
-          "应用的漏洞照样要修",
-          "你部署的程序被攻破时，Pod Security 和网络策略限制它能碰到的范围；装了 Falco 会马上收到通知。",
-        ],
-        [
-          "多人共用，不要用 KubeSolo",
-          "KubeSolo 的项目之间网络不隔离，也没有审计日志和 Secret 加密。",
-        ],
-      ],
-      more: "完整的安全说明",
-    },
+    more: "完整的安全说明",
   },
   en: {
     meta: {
@@ -338,7 +296,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI attack tools",
     accent: "try 2,900 passwords a minute.",
-    lead: "ARTEX is a penetration testing tool published on GitHub in July 2026. A language model looks at the hosts and flaws found so far, picks the next step, and runs it with ordinary tools such as nmap, curl, hydra and sqlmap: scanning ports, pulling API routes out of a site's JavaScript, trying SQL injection and sign-in bypasses, guessing passwords, reading .env files and private keys. None of these tricks is new. But nobody has to watch it, and it can go from a scan to privileged access in minutes.",
+    lead: "ARTEX is a penetration testing tool published on GitHub in July 2026. A language model looks at the hosts and flaws found so far, picks the next step, and runs it with ordinary tools such as nmap, curl, hydra and sqlmap: scanning ports, pulling API routes out of a site's JavaScript, trying SQL injection and sign-in bypasses, guessing passwords, reading .env files and private keys. Each step is a common attack technique. The difference is that no one runs it, and it can go from a scan to privileged access in minutes.",
     stats: [
       {
         value: "2,900",
@@ -362,7 +320,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "Five break-ins on self-hosted panels,",
       accent: "and where Zeabur OSS stops each one.",
-      body: "Security people call it the Swiss cheese model: every layer of defence has gaps, but with several layers an attack rarely finds a hole in each one.",
+      body: "The Swiss cheese model treats each layer of defence as a slice of cheese with holes in different places. Stack a few slices, and an attack rarely finds a path through all of them.",
       layers: ["Sign-in", "Permissions", "Container", "Alerts"],
       stopped: "Stops at {layer}",
       lanes: [
@@ -454,40 +412,13 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     check: {
       label: "Check with AI",
-      title: "Have your AI",
-      accent: "look around first.",
-      body: "Attackers use AI to find weak spots, and so can you. Paste this into Claude Code or Codex: it checks your servers and cluster against the security docs, lists what to change, and waits for your OK.",
+      title: "Have an AI tool audit your setup against the security docs.",
+      accent: "",
+      body: "Paste this into Claude Code or Codex: it checks your servers and cluster against the security docs, lists what to change, and waits for your OK.",
       prompt:
         "Read {doc} and help me harden my servers and Zeabur OSS.\nList what to change and why first. Wait for my OK before you change anything.",
     },
-    tips: {
-      label: "Tips",
-      title: "Once it is installed,",
-      accent: "do these five things.",
-      items: [
-        [
-          "Use a regular account day to day",
-          "The admin account controls the whole cluster. Deploy with a regular account that has only project rights.",
-        ],
-        [
-          "Keep the panel off the open internet",
-          "Put it behind Tailscale or Cloudflare Zero Trust as the docs show, and open 6443 only to nodes and admins.",
-        ],
-        [
-          "Install CrowdSec, Falco and Trivy",
-          "None of the three is installed by default. Install them from Cluster → Components.",
-        ],
-        [
-          "Still fix your apps' flaws",
-          "When an app you deploy is broken into, Pod Security and network policies limit what it can reach, and Falco tells you right away.",
-        ],
-        [
-          "Don't share a KubeSolo cluster",
-          "KubeSolo does not isolate projects on the network, and has no audit log or Secret encryption.",
-        ],
-      ],
-      more: "The full security docs",
-    },
+    more: "The full security docs",
   },
 }
 

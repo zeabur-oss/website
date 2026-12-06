@@ -37,8 +37,8 @@ highlights:
         id: "template-form"
         alt: "Miniflux deployment form with a public domain field and a note that passwords are stored in the miniflux-secrets secret"
 how:
-  titleDim: On its own,
-  title: components and templates are data you can read.
+  titleDim: Use Catalog on its own.
+  title: ""
   steps:
     - title: Write it down
       body: One file per upstream, such as components/traefik/component.yaml, records the chart, version, values and the reason.
