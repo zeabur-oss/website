@@ -40,14 +40,18 @@ const feature = (text: string) =>
       : { text, tone: "" }
 const img = (id: string) => shot(locale, id)
 const [hero1, heroAccent, hero2] = t.hero.title
-// The part of each bento screenshot to show: left and top as percentages, and how far to zoom in.
-const focus: Record<string, [number, number, number]> = {
-  "git-github": [0, 15, 1],
-  "template-list": [4, 48, 1.5],
-  "domain-cert": [4, 44, 1.7],
-  "database-overview": [12, 30, 3],
-  "service-problem": [14, 70, 2.4],
-  "release-compare": [6, 62, 1.25],
+// Each bento screenshot's crop, in image pixels. "bleed" runs off the card's bottom edge; "inset"
+// sits inside the card. `max` caps the scale below the default half size.
+const crops: Record<
+  string,
+  { fit: "bleed" | "inset"; x: number; y: number; w: number; h: number; max?: number }
+> = {
+  "git-github": { fit: "bleed", x: 48, y: 244, w: 1344, h: 744, max: 0.42 },
+  "template-list": { fit: "inset", x: 80, y: 232, w: 1280, h: 626 },
+  "domain-cert": { fit: "bleed", x: 48, y: 48, w: 1344, h: 535 },
+  "backup-schedule-form": { fit: "bleed", x: 48, y: 120, w: 1152, h: 360 },
+  "service-problem": { fit: "inset", x: 288, y: 376, w: 1952, h: 862 },
+  "rollback-review": { fit: "inset", x: 48, y: 48, w: 1536, h: 716 },
 }
 ---
 
@@ -133,7 +137,7 @@ const focus: Record<string, [number, number, number]> = {
     <ul class="bento">
       {t.intro.cells.map((cell) => {
         const image = img(cell.id)
-        const [x, y, zoom] = focus[cell.id] ?? [0, 0, 1]
+        const c = crops[cell.id] ?? { fit: "inset", x: 0, y: 0, w: image.width, h: image.height }
         return (
           <li>
             <p class="bento-before">
@@ -143,7 +147,10 @@ const focus: Record<string, [number, number, number]> = {
             <p>
               <HeadingText text={cell.body} />
             </p>
-            <div class="bento-shot" style={`--x: ${x}%; --y: ${y}%; --zoom: ${zoom}`}>
+            <div
+              class:list={["bento-shot", c.fit]}
+              style={`--iw: ${image.width}; --x: ${c.x}; --y: ${c.y}; --w: ${c.w}; --h: ${c.h}${c.max ? `; --max: ${c.max}px` : ""}`}
+            >
               <img
                 src={image.src}
                 alt={cell.alt}
