@@ -57,9 +57,6 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
           </h3>
           <div class="uc-prompt prompt max-w-[57.5rem]">
             <CommandBlock id="start-prompt" code={home.hero.prompt} copy={home.copy} wrap />
-            <p class="mt-3 text-sm text-site-faint">
-              <HeadingText text={home.hero.promptNote} />
-            </p>
           </div>
           <div class="mt-14">
             <StartWays locale={locale} />
