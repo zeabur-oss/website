@@ -627,15 +627,13 @@
   right: -0.25rem;
   width: max-content;
   max-width: 14rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 0.75rem;
   background: var(--site-text);
   color: var(--site-bg);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.4;
-  /* Trim the font's own space above and below so the padding looks even in every script. */
-  text-box: trim-both cap alphabetic;
   rotate: -5deg;
   box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
   opacity: 0;
@@ -644,6 +642,10 @@
   transition:
     opacity var(--transition-duration-quick) var(--ease-site),
     translate var(--transition-duration-quick) var(--ease-site);
+}
+/* The emoji font's taller line would add space under the text. */
+.case-tools-tip > span {
+  line-height: 1;
 }
 .case-tools-tip::before {
   content: "";
