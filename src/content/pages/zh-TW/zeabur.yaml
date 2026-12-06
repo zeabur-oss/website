@@ -60,5 +60,5 @@ details:
       - 管理員權限
 start:
   title: 從手邊的環境開始
-  sub: 挑和你手邊環境相符的一項，把底下的文字貼給 Claude Code 或 Codex。
+  sub: 把符合你環境的那段貼給 Claude Code 或 Codex。
   cta: 在一台伺服器安裝
