@@ -9,7 +9,6 @@ export type SecurityCopy = PageBase & {
   cheese: {
     title: string
     accent: string
-    body: string
     layers: string[]
     stopped: string
     lanes: Lane[]
@@ -66,9 +65,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "其他自架面板出過的入侵，",
-      accent: "在 Zeabur 開源版會停在哪一層。",
-      body: "瑞士起司模型把每層防護比作一片有洞的起司：洞的位置各不相同，疊上幾片，攻擊就很難一路穿過。",
+      title: "別家自架面板發生過的真實案例。",
+      accent: "",
       layers: ["登入", "權限", "容器", "警示"],
       stopped: "停在{layer}",
       lanes: [
@@ -112,7 +110,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     table: {
       label: "逐項對照",
       title: "常見的攻擊手法，",
-      accent: "哪些預設就擋，哪些要你設定。",
+      accent: "大多數裝好就擋下。",
       rows: [
         [
           "猜密碼、撞密碼",
@@ -190,9 +188,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "其他自建面板出过的入侵，",
-      accent: "在 Zeabur 开源版会停在哪里。",
-      body: "瑞士奶酪模型把每层防护比作一片有洞的奶酪：洞的位置各不相同，叠上几片，攻击就很难一路穿过。",
+      title: "别家自建面板发生过的真实案例。",
+      accent: "",
       layers: ["登录", "权限", "容器", "告警"],
       stopped: "停在{layer}",
       lanes: [
@@ -236,7 +233,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     table: {
       label: "逐项对照",
       title: "常见的攻击手法，",
-      accent: "哪些默认就挡，哪些要你设置。",
+      accent: "大多数装好就挡下。",
       rows: [
         [
           "猜密码、撞库",
@@ -318,9 +315,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "Break-ins on other self-hosted panels,",
-      accent: "and where Zeabur OSS stops each one.",
-      body: "The Swiss cheese model treats each layer of defence as a slice of cheese with holes in different places. Stack a few slices, and an attack rarely finds a path through all of them.",
+      title: "Real break-ins on other self-hosted panels.",
+      accent: "",
       layers: ["Sign-in", "Permissions", "Container", "Alerts"],
       stopped: "Stops at {layer}",
       lanes: [
@@ -363,8 +359,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     table: {
       label: "Trick by trick",
-      title: "Common attacks:",
-      accent: "what the defaults stop, and what you set up.",
+      title: "Common attacks,",
+      accent: "and most are blocked once it is installed.",
       rows: [
         [
           "Guessing and stuffing passwords",
