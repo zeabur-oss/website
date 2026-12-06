@@ -916,7 +916,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     migrate: { label: "Move with AI", copy: "Copy migration prompt" },
     hand: { label: "Hand it to AI", copy: "Copy prompt" },
   },
-  nuphos: "Let a little Nuphos bot take your work",
+  nuphos: "Hand your to-dos to a little Nuphos bot",
   members: {
     label: "Projects",
     title: "Every Zeabur open-source project",
