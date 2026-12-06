@@ -3,17 +3,18 @@
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl } from "../../lib/urls.ts"
-import ItemText from "../blocks/ItemText.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import CommandBlock from "../CommandBlock.astro"
+import { landingCopy } from "../copy.ts"
 import StartWays from "../StartWays.astro"
 import Downloads from "./Downloads.astro"
-import { command, number, type SectionProps } from "./section.ts"
+import { command, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
 const { locale, row, text: t } = Astro.props
 const start = row.start
 const docs = docsUrl(locale, row.repo, row.docs)
+const home = landingCopy[locale]
 const commands = start.kind === "commands" ? start.commands : undefined
 const steps =
   commands && t.start.steps && t.start.copy
@@ -26,56 +27,64 @@ const steps =
 if (commands && !steps) throw new Error(`${row.slug} starts with commands but has no steps`)
 ---
 
-<section class="wrap section reveal" aria-labelledby="start">
+<section class="wrap uc-section reveal" aria-labelledby="start">
   {start.kind === "file" ? (
-    <div class="grid12">
-      <div class="flex flex-col items-start gap-4 lg:col-[1/6]">
-        <h2 id="start" class="heavy">
-          <HeadingText text={t.start.title} />
-        </h2>
-        <p class="lead">
-          <HeadingText text={t.start.sub} />
-        </p>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <a href={docs} class="button primary">
-            {t.start.cta}
-            <Icon name="arrow_right" class="go" />
-          </a>
-        </div>
+    <div class="uc-split items-start">
+      <div class="flex flex-col items-start">
+        <SectionHead id="start" title={t.start.title} lead={t.start.sub} />
+        <a href={docs} class="button primary large mt-8">
+          {t.start.cta}
+          <Icon name="arrow_right" class="go" />
+        </a>
       </div>
-      <pre
-        class="min-w-0 self-start overflow-x-auto rounded-lg border border-site-line bg-site-bg-soft px-5 py-4 type-mono leading-[1.65] lg:col-[6/13]"
-        style="--i:1"
-      ><code>{start.file}</code></pre>
+      <pre class="pp-file"><code>{start.file}</code></pre>
     </div>
   ) : (
     <>
       <SectionHead id="start" title={t.start.title} lead={t.start.sub} />
-      {start.kind === "ways" && <StartWays locale={locale} />}
+      {start.kind === "ways" && (
+        <>
+          <div class="uc-prompt prompt max-w-[57.5rem]">
+            <CommandBlock id="start-prompt" code={home.hero.prompt} copy={home.copy} wrap />
+            <p class="mt-3 text-sm text-site-faint">
+              <HeadingText text={home.hero.promptNote} />
+            </p>
+          </div>
+          <div class="mt-14">
+            <StartWays locale={locale} />
+          </div>
+        </>
+      )}
       {start.kind === "downloads" && <Downloads row={row} text={t} docs={docs} />}
       {steps && (
         <>
-          <ol class="grid">
+          <ol class="uc-steps">
             {steps.list.map((step, i) => (
-              <li class="grid12 gap-y-4 border-t border-site-line pt-5 pb-8" style={`--i:${i}`}>
-                <div class="flex flex-col gap-2 lg:col-[1/6]">
-                  <ItemText mark={number(i)} title={step.title} body={step.body} accent />
+              <li class="uc-step">
+                <span class="uc-step-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 class="heavy">
+                    <HeadingText text={step.title} />
+                  </h3>
+                  <p class="body mt-3">
+                    <HeadingText text={step.body} />
+                  </p>
                 </div>
                 <CommandBlock
                   id={`install-${step.key}`}
                   code={step.code}
                   copy={steps.copy}
-                  class="self-start lg:col-[6/13]"
+                  class="min-w-0 self-start"
                 />
               </li>
             ))}
           </ol>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <a href={steps.docs} class="button primary">
-              {t.start.cta}
-              <Icon name="arrow_right" class="go" />
-            </a>
-          </div>
+          <a href={steps.docs} class="button primary large mt-10">
+            {t.start.cta}
+            <Icon name="arrow_right" class="go" />
+          </a>
         </>
       )}
     </>

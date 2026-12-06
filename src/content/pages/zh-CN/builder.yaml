@@ -14,15 +14,28 @@ highlights:
   titleDim: 不用写 Dockerfile，
   title: 推送后就换上新版本
   items:
-    - tag: railpack
-      title: 自动识别语言
+    - title: 自动识别语言
       body: 用 Railpack 构建 Node.js、Python、Go、PHP、Ruby、Java、Rust 等应用和静态网站，不需要 Dockerfile。仓库里有 Dockerfile 时，就按它构建。
-    - tag: agent
-      title: Railpack 构建不了，就让 AI 写 Dockerfile
+      icon: git_branch
+      main:
+        id: "git-form"
+        alt: "从 Git 部署表单，上方为关联 GitHub，已填写仓库地址，构建方式为 Railpack，下方为名称、端口和仓库访问"
+    - title: Railpack 构建不了，就让 AI 写 Dockerfile
       body: 没有 Dockerfile、Railpack 也构建不起来时，可以改用 agent 构建方式：你选的模型会读代码、写 Dockerfile 并试着构建，构建成功才交给你。Anthropic、OpenAI，或自己部署的 Ollama、vLLM 都能用，API 密钥用你自己的。
-    - tag: push
-      title: 分支更新就重新构建
+      icon: ai
+      prompt:
+        text: "按照 {docs:builder/builds/ai-builder} 帮我在集群里开启 Zeabur Builder 的 AI 构建器。先问我要用哪家模型服务商，API 密钥我自己存成文件。每次执行会改动集群的命令之前，先告诉我要做什么，等我同意。"
+        note: "复制后粘贴到 Claude Code 或 Codex。它会按照文档用 kubectl 和 helm 配置。"
+    - title: 分支更新就重新构建
       body: Zeabur Builder 每分钟检查一次分支。推送后就构建新版本，服务接着换成新版本。
+      icon: hammer
+      main:
+        id: "git-builds"
+        alt: "服务的构建标签页，列出最新镜像和构建记录"
+      detail:
+        id: "github-app-installed"
+        alt: "集群的 GitHub 选项卡，已安装的账号 acme 和 bob，分别列出向哪些项目开放"
+        label: "私有仓库通过 GitHub App 读取"
 how:
   titleDim: 单独使用时，
   title: 从 commit 到镜像 digest

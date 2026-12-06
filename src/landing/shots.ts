@@ -41,3 +41,12 @@ export const sizes = {
   wide: "(min-width: 1440px) 899px, (min-width: 1024px) calc(66.7vw - 61px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)",
   half: "(min-width: 1440px) 668px, (min-width: 768px) calc(50vw - 52px), calc(100vw - 32px)",
 }
+
+/** A screenshot by id: `zeatend:<screen>`, `identity:<page>` or a shot from Zeabur's docs. */
+export function anyShot(locale: string, id: string): ShotImage {
+  const [from, name] = id.split(":")
+  if (name === undefined) return shot(locale, id)
+  if (from === "zeatend") return zeatendScreen(locale, name)
+  if (from === "identity") return identityShot(name)
+  throw new Error(`unknown screenshot source in ${id}`)
+}

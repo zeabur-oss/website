@@ -30,25 +30,45 @@ highlights:
   titleDim: 叢集原本的樣子，
   title: 都會保留
   items:
-    - tag: zeabur-local
-      title: 叢集裡不用安裝 Zeabur 開源版
+    - title: 叢集裡不用安裝 Zeabur 開源版
       body: Zeabur 開源版在你的電腦上執行，和 zeaburctl ui 用的是同一個本機服務。它不會在叢集安裝元件，也不用準備網域和登入服務。
-    - tag: Namespace
-      title: 現有的應用程式照常運作
+      icon: computer
+    - title: 現有的應用程式照常運作
       body: 把既有的 Namespace 加成專案時，Zeabur 開源版只加上專案標籤，裡面的服務、資料和安全性設定都保持原樣。不想用了，拿掉標籤就好。
-    - tag: RBAC
-      title: 用你自己的權限
+      icon: cube
+    - title: 用你自己的權限
       body: 讀取、檢查變更和套用，都用那個 context 的權限，叢集的 RBAC 照常生效。團隊只開了部分權限，Zeabur Desktop 就只做得到那些。
+      icon: user_security
 how:
   titleDim: 不用改叢集，
   title: 打開就能上手
   steps:
     - title: 選一個叢集
       body: Zeabur Desktop 列出 kubeconfig 裡的每個 context。Zeatend 裝的個人伺服器、雲端廠商的 Kubernetes、團隊給你的 kubeconfig 都能用。
+      icon: computer
+      main:
+        id: "cluster"
+        alt: "叢集頁：Kubernetes 1.34 即將停止支援、節點記憶體用到 91%、磁碟用到 88%。"
     - title: 就是你熟悉的 Zeabur
       body: 新視窗打開的是同一套 Zeabur 開源版介面。有管理權限的話，叢集裡已經在跑的應用程式可以直接加成專案，不用重新部署。
+      icon: layers
+      main:
+        id: "existing-namespaces"
+        alt: "「專案」頁的「其他 Namespace」列出叢集裡還不是專案的 Namespace"
+      detail:
+        id: "project-services"
+        alt: "專案頁列出匯入後的各個服務"
+        label: "就是你熟悉的專案頁"
     - title: 哪裡要處理，一眼就看到
       body: 首頁列出整個叢集裡需要處理的服務，用白話說明原因和接下來能做什麼，例如記憶體不夠時直接調整。
+      icon: first_aid_kit
+      main:
+        id: "home-problems"
+        alt: "首頁的需要你處理，依原因分成節點、叢集外部、設定、應用程式出錯等幾組，每項附日誌或事件按鈕"
+      detail:
+        id: "service-problem"
+        alt: "服務概覽的出了什麼問題：worker 反覆崩潰，附怎麼處理和開啟日誌、終端機按鈕"
+        label: "原因和怎麼處理寫在一起"
 details:
   title: 各版本怎麼安裝和更新
   cols:

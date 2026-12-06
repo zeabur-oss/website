@@ -14,15 +14,15 @@ highlights:
   titleDim: 成员用自己的账号，
   title: 管理员多一道验证
   items:
-    - tag: passkey
-      title: 用习惯的方式登录
+    - title: 用习惯的方式登录
       body: 通行密钥（Touch ID、Windows Hello 或安全密钥）、GitHub、Google、公司的登录系统，或密码。
-    - tag: 5 min
-      title: 管理员要双重验证
+      icon: fingerprint
+    - title: 管理员要双重验证
       body: 管理员账号默认用通行密钥，或密码加身份验证器 App 的验证码登录，令牌 5 分钟过期，工作时会自动换新。日常工作用普通账号，要改集群时再登录管理员账号。
-    - tag: ~20 MB
-      title: 运行在你的服务器上
+      icon: history
+    - title: 运行在你的服务器上
       body: 集群里只多一个约 20 MB 的程序，不需要数据库，也不依赖外部服务，账号就存在集群里。
+      icon: package
 how:
   titleDim: 单独使用时，
   title: kubectl 也这样登录

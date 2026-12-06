@@ -1,44 +1,39 @@
 ---
-// The page's steps beside one stage that shows each step.
+// The page's steps: cases when they have pictures, else numbered cards.
 import HeadingText from "../../components/HeadingText.astro"
-import { localeInfo } from "../../lib/urls.ts"
-import ProductStage from "../blocks/ProductStage.astro"
+import ProductCases from "../blocks/ProductCases.astro"
 import SectionHead from "../blocks/SectionHead.astro"
-import StoryLayout from "../blocks/StoryLayout.astro"
-import DesktopScenes from "../scenes/DesktopScenes.astro"
-import { stageOf } from "../stages.ts"
-import { number, type SectionProps } from "./section.ts"
+import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t } = Astro.props
-const steps = t.how.steps
-const alts = steps.map((s) => s.body)
-const stage = stageOf(row.slug, locale, alts, t.shots?.captions["sign-in"] ?? "")
-// Pages whose steps are drawn scenes instead of panels.
-const scenes: Record<string, typeof DesktopScenes | undefined> = { desktop: DesktopScenes }
-const Scenes = scenes[row.slug]
+const { locale, text: t } = Astro.props
+const how = t.how
+const pictured = how.steps.some((x) => x.main || x.prompt)
+const items = how.steps.map((x, i) => ({ ...x, tab: String(i + 1).padStart(2, "0") }))
 ---
 
-<StoryLayout
-  id="how-it-works"
-  label={`${t.how.titleDim}${localeInfo(locale).titleGap}${t.how.title}`}
-  caption={alts.join(" ")}
->
-  <SectionHead slot="head" id="story-title" dim={t.how.titleDim} title={t.how.title} />
-  <ProductStage slot="stage" {...stage}>
-    {Scenes && <Scenes slot="panels" locale={locale} />}
-  </ProductStage>
-  {steps.map((step, i) => (
-    <li data-chapter={i}>
-      <p class="eyebrow">
-        <span>{number(i)}</span>
-      </p>
-      <h2 class="heavy">
-        <HeadingText text={step.title} />
-      </h2>
-      <p class="lead">
-        <HeadingText text={step.body} />
-      </p>
-    </li>
-  ))}
-</StoryLayout>
+{pictured ? (
+  <section class="cases" aria-labelledby="how">
+    <div class="wrap cases-grid reveal">
+      <SectionHead id="how" title={how.titleDim} accent={how.title} />
+      <ProductCases locale={locale} id="how" items={items} />
+    </div>
+  </section>
+) : (
+  <section class="wrap uc-section reveal" aria-labelledby="how">
+    <SectionHead id="how" title={how.titleDim} accent={how.title} />
+    <ol class="uc-cards">
+      {how.steps.map((s, i) => (
+        <li class="uc-card">
+          <span class="uc-step-n">{i + 1}</span>
+          <h3>
+            <HeadingText text={s.title} />
+          </h3>
+          <p>
+            <HeadingText text={s.body} />
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

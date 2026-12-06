@@ -1,47 +1,30 @@
 ---
+// A section's heading: a first line, a second line in the accent colour, and a lead.
 import HeadingText from "../../components/HeadingText.astro"
-import { cn } from "cn"
-// A section's heading: the title with an optional quiet half, and a lead.
+
 interface Props {
   id: string
-  title?: string
-  /** The quieter first half of the title. */
-  dim?: string
-  /** A quieter second half, after a space. */
-  tail?: string
+  title: string
+  accent?: string
   lead?: string
-  align?: "start" | "center"
 }
-const { id, title, dim, tail, lead, align = "start" } = Astro.props
-// Chinese runs the two halves together; other languages put a space between them.
-const gap = dim && !/[　-鿿＀-￯]$/u.test(dim) ? " " : ""
+const { id, title, accent, lead } = Astro.props
 ---
 
-<header class={cn("mb-10 max-w-[56rem] md:mb-14", align === "center" && "mx-auto text-center")}>
+<header class="pp-head">
   <h2 id={id} class="heavy">
-    {tail ? (
-      <>
-        <HeadingText text={title!} />{" "}
-        <span class="text-site-faint zh:inline-block">
-          <HeadingText text={tail} />
+    <HeadingText text={title} />
+    {accent && (
+      <Fragment>
+        <br />
+        <span class="text-site-accent">
+          <HeadingText text={accent} />
         </span>
-      </>
-    ) : dim ? (
-      <>
-        <span class="text-site-faint zh:inline-block">
-          <HeadingText text={dim} />
-        </span>
-        {gap}
-        <span class="zh:inline-block">
-          <HeadingText text={title!} />
-        </span>
-      </>
-    ) : (
-      title && <HeadingText text={title} />
+      </Fragment>
     )}
   </h2>
   {lead && (
-    <p class="lead mt-5">
+    <p class="lead mt-6">
       <HeadingText text={lead} />
     </p>
   )}

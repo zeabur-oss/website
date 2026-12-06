@@ -14,15 +14,28 @@ highlights:
   titleDim: 不用寫 Dockerfile，
   title: 推送後就換上新版本
   items:
-    - tag: railpack
-      title: 自動判斷語言
+    - title: 自動判斷語言
       body: 用 Railpack 建置 Node.js、Python、Go、PHP、Ruby、Java、Rust 等應用程式和靜態網站，不需要 Dockerfile。儲存庫裡有 Dockerfile 時，就照它建置。
-    - tag: agent
-      title: Railpack 建置不了，就讓 AI 寫 Dockerfile
+      icon: git_branch
+      main:
+        id: "git-form"
+        alt: "從 Git 部署表單，上方是連結 GitHub，填好儲存庫網址，建置方式為 Railpack，下方是名稱、連接埠與儲存庫存取"
+    - title: Railpack 建置不了，就讓 AI 寫 Dockerfile
       body: 沒有 Dockerfile、Railpack 也建置不起來時，可以改用 agent 建置方式：你選的模型會讀程式碼、寫 Dockerfile 並試著建置，建置成功才交給你。Anthropic、OpenAI，或自己架的 Ollama、vLLM 都能用，API 金鑰用你自己的。
-    - tag: push
-      title: 分支更新就重新建置
+      icon: ai
+      prompt:
+        text: "照著 {docs:builder/builds/ai-builder} 幫我在叢集開啟 Zeabur Builder 的 AI 建置器。先問我要用哪家模型供應商，API 金鑰我自己存成檔案。每次執行會改動叢集的指令之前，先告訴我要做什麼，等我同意。"
+        note: "複製後貼到 Claude Code 或 Codex。它會照文件用 kubectl 和 helm 設定。"
+    - title: 分支更新就重新建置
       body: Zeabur Builder 每分鐘檢查一次分支。推送後就建置新版本，服務接著換成新版本。
+      icon: hammer
+      main:
+        id: "git-builds"
+        alt: "服務的建置分頁，列出最新映像檔和建置紀錄"
+      detail:
+        id: "github-app-installed"
+        alt: "叢集的 GitHub 分頁，已安裝的帳號 acme 和 bob，各寫出開放給哪些專案"
+        label: "私有儲存庫透過 GitHub App 讀取"
 how:
   titleDim: 單獨使用時，
   title: 從 commit 到映像檔 digest

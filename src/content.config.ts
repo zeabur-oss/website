@@ -29,6 +29,19 @@ const blog = defineCollection({
 })
 
 const text = z.string()
+/** A list item of a product page. With `main` or `prompt` it shows as a case beside its picture. */
+const item = {
+  title: text,
+  body: text,
+  /** A Mingcute icon for the item's tile. */
+  icon: z.string().optional(),
+  /** A screenshot id for `anyShot` in src/landing/shots.ts, and what it shows. */
+  main: z.object({ id: z.string(), alt: text }).optional(),
+  /** A smaller screenshot over the main one, with a label above it. */
+  detail: z.object({ id: z.string(), alt: text, label: text }).optional(),
+  /** A sentence to paste into an AI tool; `{docs:<repo>/<slug>}` becomes the page's Markdown URL. */
+  prompt: z.object({ text, note: text.optional() }).optional(),
+}
 // The text of the site's product pages: src/content/pages/<locale>/<slug>.yaml, one file per locale
 // for each row of src/lib/site-pages.ts.
 const pages = defineCollection({
@@ -74,12 +87,12 @@ const pages = defineCollection({
     highlights: z.object({
       titleDim: text,
       title: text,
-      items: z.array(z.object({ tag: text, title: text, body: text })),
+      items: z.array(z.object(item)),
     }),
     how: z.object({
       titleDim: text,
       title: text,
-      steps: z.array(z.object({ title: text, body: text })),
+      steps: z.array(z.object(item)),
     }),
     shots: z.object({ title: text, captions: z.record(z.string(), text) }).optional(),
     details: z.object({ title: text, cols: z.array(text), rows: z.array(z.array(text)) }),

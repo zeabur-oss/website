@@ -36,7 +36,7 @@ const zhTW: ProductCopy = {
     manual: {
       title: "自己動手安裝",
       body: "給想看清楚每個物件的叢集管理員。這幾種方式現在就能用：",
-      server: "在一臺伺服器安裝",
+      server: "在一台伺服器安裝",
       cluster: "用 Helm chart 裝進既有叢集",
       laptop: "用 zeaburctl 在自己的電腦開啟",
     },

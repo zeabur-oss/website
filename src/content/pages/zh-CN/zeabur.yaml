@@ -14,15 +14,15 @@ highlights:
   titleDim: 用过其他部署平台？
   title: 大部分都一样
   items:
-    - tag: deploy
-      title: 部署方式一样
+    - title: 部署方式一样
       body: 从 Git、Docker Compose、Docker 镜像或应用模板部署，也能直接上传文件夹。
-    - tag: domains
-      title: 域名、变量和日志
+      icon: rocket
+    - title: 域名、变量和日志
       body: 给服务绑定域名，在服务页修改环境变量、查看日志。新版本有问题时，回滚到上一个版本。
-    - tag: server
-      title: 主机是你的，由你维护
+      icon: globe
+    - title: 主机是你的，由你维护
       body: 费用按你选的主机计算。升级 Zeabur 开源版、备份数据和维护主机，由你或你的团队负责。
+      icon: server
 how:
   titleDim: 你改配置之前，
   title: 先让你看过
