@@ -3,7 +3,6 @@ import { docsMarkdown, type NodesCopy, type PageBase } from "../page-copy.ts"
 
 export type HighAvailabilityCopy = PageBase & {
   nodes: NodesCopy
-  story: { label: string; title: string; accent: string; body: string }
   how: { label: string; title: string; steps: { title: string; body: string }[] }
   prompt: string
   shot: string
@@ -31,12 +30,6 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       node: "節點",
       roles: ["伺服器", "伺服器", "伺服器"],
       isolated: "網路斷了 · 已隔離",
-    },
-    story: {
-      label: "真的發生過",
-      title: "這件事發生在我們自己的叢集。",
-      accent: "",
-      body: "我們用三台主機組了叢集，其中一台網路壞了。把它隔離掉，網站在另外兩台繼續跑。",
     },
     how: {
       label: "怎麼做",
@@ -81,12 +74,6 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       node: "节点",
       roles: ["服务器", "服务器", "服务器"],
       isolated: "网络断了 · 已隔离",
-    },
-    story: {
-      label: "真实发生过",
-      title: "这件事发生在我们自己的集群。",
-      accent: "",
-      body: "我们用三台服务器组了集群，其中一台网络坏了。把它隔离掉，网站在另外两台继续运行。",
     },
     how: {
       label: "怎么做",
@@ -134,12 +121,6 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       node: "Node",
       roles: ["server", "server", "server"],
       isolated: "offline · isolated",
-    },
-    story: {
-      label: "It happened to us",
-      title: "This happened on our own cluster.",
-      accent: "",
-      body: "We built a cluster from three servers, and one of them lost its network. We isolated it, and the site kept running on the other two.",
     },
     how: {
       label: "How",

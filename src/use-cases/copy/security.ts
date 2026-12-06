@@ -44,7 +44,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI 攻擊工具，",
     accent: "一分鐘試 2,900 次密碼。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 公開的滲透測試工具。它讓語言模型看著已經找到的主機和漏洞決定下一步，再用 nmap、curl、hydra、sqlmap 這些現成工具去做：掃連接埠、從網頁的 JavaScript 找出 API、試 SQL 注入和登入繞過、猜密碼、讀 .env 和私鑰。招式都不新，只是不用人盯著，從掃描到拿到權限可能只要幾分鐘。",
+    lead: "ARTEX 是 2026 年 7 月在 GitHub 公開的滲透測試工具。它讓語言模型看著已經找到的主機和漏洞決定下一步，再用 nmap、curl、hydra、sqlmap 這些現成工具去做：掃連接埠、從網頁的 JavaScript 找出 API、試 SQL 注入和登入繞過、猜密碼、讀 .env 和私鑰。每一步都是常見的攻擊手法，差別在全程不用人操作，從掃描到拿到權限可能只要幾分鐘。",
     stats: [
       {
         value: "2,900",
@@ -68,7 +68,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "自架面板出過的五次入侵，",
       accent: "在 Zeabur 開源版會停在哪裡。",
-      body: "資安常用瑞士起司模型解釋防護：每一層都有漏洞，但疊上幾層，攻擊就很難每層都剛好穿過。",
+      body: "瑞士起司模型把每層防護比作一片有洞的起司：洞的位置各不相同，疊上幾片，攻擊就很難一路穿過。",
       layers: ["登入", "權限", "容器", "警示"],
       stopped: "停在{layer}",
       lanes: [
@@ -168,7 +168,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI 攻击工具，",
     accent: "一分钟试 2,900 次密码。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。招数都不新，只是不用人盯着，从扫描到拿到权限可能只要几分钟。",
+    lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。每一步都是常见的攻击手法，区别在于全程不用人操作，从扫描到拿到权限可能只要几分钟。",
     stats: [
       {
         value: "2,900",
@@ -192,7 +192,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "自建面板出过的五次入侵，",
       accent: "在 Zeabur 开源版会停在哪里。",
-      body: "安全领域常用瑞士奶酪模型解释防护：每一层都有漏洞，但叠上几层，攻击就很难每层都刚好穿过。",
+      body: "瑞士奶酪模型把每层防护比作一片有洞的奶酪：洞的位置各不相同，叠上几片，攻击就很难一路穿过。",
       layers: ["登录", "权限", "容器", "告警"],
       stopped: "停在{layer}",
       lanes: [
@@ -296,7 +296,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "AI attack tools",
     accent: "try 2,900 passwords a minute.",
-    lead: "ARTEX is a penetration testing tool published on GitHub in July 2026. A language model looks at the hosts and flaws found so far, picks the next step, and runs it with ordinary tools such as nmap, curl, hydra and sqlmap: scanning ports, pulling API routes out of a site's JavaScript, trying SQL injection and sign-in bypasses, guessing passwords, reading .env files and private keys. None of these tricks is new. But nobody has to watch it, and it can go from a scan to privileged access in minutes.",
+    lead: "ARTEX is a penetration testing tool published on GitHub in July 2026. A language model looks at the hosts and flaws found so far, picks the next step, and runs it with ordinary tools such as nmap, curl, hydra and sqlmap: scanning ports, pulling API routes out of a site's JavaScript, trying SQL injection and sign-in bypasses, guessing passwords, reading .env files and private keys. Each step is a common attack technique. The difference is that no one runs it, and it can go from a scan to privileged access in minutes.",
     stats: [
       {
         value: "2,900",
@@ -320,7 +320,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     cheese: {
       title: "Five break-ins on self-hosted panels,",
       accent: "and where Zeabur OSS stops each one.",
-      body: "Security people call it the Swiss cheese model: every layer of defence has gaps, but with several layers an attack rarely finds a hole in each one.",
+      body: "The Swiss cheese model treats each layer of defence as a slice of cheese with holes in different places. Stack a few slices, and an attack rarely finds a path through all of them.",
       layers: ["Sign-in", "Permissions", "Container", "Alerts"],
       stopped: "Stops at {layer}",
       lanes: [
