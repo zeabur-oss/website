@@ -456,8 +456,8 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
     const measure = await measurer(titleText, titleStyle(44))
     return { size: 44, lines: paragraphs.flatMap((p) => layout(p, measure)) }
   }
-  // A line ends after a comma or colon where it can, as the headings on the site do, and fewer
-  // lines read better; each is worth some of the size.
+  // Try layouts in turn: a line ends after a comma or colon where it can, as the headings on the
+  // site do. Each extra line costs some of the size.
   const layouts = [
     (p: Token[], m: (s: string) => number) => clauses(p).flatMap((c) => balance(c, column, m)),
     (p: Token[], m: (s: string) => number) => balance(p, column, m),

@@ -11,7 +11,8 @@ const bottom = 330
 const half = 38
 const xs = layers.map((_, i) => 250 + (i * 450) / Math.max(layers.length - 1, 1))
 const ys = stops.map((_, j) => 70 + (j * 240) / Math.max(stops.length - 1, 1))
-// The arrow runs over the slice up to the hole and under it after. Small holes between the arrows, so a blocked arrow never shows through one.
+// The arrow runs over the slice up to the hole and under it after. The holes between the arrows
+// are small, so a blocked arrow never shows through one.
 const spots: [number, number, number][][] = [
   [
     [-14, 46, 7],

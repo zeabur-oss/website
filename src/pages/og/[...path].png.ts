@@ -88,8 +88,7 @@ async function productScene(slug: string, locale: SiteLocale): Promise<Scene> {
   }
 }
 
-// Kubernetes words scare people who only want to deploy; the cards leave out the sentences that
-// have them.
+// The cards leave out sentences with Kubernetes words, which put off people who only want to deploy.
 const k8s = /Kubernetes|kubectl|kubeconfig|Namespace|Helm/
 const plain = (text: string) =>
   sentences(text)

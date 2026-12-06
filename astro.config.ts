@@ -17,7 +17,7 @@ const site = readContent<SiteData>("site.json")
 const redirects = Object.fromEntries([
   ...site.redirects.map(({ from, to }) => [from, to]),
   ...locales.map((locale) => [`${localePrefix(locale)}/docs`, docsUrl(locale, "zeabur")]),
-  // The old agent page; its prompt is now on the home page.
+  // /agent redirects to the docs page for people coming from zeabur.com.
   ...locales.map((locale) => [
     `${localePrefix(locale)}/agent`,
     docsUrl(locale, "zeabur", "get-started/from-zeabur-com"),
