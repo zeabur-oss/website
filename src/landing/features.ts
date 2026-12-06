@@ -1,6 +1,5 @@
-// Every Zeabur feature on /zeabur, grouped by what people do with it. Taken from
-// zeabur-notes/research/zeabur-feature-inventory.md: only what is on main, and a `note` says
-// what a partly done feature is missing.
+// Every Zeabur feature on /zeabur, grouped by what people do with it. Only features on main are
+// listed. A `note` tells what a partly done feature is missing.
 import type { SiteLocale } from "../lib/urls.ts"
 
 export type GroupId =

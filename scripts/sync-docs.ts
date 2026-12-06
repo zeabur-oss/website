@@ -1,8 +1,8 @@
 // Reads the site's own docs/ and each repository's docs/ at its latest full release, and writes
-// what the site reads: src/content/docs/[<locale>/]docs/<repo>/…, content/site.json and
-// content/nav.json (the sidebar),
-// content/catalog.json (the catalog's components and templates), the images under public/, and
-// for agents a Markdown copy of each page at its URL plus `.md` and /llms.txt.
+// what the site reads: src/content/docs/[<locale>/]docs/<repo>/…, content/site.json,
+// content/nav.json (the sidebar), content/catalog.json (the catalog's components and templates)
+// and the images under public/. For agents it writes a Markdown copy of each page at its URL
+// plus `.md`, and /llms.txt.
 //   bun scripts/sync-docs.ts
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"

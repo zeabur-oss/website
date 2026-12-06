@@ -99,8 +99,7 @@ export type Localized = Record<SiteLocale, string>
 
 /**
  * The level-2 sections of a template README (`v2/templates/<id>/README.md`, `README.<locale>.md`)
- * in their order, with their heading in each locale, as `readmeSections` in the catalog's
- * tools/internal/templates/readme.go.
+ * in their order, with their heading in each locale.
  */
 const templateReadme = {
   introduction: { en: "Introduction", "zh-TW": "簡介", "zh-CN": "简介" },
@@ -111,7 +110,7 @@ const templateReadme = {
 
 /**
  * The level-2 sections of a component README (`v2/components/<id>/README.md`,
- * `README.<locale>.md`), as `componentSections` in the catalog's tools/internal/catalog/readme.go.
+ * `README.<locale>.md`) in their order, with their heading in each locale.
  */
 const componentReadme = {
   introduction: { en: "Introduction", "zh-TW": "簡介", "zh-CN": "简介" },
