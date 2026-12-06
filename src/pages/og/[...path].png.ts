@@ -12,7 +12,6 @@ import { docsPages } from "../../lib/content.ts"
 import { productIds, productName, type ProductId } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
 import { renderOg, sentences, type OgCard, type Scene } from "../../lib/og.ts"
-import { stageOf } from "../../landing/stages.ts"
 import { summary } from "../../lib/seo.ts"
 import { aiCopy } from "../../use-cases/copy/ai.ts"
 import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
@@ -68,13 +67,23 @@ async function productScene(slug: string, locale: SiteLocale): Promise<Scene> {
       })
     case "catalog":
       return { kind: "apps", apps: catalogApps }
-    default:
-      // BuildRun is a Kubernetes resource; the card calls the step a build.
+    case "builder":
       return {
         kind: "steps",
-        steps: stageOf(slug, locale, [], "").nodes.map((n) =>
-          n.name === "BuildRun" ? { ...n, name: "Build" } : n,
-        ),
+        steps: [
+          { icon: "git_branch", name: "Git", sub: "main → 3e1a9c2" },
+          { icon: "hammer", name: "Build", sub: "buildkitd" },
+          { icon: "package", name: "Registry", sub: "team-a/whoami" },
+        ],
+      }
+    default:
+      return {
+        kind: "steps",
+        steps: [
+          { icon: "server", name: "Server", sub: "sudo zeatend" },
+          { icon: "list_check", name: "Review", sub: "zeatend plan" },
+          { icon: "check_circle", name: "Install", sub: "zeatend apply" },
+        ],
       }
   }
 }
@@ -88,7 +97,7 @@ const plain = (text: string) =>
     .join("")
     .trim() || undefined
 
-/** The providers the hosts page names, and your own machines. */
+/** Cloud providers Zeabur can create servers on, and your own machines. */
 const providers: Record<SiteLocale, string[]> = {
   en: ["AWS", "DigitalOcean", "Linode", "Alibaba Cloud", "Tencent Cloud", "Your machines"],
   "zh-TW": ["AWS", "DigitalOcean", "Linode", "阿里雲", "騰訊雲", "自己的機器"],

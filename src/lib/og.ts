@@ -68,15 +68,20 @@ const covers = (face: Face, code: number) => face.ranges.some(([a, b]) => code >
 const lineSeedCss = join(process.cwd(), "src/fonts/line-seed/line-seed.css")
 const faceCache = new Map<string, Promise<Face[]>>()
 
+/** Which fonts a card uses: zh-TW, zh-CN, or English. */
+type Script = "tc" | "sc" | "en"
+
 /**
- * The slices of LINE Seed at one weight, as the site loads them: LINE Seed TW for English and
- * zh-TW; only its Latin (LINE Seed) for zh-CN, whose Han comes from Noto Sans SC.
+ * The slices of LINE Seed at one weight, as the site loads them: LINE Seed TW for zh-TW; only its
+ * Latin (LINE Seed) for English and zh-CN. zh-CN Han comes from Noto Sans SC, and the Han of an
+ * English card from LINE Seed TW.
  */
-function faces(han: "tc" | "sc", weight: Weight): Promise<Face[]> {
+function faces(han: Script, weight: Weight): Promise<Face[]> {
   const key = `${han}:${weight}`
   const cached = faceCache.get(key)
   if (cached) return cached
-  const family = han === "tc" ? "LINE Seed TW" : "LINE Seed"
+  const families =
+    han === "tc" ? ["LINE Seed TW"] : han === "sc" ? ["LINE Seed"] : ["LINE Seed", "LINE Seed TW"]
   const read = Promise.all([
     readFile(lineSeedCss, "utf8").then((text) =>
       [
@@ -84,7 +89,8 @@ function faces(han: "tc" | "sc", weight: Weight): Promise<Face[]> {
           /font-family:"([^"]+)";font-weight:(\d+);[^}]*?url\("\.\/([^"]+)"\)[^}]*?unicode-range:([^}]+)\}/g,
         ),
       ]
-        .filter((m) => m[1] === family && m[2] === String(weight))
+        .filter((m) => families.includes(group(m)) && m[2] === String(weight))
+        .sort((a, b) => families.indexOf(group(a)) - families.indexOf(group(b)))
         .map((m) => ({
           family: `ls-${group(m, 3).replace(".woff2", "")}`,
           file: join(dirname(lineSeedCss), group(m, 3)),
@@ -121,7 +127,7 @@ function codePoints(text: string): number[] {
 }
 
 /** The faces `text` needs, first match per character, in the order they are listed. */
-async function facesFor(text: string, han: "tc" | "sc", weight: Weight) {
+async function facesFor(text: string, han: Script, weight: Weight) {
   const all = await faces(han, weight)
   const needed = new Set<Face>()
   for (const code of new Set(codePoints(text))) {
@@ -236,7 +242,7 @@ function woff2Metrics(file: string): Promise<Metrics> {
 }
 
 /** A run of text set in one size and weight, measured in pixels. */
-type Style = { size: number; weight: Weight; tracking: number; han: "tc" | "sc" }
+type Style = { size: number; weight: Weight; tracking: number; han: Script }
 
 async function measurer(text: string, style: Style) {
   const all = await faces(style.han, style.weight)
@@ -400,7 +406,7 @@ const subSize = 28
 export async function renderOg(card: OgCard): Promise<Buffer> {
   const { locale } = card
   const column = card.scene ? inner - sceneWidth - sceneGap : inner
-  const han = localeInfo(locale).han ?? "tc"
+  const han: Script = localeInfo(locale).han ?? "en"
   const zh = localeInfo(locale).han !== null
   const parts = typeof card.title === "string" ? [{ text: card.title }] : card.title
   const titleText = parts.map((p) => p.text).join("")
@@ -417,7 +423,7 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
     han,
   })
   const subStyle: Style = { size: subSize, weight: 400, tracking: zh ? 0 : -0.015, han }
-  const titleLeading = zh ? 1.16 : 1.08
+  const titleLeading = zh ? 1.25 : 1.16
   const subLeading = zh ? 1.7 : 1.5
   const room = height - padY * 2 - topRow - gap
 
