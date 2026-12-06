@@ -34,8 +34,10 @@ VM 资源（先问我，附上建议值；不合理时先问我，不要自己�
      read -rs KEY
      printf 'name=tailscale,joinKey=%s,extraArgs=--snat-subnet-routes=false\n' "$KEY" | limactl shell <node-name> sudo install -D -m 0600 /dev/stdin /etc/rancher/k3s/vpn-auth
      unset KEY
-   你再用 limactl shell <node-name> 检查：文件存在、权限 600，开头是 tskey-auth-
-   （只显示前 11 个字符，不打印其他部分）。开头不对时，让我重新粘贴。
+   你再用 limactl shell <node-name> 检查：文件存在、权限 600，joinKey 的值开头是 tskey-auth-。
+   只打印这 11 个字符，不打印其他部分：
+     limactl shell <node-name> sudo sed -n 's/.*joinKey=\([^,]*\).*/\1/p' /etc/rancher/k3s/vpn-auth | cut -c1-11
+   开头不对时，让我重新粘贴。
 6. 在 VM 内写 /etc/rancher/k3s/config.yaml.d/90-local.yaml，内容一行：
    vpn-auth-file: /etc/rancher/k3s/vpn-auth
 7. 在 VM 内从 github.com/zeabur-oss/zeatend 的 release 下载和主节点相同版本的 Zeatend（linux-arm64，版本先问我），

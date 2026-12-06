@@ -78,8 +78,10 @@ Steps:
      vpn-auth-file: /etc/rancher/k3s/vpn-auth
    /etc/rancher/k3s/vpn-auth holds one line (mode 600):
      name=tailscale,joinKey=<key>,extraArgs=--snat-subnet-routes=false
-   I paste the key in my own Terminal with read -rs. You only check that the file exists, has mode 600, and starts with tskey-auth-
-   (show only the first 11 characters and print nothing else). If the key's prefix or length is wrong, tell me first; don't fix it yourself.
+   I paste the key in my own Terminal with read -rs. You only check that the file exists and has mode 600, and that the joinKey value
+   starts with tskey-auth-. Print only those 11 characters and nothing else:
+     sudo sed -n 's/.*joinKey=\([^,]*\).*/\1/p' /etc/rancher/k3s/vpn-auth | cut -c1-11
+   If the key's prefix or length is wrong, tell me first; don't fix it yourself.
 8. Run sudo zeatend plan and show me the result; after my OK, run sudo zeatend apply.
    - If zeatend warns that the clock is not synchronised, compare the time on the Mac and in the VM first; if they match, tell me this is a known warning.
    - After changing the VM's memory or CPU, run sudo zeatend apply again to recalculate the reserves;
@@ -99,11 +101,15 @@ Steps:
     With 4 GiB of VM memory, allocatable is about 3.17 GiB.
 
 Adding other worker nodes:
-- In the main node's VM, run: sudo zeatend node add --address "$(tailscale ip -4)" --ttl 24h > ~/zeatend-config.yaml
-  (it must run in the VM so that tailscale ip -4 is the VM's address), then chmod 600. This creates a join token; ask me before you run it.
+- In the main node's VM, save the output of node add to a file only root can read, and don't show its contents
+  (it must run in the VM so that tailscale ip -4 is the VM's address). This creates a join token; ask me before you run it:
+    sudo sh -c 'umask 077; zeatend node add --address "$(tailscale ip -4)" --ttl 24h > /root/zeatend-node-add.txt'
+- node add prints commands for the new node, with the config inside a heredoc. Take only the config out:
+    (umask 077; sudo awk '/<<.EOF.$/{f=1;next} /^EOF$/{f=0} f' /root/zeatend-node-add.txt > ~/zeatend-config.yaml)
 - Check the config: it has join.server (like https://100.x.x.x:6443) and role: worker.
 - I give the worker's user two secrets separately: a one-time auth key for <tag>, and this config. Send them over a secure channel.
-- Once the node is Ready, revoke the join token: sudo /usr/local/bin/k3s token delete <id>.
+- Once the node is Ready, run the token delete line from /root/zeatend-node-add.txt to revoke the join token (show only the token ID),
+  then delete /root/zeatend-node-add.txt and ~/zeatend-config.yaml.
 - The worker uses https://oss.zeabur.com/prompts/mac-mini-worker.md.
 
 Not yet verified (tell me when you reach these; don't pretend they're verified):

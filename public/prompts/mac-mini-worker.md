@@ -34,8 +34,10 @@ Steps:
      read -rs KEY
      printf 'name=tailscale,joinKey=%s,extraArgs=--snat-subnet-routes=false\n' "$KEY" | limactl shell <node-name> sudo install -D -m 0600 /dev/stdin /etc/rancher/k3s/vpn-auth
      unset KEY
-   Then use limactl shell <node-name> to check that the file exists, has mode 600, and starts with tskey-auth-
-   (show only the first 11 characters and print nothing else). If the prefix is wrong, ask me to paste it again.
+   Then use limactl shell <node-name> to check that the file exists and has mode 600, and that the joinKey value
+   starts with tskey-auth-. Print only those 11 characters and nothing else:
+     limactl shell <node-name> sudo sed -n 's/.*joinKey=\([^,]*\).*/\1/p' /etc/rancher/k3s/vpn-auth | cut -c1-11
+   If the prefix is wrong, ask me to paste it again.
 6. In the VM, write /etc/rancher/k3s/config.yaml.d/90-local.yaml with one line:
    vpn-auth-file: /etc/rancher/k3s/vpn-auth
 7. In the VM, download the same Zeatend version as the main node from the releases of github.com/zeabur-oss/zeatend (linux-arm64; ask me for the version first),

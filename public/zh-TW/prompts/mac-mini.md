@@ -78,8 +78,10 @@
      vpn-auth-file: /etc/rancher/k3s/vpn-auth
    /etc/rancher/k3s/vpn-auth 內容為一行（權限 600）：
      name=tailscale,joinKey=<key>,extraArgs=--snat-subnet-routes=false
-   key 由我在自己的 Terminal 用 read -rs 貼入；你只檢查檔案存在、權限 600、開頭是 tskey-auth-
-   （只顯示前 11 個字元，不要印其他部分）。key 的開頭或長度不對時，先告訴我，不要自己改。
+   key 由我在自己的 Terminal 用 read -rs 貼入；你只檢查檔案存在、權限 600，joinKey 的值開頭是 tskey-auth-。
+   只印出這 11 個字元，不要印其他部分：
+     sudo sed -n 's/.*joinKey=\([^,]*\).*/\1/p' /etc/rancher/k3s/vpn-auth | cut -c1-11
+   key 的開頭或長度不對時，先告訴我，不要自己改。
 8. sudo zeatend plan，把結果給我看；我同意後再 sudo zeatend apply。
    - 若 zeatend 警告時鐘 not synchronised，先比對 Mac 與 VM 的時間；時間一致時，告訴我這是已知警告。
    - 改了 VM 記憶體或 CPU 後，要重新 sudo zeatend apply，重新計算 reserve；
@@ -99,11 +101,15 @@
     VM 記憶體 4 GiB 時，allocatable 約 3.17 GiB。
 
 加入其他 worker 節點：
-- 在主節點 VM 執行：sudo zeatend node add --address "$(tailscale ip -4)" --ttl 24h > ~/zeatend-config.yaml
-  （必須在 VM 裡跑，tailscale ip -4 才是 VM 的位址），chmod 600。這會建立 join token；執行前先問我。
+- 在主節點 VM 把 node add 的輸出存到只有 root 能讀的檔案，不要顯示內容
+  （必須在 VM 裡跑，tailscale ip -4 才是 VM 的位址）。這會建立 join token；執行前先問我：
+    sudo sh -c 'umask 077; zeatend node add --address "$(tailscale ip -4)" --ttl 24h > /root/zeatend-node-add.txt'
+- node add 印出的是新節點要跑的指令，config 在其中的 heredoc 裡。只取出 config：
+    (umask 077; sudo awk '/<<.EOF.$/{f=1;next} /^EOF$/{f=0} f' /root/zeatend-node-add.txt > ~/zeatend-config.yaml)
 - 檢查 config：有 join.server（形如 https://100.x.x.x:6443）與 role: worker。
 - 我另外給 worker 的使用者兩樣機密：<tag> 的一次性 auth key，與這個 config。用安全管道傳送。
-- 節點 Ready 後，撤銷 join token：sudo /usr/local/bin/k3s token delete <id>。
+- 節點 Ready 後，執行 /root/zeatend-node-add.txt 裡 token delete 那一行，撤銷 join token（只顯示 token ID），
+  再刪掉 /root/zeatend-node-add.txt 和 ~/zeatend-config.yaml。
 - worker 那台用 https://oss.zeabur.com/zh-TW/prompts/mac-mini-worker.md。
 
 未驗證的項目（做到時要告訴我，不要假裝已驗證）：
