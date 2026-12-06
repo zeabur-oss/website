@@ -8,7 +8,6 @@ import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import { useCaseUrl } from "../../../use-cases/list.ts"
 import Minis from "../../../use-cases/Minis.astro"
-import Nodes from "../../../use-cases/Nodes.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
@@ -48,22 +47,17 @@ const t = hostsCopy[locale]
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="cluster">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="cluster" title={t.cluster.title} accent={t.cluster.accent} />
-        <p class="lead mt-6">
-          <HeadingText text={t.cluster.body} />
-        </p>
-        <Prompt id="cluster-prompt" text={t.cluster.prompt} class="mt-8" />
-        <p class="mt-8">
-          <a href={useCaseUrl(locale, "high-availability")} class="more">
-            {t.cluster.link}
-            <Icon name="arrow_right" class="go" />
-          </a>
-        </p>
-      </div>
-      <Nodes t={t.nodes} />
-    </div>
+    <Heading id="cluster" title={t.cluster.title} accent={t.cluster.accent} />
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={t.cluster.body} />
+    </p>
+    <Prompt id="cluster-prompt" text={t.cluster.prompt} class="mt-8 max-w-[52rem]" />
+    <p class="mt-8">
+      <a href={useCaseUrl(locale, "high-availability")} class="more">
+        {t.cluster.link}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="remote">
@@ -74,6 +68,12 @@ const t = hostsCopy[locale]
           <HeadingText text={t.remote.body} />
         </p>
         <Prompt id="remote-prompt" text={t.remote.prompt} class="mt-8" />
+        <Prompt
+          id="remote-worker-prompt"
+          text={t.remote.workerPrompt}
+          note={t.remote.workerNote}
+          class="mt-6"
+        />
       </div>
       <Minis sites={t.remote.sites} via={t.remote.via} traffic={t.remote.traffic} />
     </div>

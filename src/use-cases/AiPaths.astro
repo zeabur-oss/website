@@ -1,0 +1,70 @@
+---
+// Claude Code on your computer reaches the cluster two ways: over SSH it can use every project;
+// with an API token only the one the token allows. Drawn like Minis.astro.
+interface Props {
+  computer: [string, string]
+  projects: string[]
+  paths: { via: string; caption: string; allowed: boolean[] }[]
+}
+const { computer, projects, paths } = Astro.props
+const pc = { x: 140, y: 190 }
+const hubX = 370
+const srv = 600
+const rows = paths.map((p, i) => ({ ...p, y: i === 0 ? 80 : 270 }))
+---
+
+<svg
+  class="uc-minis uc-ai-paths"
+  viewBox="0 0 720 400"
+  role="img"
+  aria-label={paths.map((p) => `${computer[1]} → ${p.via} → ${p.caption}`).join(" · ")}
+>
+  {rows.map((r) => (
+    <g>
+      <line x1={pc.x + 90} y1={pc.y} x2={hubX} y2={r.y} class="link" />
+      <line x1={hubX} y1={r.y} x2={srv - 90} y2={r.y} class="link" />
+    </g>
+  ))}
+  <g transform={`translate(${pc.x} ${pc.y})`}>
+    <rect x="-72" y="-62" width="144" height="88" rx="10" class="top" />
+    <rect x="-62" y="-52" width="124" height="66" rx="4" class="front" />
+    <path d="M-92 26 H92 L80 40 H-80 Z" class="front" />
+  </g>
+  <text x={pc.x} y={pc.y + 78} class="city">
+    {computer[0]}
+  </text>
+  <text x={pc.x} y={pc.y + 104} class="note">
+    {computer[1]}
+  </text>
+  {rows.map((r) => (
+    <g>
+      <g transform={`translate(${hubX} ${r.y})`}>
+        <rect x="-60" y="-22" width="120" height="44" rx="22" class="hub" />
+        <text class="via">{r.via}</text>
+      </g>
+      <g transform={`translate(${srv} ${r.y})`}>
+        <rect x="-90" y="-30" width="180" height="34" rx="14" class="top" />
+        <rect x="-90" y="-16" width="180" height="40" rx="10" class="front" />
+        <rect x="-74" y="0" width="5" height="10" rx="2.5" class="port" />
+        <rect x="-63" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="74" cy="5" r="2.5" class="led" />
+      </g>
+      {projects.map((name, j) => (
+        <g transform={`translate(${srv + (j - 1) * 64} ${r.y + 52})`}>
+          <rect
+            x="-29"
+            y="-14"
+            width="58"
+            height="28"
+            rx="14"
+            class={r.allowed[j] ? "chip-on" : "chip-off"}
+          />
+          <text class={r.allowed[j] ? "chip-on-text" : "chip-off-text"}>{name}</text>
+        </g>
+      ))}
+      <text x={srv} y={r.y + 92} class="note">
+        {r.caption}
+      </text>
+    </g>
+  ))}
+</svg>

@@ -4,16 +4,19 @@ import { chats } from "../../../landing/ai-chat.ts"
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
+import AiPaths from "../../../use-cases/AiPaths.astro"
 import { aiCopy } from "../../../use-cases/copy/ai.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
+import SameConfig from "../../../use-cases/SameConfig.astro"
 import Shot from "../../../use-cases/Shot.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = aiCopy[locale]
+const p = t.paths
 ---
 
 <UseCasePage
@@ -23,21 +26,47 @@ const t = aiCopy[locale]
   related={["security", "existing-cluster", "hosts"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} class="mt-10 max-w-[52rem]" />
-  </Hero>
-
-  <section class="wrap uc-section reveal" aria-labelledby="why">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="why" title={t.why.title} accent={t.why.accent} />
-        {t.why.body.map((p) => (
-          <p class="lead mt-6">
-            <HeadingText text={p} />
-          </p>
-        ))}
-      </div>
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+      <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} />
       <AiChat chat={chats[locale]} />
     </div>
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="paths">
+    <Heading id="paths" title={p.title} accent={p.accent} />
+    <AiPaths
+      computer={p.computer}
+      projects={p.projects}
+      paths={[
+        { ...p.simple, allowed: p.projects.map(() => true) },
+        { ...p.careful, allowed: p.projects.map((_, i) => i === 0) },
+      ]}
+    />
+    <ul class="uc-cards uc-cards-2">
+      {[p.simple, p.careful].map((path, i) => (
+        <li class="uc-card">
+          <h3>
+            <HeadingText text={path.title} />
+          </h3>
+          <p>
+            <HeadingText text={path.body} />
+          </p>
+          <Prompt
+            id={i === 0 ? "ai-ssh-prompt" : "ai-token-prompt"}
+            text={i === 0 ? t.prompt : p.careful.prompt}
+            class="mt-6"
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="same">
+    <Heading id="same" title={t.same.title} />
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={t.same.body} />
+    </p>
+    <SameConfig left={t.same.left} center={t.same.center} right={t.same.right} />
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="asks">
@@ -52,25 +81,6 @@ const t = aiCopy[locale]
         </div>
       ))}
     </dl>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="guards">
-    <Heading id="guards" title={t.guards.title} accent={t.guards.accent} />
-    <ul class="uc-cards">
-      {t.guards.cards.map(([k, v]) => (
-        <li class="uc-card">
-          <h3>
-            <HeadingText text={k} />
-          </h3>
-          <p>
-            <HeadingText text={v} />
-          </p>
-        </li>
-      ))}
-    </ul>
-    <p class="uc-note mt-10 max-w-[44rem]">
-      <HeadingText text={t.guards.admin} />
-    </p>
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="alerts">

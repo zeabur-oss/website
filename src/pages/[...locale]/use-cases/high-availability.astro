@@ -30,8 +30,27 @@ const t = highAvailabilityCopy[locale]
     <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
       <Prompt slot="step-2" id="ha-prompt" text={t.prompt} />
-      <Shot slot="step-3" id="cluster-nodes" alt={t.shot} />
+      <Shot slot="step-3" id="notify-channel-add" alt={t.notifyShot} />
+      <Shot slot="step-4" id="cluster-nodes" alt={t.shot} />
     </Steps>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="backup">
+    <div class="uc-split items-center">
+      <div>
+        <Heading id="backup" title={t.backup.title} />
+        <p class="lead mt-6">
+          <HeadingText text={t.backup.body} />
+        </p>
+        <p class="mt-8">
+          <a href={docsUrl(locale, "zeabur", "cluster/backups")} class="more">
+            {t.backup.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
+      </div>
+      <Shot id="backup-restore-plan" alt={t.backup.alt} />
+    </div>
   </section>
 
   <aside class="wrap uc-fine reveal">

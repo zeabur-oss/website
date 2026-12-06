@@ -5,8 +5,17 @@ type Block = { label: string; title: string; accent: string; body: string; alt: 
 
 export type ExistingClusterCopy = PageBase & {
   prompt: string
+  promptNote: string
+  desktopLink: string
   namespacesAlt: string
-  tools: { label: string; title: string; accent: string; rows: [string, string][] }
+  tools: {
+    label: string
+    title: string
+    accent: string
+    body: string
+    zeabur: string
+    cluster: [string, string]
+  }
   team: Block
   attention: Block
   needs: { title: string; items: string[]; link: string }
@@ -26,26 +35,17 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     accent: "同事也能自己部署。",
     lead: "裝一個 Helm chart，叢集就有一個像以前的 Zeabur 的介面。不搬任何東西，原本的 Namespace 直接出現在專案頁。同事用通行密鑰登入，只看得到你給他的專案。",
     prompt: "",
+    promptNote:
+      "現有的叢集也可以用 Zeabur Desktop 打開。在自己的電腦選一個 kubeconfig context，叢集裡不用裝任何東西，EKS、GKE、AKS 都行。",
+    desktopLink: "Zeabur Desktop",
     namespacesAlt: "專案頁：下方列出還不是專案的 Namespace",
     tools: {
       label: "不會換掉你的工具",
       title: "Argo CD、Helm、kubectl 都能繼續用。",
       accent: "",
-      rows: [
-        [
-          "不存自己的資料",
-          "Zeabur 開源版沒有資料庫，畫面上的一切都是從叢集讀的。你用 kubectl 改，畫面跟著變。",
-        ],
-        [
-          "不搬你的服務",
-          "把 Namespace 加成專案，只是加一個標籤。裡面的 Deployment、Service 和資料都不動。",
-        ],
-        [
-          "用登入者的權限",
-          "每個請求都帶登入者自己的權杖，權限由你現有的 RBAC 決定。Zeabur 自己的 ServiceAccount 沒有綁任何角色。",
-        ],
-        ["隨時可以拿掉", "移除 Zeabur 開源版，服務、資料和元件都留著。"],
-      ],
+      body: "面板上的內容都從叢集讀取，用 kubectl 或 Argo CD 改的，面板也看得到。移除 Zeabur 開源版，服務和資料都留在叢集裡。",
+      zeabur: "Zeabur 開源版",
+      cluster: ["你的叢集", "Kubernetes"],
     },
     team: {
       label: "給團隊用",
@@ -81,26 +81,17 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     accent: "同事也能自助部署。",
     lead: "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，原有的 Namespace 直接出现在项目页。同事用通行密钥登录，只看得到你给他的项目。",
     prompt: "",
+    promptNote:
+      "现有的集群也可以用 Zeabur Desktop 打开。在自己的电脑上选一个 kubeconfig context，集群里不用装任何东西，EKS、GKE、AKS 都可以。",
+    desktopLink: "Zeabur Desktop",
     namespacesAlt: "项目页：下方列出还不是项目的 Namespace",
     tools: {
       label: "不会换掉你的工具",
       title: "Argo CD、Helm、kubectl 都能继续用。",
       accent: "",
-      rows: [
-        [
-          "不存自己的数据",
-          "Zeabur 开源版没有数据库，界面上的一切都从集群读取。你用 kubectl 改，界面跟着变。",
-        ],
-        [
-          "不迁移你的服务",
-          "把 Namespace 添加为项目，只是加一个标签。里面的 Deployment、Service 和数据都不动。",
-        ],
-        [
-          "用登录者的权限",
-          "每个请求都带着登录者自己的令牌，权限由你现有的 RBAC 决定。Zeabur 自己的 ServiceAccount 没有绑定任何角色。",
-        ],
-        ["随时可以卸载", "卸载 Zeabur 开源版，服务、数据和组件都留着。"],
-      ],
+      body: "面板上的内容都从集群读取，用 kubectl 或 Argo CD 改的，面板也能看到。卸载 Zeabur 开源版，服务和数据都留在集群里。",
+      zeabur: "Zeabur 开源版",
+      cluster: ["你的集群", "Kubernetes"],
     },
     team: {
       label: "给团队用",
@@ -136,26 +127,17 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     accent: "so your team can deploy.",
     lead: "Install one Helm chart and your cluster gets an interface like the old Zeabur. Nothing moves: your Namespaces show up on the projects page. Teammates sign in with a passkey and see only the projects you give them.",
     prompt: "",
+    promptNote:
+      "You can also open an existing cluster with Zeabur Desktop. Pick a kubeconfig context on your own computer, and nothing gets installed in the cluster. EKS, GKE and AKS work too.",
+    desktopLink: "Zeabur Desktop",
     namespacesAlt: "The projects page: Namespaces that are not projects yet are listed below",
     tools: {
       label: "Your tools stay",
       title: "Keep using Argo CD, Helm, and kubectl.",
       accent: "",
-      rows: [
-        [
-          "No data of its own",
-          "Zeabur OSS has no database. Everything on screen is read from the cluster, so a change you make with kubectl shows up right away.",
-        ],
-        [
-          "Your services stay put",
-          "Adding a Namespace as a project only adds a label. The Deployments, Services and data inside stay as they are.",
-        ],
-        [
-          "The signed-in user's rights",
-          "Each request carries the signed-in user's own token, so your RBAC decides what they can do. Zeabur's own ServiceAccount has no role bound.",
-        ],
-        ["Remove it any time", "Uninstall Zeabur OSS and your services, data and components stay."],
-      ],
+      body: "The panel reads everything from the cluster, so changes made with kubectl or Argo CD show up there too. Remove Zeabur OSS, and your services and data stay in the cluster.",
+      zeabur: "Zeabur OSS",
+      cluster: ["Your cluster", "Kubernetes"],
     },
     team: {
       label: "For your team",

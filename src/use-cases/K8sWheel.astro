@@ -1,0 +1,28 @@
+---
+// A ship's wheel in a heptagon, standing in for Kubernetes. Place it inside a .uc-minis SVG.
+interface Props {
+  x: number
+  y: number
+  r?: number
+}
+const { x, y, r = 50 } = Astro.props
+const corner = (radius: number, i: number) => {
+  const a = ((i * 360) / 7 - 90) * (Math.PI / 180)
+  return [radius * Math.cos(a), radius * Math.sin(a)] as const
+}
+const k = r / 50
+const heptagon = Array.from({ length: 7 }, (_, i) => corner(r, i).join(" ")).join(" ")
+const spokes = Array.from({ length: 7 }, (_, i) => [corner(8 * k, i), corner(30 * k, i)] as const)
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <polygon points={heptagon} class="hub k8s-body" />
+  <circle r={20 * k} class="k8s-wheel" />
+  {spokes.map(([a, b]) => (
+    <g>
+      <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class="k8s-wheel" />
+      <circle cx={b[0]} cy={b[1]} r={4.5 * k} class="k8s-knob" />
+    </g>
+  ))}
+  <circle r={7 * k} class="k8s-knob" />
+</g>
