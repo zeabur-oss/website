@@ -106,6 +106,8 @@ Adding other worker nodes:
     sudo sh -c 'umask 077; zeatend node add --address "$(tailscale ip -4)" --ttl 24h > /root/zeatend-node-add.txt'
 - node add prints commands for the new node, with the config inside a heredoc. Take only the config out:
     (umask 077; sudo awk '/<<.EOF.$/{f=1;next} /^EOF$/{f=0} f' /root/zeatend-node-add.txt > ~/zeatend-config.yaml)
+- In the main node's VM, if /etc/zeatend/config.yaml has no storage: {longhorn: true}, add it, run sudo zeatend plan, and after my OK run sudo zeatend apply.
+  With a second node Zeabur Catalog installs Longhorn, so every node must be prepared for it, this one too. node add prints the same step.
 - Check the config: it has join.server (like https://100.x.x.x:6443) and role: worker.
 - I give the worker's user two secrets separately: a one-time auth key for <tag>, and this config. Send them over a secure channel.
 - Once the node is Ready, run the token delete line from /root/zeatend-node-add.txt to revoke the join token (show only the token ID),

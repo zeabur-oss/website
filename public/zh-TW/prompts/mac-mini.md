@@ -106,6 +106,8 @@
     sudo sh -c 'umask 077; zeatend node add --address "$(tailscale ip -4)" --ttl 24h > /root/zeatend-node-add.txt'
 - node add 印出的是新節點要跑的指令，config 在其中的 heredoc 裡。只取出 config：
     (umask 077; sudo awk '/<<.EOF.$/{f=1;next} /^EOF$/{f=0} f' /root/zeatend-node-add.txt > ~/zeatend-config.yaml)
+- 在主節點 VM 裡，如果 /etc/zeatend/config.yaml 沒有 storage: {longhorn: true}，加上去，執行 sudo zeatend plan，我同意後再 sudo zeatend apply。
+  有第二個節點時，Zeabur Catalog 會安裝 Longhorn，每個節點都要先準備好，主節點也是。node add 的輸出也有這一步。
 - 檢查 config：有 join.server（形如 https://100.x.x.x:6443）與 role: worker。
 - 我另外給 worker 的使用者兩樣機密：<tag> 的一次性 auth key，與這個 config。用安全管道傳送。
 - 節點 Ready 後，執行 /root/zeatend-node-add.txt 裡 token delete 那一行，撤銷 join token（只顯示 token ID），
