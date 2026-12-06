@@ -95,19 +95,10 @@
 .bento > li:nth-child(5) {
   --tone: #e5484d;
 }
-.bento > li:first-child {
-  box-shadow: none;
-  background: var(--site-accent);
-  color: #fff;
-}
 .bento-before {
   font-family: var(--font-stack-mono);
   font-size: 0.8125rem;
   color: var(--tone);
-}
-.bento > li:first-child .bento-before,
-.bento > li:first-child p {
-  color: rgb(255 255 255 / 0.8);
 }
 .bento s {
   text-decoration-thickness: 2px;
