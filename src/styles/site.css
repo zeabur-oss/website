@@ -69,7 +69,7 @@
 
   --site-bg: var(--paper);
   --site-bg-soft: var(--paper-2);
-  --site-card: light-dark(rgb(var(--white)), rgb(var(--zGray-850)));
+  --site-card: var(--surface-raised);
   --site-card-hover: var(--paper-2);
   --site-line: var(--hairline);
   --site-line-strong: var(--hairline-2);
