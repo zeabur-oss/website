@@ -28,6 +28,8 @@ export type HubCopy = {
   all: string
   /** The heading above the links to other use cases. */
   related: string
+  /** The closing call to action of every use-case page, linking to the install prompts. */
+  cta: { title: string; accent: string; link: string }
   groups: Group[]
   cards: Record<CardId, Card>
 }
@@ -57,6 +59,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     lead: "同一套 Zeabur 開源版，不同的人用法不一樣。找到最像你的那一個。",
     all: "所有使用情境",
     related: "其他使用情境",
+    cta: { title: "挑一段提示詞，", accent: "開始安裝。", link: "所有安裝提示詞" },
     groups: groups([
       ["用過以前的 Zeabur", "想要一樣好用，但跑在自己的主機上。"],
       ["自己架站的開發者", "一兩個專案，想穩一點、省一點。"],
@@ -117,6 +120,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     lead: "同一套 Zeabur 开源版，不同的人用法不一样。找到最像你的那一个。",
     all: "所有使用场景",
     related: "其他使用场景",
+    cta: { title: "选一段提示词，", accent: "开始安装。", link: "所有安装提示词" },
     groups: groups([
       ["用过以前的 Zeabur", "想要一样好用，但跑在自己的服务器上。"],
       ["自己建站的开发者", "一两个项目，想稳一点、省一点。"],
@@ -177,6 +181,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     lead: "Different people use the same Zeabur OSS in different ways. Find the one closest to you.",
     all: "All use cases",
     related: "Other use cases",
+    cta: { title: "Pick a prompt", accent: "and start installing.", link: "All install prompts" },
     groups: groups([
       ["You used the old Zeabur", "You want it just as easy, on servers you own."],
       ["You host your own projects", "One or two projects. You want them steadier and cheaper."],

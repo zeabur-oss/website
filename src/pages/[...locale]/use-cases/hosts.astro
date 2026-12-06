@@ -1,7 +1,8 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { landingCopy } from "../../../landing/copy.ts"
+import { localePaths, type SiteLocale } from "../../../lib/urls.ts"
 import { hostsCopy } from "../../../use-cases/copy/hosts.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -27,8 +28,7 @@ const t = hostsCopy[locale]
     <Prompt
       id="hosts-prompt"
       locale={locale}
-      text={t.prompt}
-      note={t.promptNote}
+      text={landingCopy[locale].hero.prompt}
       class="mt-10 max-w-[52rem]"
     />
   </Hero>
@@ -89,19 +89,6 @@ const t = hostsCopy[locale]
     <Heading id="others" title={t.others.title} accent={t.others.accent} />
     <p class="lead mt-6 max-w-[48rem]">
       <HeadingText text={t.others.body} />
-    </p>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="self">
-    <Heading id="self" title={t.self.title} />
-    <p class="lead mt-6 max-w-[44rem]">
-      <HeadingText text={t.self.body} />
-    </p>
-    <p class="mt-8">
-      <a href={docsUrl(locale, "zeabur", "install/one-command")} class="more">
-        {t.self.link}
-        <Icon name="arrow_right" class="go" />
-      </a>
     </p>
   </section>
 </UseCasePage>

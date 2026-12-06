@@ -1,9 +1,7 @@
 import { promptUrl, type SiteLocale } from "../../lib/urls.ts"
-import { docsMarkdown, type NodesCopy, type PageBase } from "../page-copy.ts"
+import type { NodesCopy, PageBase } from "../page-copy.ts"
 
 export type HostsCopy = PageBase & {
-  prompt: string
-  promptNote: string
   plan: {
     label: string
     title: string
@@ -31,7 +29,6 @@ export type HostsCopy = PageBase & {
     prompt: string
   }
   others: { label: string; title: string; accent: string; body: string }
-  self: { title: string; body: string; link: string }
 }
 
 export const hostsCopy: Record<SiteLocale, HostsCopy> = {
@@ -44,9 +41,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     title: "主機商自己選，",
     accent: "確認才開。",
     lead: "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
-    prompt: "",
-    promptNote:
-      "貼到 Claude Code 或 Codex，在你自己的電腦上執行。從以前的 Zeabur 搬過來時，它也會一起搬服務。",
     plan: {
       label: "它會停下來等你",
       title: "花錢和改動之前，",
@@ -101,11 +95,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "不在面板裡。",
       body: "Zeabur 開源版沒有自己的資料庫，畫面上的一切都從叢集讀取；拿掉 Zeabur 開源版，服務和資料都留著。",
     },
-    self: {
-      title: "想自己裝？",
-      body: "一行指令裝好 K3s 和 Zeabur 開源版，主機商的設定步驟都在文件裡。",
-      link: "一行指令安裝",
-    },
   },
   "zh-CN": {
     meta: {
@@ -116,9 +105,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     title: "云服务商自己选，",
     accent: "确认才开。",
     lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
-    prompt: "",
-    promptNote:
-      "粘贴到 Claude Code 或 Codex，在你自己的电脑上运行。从以前的 Zeabur 迁移时，它也会一起迁移服务。",
     plan: {
       label: "它会停下来等你",
       title: "花钱和改动之前，",
@@ -173,11 +159,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "不在面板里。",
       body: "Zeabur 开源版没有自己的数据库，界面上的一切都从集群读取；卸载 Zeabur 开源版，服务和数据都留着。",
     },
-    self: {
-      title: "想自己装？",
-      body: "一行命令装好 K3s 和 Zeabur 开源版，云服务商的设置步骤都在文档里。",
-      link: "一行命令安装",
-    },
   },
   en: {
     meta: {
@@ -189,9 +170,6 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     title: "Pick your provider.",
     accent: "Approve before it buys.",
     lead: "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
-    prompt: "",
-    promptNote:
-      "Paste it into Claude Code or Codex running on your own computer. Coming from the old Zeabur, it moves your services too.",
     plan: {
       label: "It stops and waits for you",
       title: "Before it spends or changes anything,",
@@ -252,19 +230,5 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       accent: "not in a panel.",
       body: "Zeabur OSS has no database of its own: everything on screen is read from the cluster, and if you remove Zeabur OSS, your services and data stay.",
     },
-    self: {
-      title: "Rather install it yourself?",
-      body: "One command installs K3s and Zeabur OSS. The docs have the steps for each provider.",
-      link: "Install with one command",
-    },
   },
 }
-
-for (const locale of Object.keys(hostsCopy) as SiteLocale[])
-  hostsCopy[locale].prompt = (
-    {
-      "zh-TW": "讀 {doc}，把我在 Zeabur 的服務搬到我自己的伺服器上，用 Zeabur 開源版管理。",
-      "zh-CN": "读 {doc}，把我在 Zeabur 的服务迁到我自己的服务器上，用 Zeabur 开源版管理。",
-      en: "Read {doc} and move my services off Zeabur onto my own server, managed by Zeabur OSS.",
-    } satisfies Record<SiteLocale, string>
-  )[locale].replace("{doc}", docsMarkdown(locale, "get-started/from-zeabur-com"))
