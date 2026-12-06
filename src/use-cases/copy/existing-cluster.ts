@@ -77,7 +77,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，同事用通行密钥登录，只看得到你给他的项目。",
     },
-    title: "给现有集群加一个控制台，",
+    title: "给现有集群加一个控制台",
     accent: "同事也能自助部署。",
     lead: "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，原有的 Namespace 直接出现在项目页。同事用通行密钥登录，只看得到你给他的项目。",
     prompt: "",

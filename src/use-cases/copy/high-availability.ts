@@ -63,7 +63,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       description:
         "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
     },
-    title: "三台服务器，",
+    title: "三台服务器",
     accent: "宕机一台服务不中断。",
     lead: "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
     nodes: {

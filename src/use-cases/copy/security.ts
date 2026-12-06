@@ -166,7 +166,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 这类工具把找目标、试漏洞、猜密码自动化。Zeabur 开源版的默认设置先挡住其中几招，其余用可选组件和你的设置补上。",
     },
-    title: "AI 攻击工具，",
+    title: "AI 攻击工具",
     accent: "一分钟试 2,900 次密码。",
     lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。每一步都是常见的攻击手法，区别在于全程不用人操作，从扫描到拿到权限可能只要几分钟。",
     stats: [
@@ -190,7 +190,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "自建面板出过的五次入侵，",
+      title: "自建面板出过的五次入侵",
       accent: "在 Zeabur 开源版会停在哪里。",
       body: "瑞士奶酪模型把每层防护比作一片有洞的奶酪：洞的位置各不相同，叠上几片，攻击就很难一路穿过。",
       layers: ["登录", "权限", "容器", "告警"],
@@ -235,7 +235,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     table: {
       label: "逐项对照",
-      title: "常见的攻击手法，",
+      title: "常见的攻击手法",
       accent: "Zeabur 如何保护你。",
       rows: [
         [

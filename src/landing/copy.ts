@@ -355,7 +355,7 @@ const zhCN: LandingCopy = {
   description:
     "点几下就上线，跑在你自己的服务器上。Zeabur 开源版是开源的部署平台：推上代码或挑一个模板就上线，域名、HTTPS、数据库和备份都在同一个面板上。之后的事也能交给 Claude Code 或 Codex。只付服务器的钱，源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["点几下就上线，\n跑在", "你自己的服务器", "上。"],
+    title: ["点几下就上线\n跑在", "你自己的服务器", "上。"],
     lead: "Zeabur 开源版是开源的部署平台。推上代码，或从模板里挑一个 n8n，它就变成一个有网址的服务。之后的部署、排查问题、升级，也能交给 Claude Code 或 Codex。你只付服务器的钱。",
     install: "自己动手安装",
     source: "GitHub",
@@ -420,7 +420,7 @@ const zhCN: LandingCopy = {
     ],
   },
   features: {
-    title: "部署之外，\n还能做这些事。",
+    title: "部署之外\n还能做这些事。",
     body: "数据库支持 PostgreSQL、MySQL、MariaDB、MongoDB 和 Dragonfly。每项功能都有文档。",
     rows: [
       [
@@ -471,7 +471,7 @@ const zhCN: LandingCopy = {
   },
   cases: {
     label: "AI 原生",
-    title: "部署、排障、升级，\n也可以交给 AI 工具。",
+    title: "部署、排障、升级\n也可以交给 AI 工具。",
     list: [
       {
         title: "跟 Claude Code 说“帮我部署”。",
@@ -558,7 +558,7 @@ const zhCN: LandingCopy = {
   ],
   compare: {
     label: "钱和控制权",
-    title: "面板出故障或卸载，\n网站都不受影响。",
+    title: "面板出故障或卸载\n网站都不受影响。",
     body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费，也不按用量计费。服务器向你选的云服务商租，账单直接来自服务商。数据库可以定时每天备份到 S3；服务器和 Zeabur 开源版什么时候升级由你决定，按文档自己做，或让 AI 按文档做。不想用了，移除面板，服务照常运行。",
     hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存在", "AI 怎么操作", "不用了的时候"],

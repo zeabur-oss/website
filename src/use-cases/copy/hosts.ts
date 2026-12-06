@@ -102,7 +102,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       description:
         "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
     },
-    title: "先确认配置和月费，",
+    title: "先确认配置和月费",
     accent: "再开通服务器。",
     lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
     plan: {
