@@ -36,8 +36,8 @@ const isStart = path === docsUrl(locale, repo)
 const { cards, after } = isStart
   ? await startCards(locale, repo, headings)
   : { cards: [], after: false }
-const action =
-  "inline-flex min-h-10 items-center gap-2 rounded-md bg-site-card px-3.5 text-sm font-medium text-site-text no-underline shadow-[0_0_0_1px_var(--site-line)] transition-shadow duration-quick ease-(--ease-site) hover:shadow-[0_0_0_1px_var(--site-line-strong)]"
+// The rail shows the prompt with the page's path only, so the URL doesn't wrap per character.
+const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}`)
 ---
 
 <Site
@@ -80,16 +80,16 @@ const action =
       </h1>
       {entry.data.description && <p class="docs-lead">{entry.data.description}</p>}
       <div class="docs-actions">
-        <button type="button" class={action} data-copy={prompt} data-copied={t.copied}>
+        <button type="button" class="docs-action" data-copy={prompt} data-copied={t.copied}>
           <Icon name="copy_2" />
           <span aria-live="polite">{t.copyPrompt}</span>
         </button>
-        <a class={action} href={markdown}>
+        <a class="docs-action" href={markdown}>
           <Icon name="markdown" />
           {t.viewMarkdown}
         </a>
         {data.editUrl && (
-          <a class={action} href={data.editUrl}>
+          <a class="docs-action" href={data.editUrl}>
             <Icon name="si:github" />
             {t.edit}
           </a>
@@ -97,7 +97,10 @@ const action =
       </div>
       {toc.length > 1 && (
         <details class="docs-toc-inline">
-          <summary>{t.onThisPage}</summary>
+          <summary>
+            {t.onThisPage}
+            <Icon name="down" class="size-3.5" />
+          </summary>
           <DocsToc headings={toc} label={t.onThisPage} />
         </details>
       )}
@@ -141,7 +144,7 @@ const action =
       <div class="docs-ai">
         <b>{t.aiTitle}</b>
         <span>{t.aiBody}</span>
-        <code>{prompt}</code>
+        <code>{shownPrompt}</code>
         <button type="button" data-copy={prompt} data-copied={t.copied}>
           <span aria-live="polite">{t.copy}</span>
         </button>

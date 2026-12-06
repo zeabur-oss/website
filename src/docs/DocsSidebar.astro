@@ -18,12 +18,15 @@ const t = chrome[locale]
 // The overview is a docs page of the site itself, not of a product.
 const current = productIds.find((id) => id === repo)
 const here = (href: string) => (href === path ? "page" : undefined)
+const section = groups.find((g) => g.items.some((i) => i.href === path))?.label
 ---
 
 <!-- A popover below 60rem, opened by the button above the page; a column beside it from 60rem. -->
 <button type="button" class="docs-menu-button" popovertarget="docs-nav">
   <Icon name="menu" />
   {t.nav.menu}
+  {section && <b>{section}</b>}
+  <Icon name="right" class="size-3.5" />
 </button>
 <aside id="docs-nav" class="docs-side" popover aria-label={t.nav.docs}>
   <button type="button" class="docs-menu-close" popovertarget="docs-nav" popovertargetaction="hide">
@@ -84,3 +87,19 @@ const here = (href: string) => (href === path ? "page" : undefined)
     )}
   </nav>
 </aside>
+
+<script>
+  // Brings the current page's link into view in the sidebar's own scroll box.
+  function reveal(side: HTMLElement) {
+    const here = side.querySelector<HTMLElement>('.docs-groups a[aria-current="page"]')
+    if (!here || side.clientHeight === 0) return
+    if (here.offsetTop > side.clientHeight * 0.75)
+      side.scrollTop = here.offsetTop - side.clientHeight / 3
+  }
+  document.addEventListener("astro:page-load", () => {
+    const side = document.querySelector<HTMLElement>(".docs-side")
+    if (!side) return
+    reveal(side)
+    side.addEventListener("toggle", () => reveal(side))
+  })
+</script>
