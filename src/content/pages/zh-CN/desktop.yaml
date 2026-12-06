@@ -47,8 +47,8 @@ how:
       body: Zeabur Desktop 列出 kubeconfig 里的每个 context。Zeatend 装的个人服务器、云厂商的 Kubernetes、团队给你的 kubeconfig 都能用。
       icon: computer
       main:
-        id: "cluster"
-        alt: "集群页：Kubernetes 1.34 即将停止支持，节点内存用到 91%，磁盘用到 88%。"
+        id: "desktop:list"
+        alt: "选择集群页列出 6 个 context，标出当前使用的那个；找不到证书、还没安装 kubelogin 的 context 会写出原因"
     - title: 就是你熟悉的 Zeabur
       body: 新窗口打开的是同一套 Zeabur 开源版界面。有管理权限的话，集群里已经在运行的应用可以直接添加为项目，不用重新部署。
       icon: layers
