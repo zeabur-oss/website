@@ -1,21 +1,22 @@
 ---
 // A sentence to paste into Claude Code or Codex.
 import HeadingText from "../components/HeadingText.astro"
-import AiEntry from "../landing/AiEntry.astro"
-import type { AiKind } from "../landing/copy.ts"
+import CommandBlock from "../landing/CommandBlock.astro"
+import { landingCopy } from "../landing/copy.ts"
+import { siteLocale } from "../lib/urls.ts"
 
 interface Props {
   id: string
   text: string
   note?: string
-  kind?: AiKind
   class?: string
 }
-const { id, text, note, kind, class: className } = Astro.props
+const { id, text, note, class: className } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 ---
 
 <div class:list={["uc-prompt", className]}>
-  <AiEntry id={id} prompt={text} kind={kind} />
+  <CommandBlock id={id} code={text} copy={landingCopy[locale].copy} wrap />
   {note && (
     <p class="mt-3 text-sm text-site-faint">
       <HeadingText text={note} />
