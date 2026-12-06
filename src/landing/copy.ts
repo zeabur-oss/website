@@ -113,7 +113,7 @@ const zhTW: LandingCopy = {
   },
   intro: {
     title: "推上程式碼，\n其他交給平台。",
-    body: "和以前的 Zeabur、Railway 一樣是部署平台，差別是裝在你自己的伺服器上。",
+    body: "SSH 進去更新、設定 HTTPS、寫備份腳本、翻日誌找原因，自己架站的這些雜事，Zeabur 開源版都在你的伺服器上替你做。",
     cells: [
       {
         id: "git-github",
@@ -359,7 +359,7 @@ const zhCN: LandingCopy = {
   },
   intro: {
     title: "推上代码，\n其他交给平台。",
-    body: "和以前的 Zeabur、Railway 一样是部署平台，区别是装在你自己的服务器上。",
+    body: "SSH 进去更新、配置 HTTPS、写备份脚本、翻日志找原因，自己建站的这些杂事，Zeabur 开源版都在你的服务器上替你做。",
     cells: [
       {
         id: "git-github",
@@ -611,7 +611,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   },
   intro: {
     title: "Push your code.\nThe platform does the rest.",
-    body: "It's a deployment platform like the Zeabur you knew or Railway, except it runs on your own server.",
+    body: "Zeabur OSS runs on your own server and takes over the chores of self-hosting: updating over SSH, setting up HTTPS, writing backup scripts and digging through logs.",
     cells: [
       {
         id: "git-github",
