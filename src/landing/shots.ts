@@ -27,7 +27,7 @@ export const identityShot = (name: string, theme: "light" | "dark" = "light") =>
   image("identity", `images/${name}-${theme}.avif`)
 
 /** A screen of Zeatend's terminal interface, 80 × 24, from its docs. */
-export function zeatendScreen(locale: string, name: string): ShotImage {
+function zeatendScreen(locale: string, name: string): ShotImage {
   const src = `/docs-assets/zeatend/docs/screens/80x24/${locale.replace("-", "_")}-${name}.svg`
   const svg = readFileSync(join(process.cwd(), "public", src), "utf8")
   const size = /<svg[^>]* width="(\d+)" height="(\d+)"/.exec(svg)
@@ -43,7 +43,7 @@ export const sizes = {
 }
 
 /** A screen of Zeabur Desktop's own window, from Zeabur's docs. */
-export const desktopShot = (locale: string, name: string) =>
+const desktopShot = (locale: string, name: string) =>
   image(
     "zeabur",
     `${locale}/images/desktop/desktop-${name}-light.avif`,
