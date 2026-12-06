@@ -5,7 +5,13 @@
 ---
 
 <script>
-  import { firstLine, linkEvent, type CodeBlock, type SiteEvent } from "../lib/analytics.ts"
+  import {
+    firstLine,
+    linkEvent,
+    type AiEntryClick,
+    type CodeBlock,
+    type SiteEvent,
+  } from "../lib/analytics.ts"
 
   // Which block was copied: the heading above it, the tab it sits in, its place on the page and
   // its first line. The code is the page's own, never anything a visitor typed.
@@ -86,9 +92,13 @@
       if (!(event.target instanceof Element)) return
       const copy = event.target.closest<HTMLElement>(".expressive-code .copy button")
       const block = copy?.closest(".expressive-code")
-      // A prompt or command outside the docs (CommandBlock): its code element's id names it.
-      const command = event.target.closest<HTMLElement>(".command .copy-button")
-      const code = command && document.getElementById(command.getAttribute("commandfor") ?? "")
+      // A prompt or command outside the docs (CommandBlock, AiEntry): its code element's id names it.
+      const command = event.target.closest<HTMLElement>(
+        ".command .copy-button, .ai-entry-copy-button",
+      )
+      const code =
+        command &&
+        document.getElementById(command.getAttribute("commandfor") ?? command.dataset.prompt ?? "")
       const found: SiteEvent | undefined =
         copy && block
           ? { name: "code_copied", props: codeBlock(block, copy.dataset.code ?? "", "button") }
@@ -106,6 +116,11 @@
         ? { ...commandBlock(code, "selection"), first_line: firstLine(selected.code) }
         : codeBlock(selected.block, selected.code, "selection")
       void sender.then((send) => send({ name: "code_copied", props }))
+    })
+
+    document.addEventListener("ai-entry", (event) => {
+      const props = (event as CustomEvent<AiEntryClick>).detail
+      void sender.then((send) => send({ name: "ai_entry_clicked", props }))
     })
 
     document.addEventListener("astro:page-load", () => void sender.then(watchStart))

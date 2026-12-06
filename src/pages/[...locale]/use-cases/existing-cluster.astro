@@ -28,7 +28,7 @@ const blocks = [
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
-        <Prompt id="cluster-prompt" text={t.prompt} note={t.promptNote} />
+        <Prompt id="cluster-prompt" kind="install" text={t.prompt} note={t.promptNote} />
         <p class="mt-4">
           <a href={productUrl(locale, "desktop")} class="more">
             {t.desktopLink}

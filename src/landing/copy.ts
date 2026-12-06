@@ -21,6 +21,8 @@ export type Case = {
   page?: UseCasePage
   /** A prompt to copy, shown above the link. */
   prompt?: string
+  /** What the prompt does, for the words on its button. */
+  kind?: AiKind
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
   detail: Shot & { label: string }
@@ -67,9 +69,20 @@ export type LandingCopy = {
   }
   final: { title: string; install: string }
   copy: { label: string; done: string; failed: string }
+  /** A prompt behind a button (AiEntry): the hero's heading and line, then the buttons. */
+  ai: {
+    title: string
+    line: string
+    full: string
+    claude: string
+    codex: string
+  } & Record<AiKind, { label: string; copy: string }>
   members: { label: string; title: string; lead: string; community: string }
   discord: { label: string; title: string; body: string; link: string }
 }
+
+/** Install and migration prompts name the task on their button; any other prompt is `hand`. */
+export type AiKind = "install" | "migrate" | "hand"
 
 type Row = { who: string; where: string; ai: string; leave: string }
 
@@ -266,8 +279,9 @@ const zhTW: LandingCopy = {
     {
       tab: "以前的 Zeabur 年底關閉",
       title: "從以前的 Zeabur 搬過來。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：它會列出你的服務、變數、資料庫和網域，在新主機上重建，連資料庫和磁碟的資料一起還原，再用臨時網址測過。等你同意才切換，網域的 DNS 由你自己到網域商改。舊的服務會留到你刪除，或以前的 Zeabur 方案到期為止。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。AI 會先列出你的服務、資料庫和網域，再到新主機上重建，並還原資料。",
       link: "搬家指南",
+      kind: "migrate",
       prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 專案的服務清單" },
@@ -275,10 +289,11 @@ const zhTW: LandingCopy = {
     },
     {
       title: "從 VPS 上的 Docker Compose 搬過來。",
-      body: "複製下面這段給 Claude Code 或 Codex，它會照文件把 Docker Compose 的服務和資料庫搬到一台新伺服器，動手前先列出要建立的服務和要搬的資料，等你確認。原本的 VPS 照常跑，確認沒問題再切換。搬完之後，繼續用你習慣的 AI 管理。",
+      body: "你確認要建的服務和要搬的資料後，AI 才把服務和資料庫搬到新伺服器。原本的 VPS 照常跑，測過沒問題再切換。",
       prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到裝了 Zeabur 開源版的新伺服器，資料庫的資料也一起搬。切換之前不要停掉原本的服務。動手前先列出要建立的服務和要搬的資料，等我確認。`,
       link: "想自己搬：匯入 Docker Compose",
       slug: "deploy/compose",
+      kind: "migrate",
       main: {
         id: "compose-services",
         alt: "讀取後的服務清單：db 換成 Zeabur 開源版管理的 PostgreSQL，下方列出和原本不同的地方",
@@ -295,6 +310,7 @@ const zhTW: LandingCopy = {
       link: "裝進既有叢集",
       prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立或修改什麼，等我同意。`,
       slug: "install/existing-cluster",
+      kind: "install",
       main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
       detail: {
         id: "members-invite-review",
@@ -332,10 +348,20 @@ const zhTW: LandingCopy = {
     scene: { panel: "面板", database: "面板的資料庫" },
   },
   final: {
-    title: "貼給 Claude Code 或 Codex，\n開始安裝。",
+    title: "安裝 Zeabur。",
     install: "安裝指南",
   },
   copy: { label: "複製", done: "已複製", failed: "無法複製" },
+  ai: {
+    title: "用 AI 安裝 Zeabur",
+    line: "AI 先列出安裝計畫，你同意後才動手。",
+    full: "查看完整指令",
+    claude: "在 Claude Code 開啟",
+    codex: "在 Codex 開啟",
+    install: { label: "用 AI 安裝", copy: "複製安裝指令" },
+    migrate: { label: "用 AI 搬家", copy: "複製搬家指令" },
+    hand: { label: "交給 AI", copy: "複製指令" },
+  },
   members: {
     label: "專案",
     title: "Zeabur 的所有開源專案",
@@ -519,8 +545,9 @@ const zhCN: LandingCopy = {
     {
       tab: "以前的 Zeabur 年底关闭",
       title: "从以前的 Zeabur 迁过来。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：它会列出你的服务、变量、数据库和域名，在新服务器上重建，连数据库和磁盘的数据一起恢复，再用临时网址测试。等你同意才切换，域名的 DNS 由你自己到域名服务商那里改。旧的服务会保留到你删除，或以前的 Zeabur 套餐到期为止。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。AI 会先列出你的服务、数据库和域名，再到新服务器上重建，并恢复数据。",
       link: "迁移指南",
+      kind: "migrate",
       prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "shop 项目的服务列表" },
@@ -528,10 +555,11 @@ const zhCN: LandingCopy = {
     },
     {
       title: "把 VPS 上的 Docker Compose 迁移过来。",
-      body: "复制下面这段给 Claude Code 或 Codex，它会照文档把 Docker Compose 的服务和数据库迁到一台新服务器，动手前先列出要创建的服务和要迁的数据，等你确认。原来的 VPS 照常运行，确认没问题再切换。迁完之后，继续用你习惯的 AI 管理。",
+      body: "你确认要创建的服务和要迁的数据后，AI 才把服务和数据库迁到新服务器。原来的 VPS 照常运行，测过没问题再切换。",
       prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到装了 Zeabur 开源版的新服务器，数据库的数据也一起迁。切换之前不要停掉原来的服务。动手前先列出要创建的服务和要迁的数据，等我确认。`,
       link: "想自己迁：导入 Docker Compose",
       slug: "deploy/compose",
+      kind: "migrate",
       main: {
         id: "compose-services",
         alt: "读取后的服务列表：db 换成 Zeabur 开源版管理的 PostgreSQL，下方列出与原服务的差异",
@@ -548,6 +576,7 @@ const zhCN: LandingCopy = {
       link: "装进已有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
       slug: "install/existing-cluster",
+      kind: "install",
       main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
       detail: {
         id: "members-invite-review",
@@ -585,10 +614,20 @@ const zhCN: LandingCopy = {
     scene: { panel: "面板", database: "面板的数据库" },
   },
   final: {
-    title: "用 Claude Code 或 Codex\n安装。",
+    title: "安装 Zeabur。",
     install: "安装指南",
   },
   copy: { label: "复制", done: "已复制", failed: "无法复制" },
+  ai: {
+    title: "用 AI 安装 Zeabur",
+    line: "AI 先列出安装计划，你同意后才动手。",
+    full: "查看完整指令",
+    claude: "在 Claude Code 中打开",
+    codex: "在 Codex 中打开",
+    install: { label: "用 AI 安装", copy: "复制安装指令" },
+    migrate: { label: "用 AI 迁移", copy: "复制迁移指令" },
+    hand: { label: "交给 AI", copy: "复制指令" },
+  },
   members: {
     label: "项目",
     title: "Zeabur 的全部开源项目",
@@ -786,8 +825,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     {
       tab: "The old Zeabur shuts down this year",
       title: "Move over from the old Zeabur.",
-      body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: it lists your services, variables, databases and domains, rebuilds them on a new server, restores the database and disk data, and tests them on a temporary URL. It switches over only when you agree, and you change your domain's DNS at your registrar yourself. Your old services stay until you delete them or your old Zeabur plan ends.",
+      body: "The old Zeabur shuts down on December 31, 2026. AI lists your services, databases and domains, rebuilds them on a new server, and restores the data.",
       link: "Migration guide",
+      kind: "migrate",
       prompt: `Read ${docsMarkdown("en", "get-started/from-zeabur-com")} and move my services from the old Zeabur to Zeabur OSS on my own server.`,
       slug: "get-started/from-zeabur-com",
       main: { id: "project-services", alt: "The shop project's services" },
@@ -799,10 +839,11 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     },
     {
       title: "Move over from Docker Compose on a VPS.",
-      body: "Copy this to Claude Code or Codex. It follows the docs to move your Docker Compose services and databases to a new server, and lists the services and data before it starts, then waits for your OK. Your old VPS keeps running until you're ready to switch. After the move, keep running things with the AI you already use.",
+      body: "Once you approve the list of services and data, AI moves your services and databases to a new server. Your old VPS keeps running until you test the new one and switch.",
       prompt: `Move the services this VPS runs with Docker Compose to the new server running Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Don't stop the old services before we switch. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
       link: "Do it yourself: import Docker Compose",
       slug: "deploy/compose",
+      kind: "migrate",
       main: {
         id: "compose-services",
         alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
@@ -819,6 +860,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       link: "Install into a cluster",
       prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,
       slug: "install/existing-cluster",
+      kind: "install",
       main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
       detail: {
         id: "members-invite-review",
@@ -856,10 +898,20 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     scene: { panel: "Dashboard", database: "Dashboard database" },
   },
   final: {
-    title: "Install with\nClaude Code or Codex.",
+    title: "Install Zeabur.",
     install: "Install guide",
   },
   copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },
+  ai: {
+    title: "Install Zeabur with AI",
+    line: "AI lists an install plan first and starts once you approve it.",
+    full: "View full prompt",
+    claude: "Open in Claude Code",
+    codex: "Open in Codex",
+    install: { label: "Install with AI", copy: "Copy install prompt" },
+    migrate: { label: "Move with AI", copy: "Copy migration prompt" },
+    hand: { label: "Hand it to AI", copy: "Copy prompt" },
+  },
   members: {
     label: "Projects",
     title: "Every Zeabur open-source project",

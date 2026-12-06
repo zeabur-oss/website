@@ -32,7 +32,6 @@ type CatalogCopy = {
   agent: {
     title: string
     body: string
-    copy: { label: string; done: string; failed: string }
     templates: (id: string, docs: string) => string
     components: (id: string, docs: string) => string
   }
@@ -118,7 +117,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
     agent: {
       title: "Hand it to an agent",
       body: "Paste this into Claude Code or Codex on a computer that can reach your cluster. The agent shows you each change and applies it only after you agree.",
-      copy: { label: "Copy the prompt", done: "Copied", failed: "Could not copy" },
       templates: (id, docs) =>
         `Deploy the Zeabur Catalog template ${id} to my Zeabur OSS cluster. Follow ${docs}, section "Deploy with an agent".`,
       components: (id, docs) =>
@@ -210,7 +208,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
     agent: {
       title: "交給 Agent",
       body: "在連得到叢集的電腦上，把這句話貼到 Claude Code 或 Codex。Agent 會先給你看每個改動，你同意後才套用。",
-      copy: { label: "複製這句話", done: "已複製", failed: "無法複製" },
       templates: (id, docs) =>
         `把 Zeabur Catalog 範本 ${id} 部署到我的 Zeabur 開源版叢集。照著 ${docs} 裡「交給 Agent 部署」那一節做。`,
       components: (id, docs) =>
@@ -301,7 +298,6 @@ export const catalogCopy: Record<SiteLocale, CatalogCopy> = {
     agent: {
       title: "交给 Agent",
       body: "在连得到集群的电脑上，把这句话粘贴到 Claude Code 或 Codex。Agent 会先给你看每个改动，你同意后才应用。",
-      copy: { label: "复制这句话", done: "已复制", failed: "无法复制" },
       templates: (id, docs) =>
         `把 Zeabur Catalog 模板 ${id} 部署到我的 Zeabur 开源版集群。按照 ${docs} 中“交给 Agent 部署”一节操作。`,
       components: (id, docs) =>

@@ -1,0 +1,203 @@
+---
+// A prompt for Claude Code or Codex behind one button: it opens a panel to copy the prompt, open it
+// in either app, or read it in full. The default slot holds the buttons beside the toggle. The
+// panel comes right after the toggle, so Tab reaches it first; CSS shows it under the row.
+import Icon from "../components/Icon.astro"
+import { siteLocale } from "../lib/urls.ts"
+import CommandBlock from "./CommandBlock.astro"
+import { landingCopy, type AiKind } from "./copy.ts"
+
+interface Props {
+  /** The prompt's code element; the panel is `${id}-panel`. Analytics names a copy by it. */
+  id: string
+  prompt: string
+  kind?: AiKind
+  /** `primary` for the page's main call to action. */
+  primary?: boolean
+  class?: string
+}
+const { id, prompt, kind = "hand", primary, class: className } = Astro.props
+const t = landingCopy[siteLocale(Astro.currentLocale)]
+const { label, copy } = t.ai[kind]
+const q = encodeURIComponent(prompt)
+// https://code.claude.com/docs/en/deep-links and https://developers.openai.com/codex/app/commands:
+// both put the prompt in the input box and wait for the reader to send it. Claude Code takes at
+// most 5,000 characters.
+const apps = [
+  ...(prompt.length <= 5000
+    ? [{ app: "claude", href: `claude-cli://open?q=${q}`, text: t.ai.claude }]
+    : []),
+  { app: "codex", href: `codex://new?prompt=${q}`, text: t.ai.codex },
+]
+---
+
+<div class:list={["ai-entry", className]} data-prompt={id} data-kind={kind}>
+  <button
+    type="button"
+    class:list={["button", primary && "primary", "ai-entry-toggle"]}
+    aria-expanded="false"
+    aria-controls={`${id}-panel`}
+  >
+    {label}
+    <Icon name="down" class="ai-entry-chevron" />
+  </button>
+  <div
+    id={`${id}-panel`}
+    class="ai-entry-panel command"
+    data-copy-done={t.copy.done}
+    data-copy-failed={t.copy.failed}
+    hidden
+  >
+    <div class="ai-entry-row">
+      <span class="ai-entry-copy">
+        <button type="button" class="button ai-entry-copy-button" data-prompt={id}>
+          <span class="when-idle">
+            <Icon name="copy_2" />
+          </span>
+          <span class="when-copied">
+            <Icon name="check" />
+          </span>
+          {copy}
+        </button>
+        <span class="tip" role="status"></span>
+      </span>
+      {apps.map(({ app, href, text }) => (
+        <a href={href} class="button" data-action={app}>
+          {text}
+          <Icon name="arrow_right_up" />
+        </a>
+      ))}
+    </div>
+    <details class="ai-entry-full">
+      <summary data-action="full">
+        <Icon name="down" class="ai-entry-chevron" />
+        {t.ai.full}
+      </summary>
+      <CommandBlock id={id} code={prompt} copy={t.copy} wrap class="prompt" />
+    </details>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .ai-entry,
+  .ai-entry-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ai-entry :global(.ai-entry-chevron) {
+    transition: rotate var(--transition-duration-quick) var(--ease-site);
+  }
+  [aria-expanded="true"] > :global(.ai-entry-chevron),
+  .ai-entry-full[open] > summary > :global(.ai-entry-chevron) {
+    rotate: 180deg;
+  }
+  .ai-entry-panel {
+    order: 1;
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+    padding: 1rem;
+    border: var(--stroke) solid var(--site-line);
+    border-radius: var(--radius-lg);
+    background: var(--site-bg-soft);
+  }
+  .ai-entry-panel[hidden] {
+    display: none;
+  }
+  .ai-entry-row .button {
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+    font-size: var(--text-sm);
+  }
+  .ai-entry-copy {
+    position: relative;
+  }
+  .when-copied,
+  [data-copied] .when-idle {
+    display: none;
+  }
+  [data-copied] .when-copied {
+    display: contents;
+    color: var(--site-accent);
+  }
+  .tip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 0.375rem);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-md);
+    background: var(--site-text);
+    color: var(--site-bg);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tip:not(:empty) {
+    opacity: 1;
+  }
+  .ai-entry-full {
+    margin-top: 0.75rem;
+  }
+  .ai-entry-full > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    color: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .ai-entry-full > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ai-entry-full > summary:hover {
+    color: var(--site-accent);
+  }
+  .ai-entry-full :global(.icon) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .ai-entry-full > :global(.command) {
+    margin-top: 0.5rem;
+  }
+</style>
+
+<script>
+  import type { AiEntryAction } from "../lib/analytics.ts"
+  import { copyPrompt } from "./copy-prompt.ts"
+
+  // Says what was clicked as an "ai-entry" event on the document; Analytics sends it on.
+  function report(entry: HTMLElement, action: AiEntryAction) {
+    const { prompt = "", kind = "" } = entry.dataset
+    document.dispatchEvent(new CustomEvent("ai-entry", { detail: { prompt, kind, action } }))
+  }
+
+  document.addEventListener("click", (event) => {
+    const el = event.target instanceof Element ? event.target : null
+    const entry = el?.closest<HTMLElement>(".ai-entry")
+    if (!el || !entry) return
+    const copy = el.closest<HTMLElement>(".ai-entry-copy-button")
+    const prompt = document.getElementById(copy?.dataset.prompt ?? "")
+    if (copy && prompt) void copyPrompt(copy, prompt)
+    const toggle = el.closest(".ai-entry-toggle")
+    const panel = document.getElementById(toggle?.getAttribute("aria-controls") ?? "")
+    if (toggle && panel) {
+      const open = toggle.getAttribute("aria-expanded") !== "true"
+      toggle.setAttribute("aria-expanded", String(open))
+      panel.hidden = !open
+      report(entry, open ? "open" : "close")
+    }
+    const action = el.closest<HTMLElement>("[data-action]")?.dataset.action
+    // The summary's click comes before the <details> opens.
+    if (action === "full" && !el.closest("details")?.open) report(entry, "full")
+    if (action === "claude" || action === "codex") report(entry, action)
+    // The links beside the toggle, such as the install guide.
+    const link = el.closest("a")
+    if (link && !link.closest(".ai-entry-panel")) report(entry, "link")
+  })
+</script>

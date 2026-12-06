@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro"
 import { docsUrl, siteLocale } from "../lib/urls.ts"
 import { hostsCopy } from "../use-cases/copy/hosts.ts"
 import { useCaseUrl } from "../use-cases/list.ts"
-import CommandBlock from "./CommandBlock.astro"
+import AiEntry from "./AiEntry.astro"
 import { landingCopy } from "./copy.ts"
 import { productCopy } from "./product-copy.ts"
 
@@ -57,12 +57,10 @@ const manual = [
           <Icon name="arrow_right" class="size-4" />
         </a>
       </h3>
-      <CommandBlock
+      <AiEntry
         id={`start-${way.id}-prompt`}
-        code={way.prompt}
-        copy={home.copy}
-        wrap
-        class="prompt"
+        prompt={way.prompt}
+        kind={way.id === "migrate" ? "migrate" : "install"}
       />
     </li>
   ))}
