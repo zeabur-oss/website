@@ -95,27 +95,10 @@
 .bento > li:nth-child(5) {
   --tone: #e5484d;
 }
-.bento > li:first-child {
-  box-shadow: none;
-  background: var(--site-accent);
-  color: #fff;
-}
-/* In the dark theme the first card is a dark card like the others, tinted violet. */
-:root[data-theme="dark"] .bento > li:first-child {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--violet) 50%, transparent);
-  background: color-mix(in srgb, var(--violet) 20%, var(--site-bg-soft));
-}
-:root[data-theme="dark"] .bento > li:first-child .bento-before {
-  color: var(--site-accent);
-}
 .bento-before {
   font-family: var(--font-stack-mono);
   font-size: 0.8125rem;
   color: var(--tone);
-}
-.bento > li:first-child .bento-before,
-.bento > li:first-child p {
-  color: rgb(255 255 255 / 0.8);
 }
 .bento s {
   text-decoration-thickness: 2px;
