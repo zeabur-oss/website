@@ -66,7 +66,7 @@ const [hero1, heroAccent, hero2] = t.hero.title
       <HeadingText text={hero2} />
     </h1>
     <div class="hero-grid">
-      <div>
+      <div class="max-w-[46rem]">
         <p class="lead">
           <HeadingText text={t.hero.lead} />
         </p>
@@ -81,14 +81,6 @@ const [hero1, heroAccent, hero2] = t.hero.title
           </a>
         </div>
       </div>
-      <ol class="points">
-        {t.hero.points.map((p, i) => (
-          <li>
-            <span class="label">{number(i)}</span>
-            <HeadingText text={p} />
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -122,10 +114,42 @@ const [hero1, heroAccent, hero2] = t.hero.title
     </div>
   </div>
 
+  <section class="wrap intro reveal" aria-labelledby="intro-title">
+    <div>
+      <h2 id="intro-title" class="heavy">
+        <Lines text={t.intro.title} />
+      </h2>
+      <p class="lead mt-6">
+        <HeadingText text={t.intro.body} />
+      </p>
+      <p class="mt-6 body opacity-80">
+        <HeadingText text={t.intro.start} />
+      </p>
+    </div>
+    <div class="intro-sides">
+      {[
+        { side: t.intro.byHand, ours: false },
+        { side: t.intro.withUs, ours: true },
+      ].map(({ side, ours }) => (
+        <div class:list={["intro-side", ours && "ours"]}>
+          <p class="intro-label">{side.label}</p>
+          <ul>
+            {side.items.map((item) => (
+              <li>
+                {ours ? <Icon name="check" class="size-4" /> : <span class="dot" />}
+                <HeadingText text={item} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <section class="cases" aria-labelledby="cases-title">
     <div class="wrap cases-grid reveal">
       <h2 id="cases-title" class="heavy cases-title">
-        <HeadingText text={t.cases.title} />
+        <Lines text={t.cases.title} />
       </h2>
       <CaseList locale={locale} list={t.cases.list} />
     </div>
