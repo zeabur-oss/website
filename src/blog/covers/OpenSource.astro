@@ -3,12 +3,9 @@
 // Zeabur changing the same Deployment, then sign-in and builds. Specimens quote the product's
 // own strings (zeabur web/src/i18n, identity zeabur-identity-ui).
 import Logo from "../../components/Logo.astro"
-import type { SiteLocale } from "../../lib/urls.ts"
+import { siteLocale, type SiteLocale } from "../../lib/urls.ts"
 import "./cover.css"
 
-interface Props {
-  locale: SiteLocale
-}
 type Copy = {
   hero: { big: string; small: string }
   same: { big: string; small: string; apply: string }
@@ -76,7 +73,7 @@ const copy: Record<SiteLocale, Copy> = {
     },
   },
 }
-const c = copy[Astro.props.locale]
+const c = copy[siteLocale(Astro.currentLocale)]
 ---
 
 <div class="cover-frame open-cover">

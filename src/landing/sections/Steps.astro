@@ -6,7 +6,7 @@ import SectionHead from "../blocks/SectionHead.astro"
 import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, text: t } = Astro.props
+const { text: t } = Astro.props
 const how = t.how
 const pictured = how.steps.some((x) => x.main || x.prompt)
 const items = how.steps.map((x, i) => ({ ...x, tab: String(i + 1).padStart(2, "0") }))
@@ -16,7 +16,7 @@ const items = how.steps.map((x, i) => ({ ...x, tab: String(i + 1).padStart(2, "0
   <section class="cases" aria-labelledby="how">
     <div class="wrap cases-grid reveal">
       <SectionHead id="how" title={how.titleDim} accent={how.title} />
-      <ProductCases locale={locale} id="how" items={items} />
+      <ProductCases id="how" items={items} />
     </div>
   </section>
 ) : (

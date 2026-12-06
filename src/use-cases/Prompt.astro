@@ -3,16 +3,16 @@
 import HeadingText from "../components/HeadingText.astro"
 import CommandBlock from "../landing/CommandBlock.astro"
 import { landingCopy } from "../landing/copy.ts"
-import type { SiteLocale } from "../lib/urls.ts"
+import { siteLocale } from "../lib/urls.ts"
 
 interface Props {
   id: string
-  locale: SiteLocale
   text: string
   note?: string
   class?: string
 }
-const { id, locale, text, note, class: className } = Astro.props
+const { id, text, note, class: className } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 ---
 
 <div class:list={["uc-prompt", className]}>

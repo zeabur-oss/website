@@ -1,7 +1,7 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { securityCopy } from "../../../use-cases/copy/security.ts"
 import Cheese from "../../../use-cases/Cheese.astro"
 import Heading from "../../../use-cases/Heading.astro"
@@ -10,7 +10,7 @@ import Prompt from "../../../use-cases/Prompt.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
-const { locale } = Astro.props as { locale: SiteLocale }
+const locale = siteLocale(Astro.currentLocale)
 const t = securityCopy[locale]
 const c = t.cheese
 // Icon and status tone of each attack, in the order of `t.table.rows`.
@@ -28,7 +28,6 @@ const attacks: [string, "on" | "opt" | "you"][] = [
 ---
 
 <UseCasePage
-  locale={locale}
   page="security"
   title={t.meta.title}
   description={t.meta.description}
@@ -113,7 +112,7 @@ const attacks: [string, "on" | "opt" | "you"][] = [
           <HeadingText text={t.check.body} />
         </p>
       </div>
-      <Prompt id="security-prompt" locale={locale} text={t.check.prompt} />
+      <Prompt id="security-prompt" text={t.check.prompt} />
     </div>
     <p class="mt-10">
       <a href={docsUrl(locale, "zeabur", "reference/security")} class="more">

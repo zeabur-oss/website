@@ -3,7 +3,6 @@
 import BuildQueue from "../components/imagery/BuildQueue.astro"
 import OssMap from "../components/imagery/OssMap.astro"
 import TestedOn from "../components/imagery/TestedOn.astro"
-import { siteLocale } from "../lib/urls.ts"
 import HotelKeycard from "./figures/HotelKeycard.astro"
 import LoginFlow from "./figures/LoginFlow.astro"
 import TrustStructure from "./figures/TrustStructure.astro"
@@ -14,14 +13,13 @@ interface Props {
   label: string
 }
 const { name, label } = Astro.props
-const locale = siteLocale(Astro.params.locale)
 ---
 
 <figure class="post-figure">
   {name === "oss-map" && <OssMap label={label} />}
   {name === "build-queue" && <BuildQueue label={label} />}
   {name === "tested-on" && <TestedOn label={label} />}
-  {name === "trust-structure" && <TrustStructure label={label} locale={locale} />}
-  {name === "login-flow" && <LoginFlow label={label} locale={locale} />}
-  {name === "hotel-keycard" && <HotelKeycard label={label} locale={locale} />}
+  {name === "trust-structure" && <TrustStructure label={label} />}
+  {name === "login-flow" && <LoginFlow label={label} />}
+  {name === "hotel-keycard" && <HotelKeycard label={label} />}
 </figure>

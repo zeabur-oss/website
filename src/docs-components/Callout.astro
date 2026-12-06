@@ -7,7 +7,7 @@ interface Props {
   title?: string
 }
 const { type = "info", title } = Astro.props
-const locale = siteLocale(Astro.url.pathname.split("/")[1])
+const locale = siteLocale(Astro.currentLocale)
 const label = title ?? docsCopy[locale].callout[type]
 ---
 

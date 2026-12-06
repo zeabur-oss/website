@@ -2,12 +2,11 @@
 // Sign-in as zeabur-auth does it (authorization code, PKCE S256, state in a sealed cookie), then
 // requests with the user's access token, and a refresh within the session.
 import Icon from "../../components/Icon.astro"
-import type { SiteLocale } from "../../lib/urls.ts"
+import { siteLocale } from "../../lib/urls.ts"
 import { figureCopy } from "./text.ts"
 
 interface Props {
   label: string
-  locale: SiteLocale
 }
 
 // Lanes: 0 browser, 1 Zeabur, 2 Zeabur Identity, 3 kube-apiserver.
@@ -195,7 +194,7 @@ const copy = {
     ] satisfies Phase[],
   },
 }
-const t = figureCopy(copy, Astro.props.locale)
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
 let row = 1
 const rows = t.phases.map((phase, i) => ({
   ...phase,

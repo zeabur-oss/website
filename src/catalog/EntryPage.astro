@@ -5,7 +5,7 @@ import { dateFormat } from "../blog/blog.ts"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
 import { productName } from "../lib/products.ts"
-import { productUrl, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { productUrl, siteLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 import { catalogCopy } from "./copy.ts"
 import Section from "./Section.astro"
 import {
@@ -23,7 +23,6 @@ import {
 // What someone choosing a server reads first, then the technical details folded away.
 // The default slot holds sections shown open; the "details" slot holds folded ones.
 interface Props {
-  locale: SiteLocale
   kind: EntryKind
   entry: {
     id: string
@@ -41,7 +40,8 @@ interface Props {
   /** Facts before the licence and the source file, in the technical details. */
   facts: { label: string; value: string }[]
 }
-const { locale, kind, entry: x, title, actions, glance = [], facts } = Astro.props
+const { kind, entry: x, title, actions, glance = [], facts } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = catalogCopy[locale]
 const words = kind === "templates" ? t.template : t.component
 const date = dateFormat(locale, "medium")
@@ -83,7 +83,6 @@ const allFacts = [
 ---
 
 <Site
-  locale={locale}
   title={title}
   description={description}
   section="templates"

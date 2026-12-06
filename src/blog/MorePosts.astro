@@ -1,16 +1,16 @@
 ---
 // Other posts in the same language, under a post.
 import Icon from "../components/Icon.astro"
-import { blogUrl, type SiteLocale } from "../lib/urls.ts"
+import { blogUrl, siteLocale } from "../lib/urls.ts"
 import type { Post } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
 import PostCard from "./PostCard.astro"
 
 interface Props {
   posts: Post[]
-  locale: SiteLocale
 }
-const { posts, locale } = Astro.props
+const { posts } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = blogCopy[locale]
 ---
 
@@ -20,7 +20,7 @@ const t = blogCopy[locale]
     <ul class="blog-cards">
       {posts.map((p) => (
         <li>
-          <PostCard post={p} locale={locale} />
+          <PostCard post={p} />
         </li>
       ))}
     </ul>

@@ -3,12 +3,9 @@
 // covers. Specimens quote the product's own strings (web/src/i18n, zeabur-installer) in the way
 // the product shows them.
 import Logo from "../../components/Logo.astro"
-import type { SiteLocale } from "../../lib/urls.ts"
+import { siteLocale, type SiteLocale } from "../../lib/urls.ts"
 import "./cover.css"
 
-interface Props {
-  locale: SiteLocale
-}
 type Specimen =
   | { kind: "build"; title: string; reason: string; link: string }
   | { kind: "port"; note: string; button: string }
@@ -158,7 +155,7 @@ const copy: Record<SiteLocale, Tile[]> = {
     },
   ],
 }
-const tiles = copy[Astro.props.locale]
+const tiles = copy[siteLocale(Astro.currentLocale)]
 ---
 
 <div class="cover-frame release-cover">

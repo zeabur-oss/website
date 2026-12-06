@@ -10,11 +10,11 @@ export async function getStaticPaths() {
     if (!pageSlugs.includes(slug))
       throw new Error(`src/content/pages/${id}.yaml has no row in site-pages.ts`)
   }
-  return localePaths().flatMap(({ params, props }) =>
-    pageSlugs.map((product) => ({ params: { ...params, product }, props: { ...props, product } })),
+  return localePaths().flatMap(({ params }) =>
+    pageSlugs.map((product) => ({ params: { ...params, product }, props: { product } })),
   )
 }
-const { locale, product } = Astro.props
+const { product } = Astro.props
 ---
 
-<ProductPage locale={locale} slug={product} />
+<ProductPage slug={product} />

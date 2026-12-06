@@ -2,7 +2,7 @@
 // How to start: the ways to start Zeabur, first steps with commands, a file to copy, or downloads.
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
-import { docsUrl } from "../../lib/urls.ts"
+import { docsUrl, siteLocale } from "../../lib/urls.ts"
 import SectionHead from "../blocks/SectionHead.astro"
 import CommandBlock from "../CommandBlock.astro"
 import { landingCopy } from "../copy.ts"
@@ -12,7 +12,8 @@ import Downloads from "./Downloads.astro"
 import { command, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t } = Astro.props
+const { row, text: t } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const start = row.start
 const docs = docsUrl(locale, row.repo, row.docs)
 const home = landingCopy[locale]
@@ -59,7 +60,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
             <CommandBlock id="start-prompt" code={home.hero.prompt} copy={home.copy} wrap />
           </div>
           <div class="mt-14">
-            <StartWays locale={locale} />
+            <StartWays />
           </div>
         </>
       )}

@@ -3,7 +3,7 @@
 // prompt to copy.
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
-import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../../lib/urls.ts"
+import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../../lib/urls.ts"
 import CommandBlock from "../CommandBlock.astro"
 import { landingCopy } from "../copy.ts"
 import { anyShot } from "../shots.ts"
@@ -20,11 +20,11 @@ export type CaseItem = {
 }
 
 interface Props {
-  locale: SiteLocale
   id: string
   items: CaseItem[]
 }
-const { locale, id, items } = Astro.props
+const { id, items } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const tiles = ["#6300FF", "#EE430E", "#326CE5"]
 // Terminal screens are shown whole, not cropped.
 const whole = (shotId: string) => shotId.includes(":")

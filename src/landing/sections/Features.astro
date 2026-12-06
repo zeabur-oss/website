@@ -3,13 +3,14 @@ import FeatureIndex from "../blocks/FeatureIndex.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import { featureCopy } from "../features.ts"
 import type { SectionProps } from "./section.ts"
+import { siteLocale } from "../../lib/urls.ts"
 
 type Props = SectionProps
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const f = featureCopy[locale]
 ---
 
 <section class="wrap uc-section reveal" id="features" aria-labelledby="features-title">
   <SectionHead id="features-title" title={f.index.title} lead={f.index.lead} />
-  <FeatureIndex locale={locale} />
+  <FeatureIndex />
 </section>

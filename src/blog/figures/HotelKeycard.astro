@@ -2,14 +2,13 @@
 // Zeabur Identity as the front desk, kube-apiserver as the door lock, Zeabur as the runner who
 // opens doors with the guest's own card.
 import Icon from "../../components/Icon.astro"
-import type { SiteLocale } from "../../lib/urls.ts"
+import { siteLocale } from "../../lib/urls.ts"
 import FigArrow from "./FigArrow.astro"
 import FigNode from "./FigNode.astro"
 import { figureCopy } from "./text.ts"
 
 interface Props {
   label: string
-  locale: SiteLocale
 }
 
 const copy = {
@@ -166,7 +165,7 @@ const copy = {
     ],
   },
 }
-const t = figureCopy(copy, Astro.props.locale)
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
 const last = t.actors.length - 1
 ---
 

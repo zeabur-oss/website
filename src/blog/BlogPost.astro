@@ -43,7 +43,6 @@ const image = `/og/blog/${locale}/${slug}.png`
 ---
 
 <Site
-  locale={locale}
   title={`${title} · Zeabur Open Source`}
   description={description}
   section="blog"
@@ -69,10 +68,10 @@ const image = `/og/blog/${locale}/${slug}.png`
     </a>
     <header class="post-head">
       <h1 class="heavy">
-        <HeadingText text={title} locale={locale} />
+        <HeadingText text={title} />
       </h1>
       <p class="lead">
-        <HeadingText text={description} locale={locale} />
+        <HeadingText text={description} />
       </p>
       <p class="post-byline">
         <a href={author.url} rel="author">
@@ -93,7 +92,7 @@ const image = `/og/blog/${locale}/${slug}.png`
     </header>
     {Cover && (
       <div class="post-cover">
-        <Cover locale={locale} />
+        <Cover />
       </div>
     )}
     <div class="prose post-body">
@@ -102,7 +101,7 @@ const image = `/og/blog/${locale}/${slug}.png`
     <PostToc headings={headings} label={t.toc} variant="side" />
   </article>
 
-  <MorePosts posts={others} locale={locale} />
+  <MorePosts posts={others} />
 </Site>
 
 <script>

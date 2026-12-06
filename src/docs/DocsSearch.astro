@@ -1,12 +1,9 @@
 ---
 import Icon from "../components/Icon.astro"
-import { localePrefix, type SiteLocale } from "../lib/urls.ts"
+import { localePrefix, siteLocale } from "../lib/urls.ts"
 import { docsCopy } from "./copy.ts"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = docsCopy[locale]
 ---
 

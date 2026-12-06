@@ -41,7 +41,6 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
 ---
 
 <Site
-  locale={locale}
   title={`${title} | Zeabur Open Source`}
   description={description}
   section="docs"
@@ -58,7 +57,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
 >
   <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
   <div class="docs-layout">
-    <DocsSidebar locale={locale} repo={repo} path={path} groups={data.groups} />
+    <DocsSidebar repo={repo} path={path} groups={data.groups} />
     <article class="docs-main">
       <nav class="docs-crumb" aria-label={chrome[locale].nav.docs}>
         <a href={docsUrl(locale, "zeabur")}>{chrome[locale].nav.docs}</a>
@@ -76,7 +75,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         )}
       </nav>
       <h1 id="_top" class="docs-title">
-        <HeadingText text={title} locale={locale} />
+        <HeadingText text={title} />
       </h1>
       {entry.data.description && <p class="docs-lead">{entry.data.description}</p>}
       <div class="docs-actions">

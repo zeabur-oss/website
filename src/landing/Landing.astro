@@ -8,7 +8,7 @@ import { chrome } from "../lib/chrome.ts"
 import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
-import { blogUrl, docsUrl, type SiteLocale } from "../lib/urls.ts"
+import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
 import CaseList from "./CaseList.astro"
 import CommandBlock from "./CommandBlock.astro"
 import CompareScenes from "./CompareScenes.astro"
@@ -16,10 +16,7 @@ import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
 import { shot } from "./shots.ts"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = landingCopy[locale]
 const c = chrome[locale]
 const zeaburDocs = (slug?: string) => docsUrl(locale, "zeabur", slug)
@@ -55,7 +52,6 @@ const crops: Record<
 ---
 
 <Site
-  locale={locale}
   title={t.title}
   description={t.description}
   section="home"
@@ -210,7 +206,7 @@ const crops: Record<
       <h2 id="cases-title" class="heavy cases-title">
         <Lines text={t.cases.title} />
       </h2>
-      <CaseList locale={locale} list={t.cases.list} />
+      <CaseList list={t.cases.list} />
     </div>
   </section>
 
@@ -234,7 +230,7 @@ const crops: Record<
 
   <section class="cases cases-more" aria-label={t.more.map((x) => x.title).join(" · ")}>
     <div class="wrap cases-grid reveal">
-      <CaseList locale={locale} list={t.more} />
+      <CaseList list={t.more} />
     </div>
   </section>
 

@@ -4,14 +4,14 @@ import { catalog } from "../../../../catalog/data.ts"
 import { localePaths } from "../../../../lib/urls.ts"
 
 export function getStaticPaths() {
-  return localePaths().flatMap(({ params, props }) =>
+  return localePaths().flatMap(({ params }) =>
     catalog.templates.map((template) => ({
       params: { ...params, template: template.id },
-      props: { ...props, template },
+      props: { template },
     })),
   )
 }
-const { locale, template } = Astro.props
+const { template } = Astro.props
 ---
 
-<TemplatePage locale={locale} template={template} />
+<TemplatePage template={template} />

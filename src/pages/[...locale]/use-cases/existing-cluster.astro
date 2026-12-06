@@ -1,7 +1,7 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { existingClusterCopy } from "../../../use-cases/copy/existing-cluster.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -10,7 +10,7 @@ import Shot from "../../../use-cases/Shot.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
-const { locale } = Astro.props as { locale: SiteLocale }
+const locale = siteLocale(Astro.currentLocale)
 const t = existingClusterCopy[locale]
 const blocks = [
   { id: "team", t: t.team, shot: "members-invite-review" },
@@ -19,7 +19,6 @@ const blocks = [
 ---
 
 <UseCasePage
-  locale={locale}
   page="existing-cluster"
   title={t.meta.title}
   description={t.meta.description}
@@ -27,8 +26,8 @@ const blocks = [
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-      <Prompt id="cluster-prompt" locale={locale} text={t.prompt} />
-      <Shot locale={locale} id="existing-namespaces" alt={t.namespacesAlt} />
+      <Prompt id="cluster-prompt" text={t.prompt} />
+      <Shot id="existing-namespaces" alt={t.namespacesAlt} />
     </div>
   </Hero>
 
@@ -57,7 +56,7 @@ const blocks = [
             <HeadingText text={b.t.body} />
           </p>
         </div>
-        <Shot locale={locale} id={b.shot} alt={b.t.alt} />
+        <Shot id={b.shot} alt={b.t.alt} />
       </div>
     </section>
   ))}

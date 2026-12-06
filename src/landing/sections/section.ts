@@ -1,9 +1,7 @@
 import type { PageRow, PageText } from "../../lib/site-pages.ts"
-import type { SiteLocale } from "../../lib/urls.ts"
 
 /** What every section of a product page gets. */
 export type SectionProps = {
-  locale: SiteLocale
   row: PageRow
   text: PageText
 }

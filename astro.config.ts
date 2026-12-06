@@ -27,6 +27,7 @@ const redirects = Object.fromEntries([
 export default defineConfig({
   site: siteOrigin,
   trailingSlash: "never",
+  i18n: { locales: [...locales], defaultLocale: "en", routing: { prefixDefaultLocale: false } },
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   build: { format: "directory", concurrency: 8 },
   redirects,

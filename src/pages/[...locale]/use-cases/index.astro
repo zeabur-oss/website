@@ -3,16 +3,15 @@ import "../../../use-cases/use-cases.css"
 import HeadingText from "../../../components/HeadingText.astro"
 import Site from "../../../layouts/Site.astro"
 import Lines from "../../../landing/Lines.astro"
-import { localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { localePaths, siteLocale } from "../../../lib/urls.ts"
 import { cardTone, cardUrl, hubCopy } from "../../../use-cases/list.ts"
 
 export const getStaticPaths = localePaths
-const { locale } = Astro.props as { locale: SiteLocale }
+const locale = siteLocale(Astro.currentLocale)
 const t = hubCopy[locale]
 ---
 
 <Site
-  locale={locale}
   title={t.meta.title}
   description={t.meta.description}
   section="use-cases"
