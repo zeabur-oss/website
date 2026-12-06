@@ -1,5 +1,6 @@
 ---
 import "../styles/landing.css"
+import misans from "../styles/misans.css?url"
 import { ClientRouter } from "astro:transitions"
 import SiteFooter from "../components/SiteFooter.astro"
 import SiteHeader from "../components/SiteHeader.astro"
@@ -54,6 +55,7 @@ const ld = jsonLd({ ...schema, url: canonical, inLanguage: locale })
       hreflang="x-default"
       href={`${siteOrigin}${href(languages.includes("en") ? "en" : languages[0]!)}`}
     />
+    {locale === "zh-CN" && <link rel="stylesheet" href={misans} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
