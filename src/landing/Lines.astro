@@ -1,12 +1,13 @@
 ---
-// A heading with fixed line breaks (`\n` in the copy). Each line is a block, because text-wrap
-// does not balance a line after a <br>.
+// A heading with fixed line breaks (`\n` in the copy). Lines before the last are blocks, because
+// text-wrap does not balance a line after a <br>; the last stays inline so text after it continues it.
 import HeadingText from "../components/HeadingText.astro"
 
 interface Props {
   text: string
 }
 const lines = Astro.props.text.split("\n")
+const last = lines.pop() ?? ""
 ---
 
 {lines.map((line) => (
@@ -14,3 +15,4 @@ const lines = Astro.props.text.split("\n")
     <HeadingText text={line} />
   </span>
 ))}
+<HeadingText text={last} />
