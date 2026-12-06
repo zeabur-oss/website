@@ -223,7 +223,7 @@ const zhTW: LandingCopy = {
   },
   cases: {
     label: "AI 原生",
-    title: "之後的事，\n可以交給 AI。",
+    title: "懶得自己點，\n就叫 AI 去做。",
     list: [
       {
         title: "平常怎麼跟同事說，\n就怎麼跟 AI 說。",
@@ -487,7 +487,7 @@ const zhCN: LandingCopy = {
   },
   cases: {
     label: "AI 原生",
-    title: "之后的事，\n可以交给 AI。",
+    title: "懒得自己点，\n就让 AI 去做。",
     list: [
       {
         title: "平时怎么跟同事说，\n就怎么跟 AI 说。",
@@ -757,7 +757,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   },
   cases: {
     label: "AI-native",
-    title: "After that,\nhand it to AI.",
+    title: "Rather not click?\nHave AI do it.",
     list: [
       {
         title: "Talk to AI\nlike you'd talk to a teammate.",
