@@ -58,7 +58,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     notifyShot: "新增通知管道：送到 Slack，勾選三種事件",
     backup: {
       title: "資料庫可以開好幾台，也可以備份還原。",
-      body: "資料庫也能開多個執行個體，分在不同主機。一台壞了，其他執行個體接手。另外設定定期備份到 S3，資料被改錯時可以還原。",
+      body: "資料庫可以同時開好幾台，分在不同主機。一台壞了，其他台接手。另外設定定期備份到 S3，資料被改錯時可以還原。",
       alt: "還原的檢查畫面：列出新專案，和要改寫的服務位址",
       link: "備份與還原",
     },
@@ -115,7 +115,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     notifyShot: "添加通知渠道：发到 Slack，勾选三种事件",
     backup: {
       title: "数据库可以开好几台，也可以备份恢复。",
-      body: "数据库也能开多个实例，分布在不同服务器。一台坏了，其他实例接手。另外配置定期备份到 S3，数据被改错时可以恢复。",
+      body: "数据库可以同时开好几台，分布在不同服务器。一台坏了，其他台接手。另外配置定期备份到 S3，数据被改错时可以恢复。",
       alt: "还原的检查界面：列出新项目，以及要改写的服务地址",
       link: "备份与还原",
     },
@@ -173,7 +173,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     notifyShot: "Add a notification channel: send to Slack, with three events selected",
     backup: {
       title: "Run databases on several servers, and back them up.",
-      body: "A database can run several instances on different servers. When one fails, another takes over. Also set up scheduled backups to S3, so you can restore data that was changed by mistake.",
+      body: "A database can run on several servers at once. When one fails, another takes over. Also set up scheduled backups to S3, so you can restore data that was changed by mistake.",
       alt: "The restore review: the new project, and service addresses to rewrite",
       link: "Back up and restore",
     },
