@@ -5,11 +5,11 @@ import { docsUrl, siteLocale } from "../lib/urls.ts"
 import { useCaseUrl } from "../use-cases/list.ts"
 import claude from "./ai-tools/claude.svg?raw"
 import codex from "./ai-tools/codex.svg?raw"
-import gemini from "./ai-tools/gemini.svg?raw"
 import grok from "./ai-tools/grok.svg?raw"
+import nuphos from "./ai-tools/nuphos.png"
 import AiChat from "./AiChat.astro"
 import { chats } from "./ai-chat.ts"
-import type { Case } from "./copy.ts"
+import { landingCopy, type Case } from "./copy.ts"
 import AiEntry from "./AiEntry.astro"
 import { shot } from "./shots.ts"
 
@@ -18,6 +18,7 @@ interface Props {
 }
 const { list } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
+const t = landingCopy[locale]
 // The tile on each case's screenshot, by doc page.
 const icons: Record<string, [string, string]> = {
   "deploy/compose": ["git_branch", "#6300FF"],
@@ -30,7 +31,6 @@ const icons: Record<string, [string, string]> = {
 const tools = [
   ["Claude Code", claude],
   ["Codex", codex],
-  ["Gemini CLI", gemini],
   ["Grok", grok],
 ]
 ---
@@ -78,6 +78,20 @@ const tools = [
                 <span class="sr-only">{name}</span>
               </li>
             ))}
+            <li class="case-tools-nuphos">
+              <a
+                href="https://nuphos.ai"
+                target="_blank"
+                rel="noopener"
+                aria-label="Nuphos"
+                aria-describedby="nuphos-tip"
+              >
+                <img src={nuphos.src} alt="" width="72" height="72" loading="lazy" />
+              </a>
+              <span id="nuphos-tip" class="case-tools-tip" role="tooltip">
+                {t.nuphos} <span aria-hidden="true">✨</span>
+              </span>
+            </li>
           </ul>
         ) : (
           <span class="case-icon" style={`background:${tile}`}>
