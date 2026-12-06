@@ -59,8 +59,12 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
   <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
   <div class="docs-layout">
     <DocsSidebar locale={locale} repo={repo} path={path} groups={data.groups} />
-    <article class="docs-main">
-      <nav class="docs-crumb" aria-label={chrome[locale].nav.docs}>
+    <article
+      class="docs-main"
+      data-pagefind-body
+      data-pagefind-meta={`section:${[product, data.group].filter(Boolean).join(" / ")}`}
+    >
+      <nav class="docs-crumb" data-pagefind-ignore aria-label={chrome[locale].nav.docs}>
         <a href={docsUrl(locale, "zeabur")}>{chrome[locale].nav.docs}</a>
         {product && !isStart && (
           <>
@@ -79,7 +83,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         <HeadingText text={title} locale={locale} />
       </h1>
       {entry.data.description && <p class="docs-lead">{entry.data.description}</p>}
-      <div class="docs-actions">
+      <div class="docs-actions" data-pagefind-ignore>
         <button type="button" class="docs-action" data-copy={prompt} data-copied={t.copied}>
           <Icon name="copy_2" />
           <span aria-live="polite">{t.copyPrompt}</span>
@@ -96,7 +100,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         )}
       </div>
       {toc.length > 1 && (
-        <details class="docs-toc-inline">
+        <details class="docs-toc-inline" data-pagefind-ignore>
           <summary>
             {t.onThisPage}
             <Icon name="down" class="size-3.5" />
@@ -110,7 +114,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         {after && <StartCards cards={cards} />}
       </div>
       {(data.prev || data.next) && (
-        <nav class="docs-pager" aria-label={`${t.previous} / ${t.next}`}>
+        <nav class="docs-pager" data-pagefind-ignore aria-label={`${t.previous} / ${t.next}`}>
           {data.prev ? (
             <a href={data.prev.href} rel="prev">
               <span>

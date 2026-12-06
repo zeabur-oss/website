@@ -6,6 +6,7 @@ import { chrome } from "../lib/chrome.ts"
 import { productIcon, productIds, productName } from "../lib/products.ts"
 import { docsUrl, type SiteLocale } from "../lib/urls.ts"
 import { docsCopy } from "./copy.ts"
+import DocsSearch from "./DocsSearch.astro"
 
 interface Props {
   locale: SiteLocale
@@ -33,16 +34,15 @@ const section = groups.find((g) => g.items.some((i) => i.href === path))?.label
     <Icon name="close" />
     <span class="sr-only">{docsCopy[locale].close}</span>
   </button>
+  <DocsSearch locale={locale} />
   {current && (
     <details class="menu docs-product" data-menu>
       <summary>
-        <span class="mark size-7">
-          <Icon name={productIcon[current]} class="size-4" />
-        </span>
+        <Icon name={productIcon[current]} class="size-4" />
         <span class="flex-1">{productName[current]}</span>
         <Icon name="selector_vertical" class="size-3.5 text-site-faint" />
       </summary>
-      <div class="menu-panel right-0 left-0 grid gap-0.5">
+      <div class="menu-panel docs-product-panel">
         {productIds.map((id) => (
           <ProductLink
             id={id}

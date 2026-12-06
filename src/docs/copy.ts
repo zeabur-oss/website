@@ -3,6 +3,8 @@ import type { SiteLocale } from "../lib/urls.ts"
 
 type DocsCopy = {
   onThisPage: string
+  search: string
+  noResults: string
   close: string
   previous: string
   next: string
@@ -22,6 +24,8 @@ type DocsCopy = {
 export const docsCopy: Record<SiteLocale, DocsCopy> = {
   en: {
     onThisPage: "On this page",
+    search: "Search docs",
+    noResults: "No pages match",
     close: "Close",
     previous: "Previous",
     next: "Next",
@@ -43,6 +47,8 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
   },
   "zh-TW": {
     onThisPage: "本頁內容",
+    search: "搜尋文件",
+    noResults: "沒有符合的頁面",
     close: "關閉",
     previous: "上一頁",
     next: "下一頁",
@@ -63,6 +69,8 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
   },
   "zh-CN": {
     onThisPage: "本页内容",
+    search: "搜索文档",
+    noResults: "没有匹配的页面",
     close: "关闭",
     previous: "上一页",
     next: "下一页",

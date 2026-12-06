@@ -9,7 +9,7 @@ const { cards } = Astro.props
 ---
 
 {cards.length > 0 && (
-  <ul class="docs-cards">
+  <ul class="docs-cards" data-pagefind-ignore>
     {cards.map((card) =>
       card.links ? (
         <li>
