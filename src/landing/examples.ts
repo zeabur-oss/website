@@ -12,7 +12,7 @@ spec:
 const certManager = "components/cert-manager/component.yaml"
 
 export const catalogExample = excerpt(certManager, catalog.files[certManager], {
-  keys: ["apiVersion", "kind", "metadata", "provides", "defaults", "requires", "releases"],
+  keys: ["apiVersion", "kind", "metadata", "provides", "requires", "releases"],
   omitMetadata: ["locales"],
   release: { name: "cert-manager", keys: ["name", "namespace", "chart", "version"] },
 })
