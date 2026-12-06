@@ -139,7 +139,7 @@ const zhTW: LandingCopy = {
       ],
     },
     start:
-      "建議準備一台 2 vCPU、4 GiB 記憶體的新 Linux 伺服器，各家主機商每月約 6 到 24 美元，首購優惠最低約 3 美元。安裝時會一併裝好 Kubernetes，你不用先學：平常在面板上點，AI 用它本來就會的指令。",
+      "準備一台 2 vCPU、4 GiB 記憶體的 Linux 伺服器就能開始。安裝時會一併裝好 Kubernetes，你不用先學：平常在面板上點，AI 用它本來就會的指令。",
   },
   features: {
     title: "一個面板，\n從部署管到備份。",
@@ -197,7 +197,7 @@ const zhTW: LandingCopy = {
     list: [
       {
         title: "平常怎麼跟同事說，\n就怎麼跟 AI 說。",
-        body: "最簡單的做法，是把伺服器的 SSH 帳號密碼交給 Claude Code 或 Codex。之後跟它說「幫我部署」「為什麼掛了」「照說明升級」，它就登入伺服器去做，改的服務設定在面板上都看得到。想讓它只碰一個專案，再到「成員 → API 權杖」建一把權杖給它：角色選「檢視者」只能看狀態和設定，選「開發者」才能讀日誌和改設定。看不懂它列的改動，叫它用白話再說一次。",
+        body: "把伺服器的 SSH 登入資訊交給 Claude Code 或 Codex，接著說「幫我部署」「為什麼掛了」「升級到新版」，它就會去做。它改了什麼，面板上都看得到。想讓它只管一個專案，給它一把 API 權杖就好。",
         link: "用 AI 工具操作叢集",
         slug: "reference/api-tokens",
         page: "ai",
@@ -367,7 +367,7 @@ const zhCN: LandingCopy = {
       ],
     },
     start:
-      "建议准备一台 2 vCPU、4 GiB 内存的新 Linux 服务器，各家云服务商每月约 6 到 24 美元，首购优惠最低约 3 美元。安装时会一并装好 Kubernetes，你不用先学：平时在面板上点，AI 用它本来就会的命令。",
+      "准备一台 2 vCPU、4 GiB 内存的 Linux 服务器就能开始。安装时会一并装好 Kubernetes，你不用先学：平时在面板上点，AI 用它本来就会的命令。",
   },
   features: {
     title: "一个面板，\n从部署管到备份。",
@@ -425,7 +425,7 @@ const zhCN: LandingCopy = {
     list: [
       {
         title: "平时怎么跟同事说，\n就怎么跟 AI 说。",
-        body: "最简单的做法，是把服务器的 SSH 账号密码交给 Claude Code 或 Codex。之后跟它说“帮我部署”“为什么挂了”“按说明升级”，它就登录服务器去做，改的服务配置在面板上都看得到。想让它只碰一个项目，再到“成员 → API 令牌”创建一个令牌给它：角色选“查看者”只能看状态和配置，选“开发者”才能读日志和改配置。看不懂它列的改动，让它用大白话再说一遍。",
+        body: "把服务器的 SSH 登录信息交给 Claude Code 或 Codex，然后说“帮我部署”“为什么挂了”“升级到新版”，它就会去做。它改了什么，面板上都看得到。想让它只管一个项目，给它一个 API 令牌就行。",
         link: "用 AI 工具操作集群",
         slug: "reference/api-tokens",
         page: "ai",
@@ -601,7 +601,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       ],
     },
     start:
-      "Start with a new Linux server with 2 vCPUs and 4 GiB of memory, which costs about $6 to $24 a month depending on the provider, or as little as about $3 with a first-purchase discount. The install sets up Kubernetes for you, so there's nothing to learn first: you click in the dashboard, and AI uses the commands it already knows.",
+      "All you need is a Linux server with 2 vCPUs and 4 GiB of memory. The install sets up Kubernetes for you, so there's nothing to learn first: you click in the dashboard, and AI uses the commands it already knows.",
   },
   features: {
     title: "One dashboard handles everything\nfrom deploys to backups.",
@@ -659,7 +659,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     list: [
       {
         title: "Talk to AI\nlike you'd talk to a teammate.",
-        body: 'The simplest way: give Claude Code or Codex the SSH login for your server. Then tell it "deploy this", "why is it down?" or "upgrade per the notes", and it signs in to the server and does it; the service settings it changes show in the dashboard. To limit it to one project, create a token under Members → API tokens instead. With the Viewer role it can see status and settings but change nothing; with Developer it can also read logs and change settings. If you can\'t follow a change it lists, ask it to explain in plain words.',
+        body: 'Give Claude Code or Codex the SSH login for your server, then say "deploy this", "why is it down?" or "upgrade to the new version". It does the work, and every change shows up in the dashboard. To keep it to one project, give it an API token instead.',
         link: "Run a cluster with AI tools",
         slug: "reference/api-tokens",
         page: "ai",
