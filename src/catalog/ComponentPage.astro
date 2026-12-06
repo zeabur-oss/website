@@ -1,7 +1,7 @@
 ---
 import type { CatalogComponent } from "../../scripts/lib/catalog.ts"
 import Icon from "../components/Icon.astro"
-import AiEntry from "../landing/AiEntry.astro"
+import CommandBlock from "../landing/CommandBlock.astro"
 import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../lib/urls.ts"
 import { catalogCopy } from "./copy.ts"
 import { catalog, entryUrl, markdown } from "./data.ts"
@@ -54,7 +54,12 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "cluster/c
   ))}
 
   <Section id="agent" title={t.agent.title} body={t.agent.body}>
-    <AiEntry id="agent-prompt" prompt={t.agent.components(x.id, agentDocs)} />
+    <CommandBlock
+      id="agent-prompt"
+      code={t.agent.components(x.id, agentDocs)}
+      copy={t.agent.copy}
+      wrap
+    />
   </Section>
 
   {usedBy.length > 0 && (
