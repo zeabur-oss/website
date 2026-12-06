@@ -69,7 +69,13 @@ async function productScene(slug: string, locale: SiteLocale): Promise<Scene> {
     case "catalog":
       return { kind: "apps", apps: catalogApps }
     default:
-      return { kind: "steps", steps: stageOf(slug, locale, [], "").nodes }
+      // BuildRun is a Kubernetes resource; the card calls the step a build.
+      return {
+        kind: "steps",
+        steps: stageOf(slug, locale, [], "").nodes.map((n) =>
+          n.name === "BuildRun" ? { ...n, name: "Build" } : n,
+        ),
+      }
   }
 }
 
@@ -81,6 +87,13 @@ const plain = (text: string) =>
     .filter((s) => !k8s.test(s))
     .join("")
     .trim() || undefined
+
+/** The providers the hosts page names, and your own machines. */
+const providers: Record<SiteLocale, string[]> = {
+  en: ["AWS", "DigitalOcean", "Linode", "Alibaba Cloud", "Tencent Cloud", "Your machines"],
+  "zh-TW": ["AWS", "DigitalOcean", "Linode", "阿里雲", "騰訊雲", "自己的機器"],
+  "zh-CN": ["AWS", "DigitalOcean", "Linode", "阿里云", "腾讯云", "自己的机器"],
+}
 
 /** The nodes demo of a use case (Nodes.astro) with node 2 offline. */
 const nodes = (t: NodesCopy): Scene => ({
@@ -99,7 +112,7 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
     case "high-availability":
       return nodes(highAvailabilityCopy[locale].nodes)
     case "hosts":
-      return nodes(hostsCopy[locale].nodes)
+      return { kind: "apps", apps: providers[locale] }
     case "security":
       return {
         kind: "steps",
@@ -148,7 +161,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
         locale,
         title: [{ text: `${c.title}\n` }, { text: c.accent, accent: true }],
         scene: useCaseScene(page as UseCasePage, locale),
-        sub: plain(c.lead),
+        // The hosts drawing already names the providers of the first sentence.
+        sub: plain(page === "hosts" ? sentences(c.lead).slice(1).join("") : c.lead),
         label: hub.label,
       })
     }

@@ -9,7 +9,6 @@ import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { brotliDecompressSync } from "node:zlib"
 import satori from "satori"
-import { chineseTextSegments } from "../components/chinese-text.ts"
 import { chrome } from "./chrome.ts"
 import { iconBody } from "./icons.ts"
 import { OG_HEIGHT, OG_WIDTH } from "./seo.ts"
@@ -260,15 +259,44 @@ type Token = { text: string; accent: boolean }
 type Line = Token[]
 
 /** Where a line may break: between words, and in Chinese between the words HeadingText keeps. */
+const segmenters = new Map<string, Intl.Segmenter>()
+const latinWord = /^[^\s\p{Script=Han}、。，：；？！（）「」『』]+$/u
+
+/**
+ * The words of a piece of text. In Chinese, a word of one Han character stays with the word
+ * before it, so 服务 + 器 never break apart; Latin runs such as v0.1.0 stay whole.
+ */
+function words(text: string, locale: SiteLocale): string[] {
+  const han = localeInfo(locale).han
+  if (han === null || !/\p{Script=Han}/u.test(text)) return text.split(/(?<= )/)
+  let segmenter = segmenters.get(han)
+  if (!segmenter) {
+    segmenter = new Intl.Segmenter(han === "sc" ? "zh-CN" : "zh-TW", { granularity: "word" })
+    segmenters.set(han, segmenter)
+  }
+  const out: string[] = []
+  for (const { segment } of segmenter.segment(text)) {
+    const last = out.at(-1)
+    const single = /^\p{Script=Han}$/u.test(segment)
+    if (last !== undefined && single && /\p{Script=Han}$/u.test(last))
+      out[out.length - 1] += segment
+    else if (last !== undefined && latinWord.test(last) && latinWord.test(segment))
+      out[out.length - 1] += segment
+    else if (segment === " " && last !== undefined) out[out.length - 1] += segment
+    else out.push(segment)
+  }
+  return out
+}
+
 function tokens(parts: TitlePart[], locale: SiteLocale): Token[][] {
   const paragraphs: Token[][] = [[]]
   for (const part of parts) {
     part.text.split("\n").forEach((piece, i) => {
       if (i > 0) paragraphs.push([])
-      const words = chineseTextSegments(piece, locale).flatMap((w) => w.split(/(?<= )/))
+      const pieceWords = words(piece, locale)
       paragraphs
         .at(-1)
-        ?.push(...words.filter(Boolean).map((text) => ({ text, accent: !!part.accent })))
+        ?.push(...pieceWords.filter(Boolean).map((text) => ({ text, accent: !!part.accent })))
     })
   }
   // An opening quote or bracket never ends a line and a closing one never starts one: each goes
@@ -277,7 +305,7 @@ function tokens(parts: TitlePart[], locale: SiteLocale): Token[][] {
     p.reduce<Token[]>((out, t) => {
       const last = out.at(-1)
       const glue =
-        /[「『“‘（(]$/u.test(last?.text ?? "") || /^[」』”’）)，、。：；！？]/u.test(t.text)
+        /[「『“‘（(]$/u.test(last?.text ?? "") || /^[」』”’）)，、。．：；！？…%]/u.test(t.text)
       if (last && last.accent === t.accent && glue) last.text += t.text
       else out.push({ ...t })
       return out
@@ -669,10 +697,10 @@ const box = (rotate: number, children: Node[], extra: Record<string, unknown> = 
 
 /** A scene drawn as on the site: white boxes, a little tilted, on paper. */
 function sceneNode(scene: Scene, font: { bold: string; plain: string }): Node[] {
-  const name = (text: string, color = ink) =>
+  const name = (text: string, color = ink, size = 28) =>
     h(
       "div",
-      { fontFamily: font.bold, fontWeight: 800, fontSize: 28, color, whiteSpace: "pre" },
+      { fontFamily: font.bold, fontWeight: 800, fontSize: size, color, whiteSpace: "pre" },
       text,
     )
   const row = (children: Node[]) =>
@@ -763,7 +791,10 @@ function sceneNode(scene: Scene, font: { bold: string; plain: string }): Node[] 
       // Two columns, a little tilted each way.
       const tilt = [-3, 2, 2, -2, -2, 3]
       const tile = (app: string, i: number) =>
-        box(tilt[i % tilt.length] ?? 0, [name(app)], { width: 210, padding: "20px 22px" })
+        box(tilt[i % tilt.length] ?? 0, [name(app, ink, 22)], {
+          width: (sceneWidth - 24) / 2,
+          padding: "18px 18px",
+        })
       const rows: Node[] = []
       for (let i = 0; i < scene.apps.length; i += 2)
         rows.push(
