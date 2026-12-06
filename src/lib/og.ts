@@ -73,7 +73,7 @@ type Script = "tc" | "sc" | "en"
 
 /**
  * The slices of LINE Seed at one weight, as the site loads them: LINE Seed TW for zh-TW; only its
- * Latin (LINE Seed) for English and zh-CN. zh-CN Han comes from Noto Sans SC, and the Han of an
+ * Latin (LINE Seed) for English and zh-CN. zh-CN Han comes from MiSans, and the Han of an
  * English card from LINE Seed TW.
  */
 function faces(han: Script, weight: Weight): Promise<Face[]> {
@@ -97,25 +97,23 @@ function faces(han: Script, weight: Weight): Promise<Face[]> {
           ranges: group(m, 4).split(",").map(unicodeRange),
         })),
     ),
-    han === "sc" ? notoSc(weight) : Promise.resolve([]),
-  ]).then(([line, noto]) => [...line, ...noto])
+    han === "sc" ? misans(weight) : Promise.resolve([]),
+  ]).then(([line, sc]) => [...line, ...sc])
   faceCache.set(key, read)
   return read
 }
 
-/** Noto Sans SC from fontsource, for the Han of zh-CN cards. */
-async function notoSc(weight: Weight): Promise<Face[]> {
-  // Noto Sans SC at 800 looks lighter than LINE Seed at 800; 900 matches it.
-  const css = require.resolve(`@fontsource/noto-sans-sc/${weight === 800 ? 900 : weight}.css`)
+/** MiSans from the misans package, for the Han of zh-CN cards, as the site loads it. */
+async function misans(weight: Weight): Promise<Face[]> {
+  // The site sets 800 in Heavy, MiSans's next weight up.
+  const css = require.resolve(
+    `misans/lib/Normal/MiSans-${weight === 800 ? "Heavy" : "Regular"}.min.css`,
+  )
   const text = await readFile(css, "utf8")
   return [
-    ...text.matchAll(
-      /url\(\.\/(files\/[^)]+\.woff)\) format\('woff'\);\s*unicode-range: ([^;]+);/g,
-    ),
+    ...text.matchAll(/url\('([^']+\.woff2)'\) format\('woff2'\);unicode-range:([^;}]+)/g),
   ].map((m) => ({
-    family: group(m)
-      .replace("files/", "")
-      .replace(/-normal\.woff$/, ""),
+    family: `mi-${group(m).replace(".woff2", "")}`,
     file: join(dirname(css), group(m)),
     ranges: group(m, 2).split(",").map(unicodeRange),
   }))
@@ -249,13 +247,9 @@ async function measurer(text: string, style: Style) {
   const widths = new Map<number, number>()
   for (const code of new Set(codePoints(text))) {
     const face = all.find((f) => covers(f, code))
-    // Noto Sans SC sets every Han character and full-width mark one em wide.
-    let em = 1
-    if (face?.file.endsWith(".woff2")) {
-      const m = await woff2Metrics(face.file)
-      em = (m.advance.get(code) ?? m.unitsPerEm) / m.unitsPerEm
-    }
-    widths.set(code, em)
+    if (!face) continue
+    const m = await woff2Metrics(face.file)
+    widths.set(code, (m.advance.get(code) ?? m.unitsPerEm) / m.unitsPerEm)
   }
   return (run: string) =>
     codePoints(run).reduce((sum, c) => sum + (widths.get(c) ?? 1) + style.tracking, 0) * style.size
