@@ -221,7 +221,7 @@ const zhTW: LandingCopy = {
     title: "部署、查問題、升級，\n也能交給 AI 工具。",
     list: [
       {
-        title: "跟 Claude Code 說\n「幫我部署」。",
+        title: "跟 Claude Code 說「幫我部署」。",
         body: "把伺服器的 SSH 登入資訊交給 Claude Code 或 Codex，接著說「幫我部署」「為什麼掛了」「升級到新版」，它就會去做。它改了什麼，面板上都看得到。想讓它只管一個專案，給它一把 API 權杖就好。",
         link: "用 AI 工具操作叢集",
         slug: "reference/api-tokens",
@@ -233,7 +233,7 @@ const zhTW: LandingCopy = {
         },
       },
       {
-        title: "按「複製診斷」，\n把原因貼給 AI。",
+        title: "按「複製診斷」，把原因貼給 AI。",
         body: "服務頁寫出的原因，按「複製診斷」就能整段貼給 AI，它從這裡接手修。同一個原因弄壞好幾個服務，首頁會合成一組，一起交給它。它改了什麼，面板上也看得到。",
         link: "看懂狀態與診斷",
         slug: "cluster/diagnosis",
@@ -248,7 +248,7 @@ const zhTW: LandingCopy = {
         },
       },
       {
-        title: "加到三台主機，\n壞一台服務也不停。",
+        title: "加到三台主機，壞一台服務也不停。",
         body: "一台主機就能開始；之後加到三台組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。",
         link: "三台主機，壞一台網站也不停",
         slug: "cluster/nodes",
@@ -265,7 +265,7 @@ const zhTW: LandingCopy = {
   more: [
     {
       tab: "以前的 Zeabur 年底關閉",
-      title: "從以前的 Zeabur\n搬過來。",
+      title: "從以前的 Zeabur 搬過來。",
       body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。把搬家指南交給 Claude Code 或 Codex：它會列出你的服務、變數、資料庫和網域，在新主機上重建，連資料庫和磁碟的資料一起還原，再用臨時網址測過。等你同意才切換，網域的 DNS 由你自己到網域商改。舊的服務會留到你刪除，或以前的 Zeabur 方案到期為止。",
       link: "搬家指南",
       prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。`,
@@ -274,7 +274,7 @@ const zhTW: LandingCopy = {
       detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
     },
     {
-      title: "從 VPS 上的 Docker Compose\n搬過來。",
+      title: "從 VPS 上的 Docker Compose 搬過來。",
       body: "複製下面這段給 Claude Code 或 Codex，它會照文件把 Docker Compose 的服務和資料庫搬到一台新伺服器，動手前先列出要建立的服務和要搬的資料，等你確認。原本的 VPS 照常跑，確認沒問題再切換。搬完之後，繼續用你習慣的 AI 管理。",
       prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到裝了 Zeabur 開源版的新伺服器，資料庫的資料也一起搬。切換之前不要停掉原本的服務。動手前先列出要建立的服務和要搬的資料，等我確認。`,
       link: "想自己搬：匯入 Docker Compose",
@@ -290,7 +290,7 @@ const zhTW: LandingCopy = {
       },
     },
     {
-      title: "用 Helm chart\n裝進現有叢集。",
+      title: "用 Helm chart 裝進現有叢集。",
       body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
       link: "裝進既有叢集",
       prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立或修改什麼，等我同意。`,
@@ -474,7 +474,7 @@ const zhCN: LandingCopy = {
     title: "部署、排障、升级，\n也可以交给 AI 工具。",
     list: [
       {
-        title: "跟 Claude Code 说\n“帮我部署”。",
+        title: "跟 Claude Code 说“帮我部署”。",
         body: "把服务器的 SSH 登录信息交给 Claude Code 或 Codex，然后说“帮我部署”“为什么挂了”“升级到新版”，它就会去做。它改了什么，面板上都看得到。想让它只管一个项目，给它一个 API 令牌就行。",
         link: "用 AI 工具操作集群",
         slug: "reference/api-tokens",
@@ -486,7 +486,7 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        title: "点击“复制诊断”，\n把报错原因粘贴给 AI。",
+        title: "点击“复制诊断”，把报错原因粘贴给 AI。",
         body: "服务页写出的原因，点“复制诊断”就能整段交给 AI，它从这里接手修。同一个原因弄坏好几个服务，首页会合成一组，一起交给它。它改了什么，面板上也看得到。",
         link: "看懂状态与诊断",
         slug: "cluster/diagnosis",
@@ -501,7 +501,7 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        title: "三台服务器，\n宕机一台服务不中断。",
+        title: "三台服务器，宕机一台服务不中断。",
         body: "一台服务器就能开始；之后加到三台组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
         link: "三台服务器，宕机一台服务不中断",
         slug: "cluster/nodes",
@@ -518,7 +518,7 @@ const zhCN: LandingCopy = {
   more: [
     {
       tab: "以前的 Zeabur 年底关闭",
-      title: "从以前的 Zeabur\n迁过来。",
+      title: "从以前的 Zeabur 迁过来。",
       body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。把迁移指南交给 Claude Code 或 Codex：它会列出你的服务、变量、数据库和域名，在新服务器上重建，连数据库和磁盘的数据一起恢复，再用临时网址测试。等你同意才切换，域名的 DNS 由你自己到域名服务商那里改。旧的服务会保留到你删除，或以前的 Zeabur 套餐到期为止。",
       link: "迁移指南",
       prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。`,
@@ -527,7 +527,7 @@ const zhCN: LandingCopy = {
       detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
     },
     {
-      title: "把 VPS 上的 Docker Compose\n迁移过来。",
+      title: "把 VPS 上的 Docker Compose 迁移过来。",
       body: "复制下面这段给 Claude Code 或 Codex，它会照文档把 Docker Compose 的服务和数据库迁到一台新服务器，动手前先列出要创建的服务和要迁的数据，等你确认。原来的 VPS 照常运行，确认没问题再切换。迁完之后，继续用你习惯的 AI 管理。",
       prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到装了 Zeabur 开源版的新服务器，数据库的数据也一起迁。切换之前不要停掉原来的服务。动手前先列出要创建的服务和要迁的数据，等我确认。`,
       link: "想自己迁：导入 Docker Compose",
@@ -543,7 +543,7 @@ const zhCN: LandingCopy = {
       },
     },
     {
-      title: "用 Helm Chart\n部署到现有集群。",
+      title: "用 Helm Chart 部署到现有集群。",
       body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
       link: "装进已有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
@@ -738,7 +738,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     title: "Hand deploys, debugging, and upgrades\nto your AI tools.",
     list: [
       {
-        title: "Tell Claude Code\n“deploy this.”",
+        title: "Tell Claude Code “deploy this.”",
         body: 'Give Claude Code or Codex the SSH login for your server, then say "deploy this", "why is it down?" or "upgrade to the new version". It does the work, and every change shows up in the dashboard. To keep it to one project, give it an API token instead.',
         link: "Run a cluster with AI tools",
         slug: "reference/api-tokens",
@@ -750,7 +750,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        title: "Copy the diagnosis\ninto your AI chat.",
+        title: "Copy the diagnosis into your AI chat.",
         body: "Copy the diagnosis from the service page and paste it to AI, and it takes over the fix from there. When one cause breaks several services, Home groups them, so you hand them over together. Whatever it changes shows in the dashboard too.",
         link: "Statuses and diagnosis",
         slug: "cluster/diagnosis",
@@ -765,7 +765,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        title: "Run three servers\nso one can fail.",
+        title: "Run three servers so one can fail.",
         body: "One server is enough to start. Grow to three servers in a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
         link: "Run three servers so one can fail",
         slug: "cluster/nodes",
@@ -785,7 +785,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   more: [
     {
       tab: "The old Zeabur shuts down this year",
-      title: "Move over\nfrom the old Zeabur.",
+      title: "Move over from the old Zeabur.",
       body: "The old Zeabur shuts down on December 31, 2026. Hand the migration guide to Claude Code or Codex: it lists your services, variables, databases and domains, rebuilds them on a new server, restores the database and disk data, and tests them on a temporary URL. It switches over only when you agree, and you change your domain's DNS at your registrar yourself. Your old services stay until you delete them or your old Zeabur plan ends.",
       link: "Migration guide",
       prompt: `Read ${docsMarkdown("en", "get-started/from-zeabur-com")} and move my services from the old Zeabur to Zeabur OSS on my own server.`,
@@ -798,7 +798,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "Move over\nfrom Docker Compose on a VPS.",
+      title: "Move over from Docker Compose on a VPS.",
       body: "Copy this to Claude Code or Codex. It follows the docs to move your Docker Compose services and databases to a new server, and lists the services and data before it starts, then waits for your OK. Your old VPS keeps running until you're ready to switch. After the move, keep running things with the AI you already use.",
       prompt: `Move the services this VPS runs with Docker Compose to the new server running Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Don't stop the old services before we switch. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
       link: "Do it yourself: import Docker Compose",
@@ -814,7 +814,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "Install into your cluster\nwith a Helm chart.",
+      title: "Install into your cluster with a Helm chart.",
       body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Install one Helm chart, and your existing namespaces show up as projects. Teammates sign in with their own accounts, with Kubernetes RBAC deciding what they can do.",
       link: "Install into a cluster",
       prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,

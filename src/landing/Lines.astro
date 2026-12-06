@@ -1,5 +1,6 @@
 ---
-// A heading with fixed line breaks (`\n` in the copy); each line still breaks between words.
+// A heading with fixed line breaks (`\n` in the copy). Each line is a block, because text-wrap
+// does not balance a line after a <br>.
 import HeadingText from "../components/HeadingText.astro"
 
 interface Props {
@@ -8,9 +9,8 @@ interface Props {
 const lines = Astro.props.text.split("\n")
 ---
 
-{lines.map((line, i) => (
-  <Fragment>
-    {i > 0 && <br />}
+{lines.map((line) => (
+  <span class="block">
     <HeadingText text={line} />
-  </Fragment>
+  </span>
 ))}

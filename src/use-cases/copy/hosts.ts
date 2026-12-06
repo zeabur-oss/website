@@ -134,7 +134,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     cluster: {
       label: "不止一台",
-      title: "用三台服务器组集群。",
+      title: "用三台服务器组成集群。",
       accent: "",
       body: "真实发生过：三台服务器里，有一台网络坏了。把它隔离掉，网站在另外两台继续运行。重要的环境，建议选大厂的服务器。",
       link: "三台服务器的做法",

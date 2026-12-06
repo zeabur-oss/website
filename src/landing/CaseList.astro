@@ -12,7 +12,6 @@ import { chats } from "./ai-chat.ts"
 import type { Case } from "./copy.ts"
 import CommandBlock from "./CommandBlock.astro"
 import { landingCopy } from "./copy.ts"
-import Lines from "./Lines.astro"
 import { shot } from "./shots.ts"
 
 interface Props {
@@ -46,7 +45,7 @@ const tools = [
       <div class="case-text">
         {x.tab && <p class="case-tab">{x.tab}</p>}
         <h3 class="heavy">
-          <Lines text={x.title} />
+          <HeadingText text={x.title} />
         </h3>
         <p class="body mt-4">
           <HeadingText text={x.body} />

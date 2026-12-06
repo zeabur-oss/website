@@ -15,12 +15,9 @@ const { id, title, accent, lead } = Astro.props
   <h2 id={id} class="heavy">
     <HeadingText text={title} />
     {accent && (
-      <Fragment>
-        <br />
-        <span class="text-site-accent">
-          <HeadingText text={accent} />
-        </span>
-      </Fragment>
+      <span class="block text-site-accent">
+        <HeadingText text={accent} />
+      </span>
     )}
   </h2>
   {lead && (

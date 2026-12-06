@@ -26,6 +26,11 @@ export function siteLocale(value: unknown): SiteLocale {
   return isSiteLocale(value) ? value : "en"
 }
 
+/** The language of a site path, from its first segment. */
+export function pathLocale(pathname: string): SiteLocale {
+  return siteLocale(pathname.split("/")[1])
+}
+
 /** The row of `locale`; a language outside the table reads as English. */
 export function localeInfo(locale: string) {
   return localeTable[siteLocale(locale)]

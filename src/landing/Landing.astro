@@ -232,10 +232,7 @@ const crops: Record<
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
-  <section
-    class="cases cases-more"
-    aria-label={t.more.map((x) => x.title.replace("\n", "")).join(" · ")}
-  >
+  <section class="cases cases-more" aria-label={t.more.map((x) => x.title).join(" · ")}>
     <div class="wrap cases-grid reveal">
       <CaseList locale={locale} list={t.more} />
     </div>

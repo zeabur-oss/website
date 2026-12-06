@@ -413,6 +413,7 @@
 }
 .uc-hub-card b {
   display: block;
+  text-wrap: balance;
   font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
   line-height: 1.2;
   font-weight: 800;
