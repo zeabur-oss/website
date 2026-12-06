@@ -5,8 +5,8 @@ lines:
 meta:
   title: "Zeabur Identity: an account for each person"
   description: The sign-in page of Zeabur OSS. Each person signs in to their own account with a passkey, GitHub, Google or a password, and admins use two factors. On its own, it signs kubectl in the same way.
-titleDim: No shared admin password.
-title: An account for each person.
+titleDim: Every member signs in
+title: with their own account.
 sub: The sign-in page of Zeabur OSS is Zeabur Identity, so it comes with it. Invite people and choose their projects on the Members page. When someone leaves, remove them and end their sessions, and they lose access within 10 minutes.
 docs: Read the getting-started guide
 source: Source on GitHub

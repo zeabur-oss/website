@@ -11,8 +11,8 @@ sub: "Just as on other deployment platforms: in a project, choose Add → Deploy
 docs: Read the Builder docs
 source: Source on GitHub
 highlights:
-  titleDim: No Dockerfile needed,
-  title: and a push brings the new version.
+  titleDim: Detects the language and builds the image.
+  title: ""
   items:
     - title: Finds your language
       body: Railpack builds Node.js, Python, Go, PHP, Ruby, Java, Rust and other apps, and static sites, with no Dockerfile. If the repository has a Dockerfile, it builds that.

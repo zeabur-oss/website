@@ -17,24 +17,23 @@ export const useCaseUrl = (locale: string, page: UseCasePage) => `${useCasesUrl(
 
 type CardId = UseCasePage | "migrate" | "kubesolo" | "team"
 type Card = { tag: string; title: string; line: string }
-type Group = { title: string; who: string; cards: [CardId, CardId] }
+type Group = { title: string; cards: [CardId, CardId] }
 
 export type HubCopy = {
   meta: { title: string; description: string }
   label: string
   title: string
-  lead: string
   /** The menu's link to the hub. */
   all: string
   /** The heading above the links to other use cases. */
   related: string
   /** The closing call to action of every use-case page, linking to the install prompts. */
-  cta: { title: string; accent: string; link: string }
+  cta: { title: string; link: string }
   groups: Group[]
   cards: Record<CardId, Card>
 }
 
-const groups = (titles: [string, string][]): Group[] =>
+const groups = (titles: string[]): Group[] =>
   (
     [
       ["migrate", "hosts"],
@@ -43,28 +42,26 @@ const groups = (titles: [string, string][]): Group[] =>
       ["ai", "security"],
     ] as [CardId, CardId][]
   ).map((cards, i) => {
-    const [title, who] = titles[i] ?? ["", ""]
-    return { title, who, cards }
+    return { title: titles[i] ?? "", cards }
   })
 
 export const hubCopy: Record<SiteLocale, HubCopy> = {
   "zh-TW": {
     meta: {
-      title: "使用情境：你想拿 Zeabur 開源版來做什麼？",
+      title: "使用情境：搬家、多台主機、接上現有叢集",
       description:
         "從以前的 Zeabur 搬家、自己選主機商、三台主機組成叢集、讓現有叢集變好用、用 AI 工具操作叢集、擋下 AI 攻擊工具。",
     },
     label: "使用情境",
-    title: "你想拿它\n來做什麼？",
-    lead: "同一套 Zeabur 開源版，不同的人用法不一樣。找到最像你的那一個。",
+    title: "搬家、多台主機、\n接上現有叢集",
     all: "所有使用情境",
     related: "其他使用情境",
-    cta: { title: "挑一段提示詞，", accent: "開始安裝。", link: "所有安裝提示詞" },
+    cta: { title: "貼給 Claude Code 或 Codex，開始安裝。", link: "所有安裝提示詞" },
     groups: groups([
-      ["用過以前的 Zeabur", "想要一樣好用，但跑在自己的主機上。"],
-      ["自己架站的開發者", "一兩個專案，想穩一點、省一點。"],
-      ["已經在用 Kubernetes", "叢集跑得很好，但只有你會用。"],
-      ["用 AI 寫程式的人", "每天開著 Claude Code 或 Codex。"],
+      "用過以前的 Zeabur",
+      "自己架站的開發者",
+      "已經在用 Kubernetes",
+      "用 AI 寫程式的人",
     ]),
     cards: {
       migrate: {
@@ -74,12 +71,12 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "主機",
-        title: "主機商自己選，確認後才開",
+        title: "先看方案和月費，再開主機",
         line: "AWS、DigitalOcean、Linode、騰訊雲。AI 先列出方案、地區和月費，你同意後才建立。",
       },
       "high-availability": {
         tag: "高可用",
-        title: "一台主機故障，服務照常",
+        title: "三台主機，壞一台網站也不停",
         line: "三台主機組成叢集，一台故障時，服務移到另外兩台。",
       },
       kubesolo: {
@@ -111,21 +108,20 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "使用场景：你想用 Zeabur 开源版做什么？",
+      title: "使用场景：迁移、多台服务器、接上已有集群",
       description:
         "从以前的 Zeabur 迁移、自己选云服务商、三台服务器组成集群、让现有集群更好用、用 AI 工具操作集群、挡住 AI 攻击工具。",
     },
     label: "使用场景",
-    title: "你想用它\n做什么？",
-    lead: "同一套 Zeabur 开源版，不同的人用法不一样。找到最像你的那一个。",
+    title: "迁移、多台服务器、\n接上已有集群",
     all: "所有使用场景",
     related: "其他使用场景",
-    cta: { title: "选一段提示词，", accent: "开始安装。", link: "所有安装提示词" },
+    cta: { title: "粘贴到 Claude Code 或 Codex，开始安装。", link: "所有安装提示词" },
     groups: groups([
-      ["用过以前的 Zeabur", "想要一样好用，但跑在自己的服务器上。"],
-      ["自己建站的开发者", "一两个项目，想稳一点、省一点。"],
-      ["已经在用 Kubernetes", "集群跑得很好，但只有你会用。"],
-      ["用 AI 写代码的人", "每天开着 Claude Code 或 Codex。"],
+      "用过以前的 Zeabur",
+      "自己建站的开发者",
+      "已经在用 Kubernetes",
+      "用 AI 写代码的人",
     ]),
     cards: {
       migrate: {
@@ -135,12 +131,12 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "服务器",
-        title: "云服务商自己选，确认后才开",
+        title: "先看套餐和月费，再开服务器",
         line: "AWS、DigitalOcean、Linode、腾讯云。AI 先列出套餐、地域和月费，你同意后才创建。",
       },
       "high-availability": {
         tag: "高可用",
-        title: "一台服务器故障，服务照常",
+        title: "三台服务器，坏一台网站也不停",
         line: "三台服务器组成集群，一台故障时，服务转移到另外两台。",
       },
       kubesolo: {
@@ -172,21 +168,23 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
   },
   en: {
     meta: {
-      title: "Use cases: what will you run on Zeabur OSS?",
+      title: "Use cases: migrate, run several servers, or use your own cluster",
       description:
         "Move off the old Zeabur, pick your own provider, run three servers as one cluster, open an existing cluster to your team, let AI tools use the cluster, and stop AI attack tools.",
     },
     label: "Use cases",
-    title: "What will you\nrun on it?",
-    lead: "Different people use the same Zeabur OSS in different ways. Find the one closest to you.",
+    title: "Migrate, run several servers,\nor use your own cluster",
     all: "All use cases",
     related: "Other use cases",
-    cta: { title: "Pick a prompt", accent: "and start installing.", link: "All install prompts" },
+    cta: {
+      title: "Paste a prompt into Claude Code or Codex to start installing.",
+      link: "All install prompts",
+    },
     groups: groups([
-      ["You used the old Zeabur", "You want it just as easy, on servers you own."],
-      ["You host your own projects", "One or two projects. You want them steadier and cheaper."],
-      ["You already run Kubernetes", "The cluster runs well, but only you can use it."],
-      ["You code with AI", "Claude Code or Codex is open all day."],
+      "You used the old Zeabur",
+      "You host your own projects",
+      "You already run Kubernetes",
+      "You code with AI",
     ]),
     cards: {
       migrate: {
@@ -196,12 +194,12 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "Servers",
-        title: "Pick your provider, approve before it buys",
+        title: "See the plan and price, then create servers",
         line: "AWS, DigitalOcean, Linode, Tencent Cloud. The AI lists plan, region and monthly price, and creates nothing until you agree.",
       },
       "high-availability": {
         tag: "High availability",
-        title: "One server fails, the services stay up",
+        title: "Three servers, and the site stays up when one fails",
         line: "Three servers form one cluster. When one fails, its services move to the other two.",
       },
       kubesolo: {

@@ -11,8 +11,8 @@ sub: 在伺服器上執行 sudo zeatend，選擇 K3s、RKE2 或 KubeSolo，填�
 docs: 閱讀 Zeatend 文件
 source: GitHub 上的原始碼
 highlights:
-  titleDim: 裝好之後，
-  title: 也交給 Zeatend 維護
+  titleDim: 之後的維護也用 Zeatend
+  title: ""
   items:
     - title: 檢查主機和叢集
       body: zeatend doctor 檢查叢集服務、API 伺服器和節點是否就緒，也檢查 Secret 有沒有加密儲存。沒通過的項目會寫出該執行的指令。

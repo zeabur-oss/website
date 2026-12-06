@@ -5,8 +5,8 @@ lines:
 meta:
   title: Zeabur Identity：每个人用自己的账号登录
   description: Zeabur 开源版的登录页。每个人用通行密钥、GitHub、Google 或密码登录自己的账号，管理员要双重验证。单独使用时，也能让 kubectl 用同样的方式登录。
-titleDim: 不共用管理员密码，
-title: 每个人有自己的账号
+titleDim: 每个成员
+title: 用自己的账号登录
 sub: Zeabur 开源版的登录页就是 Zeabur Identity，装好 Zeabur 开源版就有了。在成员页邀请成员、选择他们能用的项目。有人离开时，移除他并结束他的会话，10 分钟内他就无法再访问。
 docs: 阅读入门指南
 source: GitHub 上的源代码

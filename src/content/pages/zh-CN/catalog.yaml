@@ -37,8 +37,8 @@ highlights:
         id: "template-form"
         alt: "部署 Miniflux 的表单，包含公开域名字段，下方说明密码会存入机密变量 miniflux-secrets"
 how:
-  titleDim: 单独使用时，
-  title: 组件和模板都是可以读的数据
+  titleDim: 单独使用 Catalog
+  title: ""
   steps:
     - title: 写下选择
       body: 每个 upstream 一个文件，例如 components/traefik/component.yaml，写明 chart、版本、values 和原因。

@@ -11,8 +11,8 @@ sub: 跟其他部署平台一样：在项目里选择“新建”→“从 Git �
 docs: 阅读 Builder 文档
 source: GitHub 上的源代码
 highlights:
-  titleDim: 不用写 Dockerfile，
-  title: 推送后就换上新版本
+  titleDim: 自动判断语言，构建镜像
+  title: ""
   items:
     - title: 自动识别语言
       body: 用 Railpack 构建 Node.js、Python、Go、PHP、Ruby、Java、Rust 等应用和静态网站，不需要 Dockerfile。仓库里有 Dockerfile 时，就按它构建。

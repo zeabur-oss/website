@@ -28,7 +28,7 @@ const hub = hubCopy[locale]
 >
   <slot />
   <section class="wrap uc-section reveal" aria-labelledby="install-cta">
-    <Heading id="install-cta" title={hub.cta.title} accent={hub.cta.accent} />
+    <Heading id="install-cta" title={hub.cta.title} />
     <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-8">
       {hub.cta.link}
       <Icon name="arrow_right" class="go" />

@@ -11,8 +11,8 @@ sub: 從 Git、Docker Compose 或應用程式範本部署，加上網域、改�
 docs: 閱讀 Zeabur 開源版文件
 source: GitHub 上的原始碼
 highlights:
-  titleDim: 用過其他部署平台？
-  title: 大部分都一樣
+  titleDim: 和其他部署平台一樣的用法
+  title: ""
   items:
     - title: 部署方式一樣
       body: 從 Git、Docker Compose、Docker 映像檔或應用程式範本部署，也能直接上傳資料夾。
@@ -24,8 +24,8 @@ highlights:
       body: 費用依你選的主機計算。升級 Zeabur 開源版、備份資料和維護主機，由你或你的團隊負責。
       icon: server
 how:
-  titleDim: 你改設定之前，
-  title: 先讓你看過
+  titleDim: 套用前先看會改什麼
+  title: ""
   steps:
     - title: 整理成專案
       body: Zeabur 開源版直接讀取叢集，把服務的程式、資料庫、網域和儲存空間放在一起。它沒有自己的資料庫要備份，每次讀寫都用你自己的權限。

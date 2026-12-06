@@ -11,8 +11,8 @@ sub: Run sudo zeatend on the server, choose K3s, RKE2 or KubeSolo, and fill in t
 docs: Read the Zeatend docs
 source: Source on GitHub
 highlights:
-  titleDim: After the install,
-  title: Zeatend checks, grows and upgrades it.
+  titleDim: Maintain it with Zeatend too.
+  title: ""
   items:
     - title: Checks the host and the cluster
       body: zeatend doctor checks the cluster's service, the API server and that the nodes are Ready, and that Secrets are stored encrypted. Each line that fails names the command to run.
