@@ -23,13 +23,7 @@ const parsers = {
   mdx: createProcessor({ format: "mdx", remarkPlugins: [remarkGfm] }),
 }
 
-export function checkPage(
-  snap: Snapshot,
-  repoFiles: RepoFiles,
-  locale: string,
-  path: string,
-  add: Add,
-) {
+export function checkPage(snap: Snapshot, repoFiles: RepoFiles, path: string, add: Add) {
   const text = readText(snap, path)
   const { data, body } = splitFrontmatter(text)
   const offset = text.split("\n").length - body.split("\n").length

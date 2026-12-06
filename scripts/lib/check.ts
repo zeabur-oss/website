@@ -107,8 +107,8 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
 
   // Pages
   for (const page of docs.pages) {
-    for (const [locale, path] of Object.entries(page.files)) {
-      if (path) checkPage(snap, repoFiles, locale, path, add)
+    for (const path of Object.values(page.files)) {
+      if (path) checkPage(snap, repoFiles, path, add)
     }
     const original = page.files.en
     // The site publishes a page only in the languages it is written in.

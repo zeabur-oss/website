@@ -25,6 +25,7 @@ export type FindingCode =
   | "frontmatter-title"
   | "frontmatter-field"
   | "parse-error"
+  | "bold-literal"
   | "link-github-docs"
   | "link-github-docs-other"
   | "link-github-own"

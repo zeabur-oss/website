@@ -6,9 +6,6 @@ export type SectionProps = {
   text: PageText
 }
 
-/** A step's place in its list, such as "04". */
-export const number = (i: number) => String(i + 1).padStart(2, "0")
-
 /** The commands named `key`, which a page's text refers to. */
 export function command(commands: Record<string, string>, key: string) {
   const code = commands[key]

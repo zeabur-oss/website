@@ -125,7 +125,6 @@ body {
 
   /* The first screen, then sections that each start on a hairline. */
   .hero {
-    --land-overlap: clamp(4.5rem, 11vw, 10rem);
     padding-block: 2.5rem var(--section-space);
   }
   @media (min-width: 768px) {
