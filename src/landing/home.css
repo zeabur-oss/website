@@ -484,10 +484,12 @@
 }
 .cases-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0 3.5rem;
 }
 .case {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   padding-block: 3.5rem;
   border-bottom: var(--stroke) solid var(--site-line);
@@ -503,6 +505,10 @@
 }
 .case-shots {
   position: relative;
+}
+.case-text .button {
+  max-width: 100%;
+  white-space: normal;
 }
 .case-main {
   display: block;
