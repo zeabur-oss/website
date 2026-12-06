@@ -18,19 +18,11 @@ import { hostsCopy } from "../../use-cases/copy/hosts.ts"
 import { securityCopy } from "../../use-cases/copy/security.ts"
 import { hubCopy, type UseCasePage } from "../../use-cases/list.ts"
 import type { PageBase } from "../../use-cases/page-copy.ts"
+import { docsCopy } from "../../docs/copy.ts"
 import { localeInfo, locales, siteLocale, type SiteLocale } from "../../lib/urls.ts"
 
 // English cards use the traditional Han font.
 const han = (locale: string) => localeInfo(locale).han ?? "tc"
-
-const notFound: Record<SiteLocale, { title: string; sub: string }> = {
-  en: {
-    title: "Page not found",
-    sub: "The page may have moved. The docs and the blog are a click away.",
-  },
-  "zh-TW": { title: "找不到這個頁面", sub: "頁面可能搬家了，可以從文件或部落格找找看。" },
-  "zh-CN": { title: "找不到这个页面", sub: "页面可能搬走了，可以从文档或博客找找看。" },
-}
 
 const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
   hosts: hostsCopy,
@@ -75,7 +67,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
         han: han(locale),
       })
     }
-    add(`404/${locale}`, { kicker: "404", ...notFound[locale], han: han(locale) })
+    add(`404/${locale}`, {
+      kicker: "404",
+      title: docsCopy[locale].notFound.title,
+      sub: docsCopy[locale].notFound.body,
+      han: han(locale),
+    })
     for (const slug of pageSlugs) {
       const row = pageRow(slug)
       if (slug === row.repo) continue

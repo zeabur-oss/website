@@ -1,12 +1,11 @@
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
-import starlight from "@astrojs/starlight"
+import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
+import expressiveCode from "astro-expressive-code"
 import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
-import { chrome } from "./src/lib/chrome.ts"
-import { docsPages, readContent } from "./src/lib/content.ts"
-import { githubOrg } from "./src/lib/site.ts"
+import { readContent } from "./src/lib/content.ts"
 import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
 import { rehypeReferences } from "./src/blog/rehype-references.ts"
 import { remarkTerms } from "./src/blog/remark-terms.ts"
@@ -19,19 +18,6 @@ const redirects = Object.fromEntries([
   ...site.redirects.map(({ from, to }) => [from, to]),
   ...locales.map((locale) => [`${localePrefix(locale)}/docs`, docsUrl(locale, "zeabur")]),
 ])
-
-// Starlight shows the English page where a translation is missing. Its canonical link points at
-// the English page, so the sitemap leaves it out.
-const fallbacks = new Set(
-  [...docsPages().values()]
-    .filter((page) => page.locale === "en")
-    .flatMap((page) =>
-      locales
-        .map((locale) => docsUrl(locale, page.repo, page.slug))
-        .filter((path) => !docsPages().has(path.toLowerCase())),
-    )
-    .map((path) => `${siteOrigin}${path}`),
-)
 
 export default defineConfig({
   site: siteOrigin,
@@ -47,46 +33,27 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap({ filter: (page) => !fallbacks.has(page.replace(/\/$/, "")) }),
-    starlight({
-      title: "Zeabur OSS",
-      defaultLocale: "root",
-      locales: Object.fromEntries(
-        locales.map((lang) => [lang === "en" ? "root" : lang, { label: chrome[lang].lang, lang }]),
-      ),
-      favicon: "/favicon.svg",
-      social: [{ icon: "github", label: "GitHub", href: githubOrg }],
-      customCss: ["./src/styles/docs.css"],
-      routeMiddleware: "./src/route-data.ts",
-      components: {
-        Head: "./src/components/docs/Head.astro",
-        Header: "./src/components/docs/Header.astro",
-        Sidebar: "./src/components/docs/Sidebar.astro",
-        PageTitle: "./src/components/docs/PageTitle.astro",
-        MarkdownContent: "./src/components/docs/MarkdownContent.astro",
-        Pagination: "./src/components/docs/Pagination.astro",
-        ThemeSelect: "./src/components/docs/ThemeSelect.astro",
-      },
-      expressiveCode: {
-        defaultProps: { frame: "none" },
-        styleOverrides: {
-          borderRadius: "0.5rem",
-          borderColor: "var(--site-line)",
-          codeBackground: "var(--docs-code-bg)",
-          codeFontSize: "0.8125rem",
-        },
-        // After Starlight's own theme colours, which set the frame backgrounds.
-        customizeTheme(theme) {
-          theme.styleOverrides.frames = {
-            ...theme.styleOverrides.frames,
-            editorBackground: "var(--docs-code-bg)",
-            terminalBackground: "var(--docs-code-bg)",
-          }
+    sitemap(),
+    expressiveCode({
+      themes: ["github-dark", "github-light"],
+      themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
+      useDarkModeMediaQuery: false,
+      defaultProps: { frame: "none" },
+      styleOverrides: {
+        borderRadius: "0.75rem",
+        borderColor: "var(--site-line)",
+        codeBackground: "var(--site-card)",
+        codeFontFamily: "var(--font-stack-mono)",
+        codeFontSize: "0.875rem",
+        uiFontFamily: "inherit",
+        frames: {
+          editorBackground: "var(--site-card)",
+          terminalBackground: "var(--site-card)",
+          frameBoxShadowCssValue: "none",
         },
       },
-      lastUpdated: false,
-      credits: false,
     }),
+    mdx(),
   ],
   vite: {
     plugins: [tailwindcss()],

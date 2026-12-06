@@ -1,0 +1,167 @@
+---
+import type { MarkdownHeading } from "astro"
+import type { CollectionEntry } from "astro:content"
+import "./docs.css"
+import HeadingText from "../components/HeadingText.astro"
+import Icon from "../components/Icon.astro"
+import Site from "../layouts/Site.astro"
+import { chrome } from "../lib/chrome.ts"
+import { productIds, productName, type ProductId } from "../lib/products.ts"
+import { organization, summary } from "../lib/seo.ts"
+import { docsUrl, markdownPath, siteOrigin } from "../lib/urls.ts"
+import { docsCopy } from "./copy.ts"
+import DocsSidebar from "./DocsSidebar.astro"
+import DocsToc from "./DocsToc.astro"
+import StartCards from "./StartCards.astro"
+import { startCards } from "./start-cards.ts"
+import { docsPageData, entryPath } from "./page-data.ts"
+
+interface Props {
+  entry: CollectionEntry<"docs">
+  headings: MarkdownHeading[]
+}
+const { entry, headings } = Astro.props
+const { locale, path } = entryPath(entry)
+const { title, repo } = entry.data
+const description = entry.data.description ?? summary(entry.body ?? "")
+const data = docsPageData(entry)
+const t = docsCopy[locale]
+const product = (productIds as readonly string[]).includes(repo)
+  ? productName[repo as ProductId]
+  : undefined
+const markdown = `${siteOrigin}${markdownPath(path)}`
+const prompt = t.prompt(markdown)
+const toc = headings.filter((h) => h.depth === 2)
+const isStart = path === docsUrl(locale, repo)
+const { cards, after } = isStart
+  ? await startCards(locale, repo, headings)
+  : { cards: [], after: false }
+// The rail shows the prompt with the page's path only, so the URL doesn't wrap per character.
+const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}`)
+---
+
+<Site
+  locale={locale}
+  title={`${title} | Zeabur Open Source`}
+  description={description}
+  section="docs"
+  languages={data.languages}
+  image={`/og${path.toLowerCase()}.png`}
+  type="article"
+  schema={{
+    "@type": "TechArticle",
+    headline: title,
+    description,
+    isPartOf: { "@type": "WebSite", name: "Zeabur Open Source", url: siteOrigin },
+    publisher: organization,
+  }}
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
+  <div class="docs-layout">
+    <DocsSidebar locale={locale} repo={repo} path={path} groups={data.groups} />
+    <article class="docs-main">
+      <nav class="docs-crumb" aria-label={chrome[locale].nav.docs}>
+        <a href={docsUrl(locale, "zeabur")}>{chrome[locale].nav.docs}</a>
+        {product && !isStart && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={docsUrl(locale, repo)}>{product}</a>
+          </>
+        )}
+        {data.group && (
+          <>
+            <span aria-hidden="true">/</span>
+            <b>{data.group}</b>
+          </>
+        )}
+      </nav>
+      <h1 id="_top" class="docs-title">
+        <HeadingText text={title} locale={locale} />
+      </h1>
+      {entry.data.description && <p class="docs-lead">{entry.data.description}</p>}
+      <div class="docs-actions">
+        <button type="button" class="docs-action" data-copy={prompt} data-copied={t.copied}>
+          <Icon name="copy_2" />
+          <span aria-live="polite">{t.copyPrompt}</span>
+        </button>
+        <a class="docs-action" href={markdown}>
+          <Icon name="markdown" />
+          {t.viewMarkdown}
+        </a>
+        {data.editUrl && (
+          <a class="docs-action" href={data.editUrl}>
+            <Icon name="si:github" />
+            {t.edit}
+          </a>
+        )}
+      </div>
+      {toc.length > 1 && (
+        <details class="docs-toc-inline">
+          <summary>
+            {t.onThisPage}
+            <Icon name="down" class="size-3.5" />
+          </summary>
+          <DocsToc headings={toc} label={t.onThisPage} />
+        </details>
+      )}
+      <div class="docs-prose">
+        {!after && <StartCards cards={cards} />}
+        <slot />
+        {after && <StartCards cards={cards} />}
+      </div>
+      {(data.prev || data.next) && (
+        <nav class="docs-pager" aria-label={`${t.previous} / ${t.next}`}>
+          {data.prev ? (
+            <a href={data.prev.href} rel="prev">
+              <span>
+                <Icon name="arrow_left" />
+                {t.previous}
+              </span>
+              <b>{data.prev.label}</b>
+            </a>
+          ) : (
+            <span />
+          )}
+          {data.next && (
+            <a href={data.next.href} rel="next" class="next">
+              <span>
+                {t.next}
+                <Icon name="arrow_right" />
+              </span>
+              <b>{data.next.label}</b>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+    <aside class="docs-rail">
+      {toc.length > 1 && (
+        <>
+          <p class="docs-rail-label">{t.onThisPage}</p>
+          <DocsToc headings={toc} label={t.onThisPage} track />
+        </>
+      )}
+      <div class="docs-ai">
+        <b>{t.aiTitle}</b>
+        <span>{t.aiBody}</span>
+        <code>{shownPrompt}</code>
+        <button type="button" data-copy={prompt} data-copied={t.copied}>
+          <span aria-live="polite">{t.copy}</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</Site>
+
+<script>
+  // Copy buttons put their prompt on the clipboard and say so for two seconds.
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>("button[data-copy]")
+    const label = button?.querySelector("span")
+    if (!button || !label) return
+    await navigator.clipboard.writeText(button.dataset.copy ?? "")
+    const text = label.textContent
+    label.textContent = button.dataset.copied ?? ""
+    setTimeout(() => (label.textContent = text), 2000)
+  })
+</script>

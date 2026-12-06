@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content"
+import DocsPage from "../../../docs/DocsPage.astro"
+import { entryPath } from "../../../docs/page-data.ts"
+
+export async function getStaticPaths() {
+  return (await getCollection("docs")).map((entry) => {
+    const { locale, slug } = entryPath(entry)
+    return {
+      params: { locale: locale === "en" ? undefined : locale, slug },
+      props: { entry },
+    }
+  })
+}
+const { entry } = Astro.props
+const { Content, headings } = await render(entry)
+---
+
+<DocsPage entry={entry} headings={headings}>
+  <Content />
+</DocsPage>

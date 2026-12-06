@@ -1,5 +1,5 @@
 // Reads the site's own docs/ and each repository's docs/ at its latest full release, and writes
-// what Starlight reads: src/content/docs/[<locale>/]docs/<repo>/…, content/site.json and
+// what the site reads: src/content/docs/[<locale>/]docs/<repo>/…, content/site.json and
 // content/nav.json (the sidebar),
 // content/catalog.json (the catalog's components and templates), the images and social images
 // under public/, and for agents a Markdown copy of each page at its URL plus `.md` and /llms.txt.
@@ -199,7 +199,7 @@ export async function sync() {
     const titles: Record<string, Record<string, string>> = {}
     for (const page of docs.pages) {
       for (const locale of locales) {
-        // A page without a translation is left to Starlight, which shows the English one.
+        // A page without a translation is not published in that locale; docs-check warns about it.
         const source = page.files[locale]
         if (!source) continue
         const navTitle = docs.labels[locale]?.pages[page.slug]
@@ -223,7 +223,7 @@ export async function sync() {
       }
     }
     for (const locale of locales) {
-      const shown = { ...titles.en, ...titles[locale] }
+      const shown = titles[locale] ?? {}
       ;(nav[locale] ??= {})[repo.name] = navOf(locale, repo, docs, shown)
     }
     for (const [from, to] of Object.entries(docs.redirects)) {

@@ -3,13 +3,25 @@ import { visit } from "unist-util-visit"
 import type { VFile } from "vfile"
 import { contextOf, rewriteHref, rewriteSrc } from "./remark-docs.ts"
 
-/** Rewrites the links and image paths of docs pages, and marks paragraphs that are a single link. */
+/**
+ * Rewrites the links and image paths of docs pages, marks paragraphs that are a single link, and
+ * puts each table in a box that scrolls sideways.
+ */
 export function rehypeDocsHtml() {
   return (tree: Root, file: VFile) => {
     const context = contextOf(file)
     if (!context) return
-    visit(tree, "element", (node: Element) => {
+    visit(tree, "element", (node: Element, index, parent) => {
       const props = node.properties
+      if (node.tagName === "table" && parent && index !== undefined && !isTableBox(parent)) {
+        parent.children[index] = {
+          type: "element",
+          tagName: "div",
+          properties: { className: ["docs-table"], tabIndex: 0 },
+          children: [node],
+        }
+        return
+      }
       if (node.tagName === "a" && "dataRewritten" in props) delete props.dataRewritten
       else if (node.tagName === "a" && typeof props.href === "string") {
         props.href = rewriteHref(props.href, context)
@@ -22,6 +34,10 @@ export function rehypeDocsHtml() {
       }
     })
   }
+}
+
+function isTableBox(node: { type: string; properties?: Element["properties"] }) {
+  return node.type === "element" && node.properties?.className?.toString() === "docs-table"
 }
 
 /** A paragraph that is only a link, such as "[Install Zeabur on one server](…)": shown as a link

@@ -1,5 +1,4 @@
 ---
-import { cn } from "cn"
 import Icon from "./Icon.astro"
 import Logo from "./Logo.astro"
 import ThemeToggle from "./ThemeToggle.astro"
@@ -16,11 +15,8 @@ interface Props {
   section?: "home" | "products" | "use-cases" | "templates" | "docs" | "blog"
   /** The page in each locale, when it is not the same path. */
   alternates?: Partial<Record<SiteLocale, string>>
-  /** Inside Starlight's own header bar, which supplies the outer element and padding. */
-  docs?: boolean
 }
-const { locale, section, alternates = {}, docs = false } = Astro.props
-const Outer = docs ? "div" : "header"
+const { locale, section, alternates = {} } = Astro.props
 const t = chrome[locale]
 const nav = await siteNav(locale)
 const stars = await starCount(locale)
@@ -28,7 +24,6 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const langHref = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
-const show = docs ? "docs-nav:flex" : "nav:flex"
 // Each menu shows a screen of what its links lead to.
 const productShot = shot(locale, "project-services")
 const casesShot = shot(locale, "existing-namespaces")
@@ -40,23 +35,11 @@ const links = [
 ]
 ---
 
-<Outer
-  class={cn(
-    docs
-      ? "docs-header h-full"
-      : "site-header sticky top-0 z-50 h-(--header-height) border-b border-site-line bg-site-bg print:hidden [view-transition-name:site-header]",
-  )}
->
-  <!-- On the landing the bar keeps to the page's container; in the docs, to Starlight's padding. -->
-  <div class={cn("flex h-full items-center gap-3 text-sm", !docs && "wrap")}>
+<header class="site-header sticky top-0 z-50 h-(--header-height) border-b border-site-line bg-site-bg print:hidden [view-transition-name:site-header]">
+  <div class="wrap flex h-full items-center gap-3 text-sm">
     <a
       href={homeUrl(locale)}
-      class={cn(
-        "inline-flex items-center gap-2 whitespace-nowrap no-underline",
-        docs
-          ? "text-site-text docs:min-w-[calc(var(--sl-sidebar-width)-2*var(--sl-nav-pad-x))]"
-          : "site-brand",
-      )}
+      class="site-brand inline-flex items-center gap-2 whitespace-nowrap no-underline"
       aria-label={`Zeabur ${t.nav.openSource}, ${t.nav.home}`}
     >
       <Logo />
@@ -64,7 +47,7 @@ const links = [
         {t.nav.openSource}
       </span>
     </a>
-    <nav class={cn("site-nav hidden items-center", show)} aria-label={`Zeabur ${t.nav.openSource}`}>
+    <nav class="site-nav hidden items-center nav:flex" aria-label={`Zeabur ${t.nav.openSource}`}>
       <details class="menu static" data-menu>
         <summary class="nav-item" aria-current={current(section === "products")}>
           {t.nav.product}
@@ -129,13 +112,8 @@ const links = [
         </a>
       ))}
     </nav>
-    {Astro.slots.has("search") && (
-      <div class="flex flex-1 justify-end docs:justify-start">
-        <slot name="search" />
-      </div>
-    )}
     <div class="ml-auto flex items-center gap-1 [&_.icon]:size-4">
-      <details class={cn("menu", docs && "max-docs:hidden")} data-menu>
+      <details class="menu" data-menu>
         <summary class="nav-item" aria-label={t.nav.language}>
           <Icon name="translate_2" />
           <span class="max-[30rem]:hidden">{t.lang}</span>
@@ -156,57 +134,53 @@ const links = [
       <ThemeToggle label={t.nav.theme} />
       <a
         href={starredRepo}
-        class={cn("nav-item px-2", docs && "max-docs:hidden")}
+        class="nav-item px-2"
         aria-label={stars ? `${t.nav.github}, ${t.nav.stars(stars)}` : t.nav.github}
       >
         <Icon name="si:github" />
         {stars && <span class="font-mono text-xs max-[30rem]:hidden">{stars}</span>}
       </a>
-      {!docs && <span class="site-sep hidden nav:block" aria-hidden="true" />}
-      {!docs && (
-        <a href={nav.start} class="button primary site-start hidden nav:inline-flex">
-          {t.nav.start}
-        </a>
-      )}
-      {!docs && (
-        // Small screens: one menu button opens the whole navigation. The docs have Starlight's.
-        <details class="menu nav:hidden" data-menu>
-          <summary class="icon-button" aria-label={t.nav.menu}>
-            <Icon name="menu" />
-          </summary>
-          <div class="menu-panel fixed inset-x-0 top-(--header-height) max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-x-0 border-t-0 px-(--gutter) pb-6">
-            {nav.product.map((group) => (
-              <>
-                <p class="label pt-5 pb-1 text-site-faint">{group.title}</p>
-                {group.items.map((item) => (
-                  <a href={item.href} class="-mx-3 flex-wrap">
-                    {item.name}
-                    {item.soon && <span class="soon">{t.nav.soon}</span>}
-                  </a>
-                ))}
-              </>
-            ))}
-            <p class="label pt-5 pb-1 text-site-faint">{t.nav.useCases}</p>
-            {nav.useCases.map((item) => (
-              <a href={item.href} class="-mx-3">
-                {item.name}
-              </a>
-            ))}
-            <p class="label pt-5 pb-1 text-site-faint">{`Zeabur ${t.nav.openSource}`}</p>
-            {links.map(({ href, text }) => (
-              <a href={href} class="-mx-3">
-                {text}
-              </a>
-            ))}
-            <a href={nav.start} class="button primary mt-5 w-full text-base">
-              {t.nav.start}
+      <span class="site-sep hidden nav:block" aria-hidden="true" />
+      <a href={nav.start} class="button primary site-start hidden nav:inline-flex">
+        {t.nav.start}
+      </a>
+      <!-- Small screens: one menu button opens the whole navigation. -->
+      <details class="menu nav:hidden" data-menu>
+        <summary class="icon-button" aria-label={t.nav.menu}>
+          <Icon name="menu" />
+        </summary>
+        <div class="menu-panel fixed inset-x-0 top-(--header-height) max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-x-0 border-t-0 px-(--gutter) pb-6">
+          {nav.product.map((group) => (
+            <>
+              <p class="label pt-5 pb-1 text-site-faint">{group.title}</p>
+              {group.items.map((item) => (
+                <a href={item.href} class="-mx-3 flex-wrap">
+                  {item.name}
+                  {item.soon && <span class="soon">{t.nav.soon}</span>}
+                </a>
+              ))}
+            </>
+          ))}
+          <p class="label pt-5 pb-1 text-site-faint">{t.nav.useCases}</p>
+          {nav.useCases.map((item) => (
+            <a href={item.href} class="-mx-3">
+              {item.name}
             </a>
-          </div>
-        </details>
-      )}
+          ))}
+          <p class="label pt-5 pb-1 text-site-faint">{`Zeabur ${t.nav.openSource}`}</p>
+          {links.map(({ href, text }) => (
+            <a href={href} class="-mx-3">
+              {text}
+            </a>
+          ))}
+          <a href={nav.start} class="button primary mt-5 w-full text-base">
+            {t.nav.start}
+          </a>
+        </div>
+      </details>
     </div>
   </div>
-</Outer>
+</header>
 
 <script>
   // One menu open at a time. A click outside, Escape, or Tab out of a menu closes it; Escape puts

@@ -1,9 +1,77 @@
 ---
-// registry.ts checks `items` and `defaultIndex`. Starlight's Tabs takes each label from its Tab
-// and opens the first one.
-import { Tabs } from "@astrojs/starlight/components"
+// registry.ts checks `items`; each Tab is one panel, in the same order.
+interface Props {
+  items: string[]
+  defaultIndex?: number
+}
+const { items, defaultIndex = 0 } = Astro.props
 ---
 
-<Tabs>
+<div class="docs-tabs" data-tabs={defaultIndex}>
+  <div role="tablist">
+    {items.map((item, i) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={i === defaultIndex ? "true" : "false"}
+        tabindex={i === defaultIndex ? 0 : -1}
+      >
+        {item}
+      </button>
+    ))}
+  </div>
   <slot />
-</Tabs>
+</div>
+
+<script>
+  // Links each tab to its panel, then arrow keys, Home and End move between tabs.
+  function setUp(root: HTMLElement, n: number) {
+    const tabs = [
+      ...root.querySelectorAll<HTMLButtonElement>(":scope > [role=tablist] > [role=tab]"),
+    ]
+    const panels = [...root.querySelectorAll<HTMLElement>(":scope > [role=tabpanel]")]
+    const select = (at: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", String(i === at))
+        tab.tabIndex = i === at ? 0 : -1
+      })
+      panels.forEach((panel, i) => (panel.hidden = i !== at))
+      if (focus) tabs[at]?.focus()
+    }
+    tabs.forEach((tab, i) => {
+      const id = `tabs-${n}-${i}`
+      tab.id = `${id}-tab`
+      tab.setAttribute("aria-controls", `${id}-panel`)
+      const panel = panels[i]
+      if (panel) {
+        panel.id = `${id}-panel`
+        panel.setAttribute("aria-labelledby", tab.id)
+      }
+      tab.addEventListener("click", () => select(i))
+      tab.addEventListener("keydown", (event) => {
+        const last = tabs.length - 1
+        const to =
+          event.key === "ArrowRight"
+            ? i === last
+              ? 0
+              : i + 1
+            : event.key === "ArrowLeft"
+              ? i === 0
+                ? last
+                : i - 1
+              : event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? last
+                  : undefined
+        if (to === undefined) return
+        event.preventDefault()
+        select(to, true)
+      })
+    })
+    select(Number(root.dataset.tabs) || 0)
+  }
+  document.addEventListener("astro:page-load", () =>
+    document.querySelectorAll<HTMLElement>("[data-tabs]").forEach(setUp),
+  )
+</script>

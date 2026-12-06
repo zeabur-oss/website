@@ -4,7 +4,7 @@ import { ClientRouter } from "astro:transitions"
 import SiteFooter from "../components/SiteFooter.astro"
 import SiteHeader from "../components/SiteHeader.astro"
 import Analytics from "../components/Analytics.astro"
-import { OG_HEIGHT, OG_WIDTH, ogLocale } from "../lib/seo.ts"
+import { jsonLd, OG_HEIGHT, OG_WIDTH, ogLocale } from "../lib/seo.ts"
 import { locales, pathInLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
@@ -36,12 +36,7 @@ const image = Astro.props.image ?? "/og/zeabur.png"
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const href = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const canonical = `${siteOrigin}${here}`
-const ld = JSON.stringify({
-  "@context": "https://schema.org",
-  ...schema,
-  url: canonical,
-  inLanguage: locale,
-})
+const ld = jsonLd({ ...schema, url: canonical, inLanguage: locale })
 ---
 
 <html lang={locale} data-theme="light">
@@ -83,6 +78,7 @@ const ld = JSON.stringify({
     <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={ld} />
+    <slot name="head" />
     <script is:inline>
       try {
         const stored = localStorage.getItem("starlight-theme")

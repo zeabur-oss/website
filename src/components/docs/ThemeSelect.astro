@@ -1,9 +1,0 @@
----
-import ThemeToggle from "../ThemeToggle.astro"
-import { chrome } from "../../lib/chrome.ts"
-import { siteLocale } from "../../lib/urls.ts"
-
-const { lang } = Astro.locals.starlightRoute
----
-
-<ThemeToggle label={chrome[siteLocale(lang)].nav.theme} />

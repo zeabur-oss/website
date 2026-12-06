@@ -1,11 +1,7 @@
-import { docsLoader, i18nLoader } from "@astrojs/starlight/loaders"
-import { docsSchema, i18nSchema } from "@astrojs/starlight/schema"
 import { defineCollection } from "astro:content"
 import { glob } from "astro/loaders"
 import { z } from "astro/zod"
 
-// scripts/sync-docs.ts writes the pages. Ids keep the case of the path (/zh-TW/…), and an index
-// page is its folder's URL.
 // The blog: one folder per locale (en, zh-TW, zh-CN), the same file name for each translation.
 const blog = defineCollection({
   loader: glob({
@@ -111,20 +107,20 @@ const pages = defineCollection({
   }),
 })
 
-export const collections = {
-  blog,
-  pages,
-  // Starlight labels a note 「注意」, which reads like a caution.
-  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
-  docs: defineCollection({
-    loader: docsLoader({
-      generateId: ({ entry }) => entry.replace(/\.mdx?$/, "").replace(/\/index$/, ""),
-    }),
-    schema: docsSchema({
-      extend: z.object({
-        repo: z.string(),
-        sourcePath: z.string(),
-      }),
-    }),
+// scripts/sync-docs.ts writes the docs: src/content/docs/[<locale>/]docs/<repo>/<slug>.mdx. An id is
+// the page's path without the leading slash, and an index page is its folder's path.
+const docs = defineCollection({
+  loader: glob({
+    base: "./src/content/docs",
+    pattern: "**/*.{md,mdx}",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, "").replace(/\/index$/, ""),
   }),
-}
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    repo: z.string(),
+    sourcePath: z.string(),
+  }),
+})
+
+export const collections = { blog, pages, docs }

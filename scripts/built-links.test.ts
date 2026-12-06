@@ -21,10 +21,10 @@ test("docs text links stay on the site", () => {
   const wrong: string[] = []
   for (const page of pages(join(dist))) {
     const html = readFileSync(page, "utf8")
-    const start = html.indexOf('class="sl-markdown-content')
+    const start = html.indexOf('class="docs-prose')
     if (start < 0) continue
-    // The text ends where Starlight's footer (with the edit link) starts.
-    const end = html.indexOf("<footer", start)
+    // The text ends before the previous and next links.
+    const end = html.indexOf('class="docs-pager', start)
     const text = html.slice(start, end < 0 ? undefined : end)
     for (const match of text.matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)) {
       const href = group(match)

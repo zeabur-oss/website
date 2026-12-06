@@ -1,0 +1,48 @@
+---
+import type { MarkdownHeading } from "astro"
+
+interface Props {
+  headings: MarkdownHeading[]
+  label: string
+  /** Marks the section in view: only the rail's copy, so one list does it. */
+  track?: boolean
+}
+const { headings, label, track = false } = Astro.props
+---
+
+<nav class="docs-toc" aria-label={label} data-toc={track ? "" : undefined}>
+  {headings.map((h) => (
+    <a href={`#${h.slug}`}>{h.text}</a>
+  ))}
+</nav>
+
+<script>
+  // The last heading above the upper third of the screen is the section in view.
+  function trackToc() {
+    const toc = document.querySelector<HTMLElement>("[data-toc]")
+    if (!toc) return
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>("a")]
+    const targets = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => el !== null)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = innerHeight / 3
+      let at = 0
+      targets.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < line) at = i
+      })
+      links.forEach((a, i) =>
+        i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
+      )
+    }
+    const schedule = () => (frame ||= requestAnimationFrame(update))
+    addEventListener("scroll", schedule, { passive: true })
+    document.addEventListener("astro:before-swap", () => removeEventListener("scroll", schedule), {
+      once: true,
+    })
+    update()
+  }
+  document.addEventListener("astro:page-load", trackToc)
+</script>

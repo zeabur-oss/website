@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { locales } from "../../src/lib/urls.ts"
 import { slugOfPath, type RepoFiles } from "../../src/mdx/links.ts"
 import { checkPage } from "./check-page.ts"
 import { isLocaleName, readRepoDocs, readYaml, reservedNames } from "./docs.ts"
@@ -108,6 +109,17 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
   for (const page of docs.pages) {
     for (const [locale, path] of Object.entries(page.files)) {
       if (path) checkPage(snap, repoFiles, locale, path, add)
+    }
+    const original = page.files.en
+    // The site publishes a page only in the languages it is written in.
+    for (const locale of locales) {
+      if (original && !page.files[locale])
+        add(
+          "warning",
+          "translation-missing",
+          original,
+          `no ${locale} translation, so not on the ${locale} site`,
+        )
     }
   }
 

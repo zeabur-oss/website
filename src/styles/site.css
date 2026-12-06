@@ -2,7 +2,7 @@
    and the docs: its tokens as Tailwind theme values, the few utilities that take more than one
    class to write, and motion. Components style themselves with utilities. */
 
-/* data-theme picks the theme here (Starlight's key), not the design system's .dark class. */
+/* data-theme picks the theme here, not the design system's .dark class. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* Chinese pages: lang="zh-TW" or "zh-CN" on <html>. */
 @custom-variant zh (&:lang(zh));
@@ -23,11 +23,8 @@
 }
 
 @theme {
-  /* The header's switch to the full navigation (beside the search in the docs), and Starlight's
-     sidebar layout. The English labels are the widest. */
+  /* The header's switch to the full navigation. The English labels are the widest. */
   --breakpoint-nav: 72rem;
-  --breakpoint-docs: 50rem;
-  --breakpoint-docs-nav: 75rem;
 }
 
 /* One family for every page: LINE Seed TW (src/fonts/line-seed), whose Latin is LINE Seed Sans.
@@ -107,12 +104,12 @@
     --section-space: 7rem;
   }
 }
-/* The site's own bar is taller than the docs' (Starlight reads the same token). */
-:root:has(.site-header) {
+/* The site's bar. */
+:root {
   --header-height: 3.75rem;
 }
 @media (min-width: 72rem) {
-  :root:has(.site-header) {
+  :root {
     --header-height: 4.5rem;
   }
 }
