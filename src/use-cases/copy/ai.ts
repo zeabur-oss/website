@@ -77,7 +77,7 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
         "Zeabur 开源版的部署配置是标准的 Kubernetes 资源。Claude Code、Codex 用 kubectl 就能部署、排查问题、改配置，只授权需要的项目。",
     },
     title: "用 Claude Code 或 Codex",
-    accent: "管理 Zeabur 开源版。",
+    accent: "运维 Zeabur 开源版。",
     lead: "Zeabur 开源版的部署配置是标准的 Kubernetes 资源。Claude Code、Codex 用 kubectl 就能部署、排查问题、改配置，不需要另外对接 Zeabur 的 API。",
     prompt: "",
     promptNote: "粘贴到 Claude Code 或 Codex。提示词要求每次变更前先列出内容，经你同意才应用。",
@@ -116,7 +116,7 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
     },
     alerts: {
       label: "AI 不会主动找你",
-      title: "节点、服务或备份出错时，通知你。",
+      title: "节点、服务或备份出错时，发告警通知。",
       accent: "",
       body: "平时都是你想到什么才问 AI。装好指标组件后，节点未就绪、服务反复崩溃、备份失败，Zeabur 开源版会发到 Slack、Telegram 或邮箱。",
       alt: "添加通知渠道：发到 Slack，勾选三种事件",
@@ -129,8 +129,8 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
       description:
         "Zeabur OSS stores deployments as standard Kubernetes resources. Claude Code and Codex deploy, debug and change settings with kubectl, with access to only the projects they need.",
     },
-    title: "Run Zeabur OSS",
-    accent: "with Claude Code or Codex.",
+    title: "Manage Zeabur OSS",
+    accent: "from Claude Code or Codex.",
     lead: "Zeabur OSS stores deployments as standard Kubernetes resources. Claude Code and Codex deploy, debug and change settings with kubectl, with no Zeabur API to wire up.",
     prompt: "",
     promptNote:
@@ -146,7 +146,7 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
     },
     asks: {
       label: "In practice",
-      title: "For example, say this.",
+      title: "Try asking",
       rows: [
         ["Deploy", "“Deploy this repo to the shop project and serve it at shop.example.com.”"],
         [
@@ -183,7 +183,7 @@ export const aiCopy: Record<SiteLocale, AiCopy> = {
     },
     alerts: {
       label: "AI won't come to you",
-      title: "Get notified when a node, service or backup fails.",
+      title: "Get notified when a node, service, or backup fails.",
       accent: "",
       body: "You ask AI only when something comes to mind. Once the metrics component is installed, Zeabur OSS sends a node that is not ready, a crash-looping service or a failed backup to Slack, Telegram or email.",
       alt: "Add a notification channel: send three ticked events to Slack",

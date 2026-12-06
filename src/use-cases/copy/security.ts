@@ -412,7 +412,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     check: {
       label: "Check with AI",
-      title: "Have an AI tool check against the security docs.",
+      title: "Have an AI tool audit your setup against the security docs.",
       accent: "",
       body: "Paste this into Claude Code or Codex: it checks your servers and cluster against the security docs, lists what to change, and waits for your OK.",
       prompt:

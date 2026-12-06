@@ -371,7 +371,7 @@ const zhCN: LandingCopy = {
     tagProject: "项目页：域名、数据库、备份",
   },
   intro: {
-    title: "在自己的服务器上\n部署、加域名、备份数据库。",
+    title: "在自己的服务器上\n部署应用、绑定域名、备份数据库。",
     body: "SSH 进去更新、配置 HTTPS、写备份脚本、翻日志找原因，自己建站的这些杂事，Zeabur 开源版都在你的服务器上替你做。",
     cells: [
       {
@@ -471,7 +471,7 @@ const zhCN: LandingCopy = {
   },
   cases: {
     label: "AI 原生",
-    title: "部署、排查问题、升级，\n也能交给 AI 工具。",
+    title: "部署、排障、升级，\n也可以交给 AI 工具。",
     list: [
       {
         title: "跟 Claude Code 说\n“帮我部署”。",
@@ -486,7 +486,7 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        title: "点“复制诊断”，\n把原因贴给 AI。",
+        title: "点击“复制诊断”，\n把报错原因粘贴给 AI。",
         body: "服务页写出的原因，点“复制诊断”就能整段交给 AI，它从这里接手修。同一个原因弄坏好几个服务，首页会合成一组，一起交给它。它改了什么，面板上也看得到。",
         link: "看懂状态与诊断",
         slug: "cluster/diagnosis",
@@ -501,9 +501,9 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        title: "加到三台服务器，\n坏一台服务也不停。",
+        title: "三台服务器，\n宕机一台服务不中断。",
         body: "一台服务器就能开始；之后加到三台组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
-        link: "三台服务器，坏一台网站也不停",
+        link: "三台服务器，宕机一台服务不中断",
         slug: "cluster/nodes",
         page: "high-availability",
         main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
@@ -527,7 +527,7 @@ const zhCN: LandingCopy = {
       detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
     },
     {
-      title: "从 VPS 上的 Docker Compose\n迁过来。",
+      title: "把 VPS 上的 Docker Compose\n迁移过来。",
       body: "复制下面这段给 Claude Code 或 Codex，它会照文档把 Docker Compose 的服务和数据库迁到一台新服务器，动手前先列出要创建的服务和要迁的数据，等你确认。原来的 VPS 照常运行，确认没问题再切换。迁完之后，继续用你习惯的 AI 管理。",
       prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到装了 Zeabur 开源版的新服务器，数据库的数据也一起迁。切换之前不要停掉原来的服务。动手前先列出要创建的服务和要迁的数据，等我确认。`,
       link: "想自己迁：导入 Docker Compose",
@@ -543,7 +543,7 @@ const zhCN: LandingCopy = {
       },
     },
     {
-      title: "用 Helm chart\n装进已有集群。",
+      title: "用 Helm Chart\n部署到现有集群。",
       body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
       link: "装进已有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
@@ -558,7 +558,7 @@ const zhCN: LandingCopy = {
   ],
   compare: {
     label: "钱和控制权",
-    title: "面板坏了或卸载，\n网站都还在。",
+    title: "面板出故障或卸载，\n网站都不受影响。",
     body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费，也不按用量计费。服务器向你选的云服务商租，账单直接来自服务商。数据库可以定时每天备份到 S3；服务器和 Zeabur 开源版什么时候升级由你决定，按文档自己做，或让 AI 按文档做。不想用了，移除面板，服务照常运行。",
     hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存在", "AI 怎么操作", "不用了的时候"],
@@ -585,7 +585,7 @@ const zhCN: LandingCopy = {
     scene: { panel: "面板", database: "面板的数据库" },
   },
   final: {
-    title: "粘贴到 Claude Code 或 Codex，\n开始安装。",
+    title: "用 Claude Code 或 Codex\n安装。",
     install: "安装指南",
   },
   copy: { label: "复制", done: "已复制", failed: "无法复制" },
@@ -630,7 +630,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     tagProject: "Project page: domains, databases, backups",
   },
   intro: {
-    title: "Deploy, add domains\nand back up databases on your own servers.",
+    title: "Deploy, add domains, and back up databases\non your own servers.",
     body: "Zeabur OSS runs on your own server and takes over the chores of self-hosting: updating over SSH, setting up HTTPS, writing backup scripts and digging through logs.",
     cells: [
       {
@@ -735,10 +735,10 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   },
   cases: {
     label: "AI-native",
-    title: "Deploys, debugging and upgrades\ncan go to AI tools too.",
+    title: "Hand deploys, debugging, and upgrades\nto your AI tools.",
     list: [
       {
-        title: "Tell Claude Code\n“deploy this”.",
+        title: "Tell Claude Code\n“deploy this.”",
         body: 'Give Claude Code or Codex the SSH login for your server, then say "deploy this", "why is it down?" or "upgrade to the new version". It does the work, and every change shows up in the dashboard. To keep it to one project, give it an API token instead.',
         link: "Run a cluster with AI tools",
         slug: "reference/api-tokens",
@@ -750,7 +750,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        title: "Copy the diagnosis\nand paste the cause into AI.",
+        title: "Copy the diagnosis\ninto your AI chat.",
         body: "Copy the diagnosis from the service page and paste it to AI, and it takes over the fix from there. When one cause breaks several services, Home groups them, so you hand them over together. Whatever it changes shows in the dashboard too.",
         link: "Statuses and diagnosis",
         slug: "cluster/diagnosis",
@@ -765,9 +765,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        title: "With three servers,\nservices keep running when one fails.",
+        title: "Run three servers\nso one can fail.",
         body: "One server is enough to start. Grow to three servers in a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
-        link: "Three servers, and the site stays up when one fails",
+        link: "Run three servers so one can fail",
         slug: "cluster/nodes",
         page: "high-availability",
         main: {
@@ -829,7 +829,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   ],
   compare: {
     label: "Money and control",
-    title: "If the dashboard breaks or goes away,\nyour sites stay up.",
+    title: "Your sites keep running\nif the dashboard breaks or you remove it.",
     body: "Zeabur Open Source is Apache-2.0 licensed: no license fee and no usage billing. You rent servers from the provider you choose, and the bill comes from them. Databases can back up to S3 on a daily schedule. You decide when to upgrade the servers and Zeabur OSS: follow the docs yourself, or have AI follow them. To stop using it, remove the dashboard; your services keep running.",
     hosts: "No server yet? AI can create one on any of these",
     heads: ["Approach", "Deployments live in", "How AI changes it", "When you leave"],
@@ -856,7 +856,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     scene: { panel: "Dashboard", database: "Dashboard database" },
   },
   final: {
-    title: "Paste it into Claude Code or Codex\nto start installing.",
+    title: "Install with\nClaude Code or Codex.",
     install: "Install guide",
   },
   copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },

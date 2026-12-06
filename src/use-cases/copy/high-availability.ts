@@ -66,12 +66,12 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "三台服务器，坏一台网站也不停：三台服务器组成 Zeabur 开源版集群",
+      title: "三台服务器，宕机一台服务不中断：三台服务器组成 Zeabur 开源版集群",
       description:
         "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
     },
     title: "三台服务器，",
-    accent: "坏一台网站也不停。",
+    accent: "宕机一台服务不中断。",
     lead: "把三台服务器组成一个集群。其中一台断网、宕机或要维护，服务会转移到另外两台继续运行。",
     nodes: {
       up: "三台服务器，五个服务，分布在不同节点。",
@@ -119,13 +119,12 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
   },
   en: {
     meta: {
-      title:
-        "Three servers, and the site stays up when one fails: three servers as one Zeabur OSS cluster",
+      title: "Run three servers so one can fail: a Zeabur OSS cluster on three servers",
       description:
         "Run three servers as one cluster. When one loses its network, crashes or needs maintenance, its services move to the other two.",
     },
-    title: "Three servers,",
-    accent: "and the site stays up when one fails.",
+    title: "Run three servers",
+    accent: "so one can fail.",
     lead: "Run three servers as one cluster. When one loses its network, crashes or needs maintenance, its services move to the other two.",
     nodes: {
       up: "Five services run across three servers.",

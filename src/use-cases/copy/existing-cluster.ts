@@ -77,8 +77,8 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，同事用通行密钥登录，只看得到你给他的项目。",
     },
-    title: "给自己的集群加上面板，",
-    accent: "同事也能自己部署。",
+    title: "给现有集群加一个控制台，",
+    accent: "同事也能自助部署。",
     lead: "装一个 Helm chart，集群就有一个像以前的 Zeabur 的界面。不迁移任何东西，原有的 Namespace 直接出现在项目页。同事用通行密钥登录，只看得到你给他的项目。",
     prompt: "",
     namespacesAlt: "项目页：下方列出还不是项目的 Namespace",
@@ -132,14 +132,14 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "Install one Helm chart and your cluster gets an interface like the old Zeabur. Nothing moves. Teammates sign in with a passkey and see only the projects you give them.",
     },
-    title: "Add a dashboard to your cluster,",
-    accent: "and teammates deploy on their own.",
+    title: "Put a dashboard on your cluster",
+    accent: "so your team can deploy.",
     lead: "Install one Helm chart and your cluster gets an interface like the old Zeabur. Nothing moves: your Namespaces show up on the projects page. Teammates sign in with a passkey and see only the projects you give them.",
     prompt: "",
     namespacesAlt: "The projects page: Namespaces that are not projects yet are listed below",
     tools: {
       label: "Your tools stay",
-      title: "Keep using Argo CD, Helm and kubectl.",
+      title: "Keep using Argo CD, Helm, and kubectl.",
       accent: "",
       rows: [
         [

@@ -108,15 +108,15 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "使用场景：迁移、多台服务器、接上已有集群",
+      title: "使用场景：迁移、多台服务器、接入现有集群",
       description:
         "从以前的 Zeabur 迁移、自己选云服务商、三台服务器组成集群、让现有集群更好用、用 AI 工具操作集群、挡住 AI 攻击工具。",
     },
     label: "使用场景",
-    title: "迁移、多台服务器、\n接上已有集群",
+    title: "迁移、多台服务器、\n接入现有集群",
     all: "所有使用场景",
     related: "其他使用场景",
-    cta: { title: "粘贴到 Claude Code 或 Codex，开始安装。", link: "所有安装提示词" },
+    cta: { title: "用 Claude Code 或 Codex 安装。", link: "所有安装提示词" },
     groups: groups([
       "用过以前的 Zeabur",
       "自己建站的开发者",
@@ -131,12 +131,12 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "服务器",
-        title: "先看套餐和月费，再开服务器",
+        title: "先确认配置和月费，再开通服务器",
         line: "AWS、DigitalOcean、Linode、腾讯云。AI 先列出套餐、地域和月费，你同意后才创建。",
       },
       "high-availability": {
         tag: "高可用",
-        title: "三台服务器，坏一台网站也不停",
+        title: "三台服务器，宕机一台服务不中断",
         line: "三台服务器组成集群，一台故障时，服务转移到另外两台。",
       },
       kubesolo: {
@@ -168,16 +168,16 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
   },
   en: {
     meta: {
-      title: "Use cases: migrate, run several servers, or use your own cluster",
+      title: "Use cases: move in, scale out, or bring your own cluster",
       description:
         "Move off the old Zeabur, pick your own provider, run three servers as one cluster, open an existing cluster to your team, let AI tools use the cluster, and stop AI attack tools.",
     },
     label: "Use cases",
-    title: "Migrate, run several servers,\nor use your own cluster",
+    title: "Move in, scale out,\nor bring your own cluster",
     all: "All use cases",
     related: "Other use cases",
     cta: {
-      title: "Paste a prompt into Claude Code or Codex to start installing.",
+      title: "Install with Claude Code or Codex.",
       link: "All install prompts",
     },
     groups: groups([
@@ -194,12 +194,12 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "Servers",
-        title: "See the plan and price, then create servers",
+        title: "Check the plan and price before any server is created",
         line: "AWS, DigitalOcean, Linode, Tencent Cloud. The AI lists plan, region and monthly price, and creates nothing until you agree.",
       },
       "high-availability": {
         tag: "High availability",
-        title: "Three servers, and the site stays up when one fails",
+        title: "Run three servers so one can fail",
         line: "Three servers form one cluster. When one fails, its services move to the other two.",
       },
       kubesolo: {

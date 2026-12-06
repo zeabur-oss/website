@@ -98,12 +98,12 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "先看套餐和月费，再开服务器：用 Claude Code 创建 Zeabur 开源版集群",
+      title: "先确认配置和月费，再开通服务器：用 Claude Code 创建 Zeabur 开源版集群",
       description:
         "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
     },
-    title: "先看套餐和月费，",
-    accent: "再开服务器。",
+    title: "先确认配置和月费，",
+    accent: "再开通服务器。",
     lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
     plan: {
       label: "它会停下来等你",
@@ -163,12 +163,12 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   en: {
     meta: {
       title:
-        "See the plan and price before any server is created: build a Zeabur OSS cluster with Claude Code",
+        "Check the plan and price before any server is created: build a Zeabur OSS cluster with Claude Code",
       description:
         "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
     },
-    title: "See the plan and monthly price,",
-    accent: "then create the servers.",
+    title: "Check the plan and price",
+    accent: "before any server is created.",
     lead: "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
     plan: {
       label: "It stops and waits for you",
@@ -213,7 +213,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     remote: {
       label: "Another way to use it",
-      title: "Turn idle Mac minis into one cluster.",
+      title: "Put spare Mac minis to work as one cluster.",
       accent: "",
       body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join over Tailscale.",
       sites: [

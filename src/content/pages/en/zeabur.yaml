@@ -24,7 +24,7 @@ highlights:
       body: You pay for the server you chose. You or your team upgrade Zeabur OSS, back up data and look after the server.
       icon: server
 how:
-  titleDim: See what changes before it applies.
+  titleDim: Preview changes before they apply.
   title: ""
   steps:
     - title: Grouped into projects

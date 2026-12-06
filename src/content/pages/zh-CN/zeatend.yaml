@@ -11,7 +11,7 @@ sub: 在服务器上运行 sudo zeatend，选择 K3s、RKE2 或 KubeSolo，填�
 docs: 阅读 Zeatend 文档
 source: GitHub 上的源代码
 highlights:
-  titleDim: 之后的维护也用 Zeatend
+  titleDim: 后续运维也用 Zeatend
   title: ""
   items:
     - title: 检查主机和集群
