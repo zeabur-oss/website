@@ -1,7 +1,6 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { landingCopy } from "../../../landing/copy.ts"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
 import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../../use-cases/copy/hosts.ts"
@@ -25,7 +24,19 @@ const t = hostsCopy[locale]
   related={["high-availability", "existing-cluster", "security"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="hosts-prompt" text={landingCopy[locale].hero.prompt} class="mt-10 max-w-[52rem]" />
+    <Prompt id="hosts-prompt" text={t.prompt} class="mt-10 max-w-[52rem]" />
+    <div slot="aside" class="uc-sizes">
+      <p class="uc-sizes-title">{t.sizes.title}</p>
+      <ul>
+        {t.sizes.items.map((item, i) => (
+          <li class:list={[i === 1 && "is-pick"]}>
+            <strong>{item.size}</strong>
+            <span>{item.use}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="uc-sizes-disk">{t.sizes.disk}</p>
+    </div>
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="plan">

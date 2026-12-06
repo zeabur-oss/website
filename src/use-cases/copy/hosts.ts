@@ -2,6 +2,10 @@ import { promptUrl, type SiteLocale } from "../../lib/urls.ts"
 import type { PageBase } from "../page-copy.ts"
 
 export type HostsCopy = PageBase & {
+  /** The hero prompt. */
+  prompt: string
+  /** How much memory each server needs, by what the reader will do. */
+  sizes: { title: string; items: { size: string; use: string }[]; disk: string }
   plan: {
     label: string
     title: string
@@ -33,30 +37,46 @@ export type HostsCopy = PageBase & {
 export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   "zh-TW": {
     meta: {
-      title: "先看方案和月費，再開主機：用 Claude Code 建立 Zeabur 開源版叢集",
+      title: "一台 4 GB 的主機，架好自己的部署面板：用 Claude Code 建立 Zeabur 開源版",
       description:
-        "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。AI 工具先列出方案、地區和月費，你同意後才建立主機、裝好 Zeabur 開源版。",
+        "把 prompt 貼給 Claude Code 或 Codex。Agent 先報價，你同意後才在你的雲端帳號建立主機、裝好 Zeabur 開源版。",
     },
-    title: "先看方案和月費，",
-    accent: "再開主機。",
-    lead: "AWS、DigitalOcean、Linode、阿里雲、騰訊雲，或你自己的機器。Claude Code 或 Codex 先列出方案、地區和月費，你同意後才用服務商的 CLI 建立主機、裝好 Zeabur 開源版，最後交給你登入網址。",
+    title: "一台 4 GB 的主機，",
+    accent: "就能架好自己的部署面板。",
+    lead: "把 prompt 貼給 Claude Code 或 Codex，告訴它主機商、台數和每月預算。Agent 會先列出方案、地區和月費，你同意後才在你的帳號建立主機、裝好 Zeabur 開源版，最後給你面板的網址。Zeabur 開源版不收費，你只要付主機費給主機商。",
+    prompt: `讀 ${promptUrl("zh-TW", "create-hosts")}，在我的雲端帳號建立主機、裝好 Zeabur 開源版。`,
+    sizes: {
+      title: "每台主機要多大",
+      items: [
+        { size: "2 GB", use: "只部署現成映像檔和範本" },
+        { size: "4 GB", use: "從 Git 建置" },
+        { size: "8 GB", use: "常常建置、跑 CI/CD" },
+      ],
+      disk: "磁碟都至少 30 GB。",
+    },
     plan: {
       label: "它會停下來等你",
       title: "怎麼做",
       accent: "",
       steps: [
-        { title: "列出方案", body: "建議主機的方案、地區和每月價格，等你確認。" },
         {
-          title: "建立主機",
-          body: "只用服務商自己的 CLI 或 MCP 伺服器建立，例如 aws、doctl、linode-cli、aliyun、tccli。",
+          title: "先報價",
+          body: "列出主機商、地區、方案、台數和每月總價，等你回覆 OK。",
+        },
+        {
+          title: "你同意才建立",
+          body: "你回 OK 才建立主機。中途失敗，它會列出已經在計費的主機，問你要刪除還是重試。",
         },
         {
           title: "安裝",
-          body: "用 Zeatend 裝好 Kubernetes，再用一個 helm install 裝好 Zeabur 開源版。",
+          body: "在主機上裝好 Kubernetes 和 Zeabur 開源版。",
         },
-        { title: "交給你", body: "給你 Zeabur 開源版的網址，說明之後怎麼部署和備份。" },
+        {
+          title: "交給你",
+          body: "給你面板的網址、每台主機的月費，以及之後去哪裡看帳單、刪除主機。",
+        },
       ],
-      you: "帳號和付款方式在服務商自己的網站設定，付款也在那裡完成。Zeabur 開源版不收費。",
+      you: "帳號和付款方式在主機商自己的網站設定，付款也在那裡完成。Zeabur 開源版不收費。",
     },
     cluster: {
       label: "不只一台",
@@ -88,28 +108,44 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "先确认配置和月费，再开通服务器：用 Claude Code 创建 Zeabur 开源版集群",
+      title: "一台 4 GB 的服务器，搭好自己的部署面板：用 Claude Code 创建 Zeabur 开源版",
       description:
-        "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。AI 工具先列出套餐、地域和月费，你同意后才创建服务器、装好 Zeabur 开源版。",
+        "把 prompt 粘贴给 Claude Code 或 Codex。Agent 先报价，你同意后才在你的云账号创建服务器、装好 Zeabur 开源版。",
     },
-    title: "先确认配置和月费，",
-    accent: "再开通服务器。",
-    lead: "AWS、DigitalOcean、Linode、阿里云、腾讯云，或你自己的机器。Claude Code 或 Codex 先列出套餐、地域和月费，你同意后才用服务商的 CLI 创建服务器、装好 Zeabur 开源版，最后把登录地址交给你。",
+    title: "一台 4 GB 的服务器，",
+    accent: "就能搭好自己的部署面板。",
+    lead: "把 prompt 粘贴给 Claude Code 或 Codex，告诉它服务商、台数和每月预算。Agent 会先列出套餐、地域和月费，你同意后才在你的账号创建服务器、装好 Zeabur 开源版，最后给你面板的地址。Zeabur 开源版不收费，你只需向服务商支付服务器费用。",
+    prompt: `读 ${promptUrl("zh-CN", "create-hosts")}，在我的云账号创建服务器、装好 Zeabur 开源版。`,
+    sizes: {
+      title: "每台服务器要多大",
+      items: [
+        { size: "2 GB", use: "只部署现成镜像和模板" },
+        { size: "4 GB", use: "从 Git 构建" },
+        { size: "8 GB", use: "经常构建、跑 CI/CD" },
+      ],
+      disk: "硬盘都至少 30 GB。",
+    },
     plan: {
       label: "它会停下来等你",
       title: "怎么做",
       accent: "",
       steps: [
-        { title: "列出套餐", body: "建议服务器的套餐、地域和每月价格，等你确认。" },
         {
-          title: "创建服务器",
-          body: "只用服务商自己的 CLI 或 MCP 服务器创建，例如 aws、doctl、linode-cli、aliyun、tccli。",
+          title: "先报价",
+          body: "列出服务商、地域、套餐、台数和每月总价，等你回复 OK。",
+        },
+        {
+          title: "你同意才创建",
+          body: "你回复 OK 才创建服务器。中途失败，它会列出已经在计费的服务器，问你要删除还是重试。",
         },
         {
           title: "安装",
-          body: "用 Zeatend 装好 Kubernetes，再用一个 helm install 装好 Zeabur 开源版。",
+          body: "在服务器上装好 Kubernetes 和 Zeabur 开源版。",
         },
-        { title: "交给你", body: "给你 Zeabur 开源版的地址，说明之后怎么部署和备份。" },
+        {
+          title: "交给你",
+          body: "给你面板的地址、每台服务器的月费，以及之后去哪里看账单、删除服务器。",
+        },
       ],
       you: "账号和付款方式在服务商自己的网站设置，付款也在那里完成。Zeabur 开源版不收费。",
     },
@@ -144,33 +180,43 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   en: {
     meta: {
       title:
-        "Check the plan and price before any server is created: build a Zeabur OSS cluster with Claude Code",
+        "One 4 GB server runs your own deployment panel: build it with Claude Code and Zeabur OSS",
       description:
-        "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. AI tools list the plan, region and monthly price first, and create servers and install Zeabur OSS only after you approve.",
+        "Paste the prompt into Claude Code or Codex. The agent quotes first, and creates servers in your cloud account and installs Zeabur OSS only after you approve.",
     },
-    title: "Check the plan and price",
-    accent: "before any server is created.",
-    lead: "AWS, DigitalOcean, Linode, Alibaba Cloud, Tencent Cloud, or your own machines. Claude Code or Codex lists the plan, region and monthly price first. Only after you approve does it create servers with the provider's CLI, install Zeabur OSS and give you the address to sign in.",
+    title: "One 4 GB server",
+    accent: "runs your own deployment panel.",
+    lead: "Paste the prompt into Claude Code or Codex and tell it the provider, number of servers and monthly budget. The agent first lists the plan, region and monthly price. Only after you approve does it create servers in your account, install Zeabur OSS and give you the panel's address. Zeabur OSS is free; you pay only the provider for the servers.",
+    prompt: `Read ${promptUrl("en", "create-hosts")}, create servers in my cloud account and install Zeabur OSS.`,
+    sizes: {
+      title: "How big each server should be",
+      items: [
+        { size: "2 GB", use: "Ready-made images and templates only" },
+        { size: "4 GB", use: "Build from Git" },
+        { size: "8 GB", use: "Frequent builds and CI/CD" },
+      ],
+      disk: "Each needs at least 30 GB of disk.",
+    },
     plan: {
       label: "It stops and waits for you",
       title: "How it works",
       accent: "",
       steps: [
         {
-          title: "List the plan",
-          body: "It suggests a server plan, region and monthly price, and waits for you.",
+          title: "Quote first",
+          body: "It lists the provider, region, plan, number of servers and monthly total, and waits for your OK.",
         },
         {
-          title: "Create servers",
-          body: "Only through the provider's own CLI or MCP server, such as aws, doctl, linode-cli, aliyun or tccli.",
+          title: "Create only after you agree",
+          body: "It creates servers only after you reply OK. If something fails partway, it lists the servers that already cost money and asks whether to delete them or try again.",
         },
         {
           title: "Install",
-          body: "Zeatend installs Kubernetes, and one helm install adds Zeabur OSS.",
+          body: "It installs Kubernetes and Zeabur OSS on the servers.",
         },
         {
           title: "Hand it over",
-          body: "It gives you the Zeabur OSS address and explains how to deploy and back up from there.",
+          body: "It gives you the panel's address, each server's monthly price, and where to see the bill and delete servers later.",
         },
       ],
       you: "You set up the account and payment method on the provider's own site, and pay there. Zeabur OSS is free.",

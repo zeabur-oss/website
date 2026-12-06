@@ -746,3 +746,78 @@
   font-size: 16px;
   font-weight: 600;
 }
+
+/* A hero with a second column beside the lead, on wide screens. */
+.uc-hero-split {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+@media (min-width: 1024px) {
+  .uc-hero-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+  }
+}
+
+/* How much memory each server needs. */
+.uc-sizes-title {
+  font-weight: 700;
+}
+.uc-sizes ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.uc-sizes li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--site-card);
+  box-shadow: 0 0 0 1px var(--site-line);
+}
+@media (min-width: 640px) {
+  .uc-sizes ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .uc-sizes li {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+  }
+}
+.uc-sizes li.is-pick {
+  box-shadow: 0 0 0 2px var(--site-accent);
+}
+.uc-sizes strong {
+  flex: none;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 900;
+}
+.uc-sizes li.is-pick strong {
+  color: var(--site-accent);
+}
+.uc-sizes span {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--site-muted);
+}
+.uc-sizes-disk {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--site-faint);
+}
+@media (min-width: 1024px) {
+  .uc-hero-split .uc-sizes ul {
+    grid-template-columns: none;
+    gap: 0.5rem;
+  }
+  .uc-hero-split .uc-sizes li {
+    flex-direction: row;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+  }
+}
