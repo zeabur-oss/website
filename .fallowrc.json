@@ -7,8 +7,7 @@
     // Starlight adds the MDX and sitemap integrations itself.
     "@astrojs/mdx",
     "@astrojs/sitemap",
-    // Read by path: require.resolve in src/lib/og.ts and src/lib/icons.ts, scripts/line_seed.py.
-    "@fontsource/geist-sans",
+    // Read by path: noto-sans-tc in scripts/line_seed.py, the icons in src/lib/icons.ts.
     "@fontsource/noto-sans-tc",
     "mingcute_icon",
     "simple-icons",
