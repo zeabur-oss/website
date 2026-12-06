@@ -60,5 +60,5 @@ details:
       - Admin rights
 start:
   title: Start with what you have
-  sub: Copy a prompt into Claude Code or Codex. The first is for one server; every other case has its own.
+  sub: Pick the one that matches what you have, and paste its text into Claude Code or Codex.
   cta: Install on one server

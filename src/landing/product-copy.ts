@@ -6,6 +6,7 @@ export type ProductCopy = {
   shots: Record<"project" | "diagnosis" | "change-review" | "database" | "cluster", string>
   /** The other ways to start, each with a prompt, then the links for installing by hand. */
   start: {
+    one: string
     vps: string
     mac: string
     cluster: string
@@ -25,16 +26,17 @@ const zhTW: ProductCopy = {
     cluster: "叢集頁：Kubernetes 1.34 即將停止支援、節點記憶體用到 91%、磁碟用到 88%。",
   },
   start: {
-    vps: "好幾台 VPS，一台壞了網站照常",
+    one: "一台伺服器，或還沒有伺服器",
+    vps: "好幾台 VPS",
     mac: "家裡或辦公室的 Mac mini",
     cluster: "已經有 Kubernetes 叢集",
     migrate: "從以前的 Zeabur 搬過來",
     manual: {
       title: "自己動手安裝",
       server: "在一台伺服器安裝",
-      zeatend: "用 Zeatend 一步步安裝",
+      zeatend: "用 Zeatend 準備伺服器",
       cluster: "用 Helm chart 裝進既有叢集",
-      laptop: "用 zeaburctl 在自己的電腦開啟",
+      laptop: "用 zeaburctl 在電腦上開啟既有叢集的面板",
     },
   },
 }
@@ -49,16 +51,17 @@ const zhCN: ProductCopy = {
     cluster: "集群页：Kubernetes 1.34 即将停止支持，节点内存用到 91%，磁盘用到 88%。",
   },
   start: {
-    vps: "好几台 VPS，一台坏了网站照常",
+    one: "一台服务器，或者还没有服务器",
+    vps: "好几台 VPS",
     mac: "家里或办公室的 Mac mini",
     cluster: "已经有 Kubernetes 集群",
     migrate: "从以前的 Zeabur 迁过来",
     manual: {
       title: "自己动手安装",
       server: "在一台服务器上安装",
-      zeatend: "用 Zeatend 一步步安装",
+      zeatend: "用 Zeatend 准备服务器",
       cluster: "用 Helm chart 装进现有集群",
-      laptop: "用 zeaburctl 在自己的电脑上打开",
+      laptop: "用 zeaburctl 在电脑上打开现有集群的面板",
     },
   },
 }
@@ -77,16 +80,17 @@ const en: ProductCopy = {
       "The cluster page: Kubernetes 1.34 reaches end of life, a node is at 91% memory and its disk at 88%.",
   },
   start: {
-    vps: "Several VPSes, so one can fail",
-    mac: "Mac minis at home or in the office",
+    one: "One server, or none yet",
+    vps: "Several VPSes",
+    mac: "A Mac mini at home or in the office",
     cluster: "You already run Kubernetes",
-    migrate: "Moving over from the old Zeabur",
+    migrate: "Coming from the old Zeabur",
     manual: {
       title: "Install it yourself",
       server: "Install on one server",
-      zeatend: "Step through it with Zeatend",
-      cluster: "Install into a cluster with the Helm chart",
-      laptop: "Open it on your computer with zeaburctl",
+      zeatend: "Prepare a server with Zeatend",
+      cluster: "Install into an existing cluster with the Helm chart",
+      laptop: "Open an existing cluster's dashboard with zeaburctl",
     },
   },
 }

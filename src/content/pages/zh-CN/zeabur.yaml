@@ -60,5 +60,5 @@ details:
       - 管理员权限
 start:
   title: 从手头的环境开始
-  sub: 复制一段粘贴给 Claude Code 或 Codex。只有一台服务器就用第一段，其他情况各有自己的一段。
+  sub: 选和你手头环境相符的一项，把下面的文字粘贴到 Claude Code 或 Codex。
   cta: 在一台服务器上安装
