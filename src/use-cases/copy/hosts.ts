@@ -26,8 +26,6 @@ export type HostsCopy = PageBase & {
     via: string
     traffic: string
     prompt: string
-    workerPrompt: string
-    workerNote: string
   }
   others: { label: string; title: string; accent: string; body: string }
 }
@@ -79,9 +77,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "訪客",
-      prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，在我的 Mac mini 上裝好 Zeabur 開源版。`,
-      workerPrompt: `讀 ${promptUrl("zh-TW", "mac-mini-worker")}，把這台 Mac mini 加入現有的叢集。`,
-      workerNote: "其他台 Mac mini 加入時，在那一台上貼這段。",
+      prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，在我的 Mac mini 上裝好 Zeabur 開源版。已經有叢集的話，把這台加入叢集。`,
     },
     others: {
       label: "設定存在哪裡",
@@ -136,9 +132,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "访客",
-      prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，在我的 Mac mini 上装好 Zeabur 开源版。`,
-      workerPrompt: `读 ${promptUrl("zh-CN", "mac-mini-worker")}，把这台 Mac mini 加入现有的集群。`,
-      workerNote: "其他 Mac mini 加入时，在那一台上粘贴这段。",
+      prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，在我的 Mac mini 上装好 Zeabur 开源版。已经有集群的话，把这台加入集群。`,
     },
     others: {
       label: "配置存在哪里",
@@ -200,9 +194,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "Visitors",
-      prompt: `Read ${promptUrl("en", "mac-mini")} and install Zeabur OSS on my Mac mini.`,
-      workerPrompt: `Read ${promptUrl("en", "mac-mini-worker")} and add this Mac mini to my existing cluster.`,
-      workerNote: "To add another Mac mini, paste this on that Mac mini.",
+      prompt: `Read ${promptUrl("en", "mac-mini")} and install Zeabur OSS on my Mac mini. If I already have a cluster, add this Mac mini to it.`,
     },
     others: {
       label: "Where settings live",

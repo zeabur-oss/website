@@ -419,7 +419,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-.uc-hub-card span {
+.uc-hub-card > div > span {
   display: block;
   margin-top: 1rem;
   line-height: 1.65;
