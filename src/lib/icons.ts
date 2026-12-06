@@ -1,5 +1,5 @@
 // MingCute (mingcute_icon, Apache-2.0) for icons and Simple Icons (simple-icons, CC0) for brand logos,
-// read at build time. Every icon on the site comes from here, except Starlight's own.
+// read at build time. Every icon on the site comes from here.
 import { readFileSync, readdirSync } from "node:fs"
 import { createRequire } from "node:module"
 import { basename, dirname, join } from "node:path"

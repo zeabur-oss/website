@@ -1,13 +1,7 @@
 ---
-import Icon from "../Icon.astro"
+import Icon from "../components/Icon.astro"
+import type { Card } from "./start-cards.ts"
 
-export type Card = {
-  icon: string
-  title: string
-  href: string
-  body?: string
-  links?: { label: string; href: string }[]
-}
 interface Props {
   cards: Card[]
 }
@@ -20,7 +14,7 @@ const iconClass = "size-5 text-site-accent"
 ---
 
 {cards.length > 0 && (
-  <ul class="not-content m-0 mb-10 grid list-none gap-3 p-0 min-[40rem]:grid-cols-2 [*+&]:mt-8">
+  <ul class="docs-cards m-0 mb-10 grid list-none gap-3 p-0 min-[40rem]:grid-cols-2 [*+&]:mt-8">
     {cards.map((card) =>
       card.links ? (
         <li class={cardClass}>

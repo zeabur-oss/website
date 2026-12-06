@@ -36,15 +36,8 @@ export const organization = {
   logo: `${siteOrigin}/favicon.svg`,
 }
 
-/** A JSON-LD `<script>` for Starlight's head list. */
+/** The text of a JSON-LD `<script>`. `set:html` writes it as-is, so `<` is escaped: a `</script>`
+ * in a description would end the tag. */
 export function jsonLd(data: Record<string, unknown>) {
-  return {
-    tag: "script" as const,
-    attrs: { type: "application/ld+json" },
-    // Starlight writes content as-is, so a `</script>` in a description would end the tag.
-    content: JSON.stringify({ "@context": "https://schema.org", ...data }).replaceAll(
-      "<",
-      "\\u003c",
-    ),
-  }
+  return JSON.stringify({ "@context": "https://schema.org", ...data }).replaceAll("<", "\\u003c")
 }

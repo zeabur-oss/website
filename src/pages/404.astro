@@ -1,0 +1,40 @@
+---
+import Site from "../layouts/Site.astro"
+import { docsCopy } from "../docs/copy.ts"
+import { chrome } from "../lib/chrome.ts"
+import { blogUrl, docsUrl, homeUrl, locales } from "../lib/urls.ts"
+
+// The host serves this one page for every missing path, so it is in English and its language
+// menu leads to each home page.
+const t = docsCopy.en.notFound
+const nav = chrome.en.nav
+const alternates = Object.fromEntries(locales.map((l) => [l, homeUrl(l)]))
+---
+
+<Site
+  locale="en"
+  title={`${t.title} | Zeabur Open Source`}
+  description={t.body}
+  alternates={alternates}
+  image="/og/404/en.png"
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="wrap grid min-h-[60vh] content-center gap-6 py-24">
+    <p class="font-mono text-sm text-site-faint">404</p>
+    <h1 class="text-(length:--fs-display) leading-(--lh-tight) font-extrabold tracking-(--track-tight) text-balance">
+      {t.title}
+    </h1>
+    <p class="max-w-[36rem] text-(length:--fs-lead) text-site-muted">{t.body}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href={homeUrl("en")} class="button primary large">
+        {t.home}
+      </a>
+      <a href={docsUrl("en", "zeabur")} class="button large">
+        {nav.docs}
+      </a>
+      <a href={blogUrl("en")} class="button large">
+        {nav.blog}
+      </a>
+    </div>
+  </section>
+</Site>

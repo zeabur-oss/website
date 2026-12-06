@@ -20,6 +20,7 @@ export type FindingCode =
   | "redirect-hides-page"
   | "redirect-needed"
   | "unpublished-file"
+  | "translation-missing"
   | "markdown-page"
   | "frontmatter-title"
   | "frontmatter-field"
