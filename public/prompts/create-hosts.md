@@ -55,7 +55,7 @@ Ask me, one question at a time, for whatever my sentence leaves out: the provide
 ### Step 3: Create the servers
 
 1. Create an SSH key for this job, or use the key I named, and add the public key to the provider account. Don't show the private key.
-2. Create the servers as quoted. Pick the latest Ubuntu or Debian long-term release, give each server a public IPv4 address, and open TCP 22, 80 and 443.
+2. Create the servers as quoted. Pick the latest Ubuntu or Debian long-term release, give each server a public IPv4 address, and open TCP 22, 80 and 443. With more than one server, also allow ICMP and UDP 51820 (WireGuard) between the new servers' public IPs: the pre-flight check and the WireGuard step of vps-cluster.md need them.
 3. As each server is created, note its resource ID, region and public IP.
 
 **Check**:
