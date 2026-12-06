@@ -85,10 +85,23 @@
 .prose .post-figure {
   margin-block: 2em;
 }
-/* Diagrams and lone screenshots widen into the left gutter, up to 56rem, clear of the contents. */
+/* Diagrams widen into the left gutter, clear of the contents; a screenshot that fits the text stays
+   centred on it, a wider one grows left from the text's right edge. */
 @media screen and (min-width: 1200px) {
-  .prose > :is(.post-figure, p:has(> img:only-child)) {
-    margin-left: calc(-1 * min(var(--post-rail) + var(--post-gap), 12rem));
+  .prose {
+    --post-bleed: min(var(--post-rail) + var(--post-gap), 12rem);
+  }
+  .prose > .post-figure {
+    margin-left: calc(-1 * var(--post-bleed));
+  }
+  .prose > p:has(> img:only-child) {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .prose > p > img:only-child {
+    flex-shrink: 0;
+    max-width: calc(100% + var(--post-bleed));
+    margin-inline: auto;
   }
 }
 .prose table {
