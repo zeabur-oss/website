@@ -1,7 +1,7 @@
 ---
 import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
-import { docsUrl, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, siteLocale } from "../lib/urls.ts"
 import { useCaseUrl } from "../use-cases/list.ts"
 import claude from "./ai-tools/claude.svg?raw"
 import codex from "./ai-tools/codex.svg?raw"
@@ -15,10 +15,10 @@ import { landingCopy } from "./copy.ts"
 import { shot } from "./shots.ts"
 
 interface Props {
-  locale: SiteLocale
   list: Case[]
 }
-const { locale, list } = Astro.props
+const { list } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 // The tile on each case's screenshot, by doc page.
 const icons: Record<string, [string, string]> = {
   "deploy/compose": ["git_branch", "#6300FF"],

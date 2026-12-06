@@ -1,7 +1,7 @@
 ---
 // Breaks Chinese only between words: keep-all holds each word together, <wbr> marks the gaps,
 // and text-wrap picks among them.
-import { localeInfo, pathLocale } from "../lib/urls.ts"
+import { localeInfo, siteLocale } from "../lib/urls.ts"
 import { chineseTextSegments } from "./chinese-text.ts"
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
   locale?: string
 }
 const { text } = Astro.props
-const locale = Astro.props.locale ?? pathLocale(Astro.url.pathname)
+const locale = Astro.props.locale ?? siteLocale(Astro.currentLocale)
 const plain = localeInfo(locale).han === null || !/\p{Script=Han}/u.test(text)
 ---
 

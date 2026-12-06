@@ -7,16 +7,16 @@ import { chrome } from "../lib/chrome.ts"
 import { starCount, starredRepo } from "../lib/github.ts"
 import { siteNav } from "../lib/nav.ts"
 import { shot } from "../landing/shots.ts"
-import { homeUrl, locales, pathInLocale, type SiteLocale } from "../lib/urls.ts"
+import { homeUrl, locales, pathInLocale, siteLocale, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
-  locale: SiteLocale
   /** Which part of the site the page belongs to. */
   section?: "home" | "products" | "use-cases" | "templates" | "docs" | "blog"
   /** The page in each locale, when it is not the same path. */
   alternates?: Partial<Record<SiteLocale, string>>
 }
-const { locale, section, alternates = {} } = Astro.props
+const { section, alternates = {} } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = chrome[locale]
 const nav = await siteNav(locale)
 const stars = await starCount(locale)

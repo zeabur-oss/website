@@ -3,7 +3,7 @@ import AiChat from "../../../landing/AiChat.astro"
 import { chats } from "../../../landing/ai-chat.ts"
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { aiCopy } from "../../../use-cases/copy/ai.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -12,25 +12,18 @@ import Shot from "../../../use-cases/Shot.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
-const { locale } = Astro.props as { locale: SiteLocale }
+const locale = siteLocale(Astro.currentLocale)
 const t = aiCopy[locale]
 ---
 
 <UseCasePage
-  locale={locale}
   page="ai"
   title={t.meta.title}
   description={t.meta.description}
   related={["security", "existing-cluster", "hosts"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt
-      id="ai-prompt"
-      locale={locale}
-      text={t.prompt}
-      note={t.promptNote}
-      class="mt-10 max-w-[52rem]"
-    />
+    <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} class="mt-10 max-w-[52rem]" />
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="why">
@@ -94,7 +87,7 @@ const t = aiCopy[locale]
           </a>
         </p>
       </div>
-      <Shot locale={locale} id="notify-channel-add" alt={t.alerts.alt} />
+      <Shot id="notify-channel-add" alt={t.alerts.alt} />
     </div>
   </section>
 </UseCasePage>

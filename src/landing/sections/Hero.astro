@@ -4,13 +4,14 @@ import Icon from "../../components/Icon.astro"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { browseUrl } from "../../catalog/data.ts"
 import { githubOrg } from "../../lib/site.ts"
-import { docsUrl } from "../../lib/urls.ts"
+import { docsUrl, siteLocale } from "../../lib/urls.ts"
 import CommandBlock from "../CommandBlock.astro"
 import { pageDownloads } from "./downloads.ts"
 import { command, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, row, text: t } = Astro.props
+const { row, text: t } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const docs = docsUrl(locale, row.repo, row.docs)
 const download = await pageDownloads(row, t)
 const quick =

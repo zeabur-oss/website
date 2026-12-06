@@ -1,13 +1,14 @@
 ---
 import { shot } from "../landing/shots.ts"
+import { siteLocale } from "../lib/urls.ts"
 
 interface Props {
-  locale: string
   id: string
   alt: string
   class?: string
 }
-const { locale, id, alt, class: className } = Astro.props
+const { id, alt, class: className } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const img = shot(locale, id)
 ---
 

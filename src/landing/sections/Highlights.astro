@@ -7,7 +7,7 @@ import SectionHead from "../blocks/SectionHead.astro"
 import type { SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { locale, text: t } = Astro.props
+const { text: t } = Astro.props
 const h = t.highlights
 const pictured = h.items.some((x) => x.main || x.prompt)
 ---
@@ -16,7 +16,7 @@ const pictured = h.items.some((x) => x.main || x.prompt)
   <section class="cases" aria-labelledby="highlights">
     <div class="wrap cases-grid reveal">
       <SectionHead id="highlights" title={h.titleDim} accent={h.title} />
-      <ProductCases locale={locale} id="highlights" items={h.items} />
+      <ProductCases id="highlights" items={h.items} />
     </div>
   </section>
 ) : (

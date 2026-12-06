@@ -1,7 +1,7 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, type SiteLocale } from "../../../lib/urls.ts"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -12,12 +12,11 @@ import Steps from "../../../use-cases/Steps.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
-const { locale } = Astro.props as { locale: SiteLocale }
+const locale = siteLocale(Astro.currentLocale)
 const t = highAvailabilityCopy[locale]
 ---
 
 <UseCasePage
-  locale={locale}
   page="high-availability"
   title={t.meta.title}
   description={t.meta.description}
@@ -30,8 +29,8 @@ const t = highAvailabilityCopy[locale]
   <section class="wrap uc-section reveal" aria-labelledby="how">
     <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
-      <Prompt slot="step-2" id="ha-prompt" locale={locale} text={t.prompt} />
-      <Shot slot="step-3" locale={locale} id="cluster-nodes" alt={t.shot} />
+      <Prompt slot="step-2" id="ha-prompt" text={t.prompt} />
+      <Shot slot="step-3" id="cluster-nodes" alt={t.shot} />
     </Steps>
   </section>
 

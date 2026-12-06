@@ -3,14 +3,11 @@ import Logo from "./Logo.astro"
 import { githubOrg } from "../lib/site.ts"
 import { chrome } from "../lib/chrome.ts"
 import { siteNav } from "../lib/nav.ts"
-import { type SiteLocale } from "../lib/urls.ts"
+import { siteLocale } from "../lib/urls.ts"
 import { catalogCopy } from "../catalog/copy.ts"
 import { browseUrl } from "../catalog/data.ts"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = chrome[locale]
 const nav = await siteNav(locale)
 const columns = [

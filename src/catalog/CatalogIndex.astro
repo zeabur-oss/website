@@ -4,7 +4,7 @@ import { dateFormat } from "../blog/blog.ts"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
 import { productIcon, productName } from "../lib/products.ts"
-import { productUrl, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { productUrl, siteLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 import { catalogCopy } from "./copy.ts"
 import {
   browseUrl,
@@ -16,10 +16,7 @@ import {
   type EntryKind,
 } from "./data.ts"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = catalogCopy[locale]
 const date = dateFormat(locale, "medium")
 const { templates, components } = catalog
@@ -67,7 +64,6 @@ const kinds = [
 ---
 
 <Site
-  locale={locale}
   title={title}
   description={description}
   section="templates"

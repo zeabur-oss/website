@@ -5,10 +5,9 @@ import SiteFooter from "../components/SiteFooter.astro"
 import SiteHeader from "../components/SiteHeader.astro"
 import Analytics from "../components/Analytics.astro"
 import { jsonLd, OG_HEIGHT, OG_WIDTH, ogLocale } from "../lib/seo.ts"
-import { locales, pathInLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { locales, pathInLocale, siteLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
-  locale: SiteLocale
   title: string
   description: string
   section?: "home" | "products" | "use-cases" | "templates" | "docs" | "blog"
@@ -23,7 +22,6 @@ interface Props {
   schema?: Record<string, unknown>
 }
 const {
-  locale,
   title,
   description,
   section,
@@ -32,6 +30,7 @@ const {
   languages = locales,
   schema = { "@type": "WebPage", name: title, description },
 } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const image = Astro.props.image ?? `/og/home/${locale}.png`
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const href = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
@@ -94,10 +93,10 @@ const ld = jsonLd({ ...schema, url: canonical, inLanguage: locale })
     <ClientRouter />
   </head>
   <body>
-    <SiteHeader locale={locale} section={section} alternates={alternates} />
+    <SiteHeader section={section} alternates={alternates} />
     <main class="[view-transition-name:page]">
       <slot />
     </main>
-    <SiteFooter locale={locale} />
+    <SiteFooter />
   </body>
 </html>

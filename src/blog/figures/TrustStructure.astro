@@ -2,14 +2,13 @@
 // Who kube-apiserver sees: a platform with its own ServiceAccount, or the user whose token
 // Zeabur Identity signed and Zeabur passes on.
 import Icon from "../../components/Icon.astro"
-import type { SiteLocale } from "../../lib/urls.ts"
+import { siteLocale } from "../../lib/urls.ts"
 import FigArrow from "./FigArrow.astro"
 import FigNode from "./FigNode.astro"
 import { figureCopy } from "./text.ts"
 
 interface Props {
   label: string
-  locale: SiteLocale
 }
 
 const copy = {
@@ -107,7 +106,7 @@ const copy = {
     ],
   },
 }
-const t = figureCopy(copy, Astro.props.locale)
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
 ---
 
 <div class="fig" role="group" aria-label={Astro.props.label}>

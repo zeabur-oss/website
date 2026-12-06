@@ -1,17 +1,14 @@
 ---
 // The other ways to start, each with a prompt to paste, then the links for installing by hand.
 import Icon from "../components/Icon.astro"
-import { docsUrl, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, siteLocale } from "../lib/urls.ts"
 import { hostsCopy } from "../use-cases/copy/hosts.ts"
 import { useCaseUrl } from "../use-cases/list.ts"
 import CommandBlock from "./CommandBlock.astro"
 import { landingCopy } from "./copy.ts"
 import { productCopy } from "./product-copy.ts"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = productCopy[locale].start
 const home = landingCopy[locale]
 const hosts = hostsCopy[locale]

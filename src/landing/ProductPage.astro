@@ -7,7 +7,7 @@ import Site from "../layouts/Site.astro"
 import { organization } from "../lib/seo.ts"
 import { githubOrg } from "../lib/site.ts"
 import { pageRow, pageText, type Section } from "../lib/site-pages.ts"
-import type { SiteLocale } from "../lib/urls.ts"
+import { siteLocale } from "../lib/urls.ts"
 import Chapters from "./sections/Chapters.astro"
 import Details from "./sections/Details.astro"
 import Features from "./sections/Features.astro"
@@ -18,10 +18,10 @@ import Start from "./sections/Start.astro"
 import Steps from "./sections/Steps.astro"
 
 interface Props {
-  locale: SiteLocale
   slug: string
 }
-const { locale, slug } = Astro.props
+const { slug } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const row = pageRow(slug)
 const text = await pageText(locale, slug)
 const components: Record<Section, typeof Highlights> = {
@@ -37,7 +37,6 @@ const sections = row.sections.map((s) => components[s])
 ---
 
 <Site
-  locale={locale}
   title={text.meta.title}
   description={text.meta.description}
   section="products"
@@ -54,8 +53,8 @@ const sections = row.sections.map((s) => components[s])
     publisher: organization,
   }}
 >
-  <Hero locale={locale} row={row} text={text} />
+  <Hero row={row} text={text} />
   {sections.map((Part) => (
-    <Part locale={locale} row={row} text={text} />
+    <Part row={row} text={text} />
   ))}
 </Site>

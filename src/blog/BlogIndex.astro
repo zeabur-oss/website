@@ -3,23 +3,19 @@ import "./blog.css"
 import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
-import { blogUrl, type SiteLocale } from "../lib/urls.ts"
+import { blogUrl, siteLocale } from "../lib/urls.ts"
 import { authors } from "./authors.ts"
 import { dateFormat, postSlug, postsFor, postUrl } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
 import PostCard from "./PostCard.astro"
 
-interface Props {
-  locale: SiteLocale
-}
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = blogCopy[locale]
 const [latest, ...rest] = await postsFor(locale)
 const date = dateFormat(locale, "medium")
 ---
 
 <Site
-  locale={locale}
   title={`${t.title} · Zeabur Open Source`}
   description={t.description}
   section="blog"
@@ -48,7 +44,7 @@ const date = dateFormat(locale, "medium")
       >
         <div class="blog-feature-text">
           <h2>
-            <HeadingText text={latest.data.title} locale={locale} />
+            <HeadingText text={latest.data.title} />
           </h2>
           <span class="blog-meta">
             <time datetime={latest.data.pubDate.toISOString()}>
@@ -82,7 +78,7 @@ const date = dateFormat(locale, "medium")
       <ul class="blog-cards">
         {rest.map((post) => (
           <li>
-            <PostCard post={post} locale={locale} />
+            <PostCard post={post} />
           </li>
         ))}
       </ul>

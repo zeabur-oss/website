@@ -1,23 +1,23 @@
 ---
 // A post on the blog index and under a post: title, description, then date and author.
 import HeadingText from "../components/HeadingText.astro"
-import type { SiteLocale } from "../lib/urls.ts"
+import { siteLocale } from "../lib/urls.ts"
 import { authors } from "./authors.ts"
 import { dateFormat, postSlug, postUrl, type Post } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
 
 interface Props {
   post: Post
-  locale: SiteLocale
 }
-const { post, locale } = Astro.props
+const { post } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const { title, description, pubDate, draft } = post.data
 const date = dateFormat(locale, "medium")
 ---
 
 <a class="blog-card" href={postUrl(post)} data-slug={postSlug(post.id)}>
   <h3>
-    <HeadingText text={title} locale={locale} />
+    <HeadingText text={title} />
   </h3>
   <p>{description}</p>
   <span class="blog-meta">

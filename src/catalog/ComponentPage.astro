@@ -2,7 +2,7 @@
 import type { CatalogComponent } from "../../scripts/lib/catalog.ts"
 import Icon from "../components/Icon.astro"
 import CommandBlock from "../landing/CommandBlock.astro"
-import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../lib/urls.ts"
 import { catalogCopy } from "./copy.ts"
 import { catalog, entryUrl, markdown } from "./data.ts"
 import EntryPage from "./EntryPage.astro"
@@ -11,10 +11,10 @@ import Section from "./Section.astro"
 import "../blog/prose.css"
 
 interface Props {
-  locale: SiteLocale
   component: CatalogComponent
 }
-const { locale, component: x } = Astro.props
+const { component: x } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const t = catalogCopy[locale]
 const w = t.component
 const componentName = new Map(catalog.components.map((c) => [c.id, c.name]))
@@ -38,7 +38,6 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "cluster/c
 ---
 
 <EntryPage
-  locale={locale}
   kind="components"
   entry={x}
   title={w.pageTitle(x.name)}

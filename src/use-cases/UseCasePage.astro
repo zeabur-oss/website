@@ -4,23 +4,22 @@
 import "./use-cases.css"
 import Site from "../layouts/Site.astro"
 import Icon from "../components/Icon.astro"
-import { productUrl, type SiteLocale } from "../lib/urls.ts"
+import { productUrl, siteLocale } from "../lib/urls.ts"
 import Heading from "./Heading.astro"
 import { cardUrl, hubCopy, type UseCasePage } from "./list.ts"
 
 interface Props {
-  locale: SiteLocale
   page: UseCasePage
   title: string
   description: string
   related: UseCasePage[]
 }
-const { locale, page, title, description, related } = Astro.props
+const { page, title, description, related } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const hub = hubCopy[locale]
 ---
 
 <Site
-  locale={locale}
   title={title}
   description={description}
   section="use-cases"

@@ -7,9 +7,10 @@ import ProductCases from "../blocks/ProductCases.astro"
 import SectionHead from "../blocks/SectionHead.astro"
 import { chapters, featureCopy, features, groupNames } from "../features.ts"
 import type { SectionProps } from "./section.ts"
+import { siteLocale } from "../../lib/urls.ts"
 
 type Props = SectionProps
-const { locale } = Astro.props
+const locale = siteLocale(Astro.currentLocale)
 const f = featureCopy[locale]
 // The captions written for these screenshots, where there are some.
 const captions: Record<string, string | undefined> = productCopy[locale].shots
@@ -34,7 +35,7 @@ const ai = landingCopy[locale].cases.list.filter((x) => !x.main)
 <section class="cases" id="how-it-works" aria-labelledby="chapters">
   <div class="wrap cases-grid reveal">
     <SectionHead id="chapters" title={f.chapters} />
-    <ProductCases locale={locale} id="chapters" items={items} />
-    <CaseList locale={locale} list={ai} />
+    <ProductCases id="chapters" items={items} />
+    <CaseList list={ai} />
   </div>
 </section>
