@@ -72,7 +72,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       hosts: {
         tag: "主機",
         title: "主機商自己選，確認後才開",
-        line: "Hetzner、DigitalOcean、Vultr、騰訊雲。AI 先列出方案、地區和月費，你同意後才建立。",
+        line: "AWS、DigitalOcean、Linode、騰訊雲。AI 先列出方案、地區和月費，你同意後才建立。",
       },
       "high-availability": {
         tag: "高可用",
@@ -132,7 +132,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       hosts: {
         tag: "服务器",
         title: "云服务商自己选，确认后才开",
-        line: "Hetzner、DigitalOcean、Vultr、腾讯云。AI 先列出套餐、地域和月费，你同意后才创建。",
+        line: "AWS、DigitalOcean、Linode、腾讯云。AI 先列出套餐、地域和月费，你同意后才创建。",
       },
       "high-availability": {
         tag: "高可用",
@@ -192,7 +192,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       hosts: {
         tag: "Servers",
         title: "Pick your provider, approve before it buys",
-        line: "Hetzner, DigitalOcean, Vultr, Tencent Cloud. The AI lists plan, region and monthly price, and creates nothing until you agree.",
+        line: "AWS, DigitalOcean, Linode, Tencent Cloud. The AI lists plan, region and monthly price, and creates nothing until you agree.",
       },
       "high-availability": {
         tag: "High availability",
