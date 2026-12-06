@@ -90,20 +90,19 @@
 }
 /* The top-left corner of the screenshot, cut off by the card's edge. */
 .bento-shot {
-  flex: 1;
-  min-height: 12rem;
   max-height: 18rem;
   margin-top: 1.5rem;
   margin-right: -6rem;
   overflow: hidden;
-  border-top-left-radius: 0.625rem;
-  box-shadow: 0 0 0 1px var(--site-line);
-  background: var(--site-card);
 }
 .bento-shot img {
+  display: block;
   width: 100%;
   min-width: 32rem;
   height: auto;
+  border: 1px solid var(--site-line);
+  border-top-left-radius: 0.625rem;
+  background: var(--site-card);
 }
 @media (min-width: 768px) {
   .bento {
