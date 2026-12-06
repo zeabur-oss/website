@@ -71,8 +71,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "主機",
-        title: "先看方案和月費，再開主機",
-        line: "AWS、DigitalOcean、Linode、騰訊雲。AI 先列出方案、地區和月費，你同意後才建立。",
+        title: "一台 4 GB 的主機，架好自己的部署面板",
+        line: "Agent 先報價，你同意後才在你的雲端帳號建立主機、裝好 Zeabur 開源版。",
       },
       "high-availability": {
         tag: "高可用",
@@ -131,8 +131,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "服务器",
-        title: "先确认配置和月费，再开通服务器",
-        line: "AWS、DigitalOcean、Linode、腾讯云。AI 先列出套餐、地域和月费，你同意后才创建。",
+        title: "一台 4 GB 的服务器，搭好自己的部署面板",
+        line: "Agent 先报价，你同意后才在你的云账号创建服务器、装好 Zeabur 开源版。",
       },
       "high-availability": {
         tag: "高可用",
@@ -194,8 +194,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         tag: "Servers",
-        title: "Check the plan and price before any server is created",
-        line: "AWS, DigitalOcean, Linode, Tencent Cloud. The AI lists plan, region and monthly price, and creates nothing until you agree.",
+        title: "One 4 GB server runs your own deployment panel",
+        line: "The agent quotes first, and creates servers in your cloud account and installs Zeabur OSS only after you agree.",
       },
       "high-availability": {
         tag: "High availability",

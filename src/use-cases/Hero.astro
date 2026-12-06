@@ -17,8 +17,22 @@ const { title, accent, lead } = Astro.props
       <HeadingText text={accent} />
     </span>
   </h1>
-  <p class="lead">
-    <HeadingText text={lead} />
-  </p>
-  <slot />
+  {Astro.slots.has("aside") ? (
+    <div class="uc-hero-split">
+      <div>
+        <p class="lead">
+          <HeadingText text={lead} />
+        </p>
+        <slot />
+      </div>
+      <slot name="aside" />
+    </div>
+  ) : (
+    <>
+      <p class="lead">
+        <HeadingText text={lead} />
+      </p>
+      <slot />
+    </>
+  )}
 </section>

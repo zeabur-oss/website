@@ -170,8 +170,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
         locale,
         title: [{ text: `${c.title}\n` }, { text: c.accent, accent: true }],
         scene: useCaseScene(page as UseCasePage, locale),
-        // The hosts drawing already names the providers of the first sentence.
-        sub: plain(page === "hosts" ? sentences(c.lead).slice(1).join("") : c.lead),
+        sub: plain(c.lead),
         label: hub.label,
       })
     }
