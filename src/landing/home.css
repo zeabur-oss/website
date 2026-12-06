@@ -231,7 +231,10 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .bento-scene .bk-new {
-      animation: bk-arrive linear both;
+      /* Longhands, as in .reveal in landing.css. */
+      animation-name: bk-arrive;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 60% cover 45%;
     }

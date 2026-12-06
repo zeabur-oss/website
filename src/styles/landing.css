@@ -188,7 +188,10 @@ body {
     }
     .reveal > :not(ul, ol, dl, script),
     .reveal > :is(ul, ol, dl) > * {
-      animation: rise-in linear both;
+      /* Longhands: the minifier folds a shorthand and animation-timeline into one invalid shorthand. */
+      animation-name: rise-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 14rem;
     }
