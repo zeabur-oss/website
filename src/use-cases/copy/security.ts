@@ -9,7 +9,6 @@ export type SecurityCopy = PageBase & {
   cheese: {
     title: string
     accent: string
-    body: string
     layers: string[]
     stopped: string
     lanes: Lane[]
@@ -42,9 +41,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 這類工具把找目標、試漏洞、猜密碼自動化。Zeabur 開源版的預設設定先擋下其中幾招，其餘用可選元件和你的設定補上。",
     },
-    title: "AI 攻擊工具，",
-    accent: "一分鐘試 2,900 次密碼。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 公開的滲透測試工具。它讓語言模型看著已經找到的主機和漏洞決定下一步，再用 nmap、curl、hydra、sqlmap 這些現成工具去做：掃連接埠、從網頁的 JavaScript 找出 API、試 SQL 注入和登入繞過、猜密碼、讀 .env 和私鑰。每一步都是常見的攻擊手法，差別在全程不用人操作，從掃描到拿到權限可能只要幾分鐘。",
+    title: "每個請求都用你自己的權杖，",
+    accent: "面板被攻破也拿不到更多權限。",
+    lead: "Zeabur 開源版的面板不存 SSH 金鑰，也沒有自己的權限。攻破面板拿不到主機；部署的容器預設也碰不到主機。",
     stats: [
       {
         value: "2,900",
@@ -66,9 +65,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "自架面板出過的五次入侵，",
-      accent: "在 Zeabur 開源版會停在哪裡。",
-      body: "瑞士起司模型把每層防護比作一片有洞的起司：洞的位置各不相同，疊上幾片，攻擊就很難一路穿過。",
+      title: "別家自架面板發生過的真實案例。",
+      accent: "",
       layers: ["登入", "權限", "容器", "警示"],
       stopped: "停在{layer}",
       lanes: [
@@ -112,7 +110,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     table: {
       label: "逐項對照",
       title: "常見的攻擊手法，",
-      accent: "Zeabur 如何保護你。",
+      accent: "大多數裝好就擋下。",
       rows: [
         [
           "猜密碼、撞密碼",
@@ -166,9 +164,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 这类工具把找目标、试漏洞、猜密码自动化。Zeabur 开源版的默认设置先挡住其中几招，其余用可选组件和你的设置补上。",
     },
-    title: "AI 攻击工具，",
-    accent: "一分钟试 2,900 次密码。",
-    lead: "ARTEX 是 2026 年 7 月在 GitHub 开源的渗透测试工具。它让大模型根据已经找到的服务器和漏洞决定下一步，再用 nmap、curl、hydra、sqlmap 这些现成工具去执行：扫描端口、从网页的 JavaScript 里找出 API、试 SQL 注入和登录绕过、猜密码、读取 .env 和私钥。每一步都是常见的攻击手法，区别在于全程不用人操作，从扫描到拿到权限可能只要几分钟。",
+    title: "每个请求都用你自己的令牌，",
+    accent: "面板被攻破也拿不到更多权限。",
+    lead: "Zeabur 开源版的面板不保存 SSH 密钥，也没有自己的权限。攻破面板拿不到服务器；部署的容器默认也碰不到服务器。",
     stats: [
       {
         value: "2,900",
@@ -190,9 +188,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "自建面板出过的五次入侵，",
-      accent: "在 Zeabur 开源版会停在哪里。",
-      body: "瑞士奶酪模型把每层防护比作一片有洞的奶酪：洞的位置各不相同，叠上几片，攻击就很难一路穿过。",
+      title: "别家自建面板发生过的真实案例。",
+      accent: "",
       layers: ["登录", "权限", "容器", "告警"],
       stopped: "停在{layer}",
       lanes: [
@@ -236,7 +233,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     table: {
       label: "逐项对照",
       title: "常见的攻击手法，",
-      accent: "Zeabur 如何保护你。",
+      accent: "大多数装好就挡下。",
       rows: [
         [
           "猜密码、撞库",
@@ -294,9 +291,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "Tools like ARTEX automate finding targets, trying exploits and guessing passwords. Zeabur OSS stops several of those tricks by default; optional components and your own settings cover the rest.",
     },
-    title: "AI attack tools",
-    accent: "try 2,900 passwords a minute.",
-    lead: "ARTEX is a penetration testing tool published on GitHub in July 2026. A language model looks at the hosts and flaws found so far, picks the next step, and runs it with ordinary tools such as nmap, curl, hydra and sqlmap: scanning ports, pulling API routes out of a site's JavaScript, trying SQL injection and sign-in bypasses, guessing passwords, reading .env files and private keys. Each step is a common attack technique. The difference is that no one runs it, and it can go from a scan to privileged access in minutes.",
+    title: "Every request uses your own token,",
+    accent: "so a broken-into panel gets no more access.",
+    lead: "The Zeabur OSS panel stores no SSH keys and has no permissions of its own. Breaking into the panel does not reach your servers, and deployed containers cannot reach them by default.",
     stats: [
       {
         value: "2,900",
@@ -318,9 +315,8 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       },
     ],
     cheese: {
-      title: "Five break-ins on self-hosted panels,",
-      accent: "and where Zeabur OSS stops each one.",
-      body: "The Swiss cheese model treats each layer of defence as a slice of cheese with holes in different places. Stack a few slices, and an attack rarely finds a path through all of them.",
+      title: "Real break-ins on other self-hosted panels.",
+      accent: "",
       layers: ["Sign-in", "Permissions", "Container", "Alerts"],
       stopped: "Stops at {layer}",
       lanes: [
@@ -364,7 +360,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     table: {
       label: "Trick by trick",
       title: "Common attacks,",
-      accent: "and how Zeabur protects you.",
+      accent: "and most are blocked once it is installed.",
       rows: [
         [
           "Guessing and stuffing passwords",

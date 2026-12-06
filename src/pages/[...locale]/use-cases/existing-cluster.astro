@@ -1,12 +1,13 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
-import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
+import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
 import { existingClusterCopy } from "../../../use-cases/copy/existing-cluster.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
 import Shot from "../../../use-cases/Shot.astro"
+import ToolsCluster from "../../../use-cases/ToolsCluster.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
@@ -26,25 +27,29 @@ const blocks = [
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-      <Prompt id="cluster-prompt" text={t.prompt} />
+      <div>
+        <Prompt id="cluster-prompt" text={t.prompt} note={t.promptNote} />
+        <p class="mt-4">
+          <a href={productUrl(locale, "desktop")} class="more">
+            {t.desktopLink}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
+      </div>
       <Shot id="existing-namespaces" alt={t.namespacesAlt} />
     </div>
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="tools">
     <Heading id="tools" title={t.tools.title} accent={t.tools.accent} />
-    <dl class="uc-rows">
-      {t.tools.rows.map(([k, v]) => (
-        <div class="uc-row">
-          <dt>
-            <HeadingText text={k} />
-          </dt>
-          <dd>
-            <HeadingText text={v} />
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <p class="lead mt-6 max-w-[48rem]">
+      <HeadingText text={t.tools.body} />
+    </p>
+    <ToolsCluster
+      tools={["Argo CD", "Helm", "kubectl"]}
+      zeabur={t.tools.zeabur}
+      cluster={t.tools.cluster}
+    />
   </section>
 
   {blocks.map((b) => (

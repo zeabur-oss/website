@@ -1,0 +1,45 @@
+---
+// The panel and Claude Code read and write the same Kubernetes objects. Drawn like Minis.astro.
+import K8sWheel from "./K8sWheel.astro"
+
+interface Props {
+  left: string
+  center: [string, string]
+  right: string
+}
+const { left, center, right } = Astro.props
+---
+
+<svg
+  class="uc-minis uc-same-config"
+  viewBox="0 0 720 240"
+  role="img"
+  aria-label={`${left} ⇄ ${center.join(" ")} ⇄ ${right}`}
+>
+  <line x1="220" y1="90" x2="500" y2="90" class="link" />
+  <g transform="translate(130 90)">
+    <rect x="-90" y="-60" width="180" height="116" rx="10" class="top" />
+    <rect x="-90" y="-60" width="180" height="20" rx="10" class="front" />
+    <rect x="-74" y="-26" width="70" height="10" rx="5" class="front" />
+    <rect x="-74" y="-6" width="148" height="10" rx="5" class="front" />
+    <rect x="-74" y="14" width="110" height="10" rx="5" class="front" />
+  </g>
+  <text x="130" y="190" class="city">
+    {left}
+  </text>
+  <K8sWheel x={360} y={90} />
+  <text x="360" y="190" class="city center-label">
+    {center[1]}
+  </text>
+  <text x="360" y="218" class="note">
+    {center[0]}
+  </text>
+  <g transform="translate(590 90)">
+    <rect x="-72" y="-62" width="144" height="88" rx="10" class="top" />
+    <rect x="-62" y="-52" width="124" height="66" rx="4" class="front" />
+    <path d="M-92 26 H92 L80 40 H-80 Z" class="front" />
+  </g>
+  <text x="590" y="190" class="city">
+    {right}
+  </text>
+</svg>

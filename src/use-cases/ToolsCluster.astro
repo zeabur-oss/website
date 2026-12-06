@@ -1,0 +1,38 @@
+---
+// The tools you already use and Zeabur OSS all work on the same cluster. Drawn like Minis.astro.
+import K8sWheel from "./K8sWheel.astro"
+
+interface Props {
+  tools: string[]
+  zeabur: string
+  cluster: [string, string]
+}
+const { tools, zeabur, cluster } = Astro.props
+const all = [...tools.map((name) => ({ name, ours: false })), { name: zeabur, ours: true }]
+const y = (i: number) => 60 + i * 70
+const hub = { x: 540, y: 150 }
+---
+
+<svg
+  class="uc-minis uc-tools-cluster"
+  viewBox="0 0 720 330"
+  role="img"
+  aria-label={`${all.map((t) => t.name).join(", ")} → ${cluster.join(" ")}`}
+>
+  {all.map((t, i) => (
+    <line x1="250" y1={y(i)} x2={hub.x - 60} y2={hub.y} class="link" />
+  ))}
+  {all.map((t, i) => (
+    <g transform={`translate(170 ${y(i)})`}>
+      <rect x="-80" y="-22" width="160" height="44" rx="22" class={t.ours ? "hub" : "top"} />
+      <text class={t.ours ? "via" : "tool-text"}>{t.name}</text>
+    </g>
+  ))}
+  <K8sWheel x={hub.x} y={hub.y} r={64} />
+  <text x={hub.x} y={hub.y + 110} class="city">
+    {cluster[0]}
+  </text>
+  <text x={hub.x} y={hub.y + 136} class="note">
+    {cluster[1]}
+  </text>
+</svg>

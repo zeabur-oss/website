@@ -1,5 +1,5 @@
 import { promptUrl, type SiteLocale } from "../../lib/urls.ts"
-import type { NodesCopy, PageBase } from "../page-copy.ts"
+import type { PageBase } from "../page-copy.ts"
 
 export type HostsCopy = PageBase & {
   plan: {
@@ -9,7 +9,6 @@ export type HostsCopy = PageBase & {
     steps: { title: string; body: string }[]
     you: string
   }
-  nodes: NodesCopy
   cluster: {
     label: string
     title: string
@@ -59,22 +58,13 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       you: "帳號和付款方式在服務商自己的網站設定，付款也在那裡完成。Zeabur 開源版不收費。",
     },
-    nodes: {
-      up: "三台主機，五個服務，分散在不同節點。",
-      down: "節點 2 斷網。api 和 worker 換到另外兩台，網站照常。",
-      breakIt: "讓節點 2 斷網",
-      fixIt: "修好節點 2",
-      node: "節點",
-      roles: ["控制節點", "一般節點", "一般節點"],
-      isolated: "網路斷了 · 已隔離",
-    },
     cluster: {
       label: "不只一台",
       title: "用三台主機組叢集。",
       accent: "",
-      body: "其中一台壞了，網站還能在另外兩台運作。重要的環境，建議選大廠的主機。",
+      body: "用 RKE2 時，其中一台壞了，服務會移到另外兩台。重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
-      prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，在我的幾台 VPS 上裝好 Zeabur 開源版。`,
+      prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，在我的三台 VPS 上裝好 Zeabur 開源版，用 RKE2。`,
     },
     remote: {
       label: "也有人這樣用",
@@ -87,7 +77,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "訪客",
-      prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，在我的 Mac mini 上裝好 Zeabur 開源版。`,
+      prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，在我的 Mac mini 上裝好 Zeabur 開源版。已經有叢集的話，把這台加入叢集。`,
     },
     others: {
       label: "設定存在哪裡",
@@ -123,22 +113,13 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       you: "账号和付款方式在服务商自己的网站设置，付款也在那里完成。Zeabur 开源版不收费。",
     },
-    nodes: {
-      up: "三台服务器，五个服务，分布在不同节点。",
-      down: "节点 2 断网。api 和 worker 转移到另外两台，网站照常。",
-      breakIt: "让节点 2 断网",
-      fixIt: "修好节点 2",
-      node: "节点",
-      roles: ["控制节点", "普通节点", "普通节点"],
-      isolated: "网络断了 · 已隔离",
-    },
     cluster: {
       label: "不止一台",
       title: "用三台服务器组成集群。",
       accent: "",
-      body: "其中一台出故障，网站还能在另外两台运行。重要的环境，建议选大厂的服务器。",
+      body: "用 RKE2 时，其中一台出故障，服务会迁移到另外两台。重要的环境，建议选大厂的服务器。",
       link: "三台服务器的做法",
-      prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，在我的几台 VPS 上装好 Zeabur 开源版。`,
+      prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，在我的三台 VPS 上装好 Zeabur 开源版，用 RKE2。`,
     },
     remote: {
       label: "也有人这样用",
@@ -151,7 +132,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "访客",
-      prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，在我的 Mac mini 上装好 Zeabur 开源版。`,
+      prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，在我的 Mac mini 上装好 Zeabur 开源版。已经有集群的话，把这台加入集群。`,
     },
     others: {
       label: "配置存在哪里",
@@ -194,22 +175,13 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       you: "You set up the account and payment method on the provider's own site, and pay there. Zeabur OSS is free.",
     },
-    nodes: {
-      up: "Five services run across three servers.",
-      down: "Node 2 is offline. api and worker moved to the other two, and the site still works.",
-      breakIt: "Take node 2 offline",
-      fixIt: "Fix node 2",
-      node: "Node",
-      roles: ["control plane", "worker", "worker"],
-      isolated: "offline · isolated",
-    },
     cluster: {
       label: "More than one",
       title: "Build a cluster from three servers.",
       accent: "",
-      body: "If one fails, your sites keep running on the other two. For an environment that matters, use servers from a major provider.",
+      body: "With RKE2, if one fails, its services move to the other two. For an environment that matters, use servers from a major provider.",
       link: "How to run three servers",
-      prompt: `Read ${promptUrl("en", "vps-cluster")} and set up Zeabur OSS across my VPSes.`,
+      prompt: `Read ${promptUrl("en", "vps-cluster")} and set up Zeabur OSS across my three VPSes with RKE2.`,
     },
     remote: {
       label: "Another way to use it",
@@ -222,7 +194,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       ],
       via: "Tailscale",
       traffic: "Visitors",
-      prompt: `Read ${promptUrl("en", "mac-mini")} and install Zeabur OSS on my Mac mini.`,
+      prompt: `Read ${promptUrl("en", "mac-mini")} and install Zeabur OSS on my Mac mini. If I already have a cluster, add this Mac mini to it.`,
     },
     others: {
       label: "Where settings live",

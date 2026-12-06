@@ -3,6 +3,7 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { landingCopy } from "../../../landing/copy.ts"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
+import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../../use-cases/copy/hosts.ts"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -62,7 +63,7 @@ const t = hostsCopy[locale]
           </a>
         </p>
       </div>
-      <Nodes t={t.nodes} />
+      <Nodes t={highAvailabilityCopy[locale].nodes} />
     </div>
   </section>
 

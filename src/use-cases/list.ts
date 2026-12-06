@@ -76,8 +76,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         tag: "高可用",
-        title: "三台主機，壞一台網站也不停",
-        line: "三台主機組成叢集，一台故障時，服務移到另外兩台。",
+        title: "壞一台主機，不用半夜起來搬服務",
+        line: "用 RKE2 組成叢集。一台故障時，Kubernetes 約 6 分鐘後把服務移到另外兩台。",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -96,8 +96,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         tag: "AI",
-        title: "用 AI 工具操作叢集",
-        line: "Claude Code、Codex 用 kubectl 操作，只授權需要的專案。",
+        title: "Claude Code 會用 Kubernetes，就會管理 Zeabur 開源版",
+        line: "Claude Code、Codex 連上主機就能部署、查問題、改設定。",
       },
       security: {
         tag: "安全",
@@ -136,8 +136,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         tag: "高可用",
-        title: "三台服务器，宕机一台服务不中断",
-        line: "三台服务器组成集群，一台故障时，服务转移到另外两台。",
+        title: "坏一台服务器，不用半夜起来迁移服务",
+        line: "用 RKE2 组成集群。一台故障时，Kubernetes 约 6 分钟后把服务迁移到另外两台。",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -156,8 +156,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         tag: "AI",
-        title: "用 AI 工具操作集群",
-        line: "Claude Code、Codex 用 kubectl 操作，只授权需要的项目。",
+        title: "Claude Code 会用 Kubernetes，就会管理 Zeabur 开源版",
+        line: "Claude Code、Codex 连上服务器就能部署、排查问题、改配置。",
       },
       security: {
         tag: "安全",
@@ -199,8 +199,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         tag: "High availability",
-        title: "Run three servers so one can fail",
-        line: "Three servers form one cluster. When one fails, its services move to the other two.",
+        title: "When a server fails at night, you don't get up",
+        line: "Three servers form one RKE2 cluster. When one fails, Kubernetes moves its services to the other two after about 6 minutes.",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -219,8 +219,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         tag: "AI",
-        title: "Let AI tools run your cluster",
-        line: "Claude Code and Codex use kubectl, with access to only the projects they need.",
+        title: "If Claude Code knows Kubernetes, it can manage Zeabur OSS",
+        line: "Claude Code and Codex deploy, debug and change settings once they reach your server.",
       },
       security: {
         tag: "Security",
