@@ -30,8 +30,8 @@
 :lang(zh) .home-hero h1 {
   line-height: 1.12;
 }
-/* Phones read the lead, the prompt, then the note and links. Wide screens put the prompt on the
-   right, with the note and links at the bottom of the left column. */
+/* Phones read the lead, the prompt, then the links. Wide screens put the prompt on the right, with
+   the links at the bottom of the left column. */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

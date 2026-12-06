@@ -36,7 +36,6 @@ export type LandingCopy = {
     install: string
     source: string
     prompt: string
-    promptNote: string
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
   /** What a deployment platform does; `before` is the chore it replaces, struck out. */
@@ -108,8 +107,6 @@ const zhTW: LandingCopy = {
 如果我還沒有伺服器，先問我預算和想用的主機商，再比較 2 vCPU、4 GiB 記憶體以上的方案。列出方案、地區和月費，等我同意後，再用主機商自己的 CLI 建立伺服器。付款方式我自己在主機商網站設定。
 如果伺服器已經裝好 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
 每次改動伺服器之前，先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
-    promptNote:
-      "Claude Code 和 Codex 是裝在你電腦上的 AI 工具，能替你執行指令，網頁上的聊天視窗做不到。複製後貼給它們。如果還沒有主機，會先列出方案、地區和月費，你同意後才建立。",
   },
   stage: {
     main: {
@@ -366,8 +363,6 @@ const zhCN: LandingCopy = {
 如果我还没有服务器，先问我预算和想用的云服务商，再比较 2 vCPU、4 GiB 内存以上的方案。列出方案、地域和月费，等我同意后，再用服务商自己的 CLI 创建服务器。付款方式我自己在服务商网站设置。
 如果服务器上已经在运行 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
 每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
-    promptNote:
-      "Claude Code 和 Codex 是装在你电脑上的 AI 工具，能替你执行命令，网页上的聊天窗口做不到。复制后粘贴给它们。如果还没有主机，会先列出方案、地域和月费，你同意后才创建。",
   },
   stage: {
     main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储、数据库和备份" },
@@ -621,8 +616,6 @@ const en: LandingCopy = {
 If I don't have a server yet, ask me for my budget and preferred provider, then compare plans with at least 2 vCPUs and 4 GiB of memory. List the plan, region and monthly price, and wait for my OK before you create it with the provider's own CLI. I set up payment on the provider's site myself.
 If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
 Before each change to the server, tell me what you will do and wait for my OK. Give me the link for setting up the admin account; don't open it yourself.`,
-    promptNote:
-      "Claude Code and Codex are AI tools you install on your computer. They run commands for you, which a chat window in the browser can't. Paste the prompt into one of them. If you don't have a server, the agent lists plans, regions and monthly prices first, and creates one only after you agree.",
   },
   stage: {
     main: {

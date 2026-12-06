@@ -89,10 +89,7 @@ const crops: Record<
         class="prompt hero-prompt"
       />
       <div class="hero-more">
-        <p class="text-sm text-site-faint">
-          <HeadingText text={t.hero.promptNote} />
-        </p>
-        <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={zeaburDocs("install/one-command")} class="more">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
@@ -335,9 +332,6 @@ const crops: Record<
       </h2>
       <div class="final-body">
         <CommandBlock id="final-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
-        <p class="mt-3 text-sm opacity-70">
-          <HeadingText text={t.hero.promptNote} />
-        </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={zeaburDocs("install/one-command")} class="button primary large">
             {t.final.install}

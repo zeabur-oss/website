@@ -1,8 +1,11 @@
 ---
-// A use-case page: the site frame, then the page, then links to three other use cases.
+// A use-case page: the site frame, then the page, a link to the install prompts, then links to
+// three other use cases.
 import "./use-cases.css"
 import Site from "../layouts/Site.astro"
-import type { SiteLocale } from "../lib/urls.ts"
+import Icon from "../components/Icon.astro"
+import { productUrl, type SiteLocale } from "../lib/urls.ts"
+import Heading from "./Heading.astro"
 import { cardUrl, hubCopy, type UseCasePage } from "./list.ts"
 
 interface Props {
@@ -24,6 +27,13 @@ const hub = hubCopy[locale]
   image={`/og/use-cases/${page}/${locale}.png`}
 >
   <slot />
+  <section class="wrap uc-section reveal" aria-labelledby="install-cta">
+    <Heading id="install-cta" title={hub.cta.title} accent={hub.cta.accent} />
+    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-8">
+      {hub.cta.link}
+      <Icon name="arrow_right" class="go" />
+    </a>
+  </section>
   <section class="wrap uc-section reveal" aria-labelledby="related-title">
     <p id="related-title" class="eyebrow text-site-faint">
       {hub.related}
