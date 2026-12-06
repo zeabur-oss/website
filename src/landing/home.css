@@ -115,8 +115,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .bento li:nth-child(1),
-  .bento li:nth-child(6),
-  .bento li:nth-child(8) {
+  .bento li:nth-child(6) {
     grid-column: span 2;
   }
 }
