@@ -1,13 +1,12 @@
 // Reads the site's own docs/ and each repository's docs/ at its latest full release, and writes
 // what the site reads: src/content/docs/[<locale>/]docs/<repo>/…, content/site.json and
 // content/nav.json (the sidebar),
-// content/catalog.json (the catalog's components and templates), the images and social images
-// under public/, and for agents a Markdown copy of each page at its URL plus `.md` and /llms.txt.
+// content/catalog.json (the catalog's components and templates), the images under public/, and
+// for agents a Markdown copy of each page at its URL plus `.md` and /llms.txt.
 //   bun scripts/sync-docs.ts
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { stringify as toYaml } from "yaml"
-import sharp from "sharp"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
@@ -137,17 +136,6 @@ function copyAssets(snap: Snapshot) {
   }
 }
 
-/** The social image of a repository: its README cover, dark, as the 1280 × 640 PNG crawlers read, the size of the covers. */
-async function writeSocialImage(snap: Snapshot) {
-  const cover = join(snap.dir, "docs/images/cover-dark.avif")
-  if (!existsSync(cover)) return
-  mkdirSync(join(publicDir, "og"), { recursive: true })
-  await sharp(cover)
-    .resize(1280, 640)
-    .png({ compressionLevel: 9 })
-    .toFile(join(publicDir, "og", `${snap.repo.name}.png`))
-}
-
 /** The site's own docs/: the overview, at /docs/overview, read from the working tree. */
 export const siteRepo: Source = {
   name: "overview",
@@ -243,7 +231,6 @@ export async function sync() {
       files: [...snap.files],
     }
     copyAssets(snap)
-    await writeSocialImage(snap)
     console.log(
       `${repo.name}@${repo.ref}: ${docs.pages.length} pages` +
         (docs.missing.length ? `, ${docs.missing.length} listed without a file` : ""),

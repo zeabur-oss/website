@@ -32,7 +32,7 @@ const {
   languages = locales,
   schema = { "@type": "WebPage", name: title, description },
 } = Astro.props
-const image = Astro.props.image ?? "/og/zeabur.png"
+const image = Astro.props.image ?? `/og/home/${locale}.png`
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const href = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const canonical = `${siteOrigin}${here}`

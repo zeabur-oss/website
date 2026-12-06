@@ -41,7 +41,7 @@ const sections = row.sections.map((s) => components[s])
   title={text.meta.title}
   description={text.meta.description}
   section="products"
-  image={slug === row.repo ? `/og/${slug}.png` : `/og/${slug}/${locale}.png`}
+  image={`/og/${slug}/${locale}.png`}
   schema={{
     "@type": "SoftwareApplication",
     name: row.name,

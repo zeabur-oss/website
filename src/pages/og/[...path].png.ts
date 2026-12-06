@@ -1,15 +1,18 @@
+import { existsSync } from "node:fs"
+import sharp from "sharp"
 import type { APIRoute, GetStaticPaths } from "astro"
 import { getCollection } from "astro:content"
 import { dateFormat, postSlug, postsFor } from "../../blog/blog.ts"
 import { blogCopy } from "../../blog/copy.ts"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { catalog } from "../../catalog/data.ts"
-import { heroTitle, landingCopy } from "../../landing/copy.ts"
+import { landingCopy } from "../../landing/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { docsPages } from "../../lib/content.ts"
 import { productIds, productName, type ProductId } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
-import { renderOg, type OgCard } from "../../lib/og.ts"
+import { renderOg, sentences, type OgCard, type Scene } from "../../lib/og.ts"
+import { stageOf } from "../../landing/stages.ts"
 import { summary } from "../../lib/seo.ts"
 import { aiCopy } from "../../use-cases/copy/ai.ts"
 import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
@@ -17,12 +20,95 @@ import { highAvailabilityCopy } from "../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../use-cases/copy/hosts.ts"
 import { securityCopy } from "../../use-cases/copy/security.ts"
 import { hubCopy, type UseCasePage } from "../../use-cases/list.ts"
-import type { PageBase } from "../../use-cases/page-copy.ts"
+import type { NodesCopy, PageBase } from "../../use-cases/page-copy.ts"
 import { docsCopy } from "../../docs/copy.ts"
 import { localeInfo, locales, siteLocale, type SiteLocale } from "../../lib/urls.ts"
 
-// English cards use the traditional Han font.
-const han = (locale: string) => localeInfo(locale).han ?? "tc"
+// The agent of the home page's AI scene and the project it changes.
+const agent: Scene = {
+  kind: "agent",
+  icon: "folder",
+  title: "blog",
+  items: ["web", "blog.example.com"],
+}
+
+type Crop = { left: number; top: number; width: number; height: number }
+
+/** Part of a screenshot from the docs, as a PNG for satori, which reads no AVIF. */
+async function shotScene(file: string, crop: Crop): Promise<Scene> {
+  const png = await sharp(file).extract(crop).resize({ width: 920 }).png().toBuffer()
+  const { width, height } = crop
+  return { kind: "shot", src: `data:image/png;base64,${png.toString("base64")}`, width, height }
+}
+
+const docsShot = (locale: SiteLocale, id: string) => {
+  const local = `public/docs-assets/zeabur/docs/${locale}/images/shots/${id}.avif`
+  return existsSync(local) ? local : `public/docs-assets/zeabur/docs/images/shots/${id}.avif`
+}
+
+/** The services of a project: name, status and replicas. */
+const services = (locale: SiteLocale) =>
+  shotScene(docsShot(locale, "project-services"), { left: 113, top: 592, width: 782, height: 746 })
+
+/** Templates in the catalog, by name only: the logos are their owners'. */
+const catalogApps = ["n8n", "WordPress", "Dify", "OpenClaw", "Ghost", "Gitea"]
+
+/** What a product page shows: the screen people use, else the steps of its pipeline. */
+async function productScene(slug: string, locale: SiteLocale): Promise<Scene> {
+  switch (slug) {
+    case "zeabur":
+    case "desktop":
+      return services(locale)
+    case "identity":
+      return shotScene("public/docs-assets/identity/docs/images/sign-in-light.avif", {
+        left: 0,
+        top: 60,
+        width: 1040,
+        height: 920,
+      })
+    case "catalog":
+      return { kind: "apps", apps: catalogApps }
+    default:
+      return { kind: "steps", steps: stageOf(slug, locale, [], "").nodes }
+  }
+}
+
+// Kubernetes words scare people who only want to deploy; the cards leave out the sentences that
+// have them.
+const k8s = /Kubernetes|kubectl|kubeconfig|Namespace|Helm/
+const plain = (text: string) =>
+  sentences(text)
+    .filter((s) => !k8s.test(s))
+    .join("")
+    .trim() || undefined
+
+/** The nodes demo of a use case (Nodes.astro) with node 2 offline. */
+const nodes = (t: NodesCopy): Scene => ({
+  kind: "nodes",
+  nodes: [
+    { name: `${t.node} 1`, role: t.roles[0], services: ["web", "redis"], moved: ["api"] },
+    { name: `${t.node} 2`, role: t.isolated, services: [], moved: [], down: true },
+    { name: `${t.node} 3`, role: t.roles[2], services: ["db"], moved: ["worker"] },
+  ],
+})
+
+const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined => {
+  switch (page) {
+    case "ai":
+      return agent
+    case "high-availability":
+      return nodes(highAvailabilityCopy[locale].nodes)
+    case "hosts":
+      return nodes(hostsCopy[locale].nodes)
+    case "security":
+      return {
+        kind: "steps",
+        steps: securityCopy[locale].cheese.layers.map((name) => ({ icon: "shield", name })),
+      }
+    default:
+      return undefined
+  }
+}
 
 const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
   hosts: hostsCopy,
@@ -32,70 +118,63 @@ const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
   security: securityCopy,
 }
 
-// /og/home/<locale>.png, /og/use-cases/<locale>.png, /og/use-cases/<page>/<locale>.png, /og/blog/<locale>/index.png, /og/blog/<locale>/<slug>.png,
+// /og/home/<locale>.png, /og/use-cases/<locale>.png, /og/use-cases/<page>/<locale>.png,
+// /og/<product page>/<locale>.png, /og/blog/<locale>/index.png, /og/blog/<locale>/<slug>.png,
 // /og/catalog/<locale>/index.png, /og/catalog/<locale>/<templates|components>/<id>.png,
 // /og/<docs page path>.png for each page in the language it is written in, /og/404/<locale>.png.
-// A product page uses its repository's README cover, which scripts/sync-docs.ts copies to
-// /og/<id>.png; a page about one part of a repository gets /og/<slug>/<locale>.png.
 export const getStaticPaths: GetStaticPaths = async () => {
   const paths: { params: { path: string }; props: { card: OgCard } }[] = []
   const add = (path: string, card: OgCard) => paths.push({ params: { path }, props: { card } })
   for (const locale of locales) {
     const t = blogCopy[locale]
-    const home = landingCopy[locale]
+    const hero = landingCopy[locale].hero
     const date = dateFormat(locale, "long")
-    add(`home/${locale}`, {
-      kicker: "Zeabur Open Source",
-      title: heroTitle(home),
-      sub: home.description,
-      han: han(locale),
-    })
     const gap = localeInfo(locale).titleGap
-    const hub = hubCopy[locale]
-    add(`use-cases/${locale}`, {
-      kicker: hub.label,
-      title: hub.title.replaceAll("\n", gap),
-      sub: hub.meta.description,
-      han: han(locale),
+    add(`home/${locale}`, {
+      locale,
+      scene: await services(locale),
+      title: [
+        { text: hero.title[0] },
+        { text: hero.title[1], accent: true },
+        { text: hero.title[2] },
+      ],
+      sub: plain(hero.lead),
     })
+    const hub = hubCopy[locale]
+    add(`use-cases/${locale}`, { locale, title: hub.title, sub: hub.lead, label: hub.label })
     for (const [page, copy] of Object.entries(useCases)) {
       const c = copy[locale]
       add(`use-cases/${page}/${locale}`, {
-        kicker: hub.label,
-        title: `${c.title}${gap}${c.accent}`,
-        sub: c.meta.description,
-        han: han(locale),
+        locale,
+        title: [{ text: `${c.title}\n` }, { text: c.accent, accent: true }],
+        scene: useCaseScene(page as UseCasePage, locale),
+        sub: plain(c.lead),
+        label: hub.label,
       })
     }
     add(`404/${locale}`, {
-      kicker: "404",
+      locale,
       title: docsCopy[locale].notFound.title,
       sub: docsCopy[locale].notFound.body,
-      han: han(locale),
+      label: "404",
     })
     for (const slug of pageSlugs) {
-      const row = pageRow(slug)
-      if (slug === row.repo) continue
       const text = await pageText(locale, slug)
       add(`${slug}/${locale}`, {
-        kicker: row.name,
-        title: `${text.titleDim}${localeInfo(locale).titleGap}${text.title}`,
-        sub: text.meta.description,
-        han: han(locale),
+        locale,
+        title: [{ text: `${text.titleDim}${gap}` }, { text: text.title, accent: true }],
+        scene: await productScene(slug, locale),
+        sub: plain(text.sub),
+        label: pageRow(slug).name,
       })
     }
-    add(`blog/${locale}/index`, {
-      kicker: "Zeabur Open Source",
-      title: t.title,
-      sub: t.description,
-      han: han(locale),
-    })
+    add(`blog/${locale}/index`, { locale, title: t.title, sub: t.description })
     const tc = catalogCopy[locale]
     add(`catalog/${locale}/index`, {
-      kicker: productName.catalog,
+      locale,
       title: tc.title,
-      sub: tc.description(catalog.templates.length, catalog.components.length),
-      han: han(locale),
+      sub: plain(tc.description(catalog.templates.length, catalog.components.length)),
+      label: productName.catalog,
     })
     for (const [kind, entries] of [
       ["templates", catalog.templates],
@@ -103,19 +182,19 @@ export const getStaticPaths: GetStaticPaths = async () => {
     ] as const) {
       for (const x of entries) {
         add(`catalog/${locale}/${kind}/${x.id}`, {
-          kicker: `${productName.catalog} · ${(kind === "templates" ? tc.template : tc.component).kind}`,
+          locale,
           title: x.name,
           sub: x.summary[locale],
-          han: han(locale),
+          label: `${productName.catalog} · ${(kind === "templates" ? tc.template : tc.component).kind}`,
         })
       }
     }
     for (const post of await postsFor(locale)) {
       add(`blog/${locale}/${postSlug(post.id)}`, {
-        kicker: `${t.title} · ${date.format(post.data.pubDate)}`,
+        locale,
         title: post.data.title,
         sub: post.data.description,
-        han: han(locale),
+        label: `${t.title} · ${date.format(post.data.pubDate)}`,
       })
     }
   }
@@ -123,16 +202,16 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const page = docsPages().get(`/${entry.id}`.toLowerCase())
     if (!page) continue
     const data = entry.data as { title: string; description?: string }
-    const lang = siteLocale(page.locale)
-    const words = chrome[lang]
-    const product = (productIds as readonly string[]).includes(page.repo)
-      ? productName[page.repo as ProductId]
-      : "Zeabur Open Source"
+    const locale = siteLocale(page.locale)
+    const docs = chrome[locale].nav.docs
+    const label = (productIds as readonly string[]).includes(page.repo)
+      ? `${productName[page.repo as ProductId]} · ${docs}`
+      : docs
     add(entry.id.toLowerCase(), {
-      kicker: `${product} · ${words.nav.docs}`,
+      locale,
       title: data.title,
       sub: data.description ?? summary(entry.body ?? ""),
-      han: han(lang),
+      label,
     })
   }
   return paths

@@ -11,5 +11,4 @@ node_modules
 /public/zh-CN
 /public/llms.txt
 /public/docs-assets
-/public/og
 /dist
