@@ -1,7 +1,7 @@
 ---
 import type { CatalogTemplate } from "../../scripts/lib/catalog.ts"
 import Icon from "../components/Icon.astro"
-import CommandBlock from "../landing/CommandBlock.astro"
+import AiEntry from "../landing/AiEntry.astro"
 import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../lib/urls.ts"
 import { catalogCopy } from "./copy.ts"
 import { catalog, entryUrl, formatBytes, formatCpu, markdown } from "./data.ts"
@@ -75,12 +75,7 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "deploy/te
   </Section>
 
   <Section id="agent" title={t.agent.title} body={t.agent.body}>
-    <CommandBlock
-      id="agent-prompt"
-      code={t.agent.templates(x.id, agentDocs)}
-      copy={t.agent.copy}
-      wrap
-    />
+    <AiEntry id="agent-prompt" prompt={t.agent.templates(x.id, agentDocs)} />
   </Section>
 
   {rest.map((r) => (

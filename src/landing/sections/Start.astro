@@ -4,6 +4,7 @@ import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl, siteLocale } from "../../lib/urls.ts"
 import SectionHead from "../blocks/SectionHead.astro"
+import AiEntry from "../AiEntry.astro"
 import CommandBlock from "../CommandBlock.astro"
 import { landingCopy } from "../copy.ts"
 import { productCopy } from "../product-copy.ts"
@@ -57,7 +58,7 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
             </a>
           </h3>
           <div class="uc-prompt prompt max-w-[57.5rem]">
-            <CommandBlock id="start-prompt" code={home.hero.prompt} copy={home.copy} wrap />
+            <AiEntry id="start-prompt" prompt={home.hero.prompt} kind="install" primary />
           </div>
           <div class="mt-14">
             <StartWays />

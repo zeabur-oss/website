@@ -10,8 +10,7 @@ import grok from "./ai-tools/grok.svg?raw"
 import AiChat from "./AiChat.astro"
 import { chats } from "./ai-chat.ts"
 import type { Case } from "./copy.ts"
-import CommandBlock from "./CommandBlock.astro"
-import { landingCopy } from "./copy.ts"
+import AiEntry from "./AiEntry.astro"
 import { shot } from "./shots.ts"
 
 interface Props {
@@ -40,6 +39,7 @@ const tools = [
   const main = x.main && shot(locale, x.main.id)
   const detail = shot(locale, x.detail.id)
   const [icon, tile] = icons[x.slug] ?? ["arrow_right", "#6300FF"]
+  const href = x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)
   return (
     <article class="case">
       <div class="case-text">
@@ -50,22 +50,24 @@ const tools = [
         <p class="body mt-4">
           <HeadingText text={x.body} />
         </p>
-        {x.prompt && (
-          <CommandBlock
+        {x.prompt ? (
+          <AiEntry
             id={`case-prompt-${x.slug.replace("/", "-")}`}
-            code={x.prompt}
-            copy={landingCopy[locale].copy}
-            wrap
+            prompt={x.prompt}
+            kind={x.kind}
             class="mt-7"
-          />
+          >
+            <a href={href} class="button">
+              {x.link}
+              <Icon name="arrow_right" class="go" />
+            </a>
+          </AiEntry>
+        ) : (
+          <a href={href} class="button mt-7">
+            {x.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
         )}
-        <a
-          href={x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)}
-          class:list={["button", x.prompt ? "mt-4" : "mt-7"]}
-        >
-          {x.link}
-          <Icon name="arrow_right" class="go" />
-        </a>
       </div>
       <div class="case-shots">
         {x.slug === "reference/api-tokens" ? (

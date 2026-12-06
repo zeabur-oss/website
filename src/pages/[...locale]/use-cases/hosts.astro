@@ -24,7 +24,7 @@ const t = hostsCopy[locale]
   related={["high-availability", "existing-cluster", "security"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="hosts-prompt" text={t.prompt} class="mt-10 max-w-[52rem]" />
+    <Prompt id="hosts-prompt" kind="install" text={t.prompt} class="mt-10 max-w-[52rem]" />
     <div slot="aside" class="uc-sizes">
       <p class="uc-sizes-title">{t.sizes.title}</p>
       <ul>
@@ -66,7 +66,7 @@ const t = hostsCopy[locale]
         <p class="lead mt-6">
           <HeadingText text={t.cluster.body} />
         </p>
-        <Prompt id="cluster-prompt" text={t.cluster.prompt} class="mt-8" />
+        <Prompt id="cluster-prompt" kind="install" text={t.cluster.prompt} class="mt-8" />
         <p class="mt-8">
           <a href={useCaseUrl(locale, "high-availability")} class="more">
             {t.cluster.link}
@@ -85,7 +85,7 @@ const t = hostsCopy[locale]
         <p class="lead mt-6">
           <HeadingText text={t.remote.body} />
         </p>
-        <Prompt id="remote-prompt" text={t.remote.prompt} class="mt-8" />
+        <Prompt id="remote-prompt" kind="install" text={t.remote.prompt} class="mt-8" />
       </div>
       <Minis sites={t.remote.sites} via={t.remote.via} traffic={t.remote.traffic} />
     </div>

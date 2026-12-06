@@ -6,6 +6,16 @@ export type SiteEvent =
   | { name: "download_clicked"; props: { repo: string; tag: string; file: string } }
   | { name: "code_copied"; props: CodeBlock }
   | { name: "start_seen"; props: Record<string, never> }
+  | { name: "ai_entry_clicked"; props: AiEntryClick }
+
+/** A click in a prompt behind a button (AiEntry); copying it is `code_copied`. */
+export type AiEntryAction = "open" | "close" | "full" | "claude" | "codex" | "link"
+export interface AiEntryClick {
+  /** The prompt's code element id, as `heading` in `code_copied`. */
+  prompt: string
+  kind: string
+  action: AiEntryAction
+}
 
 export interface CodeBlock {
   by: "button" | "selection"

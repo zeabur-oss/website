@@ -10,7 +10,7 @@ import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
 import CaseList from "./CaseList.astro"
-import CommandBlock from "./CommandBlock.astro"
+import AiEntry from "./AiEntry.astro"
 import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
@@ -77,19 +77,18 @@ const crops: Record<
       <p class="lead hero-lead">
         <HeadingText text={t.hero.lead} />
       </p>
-      <CommandBlock
-        id="hero-prompt"
-        code={t.hero.prompt}
-        copy={t.copy}
-        wrap
-        class="prompt hero-prompt"
-      />
-      <div class="hero-more">
-        <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={zeaburDocs("install/one-command")} class="more">
+      <div class="hero-install">
+        <h2 class="hero-install-title">{t.ai.title}</h2>
+        <p class="body mt-2">{t.ai.line}</p>
+        <AiEntry id="hero-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-5">
+          <a href={zeaburDocs("install/one-command")} class="button">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
           </a>
+        </AiEntry>
+      </div>
+      <div class="hero-more">
+        <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={`${githubOrg}/zeabur`} class="more">
             <Icon name="si:github" />
             {t.hero.source}
@@ -324,17 +323,17 @@ const crops: Record<
         <Lines text={t.final.title} />
       </h2>
       <div class="final-body">
-        <CommandBlock id="final-prompt" code={t.hero.prompt} copy={t.copy} wrap class="prompt" />
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={zeaburDocs("install/one-command")} class="button primary large">
-            {t.final.install}
+        <p class="lead">{t.ai.line}</p>
+        <AiEntry id="final-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-8">
+          <a href={zeaburDocs("install/one-command")} class="button">
+            {t.hero.install}
             <Icon name="arrow_right" class="go" />
           </a>
-          <a href={`${githubOrg}/zeabur`} class="button large">
+          <a href={`${githubOrg}/zeabur`} class="button">
             <Icon name="si:github" />
             {t.hero.source}
           </a>
-        </div>
+        </AiEntry>
       </div>
     </div>
   </section>

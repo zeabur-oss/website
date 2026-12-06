@@ -30,16 +30,21 @@
 :lang(zh) .home-hero h1 {
   line-height: 1.12;
 }
-/* Phones read the lead, the prompt, then the links. Wide screens put the prompt on the right, with
-   the links at the bottom of the left column. */
+/* Phones read the lead, the install buttons, then the links. Wide screens put the install buttons
+   on the right, with the links at the bottom of the left column. */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin-top: 3rem;
 }
-.hero-prompt {
+.hero-install {
   margin-top: 1rem;
+}
+.hero-install-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.4;
 }
 @media (min-width: 1024px) {
   .hero-grid {
@@ -50,7 +55,7 @@
   .hero-lead {
     grid-area: 1 / 1;
   }
-  .hero-prompt {
+  .hero-install {
     grid-area: 1 / 2 / 3 / 3;
     margin-top: 0;
   }
@@ -1043,6 +1048,13 @@
 .final-body {
   max-width: 57.5rem;
   margin-top: 2.5rem;
+}
+.final .lead {
+  color: rgb(var(--zGray-300));
+}
+.final .ai-entry .ai-entry-panel {
+  border-color: rgb(var(--zGray-750));
+  background: rgb(var(--zGray-850));
 }
 .final .prompt pre {
   border-color: rgb(var(--zGray-750));
