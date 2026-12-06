@@ -39,14 +39,8 @@ export type LandingCopy = {
     promptNote: string
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
-  /** What a deployment platform does, by hand and with Zeabur OSS. */
-  intro: {
-    title: string
-    body: string
-    byHand: { label: string; items: string[] }
-    withUs: { label: string; items: string[] }
-    start: string
-  }
+  /** What a deployment platform does. */
+  intro: { title: string; body: string; cells: (Shot & { title: string; body: string })[] }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; body: string; rows: [string[], string[], string[]] }
   cases: { label: string; title: string; list: Case[] }
@@ -118,28 +112,64 @@ const zhTW: LandingCopy = {
     tagProject: "專案頁：網域、資料庫、備份",
   },
   intro: {
-    title: "沒有部署平台，\n每一步都要自己來。",
-    body: "部署平台把你的程式碼，或 n8n 這類現成的應用程式，變成一個有網址的服務，網域、HTTPS、資料庫和備份都在同一個面板上管。以前的 Zeabur、Vercel、Railway 都是部署平台；Zeabur 開源版的差別是裝在你自己的伺服器上。",
-    byHand: {
-      label: "自己在伺服器上架",
-      items: [
-        "SSH 登入，安裝 Docker",
-        "設定 nginx，申請 HTTPS 憑證",
-        "自己寫資料庫的備份腳本",
-        "壞了，自己翻日誌找原因",
-      ],
-    },
-    withUs: {
-      label: "用 Zeabur 開源版",
-      items: [
-        "從 GitHub 部署，或從範本挑一個",
-        "綁上網域就有 HTTPS",
-        "資料庫和備份在面板上點",
-        "壞了，服務頁寫出原因和處理方式",
-      ],
-    },
-    start:
-      "準備一台 2 vCPU、4 GiB 記憶體的 Linux 伺服器就能開始。安裝時會一併裝好 Kubernetes，你不用先學：平常在面板上點，AI 用它本來就會的指令。",
+    title: "推上程式碼，\n其他交給平台。",
+    body: "和以前的 Zeabur、Railway 一樣是部署平台，差別是裝在你自己的伺服器上。",
+    cells: [
+      {
+        id: "git-github",
+        alt: "從 GitHub 部署：用搜尋選儲存庫",
+        title: "從 GitHub 部署",
+        body: "選好儲存庫就開始建置。之後推上新的提交，自動建置、上線。",
+      },
+      {
+        id: "template-list",
+        alt: "範本清單：搜尋 n8n",
+        title: "從範本部署",
+        body: "n8n 這類應用程式，挑一個範本就上線。",
+      },
+      {
+        id: "domain-cert",
+        alt: "網域旁邊寫著憑證狀態",
+        title: "網域與 HTTPS",
+        body: "綁上網域，憑證自動申請、自動更新。",
+      },
+      {
+        id: "database-overview",
+        alt: "資料庫的連線資訊和備份",
+        title: "資料庫",
+        body: "PostgreSQL、MySQL、MongoDB 在面板上建立，備份到 S3。",
+      },
+      {
+        id: "cron-job",
+        alt: "排程工作 nightly-report 的概覽與執行紀錄",
+        title: "排程工作",
+        body: "從現有服務設定 cron 排程，每次執行的結果都留著。",
+      },
+      {
+        id: "service-logs",
+        alt: "服務的即時日誌，可以依等級篩選",
+        title: "快速除錯",
+        body: "日誌、事件和終端機都在服務頁，不用 SSH 登入主機。",
+      },
+      {
+        id: "members-list",
+        alt: "成員頁列出每位成員的角色和上次登入時間",
+        title: "成員與權限",
+        body: "邀請成員，每個人只看得到你給他的專案。",
+      },
+      {
+        id: "release-compare",
+        alt: "部署紀錄比較兩個版本，映像檔從 1.4.1 換成 1.4.2",
+        title: "回到上一版",
+        body: "從部署紀錄挑一版退回去，套用前先看會改什麼。",
+      },
+      {
+        id: "shared-variables-use",
+        alt: "服務選擇要讀取的共用變數",
+        title: "環境變數",
+        body: "共用變數設一次，多個服務一起用。",
+      },
+    ],
   },
   features: {
     title: "一個面板，\n從部署管到備份。",
@@ -346,28 +376,64 @@ const zhCN: LandingCopy = {
     tagProject: "项目页：域名、数据库、备份",
   },
   intro: {
-    title: "没有部署平台，\n每一步都得自己来。",
-    body: "部署平台把你的代码，或 n8n 这类现成的应用，变成一个有网址的服务，域名、HTTPS、数据库和备份都在同一个面板上管理。以前的 Zeabur、Vercel、Railway 都是部署平台；Zeabur 开源版的区别是装在你自己的服务器上。",
-    byHand: {
-      label: "自己在服务器上搭",
-      items: [
-        "SSH 登录，安装 Docker",
-        "配置 nginx，申请 HTTPS 证书",
-        "自己写数据库的备份脚本",
-        "出了问题，自己翻日志找原因",
-      ],
-    },
-    withUs: {
-      label: "用 Zeabur 开源版",
-      items: [
-        "从 GitHub 部署，或从模板里挑一个",
-        "绑上域名就有 HTTPS",
-        "数据库和备份在面板上点",
-        "出了问题，服务页写出原因和处理办法",
-      ],
-    },
-    start:
-      "准备一台 2 vCPU、4 GiB 内存的 Linux 服务器就能开始。安装时会一并装好 Kubernetes，你不用先学：平时在面板上点，AI 用它本来就会的命令。",
+    title: "推上代码，\n其他交给平台。",
+    body: "和以前的 Zeabur、Railway 一样是部署平台，区别是装在你自己的服务器上。",
+    cells: [
+      {
+        id: "git-github",
+        alt: "从 GitHub 部署：搜索选择仓库",
+        title: "从 GitHub 部署",
+        body: "选好仓库就开始构建。之后推送新的提交，自动构建、上线。",
+      },
+      {
+        id: "template-list",
+        alt: "模板列表：搜索 n8n",
+        title: "从模板部署",
+        body: "n8n 这类应用，挑一个模板就上线。",
+      },
+      {
+        id: "domain-cert",
+        alt: "域名旁边显示证书状态",
+        title: "域名与 HTTPS",
+        body: "绑定域名，证书自动申请、自动续期。",
+      },
+      {
+        id: "database-overview",
+        alt: "数据库的连接信息和备份",
+        title: "数据库",
+        body: "PostgreSQL、MySQL、MongoDB 在面板上创建，备份到 S3。",
+      },
+      {
+        id: "cron-job",
+        alt: "定时任务 nightly-report 的概览与执行记录",
+        title: "定时任务",
+        body: "从现有服务设置 cron 计划，每次执行的结果都留着。",
+      },
+      {
+        id: "service-logs",
+        alt: "服务的实时日志，可以按级别筛选",
+        title: "快速排错",
+        body: "日志、事件和终端都在服务页，不用 SSH 登录服务器。",
+      },
+      {
+        id: "members-list",
+        alt: "成员页列出每位成员的角色和上次登录时间",
+        title: "成员与权限",
+        body: "邀请成员，每个人只看得到你给他的项目。",
+      },
+      {
+        id: "release-compare",
+        alt: "部署记录对比两个版本，镜像从 1.4.1 换成 1.4.2",
+        title: "回到上一版",
+        body: "从部署记录挑一版回滚，应用前先看会改什么。",
+      },
+      {
+        id: "shared-variables-use",
+        alt: "服务选择要读取的共享变量",
+        title: "环境变量",
+        body: "共享变量设一次，多个服务一起用。",
+      },
+    ],
   },
   features: {
     title: "一个面板，\n从部署管到备份。",
@@ -580,28 +646,64 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     tagProject: "Project page: domains, databases, backups",
   },
   intro: {
-    title: "Without a deployment platform,\nevery step is yours.",
-    body: "A deployment platform turns your code, or a ready-made app like n8n, into a service with a URL, and manages domains, HTTPS, databases and backups in one dashboard. The old Zeabur, Vercel and Railway are deployment platforms too. Zeabur OSS is the one that runs on your own server.",
-    byHand: {
-      label: "By hand on a server",
-      items: [
-        "SSH in and install Docker",
-        "Set up nginx and an HTTPS certificate",
-        "Write your own database backup script",
-        "Dig through logs when it breaks",
-      ],
-    },
-    withUs: {
-      label: "With Zeabur OSS",
-      items: [
-        "Deploy from GitHub, or pick a template",
-        "Add a domain and get HTTPS",
-        "Add a database or a backup in the dashboard",
-        "When it breaks, the service page says why and what to do",
-      ],
-    },
-    start:
-      "All you need is a Linux server with 2 vCPUs and 4 GiB of memory. The install sets up Kubernetes for you, so there's nothing to learn first: you click in the dashboard, and AI uses the commands it already knows.",
+    title: "Push your code.\nThe platform does the rest.",
+    body: "It's a deployment platform like the Zeabur you knew or Railway, except it runs on your own server.",
+    cells: [
+      {
+        id: "git-github",
+        alt: "Deploy from GitHub: pick a repository by search",
+        title: "Deploy from GitHub",
+        body: "Pick a repository and the build starts. Push new commits and they build and go live on their own.",
+      },
+      {
+        id: "template-list",
+        alt: "The template list, searching for n8n",
+        title: "Deploy a template",
+        body: "Pick a template for an app like n8n and it's live.",
+      },
+      {
+        id: "domain-cert",
+        alt: "A domain with its certificate status",
+        title: "Domains and HTTPS",
+        body: "Add a domain. Certificates are issued and renewed for you.",
+      },
+      {
+        id: "database-overview",
+        alt: "A database with its connection details and backups",
+        title: "Databases",
+        body: "Create PostgreSQL, MySQL or MongoDB in the dashboard, with backups to S3.",
+      },
+      {
+        id: "cron-job",
+        alt: "The nightly-report cron job with its run history",
+        title: "Cron jobs",
+        body: "Run a command from any service on a cron schedule, and keep the result of every run.",
+      },
+      {
+        id: "service-logs",
+        alt: "A service's live logs, filtered by level",
+        title: "Debug fast",
+        body: "Logs, events and a terminal on the service page. No SSH into the server.",
+      },
+      {
+        id: "members-list",
+        alt: "The members page with each member's role and last sign-in",
+        title: "Members and roles",
+        body: "Invite your team. Each person sees only the projects you give them.",
+      },
+      {
+        id: "release-compare",
+        alt: "Two releases compared in the deploy history, image 1.4.1 to 1.4.2",
+        title: "Roll back",
+        body: "Pick an earlier release from the deploy history and see what changes before you apply it.",
+      },
+      {
+        id: "shared-variables-use",
+        alt: "A service picking which shared variables to read",
+        title: "Environment variables",
+        body: "Set shared variables once and use them in many services.",
+      },
+    ],
   },
   features: {
     title: "One dashboard handles everything\nfrom deploys to backups.",

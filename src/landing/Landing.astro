@@ -115,35 +115,35 @@ const [hero1, heroAccent, hero2] = t.hero.title
   </div>
 
   <section class="wrap intro reveal" aria-labelledby="intro-title">
-    <div>
-      <h2 id="intro-title" class="heavy">
-        <Lines text={t.intro.title} />
-      </h2>
-      <p class="lead mt-6">
-        <HeadingText text={t.intro.body} />
-      </p>
-      <p class="mt-6 body opacity-80">
-        <HeadingText text={t.intro.start} />
-      </p>
-    </div>
-    <div class="intro-sides">
-      {[
-        { side: t.intro.byHand, ours: false },
-        { side: t.intro.withUs, ours: true },
-      ].map(({ side, ours }) => (
-        <div class:list={["intro-side", ours && "ours"]}>
-          <p class="intro-label">{side.label}</p>
-          <ul>
-            {side.items.map((item) => (
-              <li>
-                {ours ? <Icon name="check" class="size-4" /> : <span class="dot" />}
-                <HeadingText text={item} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    <h2 id="intro-title" class="heavy">
+      <Lines text={t.intro.title} />
+    </h2>
+    <p class="lead mt-6 max-w-[44rem]">
+      <HeadingText text={t.intro.body} />
+    </p>
+    <ul class="bento">
+      {t.intro.cells.map((cell) => {
+        const image = img(cell.id)
+        return (
+          <li>
+            <h3>{cell.title}</h3>
+            <p>
+              <HeadingText text={cell.body} />
+            </p>
+            <div class="bento-shot">
+              <img
+                src={image.src}
+                alt={cell.alt}
+                width={image.width / 2}
+                height={image.height / 2}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   </section>
 
   <section class="cases" aria-labelledby="cases-title">
