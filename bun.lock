@@ -21,6 +21,7 @@
         "cn": "0.5.2",
         "mingcute_icon": "2.9.72",
         "minisearch": "7.2.0",
+        "misans": "5.0.0",
         "posthog-js": "1.453.2",
         "remark-gfm": "4.0.1",
         "remark-mdx": "3.1.1",
@@ -978,6 +979,8 @@
     "mingcute_icon": ["mingcute_icon@2.9.72", "", {}, "sha512-pOw6b1tzQ1JXJP7XefmGhK3nh6GHRaQzi6YjcIu5VfAfr3lN70C6Hc9tC1v/+aNRL9RvbDMaciP18q71HklQgQ=="],
 
     "minisearch": ["minisearch@7.2.0", "", {}, "sha512-dqT2XBYUOZOiC5t2HRnwADjhNS2cecp9u+TJRiJ1Qp/f5qjkeT5APcGPjHw+bz89Ms8Jp+cG4AlE+QZ/QnDglg=="],
+
+    "misans": ["misans@5.0.0", "", {}, "sha512-8cNqn0n0f+NCuXFT9VMVcfO2/zPp3DA89AQKGJOVWdTM8qkYW7NT0+qGyn1j3PmXeGAc1sVJY6+unBWz01b1+g=="],
 
     "mri": ["mri@1.2.0", "", {}, "sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA=="],
 

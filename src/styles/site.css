@@ -27,8 +27,8 @@
   --breakpoint-nav: 72rem;
 }
 
-/* One family for every page: LINE Seed TW (src/fonts/line-seed), whose Latin is LINE Seed Sans.
-   English and zh-CN take only its Latin ("LINE Seed"), without its full-width quotes and dashes.
+/* LINE Seed TW (src/fonts/line-seed), whose Latin is LINE Seed Sans. English and zh-CN take only
+   its Latin ("LINE Seed"), without its full-width quotes and dashes; zh-CN sets Han in MiSans.
    DM Mono for code. */
 :root {
   --font-stack-sans: "LINE Seed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -48,7 +48,7 @@
 }
 :root:lang(zh-CN) {
   --font-stack-sans:
-    "LINE Seed", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC",
+    "LINE Seed", MiSans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC",
     "Microsoft YaHei", sans-serif;
 }
 

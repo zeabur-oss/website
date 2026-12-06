@@ -1,0 +1,5 @@
+/* MiSans for the Han of zh-CN pages, from the misans package (Xiaomi's own unicode-range slices).
+   Site.astro links it on zh-CN pages only. The same three weights as LINE Seed TW; 800 uses Heavy. */
+@import "misans/lib/Normal/MiSans-Regular.min.css";
+@import "misans/lib/Normal/MiSans-Bold.min.css";
+@import "misans/lib/Normal/MiSans-Heavy.min.css";
