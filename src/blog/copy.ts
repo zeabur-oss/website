@@ -2,7 +2,10 @@ import type { SiteLocale } from "../lib/urls.ts"
 
 export type BlogCopy = {
   title: string
+  /** The index page's heading; `title` names the blog in the menu and the page title. */
+  heading: string
   description: string
+  read: string
   rss: string
   back: string
   published: string
@@ -18,7 +21,9 @@ export type BlogCopy = {
 export const blogCopy: Record<SiteLocale, BlogCopy> = {
   "zh-TW": {
     title: "部落格",
+    heading: "版本更新和開發筆記",
     description: "Zeabur 開源專案的發版消息和開發筆記。",
+    read: "閱讀全文",
     rss: "用 RSS 訂閱",
     back: "所有文章",
     published: "發佈於",
@@ -32,7 +37,9 @@ export const blogCopy: Record<SiteLocale, BlogCopy> = {
   },
   "zh-CN": {
     title: "博客",
+    heading: "版本更新和开发笔记",
     description: "Zeabur 开源项目的发版消息和开发笔记。",
+    read: "阅读全文",
     rss: "用 RSS 订阅",
     back: "所有文章",
     published: "发布于",
@@ -46,7 +53,9 @@ export const blogCopy: Record<SiteLocale, BlogCopy> = {
   },
   en: {
     title: "Blog",
+    heading: "Releases and development notes",
     description: "Release news and development notes from Zeabur's open-source projects.",
+    read: "Read the post",
     rss: "Subscribe with RSS",
     back: "All posts",
     published: "Published",

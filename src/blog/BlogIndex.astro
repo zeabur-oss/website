@@ -1,18 +1,20 @@
 ---
-import { cn } from "cn"
+import "./blog.css"
+import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
 import { blogUrl, type SiteLocale } from "../lib/urls.ts"
+import { authors } from "./authors.ts"
 import { dateFormat, postSlug, postsFor, postUrl } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
-import HeadingText from "../components/HeadingText.astro"
+import PostCard from "./PostCard.astro"
 
 interface Props {
   locale: SiteLocale
 }
 const { locale } = Astro.props
 const t = blogCopy[locale]
-const posts = await postsFor(locale)
+const [latest, ...rest] = await postsFor(locale)
 const date = dateFormat(locale, "medium")
 ---
 
@@ -24,52 +26,66 @@ const date = dateFormat(locale, "medium")
   image={`/og/blog/${locale}/index.png`}
   schema={{ "@type": "Blog", name: `${t.title} · Zeabur Open Source`, description: t.description }}
 >
-  <section class="wrap hero pb-12 md:pb-16">
-    <div class="flex flex-col items-start gap-6">
-      <h1 class="display max-w-[14em]">{t.title}</h1>
-      <p class="lead max-w-xl">{t.description}</p>
-      <a class="more mt-1" href={`${blogUrl(locale)}/rss.xml`}>
-        <Icon name="rss" />
-        {t.rss}
-      </a>
-    </div>
+  <section class="wrap blog-hero">
+    <h1 class="heavy">
+      <HeadingText text={t.heading} />
+    </h1>
+    <p class="lead">
+      <HeadingText text={t.description} />
+    </p>
+    <a class="more" href={`${blogUrl(locale)}/rss.xml`}>
+      <Icon name="rss" />
+      {t.rss}
+    </a>
   </section>
 
-  <section class="wrap section" aria-label={t.title}>
-    {posts.length === 0 ? (
-      <p class="lead max-w-xl">{t.empty}</p>
+  <section class="wrap grid gap-4 pb-(--section-space)" aria-label={t.title}>
+    {latest ? (
+      <a
+        class:list={["blog-feature", latest.data.image && "has-image"]}
+        href={postUrl(latest)}
+        data-slug={postSlug(latest.id)}
+      >
+        <div class="blog-feature-text">
+          <h2>
+            <HeadingText text={latest.data.title} locale={locale} />
+          </h2>
+          <span class="blog-meta">
+            <time datetime={latest.data.pubDate.toISOString()}>
+              {date.format(latest.data.pubDate)}
+            </time>
+            <span>{authors[latest.data.author].handle}</span>
+            {latest.data.draft && <span class="pill">{t.draft}</span>}
+          </span>
+          <p>{latest.data.description}</p>
+          <span class="blog-feature-read">
+            {t.read}
+            <Icon name="arrow_right" />
+          </span>
+        </div>
+        {latest.data.image && (
+          <div class="blog-feature-image">
+            <img
+              src={latest.data.image.src}
+              alt={latest.data.image.alt}
+              width="1600"
+              height="1000"
+              fetchpriority="high"
+            />
+          </div>
+        )}
+      </a>
     ) : (
-      <ol>
-        {posts.map((post, i) => (
+      <p class="lead">{t.empty}</p>
+    )}
+    {rest.length > 0 && (
+      <ul class="blog-cards">
+        {rest.map((post) => (
           <li>
-            <a
-              href={postUrl(post)}
-              class={cn(
-                "group grid grid-cols-[minmax(0,1fr)] gap-2 border-b border-site-line py-6 text-inherit no-underline lg:grid-cols-[7.5rem_minmax(0,1fr)_auto] lg:items-baseline lg:gap-x-8",
-                i === 0 && "pt-0",
-              )}
-              data-slug={postSlug(post.id)}
-            >
-              <time class="type-mono text-site-faint" datetime={post.data.pubDate.toISOString()}>
-                {date.format(post.data.pubDate)}
-              </time>
-              <span class="grid gap-2">
-                <span class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] leading-[1.3] font-semibold tracking-[-0.015em] group-hover:text-site-accent zh:tracking-normal">
-                  <span>
-                    <HeadingText text={post.data.title} locale={locale} />
-                  </span>
-                  {post.data.draft && <span class="pill">{t.draft}</span>}
-                </span>
-                <span class="body">{post.data.description}</span>
-              </span>
-              <Icon
-                name="arrow_right"
-                class="hidden size-4.5 text-site-faint transition-[translate,color] duration-fast ease-(--ease-site) group-hover:translate-x-[3px] group-hover:text-site-text lg:block"
-              />
-            </a>
+            <PostCard post={post} locale={locale} />
           </li>
         ))}
-      </ol>
+      </ul>
     )}
   </section>
 </Site>
