@@ -78,6 +78,8 @@
   --site-faint: var(--ink-3);
   --site-accent: var(--violet-text);
   --site-accent-soft: light-dark(rgb(99 0 255 / 0.08), rgb(164 105 255 / 0.16));
+  /* Attacks and failures in the use-case drawings. */
+  --orange: #ee430e;
   --site-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
 
   --header-height: 3.5rem;
@@ -314,6 +316,33 @@
     @media (width >= 48rem) {
       display: block;
       width: calc(100% - 2rem);
+    }
+  }
+  /* The use-case menu's drawing sits tilted behind the bottom-right corner, cut off by the edge. */
+  .menu-arts {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+    @media (width >= 48rem) {
+      display: block;
+    }
+    > .menu-art {
+      position: absolute;
+      right: -1.5rem;
+      bottom: -2rem;
+      width: 15rem;
+      height: auto;
+      rotate: -12deg;
+      opacity: 0;
+      transition: opacity 0.2s;
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+    > .menu-art.on {
+      opacity: 1;
     }
   }
   .site-sep {

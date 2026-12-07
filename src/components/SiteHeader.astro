@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro"
 import Logo from "./Logo.astro"
+import MenuArt from "./MenuArt.astro"
 import ThemeToggle from "./ThemeToggle.astro"
 import { browseUrl } from "../catalog/data.ts"
 import { chrome } from "../lib/chrome.ts"
@@ -24,9 +25,8 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const langHref = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
-// Each menu shows a screen of what its links lead to.
+// The product menu shows a screen of what its links lead to.
 const productShot = shot(locale, "project-services")
-const casesShot = shot(locale, "existing-namespaces")
 const links = [
   { href: browseUrl(locale), text: t.nav.templates, on: section === "templates" },
   { href: nav.docs, text: t.nav.docs, on: section === "docs" },
@@ -85,25 +85,31 @@ const links = [
           {t.nav.useCases}
           <Icon name="down" class="size-3" />
         </summary>
-        <div class="menu-panel site-menu left-0 grid w-[40rem] grid-cols-[20rem_minmax(0,1fr)]">
-          <div class="p-1">
-            {nav.useCases.map((item) => (
-              <a href={item.href} class="items-start">
-                <span class="grid gap-0.5">
-                  <span class="font-semibold">{item.name}</span>
-                  <span class="type-body opacity-75">{item.line}</span>
-                </span>
-              </a>
+        <div class="menu-panel site-menu left-0 w-[44rem]">
+          <div class="menu-arts" aria-hidden="true">
+            {[...nav.useCases.scenarios.items, ...nav.useCases.features.items].map(
+              ({ art }, i) => art && <MenuArt page={art} class:list={[i === 0 && "on"]} />,
+            )}
+          </div>
+          <div class="relative grid grid-cols-2">
+            {[nav.useCases.scenarios, nav.useCases.features].map((group) => (
+              <div class="p-4 pb-2">
+                <p class="label px-3 pb-2 text-site-faint">{group.title}</p>
+                {group.items.map((item) => (
+                  <a href={item.href} class="items-start" data-art={item.art}>
+                    <span class="grid gap-0.5">
+                      <span class="font-semibold">{item.name}</span>
+                      <span class="type-body opacity-75">{item.line}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
-          <img
-            src={casesShot.src}
-            width={casesShot.width / 2}
-            height={casesShot.height / 2}
-            alt=""
-            loading="lazy"
-            class="menu-shot"
-          />
+          <a href={nav.useCases.all.href} class="relative m-4 mt-0 w-fit font-semibold">
+            {nav.useCases.all.name}
+            <Icon name="arrow_right" class="size-4" />
+          </a>
         </div>
       </details>
       {links.map(({ href, text, on }) => (
@@ -161,12 +167,19 @@ const links = [
               ))}
             </>
           ))}
-          <p class="label pt-5 pb-1 text-site-faint">{t.nav.useCases}</p>
-          {nav.useCases.map((item) => (
-            <a href={item.href} class="-mx-3">
-              {item.name}
-            </a>
+          {[nav.useCases.scenarios, nav.useCases.features].map((group) => (
+            <>
+              <p class="label pt-5 pb-1 text-site-faint">{group.title}</p>
+              {group.items.map((item) => (
+                <a href={item.href} class="-mx-3">
+                  {item.name}
+                </a>
+              ))}
+            </>
           ))}
+          <a href={nav.useCases.all.href} class="-mx-3">
+            {nav.useCases.all.name}
+          </a>
           <p class="label pt-5 pb-1 text-site-faint">{`Zeabur ${t.nav.openSource}`}</p>
           {links.map(({ href, text }) => (
             <a href={href} class="-mx-3">
@@ -183,6 +196,16 @@ const links = [
 </header>
 
 <script>
+  // The use-case menu draws the link the pointer or focus is on, and keeps it until another one.
+  const showArt = (event: Event) => {
+    const link = (event.target as Element).closest?.(".menu-panel a[data-art]")
+    const arts = link?.closest(".menu-panel")?.querySelectorAll<SVGElement>(".menu-art")
+    for (const art of arts ?? []) {
+      art.classList.toggle("on", art.dataset.art === link?.getAttribute("data-art"))
+    }
+  }
+  document.addEventListener("pointerover", showArt)
+  document.addEventListener("focusin", showArt)
   // One menu open at a time. A click outside, Escape, or Tab out of a menu closes it; Escape puts
   // focus back on the menu's button, so focus never falls to the page.
   function closeMenus(except?: Element) {

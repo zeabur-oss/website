@@ -1,0 +1,249 @@
+---
+// A small drawing of one use case for the header menu, in the shapes of the use-case pages.
+import K8sWheel from "../use-cases/K8sWheel.astro"
+import type { MenuArtKind } from "./menu-art.ts"
+
+interface Props {
+  page: MenuArtKind
+  class?: string
+}
+const { page, class: className } = Astro.props
+const server = (x: number, y: number, s: number) => `translate(${x} ${y}) scale(${s})`
+const chip = (on: boolean) => (on ? "chip-on" : "chip-off")
+---
+
+<svg viewBox="0 0 320 200" aria-hidden="true" class:list={["menu-art", className]} data-art={page}>
+  {page === "migrate" && (
+    <g>
+      <line x1="122" y1="100" x2="196" y2="100" class="link" />
+      <rect x="32" y="58" width="90" height="84" rx="18" class="hub" />
+      {[78, 96, 114].map((y, i) => (
+        <rect x="48" y={y} width={i === 0 ? 34 : 58} height="8" rx="4" class="led" />
+      ))}
+      {[140, 172].map((x) => (
+        <rect x={x - 13} y="91" width="26" height="18" rx="9" class="chip-moved" />
+      ))}
+      <g transform={server(252, 112, 0.7)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+      {[222, 252, 282].map((x) => (
+        <rect x={x - 12} y="70" width="24" height="12" rx="6" class="chip-on" />
+      ))}
+    </g>
+  )}
+  {page === "minis" && (
+    <g>
+      <line x1="8" y1="100" x2="34" y2="100" class="arrow" />
+      {[60, 140].map((y) => (
+        <line x1="160" y1="100" x2="262" y2={y} class="link" />
+      ))}
+      <line x1="72" y1="100" x2="160" y2="100" class="link" />
+      <rect x="128" y="88" width="64" height="24" rx="12" class="hub" />
+      {[
+        [72, 104],
+        [262, 64],
+        [262, 144],
+      ].map(([x, y]) => (
+        <g transform={server(x!, y!, 0.55)}>
+          <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+          <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+          <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+          <circle cx="58" cy="5" r="3" class="led" />
+        </g>
+      ))}
+    </g>
+  )}
+  {page === "hosts" && (
+    <g>
+      <rect x="100" y="22" width="120" height="74" rx="10" class="card" />
+      <rect x="114" y="38" width="44" height="8" rx="4" class="chip-on" />
+      <rect x="114" y="56" width="92" height="7" rx="3.5" class="chip-off" />
+      <rect x="114" y="71" width="70" height="7" rx="3.5" class="chip-off" />
+      <line x1="160" y1="96" x2="160" y2="128" class="link" />
+      <g transform={server(160, 150, 1)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <rect x="-47" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="2.5" class="led" />
+      </g>
+    </g>
+  )}
+  {page === "high-availability" && (
+    <g>
+      <path d="M150 92 Q105 60 72 92" class="link" />
+      <path d="M170 92 Q215 60 248 92" class="link" />
+      {[60, 160, 260].map((x) => (
+        <g transform={server(x, 112, 0.6)} class:list={[x === 160 && "off"]}>
+          <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+          <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+          <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+          <circle cx="58" cy="5" r="3" class="led" />
+        </g>
+      ))}
+      <g transform="translate(160 72)">
+        <circle r="13" class="stop" />
+        <line x1="-7" y1="7" x2="7" y2="-7" class="stop-bar" />
+      </g>
+      {[
+        [36, true],
+        [84, false],
+        [236, true],
+        [284, false],
+      ].map(([x, steady]) => (
+        <rect
+          x={(x as number) - 20}
+          y="140"
+          width="40"
+          height="18"
+          rx="9"
+          class={steady ? "chip-on" : "chip-moved"}
+        />
+      ))}
+      <rect x="140" y="140" width="40" height="18" rx="9" class="chip-off" />
+    </g>
+  )}
+  {page === "existing-cluster" && (
+    <g>
+      {[50, 100, 150].map((y) => (
+        <line x1="104" y1={y} x2="220" y2="100" class="link" />
+      ))}
+      {[50, 100, 150].map((y, i) => (
+        <rect x="34" y={y - 13} width="70" height="26" rx="13" class={chip(i === 2)} />
+      ))}
+      <K8sWheel x={220} y={100} r={42} />
+    </g>
+  )}
+  {page === "ai" && (
+    <g>
+      {[55, 145].map((y) => (
+        <path d={`M108 100 L165 ${y} L222 ${y}`} class="link" />
+      ))}
+      <g transform="translate(64 104) scale(0.55)">
+        <rect x="-72" y="-62" width="144" height="88" rx="10" class="top" />
+        <rect x="-62" y="-52" width="124" height="66" rx="4" class="front" />
+        <path d="M-92 26 H92 L80 40 H-80 Z" class="front" />
+      </g>
+      {[55, 145].map((y, row) => (
+        <g>
+          <rect x="143" y={y - 11} width="44" height="22" rx="11" class="hub" />
+          <g transform={server(262, y - 4, 0.55)}>
+            <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+            <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+            <circle cx="58" cy="5" r="3" class="led" />
+          </g>
+          {[0, 1, 2].map((j) => (
+            <rect
+              x={232 + j * 22}
+              y={y + 14}
+              width="18"
+              height="10"
+              rx="5"
+              class={chip(row === 0 || j === 0)}
+            />
+          ))}
+        </g>
+      ))}
+    </g>
+  )}
+  {page === "security" && (
+    <g>
+      {[120, 175, 230, 285].map((x) => (
+        <g transform={`skewY(-9) translate(0 ${x * Math.tan((9 * Math.PI) / 180)})`}>
+          <rect x={x - 15} y="30" width="34" height="140" rx="12" class="side" />
+          <rect x={x - 19} y="30" width="34" height="140" rx="12" class="face" />
+          <circle cx={x - 6} cy="62" r="5" class="hole" />
+          <circle cx={x + 2} cy="118" r="6" class="hole" />
+          <circle cx={x - 8} cy="150" r="4" class="hole" />
+        </g>
+      ))}
+      <circle cx="34" cy="96" r="11" class="threat" />
+      <line x1="45" y1="96" x2="186" y2="96" class="arrow" />
+      <path d="M184 88 L198 96 L184 104 Z" class="threat" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .link {
+    fill: none;
+    stroke: var(--site-accent);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+  }
+  .card {
+    fill: var(--site-bg);
+    stroke: var(--site-line-strong);
+    stroke-width: 2;
+  }
+  .top {
+    fill: #ececf0;
+  }
+  .front {
+    fill: #c7c7ce;
+  }
+  .port {
+    fill: #75757e;
+  }
+  .led {
+    fill: #fff;
+  }
+  .hub,
+  .chip-on {
+    fill: var(--site-accent);
+  }
+  .chip-off {
+    fill: var(--site-line-strong);
+  }
+  .chip-moved {
+    fill: var(--site-accent-soft);
+    stroke: var(--site-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+  }
+  .off {
+    opacity: 0.35;
+  }
+  .stop {
+    fill: var(--orange);
+  }
+  .stop-bar {
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .face {
+    fill: #f6c445;
+  }
+  .side {
+    fill: #d99a1e;
+  }
+  .hole {
+    fill: #d99a1e;
+  }
+  .threat {
+    fill: var(--orange);
+  }
+  .arrow {
+    stroke: var(--orange);
+    stroke-width: 4;
+  }
+  .menu-art :global(.k8s-body) {
+    fill: var(--site-accent);
+    stroke: var(--site-accent);
+    stroke-width: 12;
+    stroke-linejoin: round;
+  }
+  .menu-art :global(.k8s-wheel) {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .menu-art :global(.k8s-knob) {
+    fill: #fff;
+  }
+</style>

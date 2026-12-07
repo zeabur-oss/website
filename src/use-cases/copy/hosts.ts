@@ -24,6 +24,8 @@ export type HostsCopy = PageBase & {
   remote: {
     label: string
     title: string
+    /** The line under the title in the header's use-case menu. */
+    line: string
     accent: string
     body: string
     sites: [string, string][]
@@ -89,6 +91,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     remote: {
       label: "也有人這樣用",
       title: "把閒置的 Mac mini 組成一個叢集。",
+      line: "其中一台有公網 IP，其他台放在哪個城市都行，用 Tailscale 連成同一個私人網路。",
       accent: "",
       body: "家裡、辦公室閒著的 Mac mini，可以組成一個叢集，不用另外租雲端主機。只要其中一台有公網 IP，讓流量從這台進來，其他台放在哪個城市都行，用 Tailscale 連成同一個私人網路。Mac mini 是 Arm 架構，只有 x86 映像檔的範本無法部署。",
       sites: [
@@ -160,6 +163,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     remote: {
       label: "也有人这样用",
       title: "把闲置的 Mac mini 组成一个集群。",
+      line: "其中一台有公网 IP，其他的放在哪个城市都行，用 Tailscale 连成同一个私有网络。",
       accent: "",
       body: "家里、办公室闲置的 Mac mini，可以组成一个集群，不用另外租云服务器。只要其中一台有公网 IP，让流量从这台进来，其他的放在哪个城市都行，用 Tailscale 连成同一个私有网络。Mac mini 是 Arm 架构，只有 x86 镜像的模板无法部署。",
       sites: [
@@ -232,6 +236,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     remote: {
       label: "Another way to use it",
       title: "Put spare Mac minis to work as one cluster.",
+      line: "One has a public IP; the rest can sit in any city and join one private network over Tailscale.",
       accent: "",
       body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join one private network over Tailscale. Mac minis are Arm machines, so templates with x86-only images can't be deployed.",
       sites: [
