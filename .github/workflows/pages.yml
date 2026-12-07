@@ -30,9 +30,9 @@ jobs:
           persist-credentials: false
       - uses: zeabur-oss/.github/actions/ci-setup@524114afd5e6616c12966c3b54cc5ffdc5a44805 # main
       - name: Shellcheck
-        run: nix develop --command shellcheck scripts/*.sh
+        run: nix develop --command shellcheck scripts/*.sh scripts/hooks/pre-commit
       - name: Lint
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun run lint && bun scripts/docs-check.ts . --name overview'
+        run: nix develop --command sh -c 'bun install --frozen-lockfile && scripts/fmt.sh && bun run lint && bun scripts/docs-check.ts . --name overview'
       - name: Build
         env:
           # The docs sync reads each repository's releases and tarballs from GitHub.
