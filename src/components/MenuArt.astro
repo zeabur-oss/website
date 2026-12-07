@@ -1,10 +1,10 @@
 ---
 // A small drawing of one use case for the header menu, in the shapes of the use-case pages.
 import K8sWheel from "../use-cases/K8sWheel.astro"
-import type { UseCasePage } from "../use-cases/list.ts"
+import type { MenuArtKind } from "./menu-art.ts"
 
 interface Props {
-  page: UseCasePage
+  page: MenuArtKind
   class?: string
 }
 const { page, class: className } = Astro.props
@@ -13,6 +13,49 @@ const chip = (on: boolean) => (on ? "chip-on" : "chip-off")
 ---
 
 <svg viewBox="0 0 320 200" aria-hidden="true" class:list={["menu-art", className]} data-art={page}>
+  {page === "migrate" && (
+    <g>
+      <line x1="122" y1="100" x2="196" y2="100" class="link" />
+      <rect x="32" y="58" width="90" height="84" rx="18" class="hub" />
+      {[78, 96, 114].map((y, i) => (
+        <rect x="48" y={y} width={i === 0 ? 34 : 58} height="8" rx="4" class="led" />
+      ))}
+      {[140, 172].map((x) => (
+        <rect x={x - 13} y="91" width="26" height="18" rx="9" class="chip-moved" />
+      ))}
+      <g transform={server(252, 112, 0.7)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+      {[222, 252, 282].map((x) => (
+        <rect x={x - 12} y="70" width="24" height="12" rx="6" class="chip-on" />
+      ))}
+    </g>
+  )}
+  {page === "minis" && (
+    <g>
+      <line x1="8" y1="100" x2="34" y2="100" class="arrow" />
+      {[60, 140].map((y) => (
+        <line x1="160" y1="100" x2="262" y2={y} class="link" />
+      ))}
+      <line x1="72" y1="100" x2="160" y2="100" class="link" />
+      <rect x="128" y="88" width="64" height="24" rx="12" class="hub" />
+      {[
+        [72, 104],
+        [262, 64],
+        [262, 144],
+      ].map(([x, y]) => (
+        <g transform={server(x!, y!, 0.55)}>
+          <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+          <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+          <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+          <circle cx="58" cy="5" r="3" class="led" />
+        </g>
+      ))}
+    </g>
+  )}
   {page === "hosts" && (
     <g>
       <rect x="100" y="22" width="120" height="74" rx="10" class="card" />
@@ -125,11 +168,6 @@ const chip = (on: boolean) => (on ? "chip-on" : "chip-off")
 </svg>
 
 <style>
-  .menu-art {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
   .link {
     fill: none;
     stroke: var(--site-accent);

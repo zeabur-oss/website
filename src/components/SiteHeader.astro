@@ -85,22 +85,31 @@ const links = [
           {t.nav.useCases}
           <Icon name="down" class="size-3" />
         </summary>
-        <div class="menu-panel site-menu left-0 grid w-[40rem] grid-cols-[20rem_minmax(0,1fr)]">
-          <div class="p-1">
-            {nav.useCases.map((item) => (
-              <a href={item.href} class="items-start" data-art={item.page}>
-                <span class="grid gap-0.5">
-                  <span class="font-semibold">{item.name}</span>
-                  <span class="type-body opacity-75">{item.line}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-          <div class="menu-arts">
-            {nav.useCases.flatMap(({ page }, i) =>
-              page ? [<MenuArt page={page} class:list={[i === 0 && "on"]} />] : [],
+        <div class="menu-panel site-menu left-0 w-[44rem]">
+          <div class="menu-arts" aria-hidden="true">
+            {[...nav.useCases.scenarios.items, ...nav.useCases.features.items].map(
+              ({ art }, i) => art && <MenuArt page={art} class:list={[i === 0 && "on"]} />,
             )}
           </div>
+          <div class="relative grid grid-cols-2">
+            {[nav.useCases.scenarios, nav.useCases.features].map((group) => (
+              <div class="p-4 pb-2">
+                <p class="label px-3 pb-2 text-site-faint">{group.title}</p>
+                {group.items.map((item) => (
+                  <a href={item.href} class="items-start" data-art={item.art}>
+                    <span class="grid gap-0.5">
+                      <span class="font-semibold">{item.name}</span>
+                      <span class="type-body opacity-75">{item.line}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+          <a href={nav.useCases.all.href} class="relative m-4 mt-0 w-fit font-semibold">
+            {nav.useCases.all.name}
+            <Icon name="arrow_right" class="size-4" />
+          </a>
         </div>
       </details>
       {links.map(({ href, text, on }) => (
@@ -158,12 +167,19 @@ const links = [
               ))}
             </>
           ))}
-          <p class="label pt-5 pb-1 text-site-faint">{t.nav.useCases}</p>
-          {nav.useCases.map((item) => (
-            <a href={item.href} class="-mx-3">
-              {item.name}
-            </a>
+          {[nav.useCases.scenarios, nav.useCases.features].map((group) => (
+            <>
+              <p class="label pt-5 pb-1 text-site-faint">{group.title}</p>
+              {group.items.map((item) => (
+                <a href={item.href} class="-mx-3">
+                  {item.name}
+                </a>
+              ))}
+            </>
           ))}
+          <a href={nav.useCases.all.href} class="-mx-3">
+            {nav.useCases.all.name}
+          </a>
           <p class="label pt-5 pb-1 text-site-faint">{`Zeabur ${t.nav.openSource}`}</p>
           {links.map(({ href, text }) => (
             <a href={href} class="-mx-3">

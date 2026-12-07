@@ -27,7 +27,15 @@ type Chrome = {
     soon: string
     stars: (count: string) => string
   }
-  groups: { manage: string; install: string; components: string; allInstalls: string }
+  groups: {
+    manage: string
+    install: string
+    components: string
+    allInstalls: string
+    /** The use-case menu's two columns. */
+    scenarios: string
+    features: string
+  }
   /** `short` fits the docs sidebar's product menu in two lines. */
   products: Record<ProductId, { short: string }>
   footer: { about: string; license: string; products: string; resources: string; source: string }
@@ -54,7 +62,14 @@ const zhTW: Chrome = {
     soon: "敬請期待",
     stars: (count) => `GitHub 上有 ${count} 個星號`,
   },
-  groups: { manage: "管理", install: "安裝", components: "元件", allInstalls: "所有安裝方式" },
+  groups: {
+    manage: "管理",
+    install: "安裝",
+    components: "元件",
+    allInstalls: "所有安裝方式",
+    scenarios: "使用情境",
+    features: "功能",
+  },
   products: {
     zeabur: {
       short: "部署和管理服務的網頁介面",
@@ -102,7 +117,14 @@ const zhCN: Chrome = {
     soon: "敬请期待",
     stars: (count) => `GitHub 上有 ${count} 个星标`,
   },
-  groups: { manage: "管理", install: "安装", components: "组件", allInstalls: "所有安装方式" },
+  groups: {
+    manage: "管理",
+    install: "安装",
+    components: "组件",
+    allInstalls: "所有安装方式",
+    scenarios: "使用场景",
+    features: "功能",
+  },
   products: {
     zeabur: {
       short: "部署和管理服务的 Web 界面",
@@ -155,6 +177,8 @@ const en: Chrome = {
     install: "Install",
     components: "Components",
     allInstalls: "All ways to install",
+    scenarios: "Use cases",
+    features: "Features",
   },
   products: {
     zeabur: {

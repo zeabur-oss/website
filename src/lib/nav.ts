@@ -1,13 +1,9 @@
 // The site's navigation, shared by the header, its small-screen menu and the footer.
 import { chrome } from "./chrome.ts"
 import { sitePages, type NavGroup, type SitePage } from "./site-pages.ts"
-import {
-  hubCopy,
-  useCasePages,
-  useCaseUrl,
-  useCasesUrl,
-  type UseCasePage,
-} from "../use-cases/list.ts"
+import { hostsCopy } from "../use-cases/copy/hosts.ts"
+import { cardUrl, hubCopy, useCaseUrl, useCasesUrl } from "../use-cases/list.ts"
+import type { MenuArtKind } from "../components/menu-art.ts"
 import { blogUrl, docsUrl, homeUrl, type SiteLocale } from "./urls.ts"
 
 type NavItem = {
@@ -17,8 +13,8 @@ type NavItem = {
   icon?: string
   /** Not released yet: shown with "Stay tuned". */
   soon?: boolean
-  /** The use case the link opens, for the menu's drawing. */
-  page?: UseCasePage
+  /** The use-case menu's drawing for the link. */
+  art?: MenuArtKind
 }
 
 type NavSection = { title: string; items: NavItem[] }
@@ -51,15 +47,35 @@ export async function siteNav(locale: SiteLocale) {
     { title: t.groups.components, items: group("components") },
   ]
   const hub = hubCopy[locale]
-  const useCases: NavItem[] = [
-    ...useCasePages.map((page) => ({
-      name: hub.cards[page].title,
-      line: hub.cards[page].line,
-      href: useCaseUrl(locale, page),
-      page,
-    })),
-    { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" },
-  ]
+  const card = (id: Exclude<MenuArtKind, "minis">): NavItem => ({
+    name: hub.cards[id].title,
+    line: hub.cards[id].line,
+    href: cardUrl(locale, id),
+    art: id,
+  })
+  const minis = hostsCopy[locale].remote
+  // What a reader gets done, and the features that work in any of them.
+  const useCases = {
+    scenarios: {
+      title: t.groups.scenarios,
+      items: [
+        card("migrate"),
+        card("hosts"),
+        {
+          name: minis.title.replace(/[。.]$/, ""),
+          line: minis.line,
+          href: `${useCaseUrl(locale, "hosts")}#remote`,
+          art: "minis",
+        },
+        card("existing-cluster"),
+      ] satisfies NavItem[],
+    },
+    features: {
+      title: t.groups.features,
+      items: [card("high-availability"), card("ai"), card("security")] satisfies NavItem[],
+    },
+    all: { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" } satisfies NavItem,
+  }
   return {
     product,
     useCases,

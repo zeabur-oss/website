@@ -318,15 +318,23 @@
       width: calc(100% - 2rem);
     }
   }
+  /* The use-case menu's drawing sits tilted behind the bottom-right corner, cut off by the edge. */
   .menu-arts {
+    position: absolute;
+    inset: 0;
     display: none;
-    align-self: center;
-    margin: 1rem;
+    overflow: hidden;
+    pointer-events: none;
     @media (width >= 48rem) {
-      display: grid;
+      display: block;
     }
     > .menu-art {
-      grid-area: 1 / 1;
+      position: absolute;
+      right: -1.5rem;
+      bottom: -2rem;
+      width: 15rem;
+      height: auto;
+      rotate: -12deg;
       opacity: 0;
       transition: opacity 0.2s;
       @media (prefers-reduced-motion: reduce) {
