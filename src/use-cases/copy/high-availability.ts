@@ -20,18 +20,18 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     meta: {
       title: "壞一台主機，不用半夜起來搬服務：三台主機組成 Zeabur 開源版叢集",
       description:
-        "用 RKE2 把三台主機組成一個叢集。其中一台斷網或當機，Kubernetes 約 6 分鐘後把它上面的服務移到另外兩台。",
+        "三台主機組成一個叢集。其中一台斷網或當機，約 6 分鐘後，它上面的服務會移到另外兩台。",
     },
     title: "壞一台主機，",
     accent: "不用半夜起來搬服務。",
-    lead: "用 RKE2 把三台主機組成一個叢集。其中一台斷網或當機，Kubernetes 約 6 分鐘後把服務移到另外兩台。",
+    lead: "三台主機組成一個叢集。其中一台斷網或當機，約 6 分鐘後，它上面的服務會移到另外兩台。",
     nodes: {
-      up: "三台伺服器，五個服務，分散在不同節點。",
+      up: "三台主機，五個服務，分散在不同節點。",
       down: "節點 2 斷網。約 6 分鐘後，api 和 worker 換到另外兩台。",
       breakIt: "讓節點 2 斷網",
       fixIt: "修好節點 2",
       node: "節點",
-      roles: ["伺服器", "伺服器", "伺服器"],
+      roles: ["控制節點", "控制節點", "控制節點"],
       isolated: "網路斷了 · 已隔離",
     },
     how: {
@@ -41,11 +41,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
         { title: "準備三台主機", body: "放在同一家主機商的同一個區域。跨區域的延遲會拖慢叢集。" },
         {
           title: "交給 AI 安裝",
-          body: "三台都當伺服器。少一台，剩下兩台還過半數，叢集照常運作。",
+          body: "AI 用 RKE2 安裝，三台都當控制節點。少一台，剩下兩台還過半數，叢集照常運作。",
         },
         {
           title: "壞了一台，等它自動移走",
-          body: "約 6 分鐘後，Kubernetes 把上面的服務移到另外兩台。在「叢集」→「通知」勾選「節點沒有就緒」，即可收到通知。",
+          body: "約 6 分鐘後，上面的服務會移到另外兩台。在「叢集」→「通知」勾選「節點未就緒」，就會收到通知。",
         },
         {
           title: "要維修，先停止排程",
@@ -57,14 +57,14 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     shot: "節點清單：每台主機的狀態、記憶體和磁碟用量",
     notifyShot: "新增通知管道：送到 Slack，勾選三種事件",
     backup: {
-      title: "資料庫可以開好幾台，也可以備份還原。",
-      body: "資料庫可以同時開好幾台，分在不同主機。一台壞了，其他台接手。另外設定定期備份到 S3，資料被改錯時可以還原。",
+      title: "資料庫可以開好幾個副本，也可以備份還原。",
+      body: "資料庫可以同時開好幾個副本，分在不同主機。一個副本壞了，其他副本接手。另外設定定期備份到 S3，資料被改錯時可以還原。",
       alt: "還原的檢查畫面：列出新專案，和要改寫的服務位址",
       link: "備份與還原",
     },
     rules: {
       notes: [
-        "至少要三台伺服器。只有兩台時，任何一台停機，整個叢集可能就會下線。",
+        "至少要三台主機。只有兩台時，任何一台停機，整個叢集可能就會下線。",
         "重要的環境，建議用大廠的主機。便宜主機適合練習和個人專案。",
       ],
     },
@@ -74,18 +74,18 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     meta: {
       title: "坏一台服务器，不用半夜起来迁移服务：三台服务器组成 Zeabur 开源版集群",
       description:
-        "用 RKE2 把三台服务器组成一个集群。其中一台断网或宕机，Kubernetes 约 6 分钟后把它上面的服务迁移到另外两台。",
+        "三台服务器组成一个集群。其中一台断网或宕机，约 6 分钟后，它上面的服务会迁移到另外两台。",
     },
     title: "坏一台服务器，",
     accent: "不用半夜起来迁移服务。",
-    lead: "用 RKE2 把三台服务器组成一个集群。其中一台断网或宕机，Kubernetes 约 6 分钟后把服务迁移到另外两台。",
+    lead: "三台服务器组成一个集群。其中一台断网或宕机，约 6 分钟后，它上面的服务会迁移到另外两台。",
     nodes: {
       up: "三台服务器，五个服务，分布在不同节点。",
       down: "节点 2 断网。约 6 分钟后，api 和 worker 转移到另外两台。",
       breakIt: "让节点 2 断网",
       fixIt: "修好节点 2",
       node: "节点",
-      roles: ["服务器", "服务器", "服务器"],
+      roles: ["控制节点", "控制节点", "控制节点"],
       isolated: "网络断了 · 已隔离",
     },
     how: {
@@ -98,11 +98,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
         },
         {
           title: "交给 AI 安装",
-          body: "三台都作为服务器节点。少一台，剩下两台仍超过半数，集群照常运行。",
+          body: "AI 用 RKE2 安装，三台都作为控制节点。少一台，剩下两台仍超过半数，集群照常运行。",
         },
         {
           title: "坏了一台，等它自动迁移",
-          body: "约 6 分钟后，Kubernetes 把上面的服务迁移到另外两台。在“集群”→“通知”勾选“节点未就绪”，即可收到通知。",
+          body: "约 6 分钟后，上面的服务会迁移到另外两台。在“集群”→“通知”勾选“节点未就绪”，即可收到通知。",
         },
         {
           title: "要维护，先停止调度",
@@ -114,8 +114,8 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     shot: "节点列表：每台服务器的状态、内存和磁盘用量",
     notifyShot: "添加通知渠道：发到 Slack，勾选三种事件",
     backup: {
-      title: "数据库可以开好几台，也可以备份恢复。",
-      body: "数据库可以同时开好几台，分布在不同服务器。一台坏了，其他台接手。另外配置定期备份到 S3，数据被改错时可以恢复。",
+      title: "数据库可以开好几个副本，也可以备份恢复。",
+      body: "数据库可以同时开好几个副本，分布在不同服务器。一个副本坏了，其他副本接手。另外配置定期备份到 S3，数据被改错时可以恢复。",
       alt: "还原的检查界面：列出新项目，以及要改写的服务地址",
       link: "备份与还原",
     },
@@ -132,18 +132,18 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       title:
         "When a server fails at night, you don't get up to move services: a Zeabur OSS cluster on three servers",
       description:
-        "Run three servers as one RKE2 cluster. When one loses its network or crashes, Kubernetes moves its services to the other two after about 6 minutes.",
+        "Run three servers as one cluster. When one loses its network or crashes, its services move to the other two after about 6 minutes.",
     },
     title: "When a server fails at night,",
     accent: "you don't get up to move services.",
-    lead: "Run three servers as one RKE2 cluster. When one loses its network or crashes, Kubernetes moves its services to the other two after about 6 minutes.",
+    lead: "Run three servers as one cluster. When one loses its network or crashes, its services move to the other two after about 6 minutes.",
     nodes: {
       up: "Five services run across three servers.",
       down: "Node 2 is offline. After about 6 minutes, api and worker move to the other two.",
       breakIt: "Take node 2 offline",
       fixIt: "Fix node 2",
       node: "Node",
-      roles: ["server", "server", "server"],
+      roles: ["control plane", "control plane", "control plane"],
       isolated: "offline · isolated",
     },
     how: {
@@ -156,11 +156,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
         },
         {
           title: "Let AI install it",
-          body: "All three run as servers. If one is lost, the other two are still a majority and the cluster keeps running.",
+          body: "The AI installs RKE2 with all three as control-plane nodes. If one is lost, the other two are still a majority and the cluster keeps running.",
         },
         {
           title: "When one fails, wait",
-          body: "After about 6 minutes, Kubernetes moves its services to the other two. Select Node not ready under Cluster → Notifications to get notified.",
+          body: "After about 6 minutes, its services move to the other two. Select Node not ready under Cluster → Notifications to get notified.",
         },
         {
           title: "For maintenance, stop scheduling",
@@ -172,8 +172,8 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     shot: "The node list: each server's state, memory and disk use",
     notifyShot: "Add a notification channel: send to Slack, with three events selected",
     backup: {
-      title: "Run databases on several servers, and back them up.",
-      body: "A database can run on several servers at once. When one fails, another takes over. Also set up scheduled backups to S3, so you can restore data that was changed by mistake.",
+      title: "Run a database as several replicas, and back it up.",
+      body: "A database can run several replicas on different servers. When one fails, another takes over. Also set up scheduled backups to S3, so you can restore data that was changed by mistake.",
       alt: "The restore review: the new project, and service addresses to rewrite",
       link: "Back up and restore",
     },
@@ -190,15 +190,15 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
 const prompts: Record<SiteLocale, string[]> = {
   "zh-TW": [
     "讀 {prompt}，在我的三台 VPS 上裝好 Zeabur 開源版。",
-    "三台在同一家主機商的同一個區域，用 RKE2，三台都當伺服器。",
+    "三台在同一家主機商的同一個區域，用 RKE2，三台都當控制節點。",
   ],
   "zh-CN": [
     "读 {prompt}，在我的三台 VPS 上装好 Zeabur 开源版。",
-    "三台在同一家云服务商的同一个地域，用 RKE2，三台都作为服务器节点。",
+    "三台在同一家云服务商的同一个地域，用 RKE2，三台都作为控制节点。",
   ],
   en: [
     "Read {prompt} and install Zeabur OSS on my three VPSes.",
-    "They are with one provider in one region. Use RKE2 and make all three servers.",
+    "They are with one provider in one region. Use RKE2 and run all three as control-plane nodes.",
   ],
 }
 for (const locale of Object.keys(prompts) as SiteLocale[])

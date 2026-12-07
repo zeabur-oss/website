@@ -133,7 +133,11 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           "Zeatend 裝的 K3s 和 RKE2 會加密存放 Secret，讀取寫進稽核紀錄，最長保留 30 天。",
           "預設",
         ],
-        ["大量掃描、暴力請求", "CrowdSec 把惡意 IP 擋在外面。", "可選元件"],
+        [
+          "大量掃描、暴力請求",
+          "CrowdSec 把惡意 IP 擋在外面。K3s、RKE2 內建的 Traefik 主要版本和 Zeabur Catalog 不同時，要先升級叢集或關掉內建的 Traefik。",
+          "可選元件",
+        ],
         [
           "入侵後挖礦、跑可疑程式",
           "Falco 監看容器和主機上執行的程式，有異常就通知你。",
@@ -260,7 +264,11 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           "Zeatend 安装的 K3s 和 RKE2 会加密存储 Secret，读取写进审计日志，最长保留 30 天。",
           "默认",
         ],
-        ["大量扫描、暴力请求", "CrowdSec 把恶意 IP 挡在外面。", "可选组件"],
+        [
+          "大量扫描、暴力请求",
+          "CrowdSec 把恶意 IP 挡在外面。K3s、RKE2 自带的 Traefik 主版本和 Zeabur Catalog 不同时，要先升级集群或关闭自带的 Traefik。",
+          "可选组件",
+        ],
         [
           "入侵后挖矿、运行可疑程序",
           "Falco 监控容器和宿主机上运行的程序，有异常就通知你。",
@@ -387,7 +395,11 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           "K3s and RKE2 installed by Zeatend encrypt Secrets at rest and write each read to an audit log kept up to 30 days.",
           "Default",
         ],
-        ["Mass scanning and brute-force requests", "CrowdSec keeps malicious IPs out.", "Optional"],
+        [
+          "Mass scanning and brute-force requests",
+          "CrowdSec keeps malicious IPs out. If the Traefik that K3s or RKE2 packages has a different major version than Zeabur Catalog's, upgrade the cluster or turn off the packaged Traefik first.",
+          "Optional",
+        ],
         [
           "Mining or odd programs after a break-in",
           "Falco watches the programs that run in containers and on hosts, and notifies you of anything odd.",

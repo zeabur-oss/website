@@ -22,7 +22,7 @@ const zhTW: ProductCopy = {
       "worker 重新啟動了 14 次。錯誤在重新啟動前那一次執行的日誌裡，旁邊有開啟日誌的按鈕。",
     "change-review": "儲存 web 的變更前，先看 YAML 差異：NODE_ENV 從 production 改成 staging。",
     database:
-      "只有一個執行個體的 PostgreSQL。這個執行個體故障時，沒有其他執行個體接手，所以 Zeabur 開源版提醒你設定備份。",
+      "只有一個副本的 PostgreSQL。這個副本故障時，沒有其他副本接手，所以 Zeabur 開源版提醒你設定備份。",
     cluster: "叢集頁：Kubernetes 1.34 即將停止支援、節點記憶體用到 91%、磁碟用到 88%。",
   },
   start: {
@@ -47,7 +47,7 @@ const zhCN: ProductCopy = {
     diagnosis: "worker 重启了 14 次。错误在重启前那一次运行的日志里，旁边有打开日志的按钮。",
     "change-review": "保存 web 的变更前，先看 YAML 差异：NODE_ENV 从 production 改成 staging。",
     database:
-      "只有一个实例的 PostgreSQL。这个实例出故障时，没有其他实例接手，所以 Zeabur 开源版提醒你设置备份。",
+      "只有一个副本的 PostgreSQL。这个副本出故障时，没有其他副本接手，所以 Zeabur 开源版提醒你设置备份。",
     cluster: "集群页：Kubernetes 1.34 即将停止支持，节点内存用到 91%，磁盘用到 88%。",
   },
   start: {
@@ -74,7 +74,7 @@ const en: ProductCopy = {
     "change-review":
       "Before the change to web is saved, the YAML diff shows NODE_ENV going from production to staging.",
     database:
-      "A PostgreSQL database with one instance. Nothing takes over if it fails, so Zeabur OSS asks you to set up backups.",
+      "A PostgreSQL database with one replica. Nothing takes over if it fails, so Zeabur OSS asks you to set up backups.",
     cluster:
       "The cluster page: Kubernetes 1.34 reaches end of life, a node is at 91% memory and its disk at 88%.",
   },
