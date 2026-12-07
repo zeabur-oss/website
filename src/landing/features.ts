@@ -452,9 +452,9 @@ export const features: Feature[] = [
   {
     group: "data",
     doc: "zeabur/deploy/databases",
-    "zh-TW": ["多執行個體資料庫", "MongoDB、MySQL 可以跑 1、3 或 5 個執行個體。"],
-    "zh-CN": ["多实例数据库", "MongoDB、MySQL 可以运行 1、3 或 5 个实例。"],
-    en: ["Replicated databases", "MongoDB and MySQL with 1, 3 or 5 instances."],
+    "zh-TW": ["多副本資料庫", "MongoDB、MySQL 可以跑 1、3 或 5 個副本。"],
+    "zh-CN": ["多副本数据库", "MongoDB、MySQL 可以运行 1、3 或 5 个副本。"],
+    en: ["Replicated databases", "MongoDB and MySQL with 1, 3 or 5 replicas."],
   },
   {
     group: "data",
@@ -594,10 +594,10 @@ export const features: Feature[] = [
   {
     group: "diagnose",
     doc: "zeabur/cluster/diagnosis",
-    "zh-TW": ["出了什麼問題", "服務有問題時，一句話說原因和怎麼處理，附上依據，按鈕直接帶你去改。"],
-    "zh-CN": ["出了什么问题", "服务有问题时，一句话说原因和怎么处理，附上依据，按钮直接带你去改。"],
+    "zh-TW": ["問題診斷", "服務有問題時，一句話說原因和怎麼處理，附上依據，按鈕直接帶你去改。"],
+    "zh-CN": ["问题诊断", "服务有问题时，一句话说原因和怎么处理，附上依据，按钮直接带你去改。"],
     en: [
-      "What went wrong",
+      "What's wrong",
       "One line on the cause and one on what to do. The evidence and buttons that take you to the fix sit beside them.",
     ],
   },

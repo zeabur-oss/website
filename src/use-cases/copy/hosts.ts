@@ -48,9 +48,9 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     sizes: {
       title: "每台主機要多大",
       items: [
-        { size: "2 GB", use: "只部署現成映像檔和範本" },
+        { size: "2 GB", use: "只部署範本和現成的 Docker 映像檔" },
         { size: "4 GB", use: "從 Git 建置" },
-        { size: "8 GB", use: "常常建置、跑 CI/CD" },
+        { size: "8 GB", use: "常常建置，或跑自動測試和部署" },
       ],
       disk: "磁碟都至少 30 GB。",
     },
@@ -69,7 +69,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "安裝",
-          body: "在主機上裝好 Kubernetes 和 Zeabur 開源版。",
+          body: "在主機上裝好 Zeabur 開源版。",
         },
         {
           title: "交給你",
@@ -82,7 +82,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "不只一台",
       title: "用三台主機組叢集。",
       accent: "",
-      body: "用 RKE2 時，其中一台壞了，服務會移到另外兩台。重要的環境，建議選大廠的主機。",
+      body: "其中一台壞了，服務會移到另外兩台。重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
       prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，在我的三台 VPS 上裝好 Zeabur 開源版，用 RKE2。`,
     },
@@ -90,7 +90,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "也有人這樣用",
       title: "把閒置的 Mac mini 組成一個叢集。",
       accent: "",
-      body: "家裡、辦公室閒著的 Mac mini，可以組成一個叢集，不用另外租雲端主機。只要其中一台有公網 IP，讓流量從這台進來，其他台放在哪個城市都行，用 Tailscale 串起來。",
+      body: "家裡、辦公室閒著的 Mac mini，可以組成一個叢集，不用另外租雲端主機。只要其中一台有公網 IP，讓流量從這台進來，其他台放在哪個城市都行，用 Tailscale 連成同一個私人網路。Mac mini 是 Arm 架構，只有 x86 映像檔的範本無法部署。",
       sites: [
         ["台北", "有公網 IP，流量從這台進來"],
         ["高雄", "不用公網 IP"],
@@ -119,9 +119,9 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     sizes: {
       title: "每台服务器要多大",
       items: [
-        { size: "2 GB", use: "只部署现成镜像和模板" },
+        { size: "2 GB", use: "只部署模板和现成的 Docker 镜像" },
         { size: "4 GB", use: "从 Git 构建" },
-        { size: "8 GB", use: "经常构建、跑 CI/CD" },
+        { size: "8 GB", use: "经常构建，或跑自动化测试和部署" },
       ],
       disk: "硬盘都至少 30 GB。",
     },
@@ -140,7 +140,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "安装",
-          body: "在服务器上装好 Kubernetes 和 Zeabur 开源版。",
+          body: "在服务器上装好 Zeabur 开源版。",
         },
         {
           title: "交给你",
@@ -153,7 +153,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "不止一台",
       title: "用三台服务器组成集群。",
       accent: "",
-      body: "用 RKE2 时，其中一台出故障，服务会迁移到另外两台。重要的环境，建议选大厂的服务器。",
+      body: "其中一台出故障，服务会迁移到另外两台。重要的环境，建议选大厂的服务器。",
       link: "三台服务器的做法",
       prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，在我的三台 VPS 上装好 Zeabur 开源版，用 RKE2。`,
     },
@@ -161,7 +161,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "也有人这样用",
       title: "把闲置的 Mac mini 组成一个集群。",
       accent: "",
-      body: "家里、办公室闲置的 Mac mini，可以组成一个集群，不用另外租云服务器。只要其中一台有公网 IP，让流量从这台进来，其他的放在哪个城市都行，用 Tailscale 串起来。",
+      body: "家里、办公室闲置的 Mac mini，可以组成一个集群，不用另外租云服务器。只要其中一台有公网 IP，让流量从这台进来，其他的放在哪个城市都行，用 Tailscale 连成同一个私有网络。Mac mini 是 Arm 架构，只有 x86 镜像的模板无法部署。",
       sites: [
         ["台北", "有公网 IP，流量从这台进来"],
         ["高雄", "不用公网 IP"],
@@ -191,9 +191,9 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     sizes: {
       title: "How big each server should be",
       items: [
-        { size: "2 GB", use: "Ready-made images and templates only" },
+        { size: "2 GB", use: "Templates and ready-made Docker images only" },
         { size: "4 GB", use: "Build from Git" },
-        { size: "8 GB", use: "Frequent builds and CI/CD" },
+        { size: "8 GB", use: "Frequent builds, or automated tests and deploys" },
       ],
       disk: "Each needs at least 30 GB of disk.",
     },
@@ -212,7 +212,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "Install",
-          body: "It installs Kubernetes and Zeabur OSS on the servers.",
+          body: "It installs Zeabur OSS on the servers.",
         },
         {
           title: "Hand it over",
@@ -225,7 +225,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "More than one",
       title: "Build a cluster from three servers.",
       accent: "",
-      body: "With RKE2, if one fails, its services move to the other two. For an environment that matters, use servers from a major provider.",
+      body: "If one fails, its services move to the other two. For an environment that matters, use servers from a major provider.",
       link: "How to run three servers",
       prompt: `Read ${promptUrl("en", "vps-cluster")} and set up Zeabur OSS across my three VPSes with RKE2.`,
     },
@@ -233,7 +233,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       label: "Another way to use it",
       title: "Put spare Mac minis to work as one cluster.",
       accent: "",
-      body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join over Tailscale.",
+      body: "Idle Mac minis at home or in the office can form one cluster, so you rent no cloud servers. Traffic comes in through the one with a public IP; the rest can sit in any city and join one private network over Tailscale. Mac minis are Arm machines, so templates with x86-only images can't be deployed.",
       sites: [
         ["Taipei", "Public IP; traffic comes in here"],
         ["Kaohsiung", "No public IP needed"],

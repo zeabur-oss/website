@@ -249,7 +249,7 @@ const zhTW: LandingCopy = {
       },
       {
         title: "按「複製診斷」，把原因貼給 AI。",
-        body: "服務頁寫出的原因，按「複製診斷」就能整段貼給 AI，它從這裡接手修。同一個原因弄壞好幾個服務，首頁會合成一組，一起交給它。它改了什麼，面板上也看得到。",
+        body: "服務出錯時，服務頁會寫出原因。按「複製診斷」，原因會連同最近的事件和當掉前的日誌一起複製，變數的值會隱藏。整段貼進 AI 對話，不用再另外找日誌。",
         link: "看懂狀態與診斷",
         slug: "cluster/diagnosis",
         main: {
@@ -263,9 +263,9 @@ const zhTW: LandingCopy = {
         },
       },
       {
-        title: "加到三台主機，壞一台服務也不停。",
+        title: "三台主機組成叢集，壞一台服務照常執行。",
         body: "一台主機就能開始；之後加到三台組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。",
-        link: "三台主機，壞一台網站也不停",
+        link: "三台主機的做法",
         slug: "cluster/nodes",
         page: "high-availability",
         main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
@@ -516,7 +516,7 @@ const zhCN: LandingCopy = {
       },
       {
         title: "点击“复制诊断”，把报错原因粘贴给 AI。",
-        body: "服务页写出的原因，点“复制诊断”就能整段交给 AI，它从这里接手修。同一个原因弄坏好几个服务，首页会合成一组，一起交给它。它改了什么，面板上也看得到。",
+        body: "服务出错时，服务页会写出原因。点“复制诊断”，原因会连同最近的事件和崩溃前的日志一起复制，变量的值会隐藏。整段贴进 AI 对话，不用再另外找日志。",
         link: "看懂状态与诊断",
         slug: "cluster/diagnosis",
         main: {
@@ -530,9 +530,9 @@ const zhCN: LandingCopy = {
         },
       },
       {
-        title: "三台服务器，宕机一台服务不中断。",
+        title: "三台服务器组成集群，坏一台服务照常运行。",
         body: "一台服务器就能开始；之后加到三台组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
-        link: "三台服务器，宕机一台服务不中断",
+        link: "三台服务器的做法",
         slug: "cluster/nodes",
         page: "high-availability",
         main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
@@ -794,7 +794,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
       {
         title: "Copy the diagnosis into your AI chat.",
-        body: "Copy the diagnosis from the service page and paste it to AI, and it takes over the fix from there. When one cause breaks several services, Home groups them, so you hand them over together. Whatever it changes shows in the dashboard too.",
+        body: "When a service fails, its page states the cause. Copy diagnosis copies the cause together with recent events and the log from before the crash, with variable values hidden. Paste it all into your AI chat; you don't need to find the logs separately.",
         link: "Statuses and diagnosis",
         slug: "cluster/diagnosis",
         main: {
@@ -808,9 +808,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         },
       },
       {
-        title: "Run three servers so one can fail.",
+        title: "Three servers in a cluster keep services running when one fails.",
         body: "One server is enough to start. Grow to three servers in a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
-        link: "Run three servers so one can fail",
+        link: "How to set up three servers",
         slug: "cluster/nodes",
         page: "high-availability",
         main: {
