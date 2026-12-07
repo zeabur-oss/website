@@ -26,10 +26,10 @@ Run every check inside `nix develop`:
 ```sh
 bun ci
 bun run build                     # also writes content/ and the route types that typecheck reads
-bun run fmt:check && bun run lint && bun run typecheck
+scripts/fmt.sh && bun run lint && bun run typecheck
 bun run fallow dead-code && bun run fallow dupes
 bun run test                      # reads dist/, so it runs after the build
-nixfmt --check flake.nix && shellcheck scripts/*.sh
+shellcheck scripts/*.sh scripts/hooks/pre-commit
 ```
 
 `bun run fallow` runs [fallow](https://github.com/fallow-rs/fallow) at the version pinned in
@@ -61,6 +61,8 @@ matters, note it in internal docs or an issue.
 `flake.nix` has Bun, Node.js, Chromium for `review.ts`, nixfmt and shellcheck. Run every command
 in it (`nix develop`, or `nix develop -c <command>`). `playwright-core` in `package.json` must match
 the `playwright-driver` version of the flake's Nixpkgs.
+
+The dev shell installs a pre-commit hook that runs the format checks (`scripts/fmt.sh`).
 
 ## Lints and formatting
 

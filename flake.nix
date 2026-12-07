@@ -48,6 +48,11 @@
               self.formatter.${system}
             ];
 
+            # The pre-commit hook checks formatting (scripts/hooks/pre-commit).
+            shellHook = ''
+              git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath scripts/hooks
+            '';
+
             env = {
               # The prebuilt native modules (sharp, @resvg/resvg-js) link libstdc++, which Nix's
               # bun does not find on a non-NixOS host such as the GitHub runner.
