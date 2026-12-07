@@ -1,7 +1,13 @@
 // The site's navigation, shared by the header, its small-screen menu and the footer.
 import { chrome } from "./chrome.ts"
 import { sitePages, type NavGroup, type SitePage } from "./site-pages.ts"
-import { hubCopy, useCasePages, useCaseUrl, useCasesUrl } from "../use-cases/list.ts"
+import {
+  hubCopy,
+  useCasePages,
+  useCaseUrl,
+  useCasesUrl,
+  type UseCasePage,
+} from "../use-cases/list.ts"
 import { blogUrl, docsUrl, homeUrl, type SiteLocale } from "./urls.ts"
 
 type NavItem = {
@@ -11,6 +17,8 @@ type NavItem = {
   icon?: string
   /** Not released yet: shown with "Stay tuned". */
   soon?: boolean
+  /** The use case the link opens, for the menu's drawing. */
+  page?: UseCasePage
 }
 
 type NavSection = { title: string; items: NavItem[] }
@@ -48,6 +56,7 @@ export async function siteNav(locale: SiteLocale) {
       name: hub.cards[page].title,
       line: hub.cards[page].line,
       href: useCaseUrl(locale, page),
+      page,
     })),
     { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" },
   ]

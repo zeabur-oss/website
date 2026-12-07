@@ -77,7 +77,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "high-availability": {
         tag: "高可用",
         title: "壞一台主機，不用半夜起來搬服務",
-        line: "用 RKE2 組成叢集。一台故障時，Kubernetes 約 6 分鐘後把服務移到另外兩台。",
+        line: "三台主機組成一個叢集。一台斷網或當機，約 6 分鐘後，它上面的服務會移到另外兩台。",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -87,7 +87,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "existing-cluster": {
         tag: "既有叢集",
         title: "讓現有叢集變好用",
-        line: "裝一個 Helm chart，原本的服務直接出現在介面上。",
+        line: "裝一個 Helm chart，叢集就有部署面板，原本的服務直接出現在上面。",
       },
       team: {
         tag: "團隊",
@@ -102,7 +102,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       security: {
         tag: "安全",
         title: "擋下 AI 攻擊工具",
-        line: "攻擊工具把常見手法自動化。預設設定先擋下其中幾招。",
+        line: "面板不存 SSH 金鑰，也沒有自己的權限。攻破面板拿不到主機。",
       },
     },
   },
@@ -137,7 +137,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "high-availability": {
         tag: "高可用",
         title: "坏一台服务器，不用半夜起来迁移服务",
-        line: "用 RKE2 组成集群。一台故障时，Kubernetes 约 6 分钟后把服务迁移到另外两台。",
+        line: "三台服务器组成一个集群。一台断网或宕机，约 6 分钟后，它上面的服务会迁移到另外两台。",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -147,7 +147,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "existing-cluster": {
         tag: "现有集群",
         title: "让现有集群更好用",
-        line: "装一个 Helm chart，原有的服务直接出现在界面上。",
+        line: "装一个 Helm chart，集群就有部署面板，原有的服务直接出现在上面。",
       },
       team: {
         tag: "团队",
@@ -162,7 +162,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       security: {
         tag: "安全",
         title: "挡住 AI 攻击工具",
-        line: "攻击工具把常见手法自动化。默认设置先挡住其中几招。",
+        line: "面板不保存 SSH 密钥，也没有自己的权限。攻破面板拿不到服务器。",
       },
     },
   },
@@ -200,7 +200,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "high-availability": {
         tag: "High availability",
         title: "When a server fails at night, you don't get up",
-        line: "Three servers form one RKE2 cluster. When one fails, Kubernetes moves its services to the other two after about 6 minutes.",
+        line: "Run three servers as one cluster. When one loses its network or crashes, its services move to the other two after about 6 minutes.",
       },
       kubesolo: {
         tag: "KubeSolo",
@@ -210,7 +210,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "existing-cluster": {
         tag: "Existing cluster",
         title: "Make your cluster easy to use",
-        line: "Install one Helm chart, and the services you already run show up in the interface.",
+        line: "Install one Helm chart and your cluster gets a deployment panel, with the services you already run on it.",
       },
       team: {
         tag: "Teams",
@@ -225,7 +225,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       security: {
         tag: "Security",
         title: "Stop AI attack tools",
-        line: "Attack tools automate the usual tricks. The default settings stop several of them.",
+        line: "The panel stores no SSH keys and has no permissions of its own. Breaking into it does not reach your servers.",
       },
     },
   },

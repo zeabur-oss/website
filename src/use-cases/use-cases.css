@@ -1,9 +1,5 @@
 /* The use-case hub and pages. Colours come from site.css, so each section also has a dark version. */
 
-:root {
-  --orange: #ee430e;
-}
-
 .uc-hero {
   padding-block: 3rem var(--section-space);
 }
