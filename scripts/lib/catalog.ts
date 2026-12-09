@@ -1,4 +1,4 @@
-// Reads the catalog from the API of its latest release (`api-v2.tar.gz`), as
+// Reads the catalog from the API of its latest release (`api-v3.tar.gz`), as
 // the catalog's docs/reference/releases.mdx describes it.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -36,11 +36,12 @@ const input = z.union([
 ])
 
 const measurement = z.object({
-  distribution: z.string(),
+  distribution: z.enum(["kind", "k3s", "rke2", "kubesolo"]),
   nodes: z.number(),
   platform: z.object({ os: z.string(), architecture: z.string() }),
-  kubernetesVersion: z.string(),
-  result: z.string(),
+  /** Absent when the cluster never answered. */
+  kubernetesVersion: z.string().optional(),
+  result: z.enum(["passed", "failed"]),
   pods: z
     .array(z.object({ workload: z.string(), memory: z.string(), cpu: z.string() }))
     .default([]),
@@ -58,7 +59,7 @@ const catalogFile = z.object({ components: z.array(entry), templates: z.array(en
 const componentFile = entry.extend({
   declaration: z.object({
     metadata,
-    provides: z.object({ capability: z.string() }),
+    provides: z.object({ capability: z.string().optional() }),
     requires: z.array(requirement).default([]),
     distributions: z.array(z.string()),
     releases: z.array(z.object({ name: z.string(), version: z.string().optional() })),
@@ -98,7 +99,7 @@ const templateFile = entry.extend({
 export type Localized = Record<SiteLocale, string>
 
 /**
- * The level-2 sections of a template README (`v2/templates/<id>/README.md`, `README.<locale>.md`)
+ * The level-2 sections of a template README (`v3/templates/<id>/README.md`, `README.<locale>.md`)
  * in their order, with their heading in each locale.
  */
 const templateReadme = {
@@ -109,7 +110,7 @@ const templateReadme = {
 } as const satisfies Record<string, Localized>
 
 /**
- * The level-2 sections of a component README (`v2/components/<id>/README.md`,
+ * The level-2 sections of a component README (`v3/components/<id>/README.md`,
  * `README.<locale>.md`) in their order, with their heading in each locale.
  */
 const componentReadme = {
@@ -186,7 +187,8 @@ export type CatalogTemplate = Entry & {
 }
 
 export type CatalogComponent = Entry & {
-  capability: string
+  /** Absent on a component that provides only a registry. */
+  capability?: string
   requires: ({ component: string } | { capability: string })[]
   distributions: string[]
   releases: { name: string; version?: string }[]
@@ -291,7 +293,7 @@ function testsOf(measurements: z.infer<typeof measurement>[], sourceDigest: stri
         `${r.distribution} ${r.platform.os}/${r.platform.architecture}` === key &&
         r.measuredOn > run.measuredOn,
     )
-    if (run.result !== "passed" || failedLater) continue
+    if (run.result !== "passed" || failedLater || run.kubernetesVersion === undefined) continue
     seen.add(key)
     tests.push({
       distribution: run.distribution,
@@ -306,16 +308,16 @@ function testsOf(measurements: z.infer<typeof measurement>[], sourceDigest: stri
   return tests
 }
 
-/** The catalog in the unpacked `api-v2.tar.gz` at `api`. */
+/** The catalog in the unpacked `api-v3.tar.gz` at `api`. */
 export function readCatalog(api: string) {
-  const index = readJson(catalogFile, api, "v2/catalog.json")
+  const index = readJson(catalogFile, api, "v3/catalog.json")
   const components = index.components.map(({ id }): CatalogComponent => {
     const {
       sourceDigest,
       declaration: c,
       measurements,
       readmes: available,
-    } = readJson(componentFile, api, `v2/components/${id}.json`)
+    } = readJson(componentFile, api, `v3/components/${id}.json`)
     return {
       id,
       name: c.metadata.name,
@@ -324,12 +326,12 @@ export function readCatalog(api: string) {
       homepage: c.metadata.homepage,
       source: `components/${id}/component.yaml`,
       tests: testsOf(measurements, sourceDigest),
-      capability: c.provides.capability,
+      ...(c.provides.capability !== undefined && { capability: c.provides.capability }),
       requires: c.requires,
       distributions: c.distributions,
       releases: c.releases,
       security: c.security.summary,
-      readme: readmes(api, `v2/components/${id}`, available, componentReadme),
+      readme: readmes(api, `v3/components/${id}`, available, componentReadme),
     }
   })
   const templates = index.templates.map(({ id }): CatalogTemplate => {
@@ -338,7 +340,7 @@ export function readCatalog(api: string) {
       template: t,
       measurements,
       readmes: available,
-    } = readJson(templateFile, api, `v2/templates/${id}.json`)
+    } = readJson(templateFile, api, `v3/templates/${id}.json`)
     return {
       id,
       name: t.metadata.name,
@@ -349,7 +351,7 @@ export function readCatalog(api: string) {
       tests: testsOf(measurements, sourceDigest),
       version: t.metadata.version,
       docs: t.metadata.docs,
-      readme: readmes(api, `v2/templates/${id}`, available, templateReadme),
+      readme: readmes(api, `v3/templates/${id}`, available, templateReadme),
       requires: t.requires.map((r) => r.component),
       services: t.services.map((s) => ({
         name: s.name,

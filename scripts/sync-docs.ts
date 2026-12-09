@@ -156,7 +156,7 @@ async function catalogData(repos: Latest[]): Promise<CatalogData> {
   return {
     github: repo.github,
     ref: snap.repo.ref,
-    ...readCatalog(await releaseAsset(snap.repo, "api-v2.tar.gz")),
+    ...readCatalog(await releaseAsset(snap.repo, "api-v3.tar.gz")),
     files: Object.fromEntries(
       exampleFiles.map((f) => [f, readFileSync(join(snap.dir, f), "utf8")]),
     ) as Record<ExampleFile, string>,
