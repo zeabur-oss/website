@@ -13,8 +13,10 @@ interface Props {
   title: string
   description: string
   related: UseCasePage[]
+  /** schema.org data for the page, when it is more than a WebPage. */
+  schema?: Record<string, unknown>
 }
-const { page, title, description, related } = Astro.props
+const { page, title, description, related, schema } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const hub = hubCopy[locale]
 ---
@@ -24,6 +26,7 @@ const hub = hubCopy[locale]
   description={description}
   section="use-cases"
   image={`/og/use-cases/${page}/${locale}.png`}
+  schema={schema}
 >
   <slot />
   <section class="wrap uc-section reveal" aria-labelledby="install-cta">

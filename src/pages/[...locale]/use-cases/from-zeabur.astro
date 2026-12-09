@@ -1,0 +1,122 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
+import { fromZeaburCopy } from "../../../use-cases/copy/from-zeabur.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const locale = siteLocale(Astro.currentLocale)
+const t = fromZeaburCopy[locale]
+const guide = docsUrl(locale, "zeabur", "get-started/from-zeabur-com")
+const schema = {
+  "@type": "FAQPage",
+  name: t.meta.title,
+  description: t.meta.description,
+  mainEntity: t.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+}
+---
+
+<UseCasePage
+  page="from-zeabur"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["hosts", "ai", "high-availability"]}
+  schema={schema}
+>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
+    <Prompt id="from-zeabur-prompt" text={t.prompt} class="mt-10 max-w-[52rem]" />
+    <p class="mt-6">
+      <a href={guide} class="more">
+        {t.guide}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="same">
+    <Heading id="same" title={t.same.title} />
+    <ul class="uc-cards">
+      {t.same.items.map((item) => (
+        <li class="uc-card">
+          <p class="!mt-0">
+            <HeadingText text={item} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="compare">
+    <Heading id="compare" title={t.compare.title} />
+    <div class="uc-compare">
+      <table>
+        <thead>
+          <tr>
+            {t.compare.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.compare.rows.map(([name, ...cells], i) => (
+            <tr class:list={[i === 0 && "is-ours"]}>
+              <th scope="row">{name}</th>
+              {cells.map((c) => (
+                <td>
+                  <HeadingText text={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="uc-note mt-8 max-w-[44rem]">
+      <HeadingText text={t.compare.note} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="steps">
+    <Heading id="steps" title={t.steps.title} />
+    <ol class="uc-cards uc-cards-4">
+      {t.steps.items.map((s, i) => (
+        <li class="uc-card">
+          <span class="uc-step-n">{i + 1}</span>
+          <h3>
+            <HeadingText text={s.title} />
+          </h3>
+          <p>
+            <HeadingText text={s.body} />
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="uc-note mt-10 max-w-[44rem]">
+      <HeadingText text={t.steps.you} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="faq">
+    <Heading id="faq" title={t.faq.title} />
+    <dl class="uc-rows">
+      {t.faq.items.map((item) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={item.q} />
+          </dt>
+          <dd>
+            <HeadingText text={item.a} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</UseCasePage>

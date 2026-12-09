@@ -59,7 +59,7 @@ export async function siteNav(locale: SiteLocale) {
     scenarios: {
       title: t.groups.scenarios,
       items: [
-        card("migrate"),
+        card("from-zeabur"),
         card("hosts"),
         {
           name: minis.title.replace(/[。.]$/, ""),

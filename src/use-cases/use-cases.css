@@ -817,3 +817,38 @@
     padding: 0.75rem 1.25rem;
   }
 }
+
+/* ---------- comparison table ---------- */
+
+.uc-compare {
+  margin-top: 3rem;
+  overflow-x: auto;
+}
+.uc-compare table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+.uc-compare th,
+.uc-compare td {
+  padding: 1rem 1.25rem 1rem 0;
+  border-top: var(--stroke) solid var(--site-line);
+  text-align: left;
+  vertical-align: top;
+}
+.uc-compare thead th {
+  border-top: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--site-faint);
+}
+.uc-compare tbody th {
+  font-weight: 600;
+}
+.uc-compare td {
+  color: var(--site-muted);
+}
+.uc-compare .is-ours th {
+  color: var(--site-accent);
+}
