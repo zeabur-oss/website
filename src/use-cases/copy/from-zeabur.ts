@@ -5,7 +5,13 @@ type Item = { title: string; body: string }
 
 export type FromZeaburCopy = PageBase & {
   prompt: string
-  same: { title: string; items: string[] }
+  why: {
+    title: string
+    /** In the order of the drawings: your data, no fees, the same way of working, AI moves it. */
+    items: [Item, Item, Item, Item]
+    /** What works the same way, as tags under the third item. */
+    same: string[]
+  }
   compare: {
     title: string
     /** Column headings: the option, where services run, who looks after the servers, what you pay. */
@@ -35,15 +41,34 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "zh-TW",
       "讀 {doc}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。",
     ),
-    same: {
-      title: "用法和以前一樣的地方",
+    why: {
+      title: "為什麼搬到 Zeabur 開源版",
       items: [
-        "建立專案，把相關的服務放在一起",
-        "從 Git 儲存庫、Docker 映像檔或 Docker Compose 部署",
-        "從範本一鍵部署",
-        "建立、備份和還原資料庫",
-        "加上網域，自動申請 HTTPS 憑證",
-        "設定環境變數、看日誌、回到上一版",
+        {
+          title: "資料在你自己的主機上",
+          body: "服務、資料庫和備份都存在你租的主機上。要換服務商，把資料搬到新主機就行。",
+        },
+        {
+          title: "不收費，也沒有用量計費",
+          body: "你只付主機費用給你選的服務商。要從 Git 建置，一台 4 GB 的主機就夠。",
+        },
+        { title: "用法和以前一樣", body: "專案、服務、網域、變數和範本都還在，部署的方式也一樣。" },
+        {
+          title: "交給 AI 搬家",
+          body: "把上面那句話貼給 Claude Code 或 Codex。要付錢或切換之前，它會先問你。",
+        },
+      ],
+      same: [
+        "專案",
+        "從 Git 部署",
+        "Docker 映像檔",
+        "Docker Compose",
+        "範本",
+        "資料庫備份與還原",
+        "網域與 HTTPS",
+        "環境變數",
+        "日誌",
+        "回到上一版",
       ],
     },
     compare: {
@@ -118,15 +143,34 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "zh-CN",
       "读 {doc}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。",
     ),
-    same: {
-      title: "用法和以前一样的地方",
+    why: {
+      title: "为什么迁到 Zeabur 开源版",
       items: [
-        "创建项目，把相关的服务放在一起",
-        "从 Git 仓库、Docker 镜像或 Docker Compose 部署",
-        "从模板一键部署",
-        "创建、备份和恢复数据库",
-        "绑定域名，自动申请 HTTPS 证书",
-        "配置环境变量、查看日志、回到上一个版本",
+        {
+          title: "数据在你自己的服务器上",
+          body: "服务、数据库和备份都存在你租的服务器上。要换云服务商，把数据迁到新服务器就行。",
+        },
+        {
+          title: "不收费，也没有按用量计费",
+          body: "你只向你选的云服务商支付服务器费用。要从 Git 构建，一台 4 GB 的服务器就够。",
+        },
+        { title: "用法和以前一样", body: "项目、服务、域名、变量和模板都还在，部署方式也一样。" },
+        {
+          title: "交给 AI 迁移",
+          body: "把上面那句话贴给 Claude Code 或 Codex。要付钱或切换之前，它会先问你。",
+        },
+      ],
+      same: [
+        "项目",
+        "从 Git 部署",
+        "Docker 镜像",
+        "Docker Compose",
+        "模板",
+        "数据库备份与恢复",
+        "域名与 HTTPS",
+        "环境变量",
+        "日志",
+        "回到上一个版本",
       ],
     },
     compare: {
@@ -209,15 +253,37 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "en",
       "Read {doc} and move my services from the old Zeabur to Zeabur OSS on my own server.",
     ),
-    same: {
-      title: "What works the same way",
+    why: {
+      title: "Why move to Zeabur OSS",
       items: [
-        "Group related services in a project",
-        "Deploy from a Git repository, a Docker image or Docker Compose",
-        "Deploy a template in one click",
-        "Create, back up and restore databases",
-        "Add a domain and get an HTTPS certificate automatically",
-        "Set environment variables, read logs, go back to the previous version",
+        {
+          title: "Your data stays on your server",
+          body: "Services, databases and backups live on the server you rent. To change providers, move the data to a new server.",
+        },
+        {
+          title: "No fees and no usage billing",
+          body: "You pay only your provider for the server. A 4 GB server is enough to build from Git.",
+        },
+        {
+          title: "It works the way you know",
+          body: "Projects, services, domains, variables and templates are all there, and you deploy the same way.",
+        },
+        {
+          title: "Let AI do the move",
+          body: "Paste the line above into Claude Code or Codex. It asks you before it spends money or switches over.",
+        },
+      ],
+      same: [
+        "Projects",
+        "Deploy from Git",
+        "Docker images",
+        "Docker Compose",
+        "Templates",
+        "Database backup and restore",
+        "Domains and HTTPS",
+        "Environment variables",
+        "Logs",
+        "Roll back",
       ],
     },
     compare: {

@@ -3,6 +3,7 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { fromZeaburCopy } from "../../../use-cases/copy/from-zeabur.ts"
+import FromZeaburArt from "../../../use-cases/FromZeaburArt.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
@@ -11,6 +12,7 @@ import UseCasePage from "../../../use-cases/UseCasePage.astro"
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = fromZeaburCopy[locale]
+const art = ["data", "free", "same", "ai"] as const
 const guide = docsUrl(locale, "zeabur", "get-started/from-zeabur-com")
 const schema = {
   "@type": "FAQPage",
@@ -32,23 +34,39 @@ const schema = {
   schema={schema}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="from-zeabur-prompt" text={t.prompt} class="mt-10 max-w-[52rem]" />
+    <Prompt id="from-zeabur-prompt" text={t.prompt} class="mt-10" />
     <p class="mt-6">
       <a href={guide} class="more">
         {t.guide}
         <Icon name="arrow_right" class="go" />
       </a>
     </p>
+    <div slot="aside" class="fz-hero-art">
+      <FromZeaburArt kind="move" />
+    </div>
   </Hero>
 
-  <section class="wrap uc-section reveal" aria-labelledby="same">
-    <Heading id="same" title={t.same.title} />
-    <ul class="uc-cards">
-      {t.same.items.map((item) => (
-        <li class="uc-card">
-          <p class="!mt-0">
-            <HeadingText text={item} />
+  <section class="wrap uc-section reveal" aria-labelledby="why">
+    <Heading id="why" title={t.why.title} />
+    <ul class="fz-why">
+      {t.why.items.map((item, i) => (
+        <li class="fz-why-card">
+          <div class="fz-why-art">
+            <FromZeaburArt kind={art[i]!} />
+          </div>
+          <h3>
+            <HeadingText text={item.title} />
+          </h3>
+          <p>
+            <HeadingText text={item.body} />
           </p>
+          {art[i] === "same" && (
+            <ul class="fz-tags">
+              {t.why.same.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
