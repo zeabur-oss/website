@@ -53,7 +53,7 @@ const groups: { kind: EntryKind; title: string; cards: Card[] }[] = [
   {
     kind: "components",
     title: t.kinds.components,
-    cards: components.map((x) => card(x, [x.capability])),
+    cards: components.map((x) => card(x, x.capability === undefined ? [] : [x.capability])),
   },
 ]
 const kinds = [

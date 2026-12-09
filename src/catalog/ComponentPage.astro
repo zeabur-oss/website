@@ -41,7 +41,7 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "cluster/c
   kind="components"
   entry={x}
   title={w.pageTitle(x.name)}
-  facts={[{ label: t.facts.capability, value: x.capability }]}
+  facts={x.capability === undefined ? [] : [{ label: t.facts.capability, value: x.capability }]}
   actions={[
     { href: docsUrl(locale, "zeabur", "cluster/components"), text: w.install, icon: "arrow_right" },
     { href: x.homepage, text: t.about(x.name), icon: "arrow_right_up" },
