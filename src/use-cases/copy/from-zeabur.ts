@@ -3,6 +3,17 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 
 type Item = { title: string; body: string }
 
+/** One task, three setups: what an AI asked to fix one service can reach. */
+export type AiReachCopy = {
+  task: string
+  cols: {
+    name: string
+    how: string
+    rows: { what: string; state: "yes" | "no" | "also"; text: string }[]
+    watch?: string
+  }[]
+}
+
 /** The words inside the picture of a Nuphos chat. */
 export type NuphosMockCopy = {
   bot: string
@@ -32,6 +43,7 @@ export type FromZeaburCopy = PageBase & {
     head: [string, string, string, string]
     rows: [string, string, string, string][]
     note: string
+    reach: AiReachCopy
   }
   steps: { title: string; items: Item[]; you: string }
   nuphos: { title: string; body: string; link: string; mock: NuphosMockCopy }
@@ -103,6 +115,38 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Render、Railway、Fly.io", "平台的主機", "平台帳號", "平台的面板和 CLI"],
       ],
       note: "Zeabur 開源版的專案角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都照同一套權限。每個服務都是一般的 Kubernetes 物件，換到別的叢集也能用。",
+      reach: {
+        task: "同一件事：讓 AI 修好 blog 這個服務",
+        cols: [
+          {
+            name: "Zeabur 開源版",
+            how: "給 AI 一個只管 blog 專案的角色",
+            rows: [
+              { what: "blog", state: "yes", text: "可以修" },
+              { what: "shop", state: "no", text: "沒有權限" },
+              { what: "主機", state: "no", text: "不需要登入主機" },
+            ],
+            watch: "Nuphos 在旁邊看著，改動前先問你",
+          },
+          {
+            name: "Coolify、Dokploy",
+            how: "給 AI 主機的 SSH",
+            rows: [
+              { what: "blog", state: "yes", text: "可以修" },
+              { what: "shop", state: "also", text: "也碰得到" },
+              { what: "主機", state: "also", text: "整台都碰得到" },
+            ],
+          },
+          {
+            name: "Render、Railway、Fly.io",
+            how: "給 AI 平台的 CLI",
+            rows: [
+              { what: "blog", state: "yes", text: "用平台的指令修" },
+              { what: "主機", state: "no", text: "碰不到，平台沒開放的就做不了" },
+            ],
+          },
+        ],
+      },
     },
     steps: {
       title: "AI 怎麼幫你搬",
@@ -231,6 +275,38 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Render、Railway、Fly.io", "平台的服务器", "平台账号", "平台的面板和 CLI"],
       ],
       note: "Zeabur 开源版的项目角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都遵循同一套权限。每个服务都是普通的 Kubernetes 对象，换到别的集群也能用。",
+      reach: {
+        task: "同一件事：让 AI 修好 blog 这个服务",
+        cols: [
+          {
+            name: "Zeabur 开源版",
+            how: "给 AI 一个只管 blog 项目的角色",
+            rows: [
+              { what: "blog", state: "yes", text: "可以修" },
+              { what: "shop", state: "no", text: "没有权限" },
+              { what: "服务器", state: "no", text: "不需要登录服务器" },
+            ],
+            watch: "Nuphos 在旁边看着，改动前先问你",
+          },
+          {
+            name: "Coolify、Dokploy",
+            how: "给 AI 服务器的 SSH",
+            rows: [
+              { what: "blog", state: "yes", text: "可以修" },
+              { what: "shop", state: "also", text: "也能动" },
+              { what: "服务器", state: "also", text: "整台都能动" },
+            ],
+          },
+          {
+            name: "Render、Railway、Fly.io",
+            how: "给 AI 平台的 CLI",
+            rows: [
+              { what: "blog", state: "yes", text: "用平台的命令修" },
+              { what: "服务器", state: "no", text: "碰不到，平台没开放的就做不了" },
+            ],
+          },
+        ],
+      },
     },
     steps: {
       title: "AI 怎么帮你迁移",
@@ -364,6 +440,38 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ],
       ],
       note: "In Zeabur OSS, a project role is a Kubernetes RoleBinding, so the panel, kubectl, and AI tools all follow the same permissions. Every service is a plain Kubernetes object that works on any other cluster too.",
+      reach: {
+        task: "One task: have an AI fix the blog service",
+        cols: [
+          {
+            name: "Zeabur OSS",
+            how: "Give the AI a role for the blog project only",
+            rows: [
+              { what: "blog", state: "yes", text: "Can fix it" },
+              { what: "shop", state: "no", text: "No access" },
+              { what: "Server", state: "no", text: "No server login needed" },
+            ],
+            watch: "Nuphos watches and asks you before it changes anything",
+          },
+          {
+            name: "Coolify, Dokploy",
+            how: "Give the AI SSH access to the server",
+            rows: [
+              { what: "blog", state: "yes", text: "Can fix it" },
+              { what: "shop", state: "also", text: "Can change it too" },
+              { what: "Server", state: "also", text: "Can change all of it" },
+            ],
+          },
+          {
+            name: "Render, Railway, Fly.io",
+            how: "Give the AI the platform's CLI",
+            rows: [
+              { what: "blog", state: "yes", text: "Fixes it with the platform's commands" },
+              { what: "Server", state: "no", text: "Out of reach; only what the platform offers" },
+            ],
+          },
+        ],
+      },
     },
     steps: {
       title: "How the AI moves your services",
