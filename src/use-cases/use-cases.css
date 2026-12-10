@@ -921,8 +921,10 @@
 .uc-compare .is-ours {
   background: var(--site-accent-soft);
 }
-.uc-compare .is-ours th {
+.uc-compare table:has(.is-ours) tr > :first-child {
   padding-left: 1rem;
+}
+.uc-compare .is-ours th {
   border-radius: 0.75rem 0 0 0.75rem;
 }
 .uc-compare .is-ours td:last-child {
