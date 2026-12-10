@@ -1,6 +1,6 @@
 ---
-// A picture of a Nuphos chat in which its AI SRE finds a fault on a Zeabur OSS cluster, waits for
-// approval and reports the fix to the team.
+// A picture of a Nuphos chat: a person asks in a few words, the AI SRE finds the cause on a
+// Zeabur OSS server, waits for approval and reports the fix to the team.
 import type { NuphosMockCopy } from "./copy/from-zeabur.ts"
 
 interface Props {
@@ -29,6 +29,7 @@ const { t } = Astro.props
       <strong>{t.bot}</strong>
       <span class="nx-chip">{t.cluster}</span>
     </div>
+    <p class="nx-msg nx-you">{t.you}</p>
     <p class="nx-msg">{t.found}</p>
     <div class="nx-ask">
       <p>{t.ask}</p>
@@ -142,6 +143,12 @@ const { t } = Astro.props
     padding: 0.625rem 0.875rem;
     border-radius: 0.25rem 1rem 1rem 1rem;
     background: var(--site-bg-soft);
+  }
+  .nx-you {
+    align-self: flex-end;
+    border-radius: 1rem 0.25rem 1rem 1rem;
+    background: var(--site-accent);
+    color: #fff;
   }
   .nx-ask {
     max-width: 92%;

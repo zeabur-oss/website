@@ -6,6 +6,7 @@ type Item = { title: string; body: string }
 /** The words inside the picture of a Nuphos chat. */
 export type NuphosMockCopy = {
   bot: string
+  you: string
   cluster: string
   found: string
   ask: string
@@ -128,13 +129,13 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       link: "認識 Nuphos",
       mock: {
         bot: "Server Manager",
-        cluster: "Zeabur 開源版 · tpe 叢集",
-        found:
-          "lax-2 的 calico 一直重新啟動。原因是 Tailscale 開了 nft 模式，我想把它切回 iptables。",
-        ask: "要切換 lax-2 的 Tailscale 模式嗎？",
+        cluster: "Zeabur 開源版",
+        you: "網站好慢，幫我看一下",
+        found: "主機的硬碟快滿了，舊的日誌占了 18 GB。我想刪掉 7 天前的日誌。",
+        ask: "要刪掉 7 天前的日誌嗎？",
         approve: "核准",
         wait: "先不要",
-        done: "修好了，3 個節點都正常。報告已貼到團隊群組。",
+        done: "刪好了，網站恢復正常。報告已貼到團隊群組。",
         team: "團隊",
         invite: "邀請",
       },
@@ -256,12 +257,13 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       link: "了解 Nuphos",
       mock: {
         bot: "Server Manager",
-        cluster: "Zeabur 开源版 · tpe 集群",
-        found: "lax-2 的 calico 一直重启。原因是 Tailscale 开了 nft 模式，我想把它切回 iptables。",
-        ask: "要切换 lax-2 的 Tailscale 模式吗？",
+        cluster: "Zeabur 开源版",
+        you: "网站好慢，帮我看一下",
+        found: "服务器的硬盘快满了，旧的日志占了 18 GB。我想删掉 7 天前的日志。",
+        ask: "要删掉 7 天前的日志吗？",
         approve: "批准",
         wait: "先不要",
-        done: "修好了，3 个节点都正常。报告已发到团队群聊。",
+        done: "删好了，网站恢复正常。报告已发到团队群聊。",
         team: "团队",
         invite: "邀请",
       },
@@ -391,13 +393,14 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       link: "Meet Nuphos",
       mock: {
         bot: "Server Manager",
-        cluster: "Zeabur OSS · tpe cluster",
+        cluster: "Zeabur OSS",
+        you: "The site is slow, can you check?",
         found:
-          "calico keeps restarting on lax-2. Tailscale turned on its nft mode, so I want to switch it back to iptables.",
-        ask: "Switch the Tailscale mode on lax-2?",
+          "The server's disk is almost full. Old logs take up 18 GB, so I want to delete the logs older than 7 days.",
+        ask: "Delete the logs older than 7 days?",
         approve: "Approve",
         wait: "Not now",
-        done: "Fixed. All 3 nodes are healthy, and the report is in the team chat.",
+        done: "Done. The site is back to normal, and the report is in the team chat.",
         team: "Team",
         invite: "Invite",
       },
