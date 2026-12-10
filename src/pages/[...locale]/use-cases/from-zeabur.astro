@@ -5,6 +5,7 @@ import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { fromZeaburCopy } from "../../../use-cases/copy/from-zeabur.ts"
 import FromZeaburArt from "../../../use-cases/FromZeaburArt.astro"
 import Heading from "../../../use-cases/Heading.astro"
+import NuphosMock from "../../../use-cases/NuphosMock.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
@@ -120,6 +121,24 @@ const schema = {
     <p class="uc-note mt-10 max-w-[44rem]">
       <HeadingText text={t.steps.you} />
     </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="nuphos">
+    <div class="fz-nuphos">
+      <div>
+        <Heading id="nuphos" title={t.nuphos.title} />
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-site-muted">
+          <HeadingText text={t.nuphos.body} />
+        </p>
+        <p class="mt-6">
+          <a href="https://nuphos.ai" class="more">
+            {t.nuphos.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
+      </div>
+      <NuphosMock t={t.nuphos.mock} />
+    </div>
   </section>
 
   <section class="wrap uc-section reveal" aria-labelledby="faq">

@@ -932,3 +932,13 @@
 .uc-compare .is-ours td {
   border-top-color: transparent;
 }
+.fz-nuphos {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .fz-nuphos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+  }
+}

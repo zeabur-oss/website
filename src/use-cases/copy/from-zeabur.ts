@@ -3,6 +3,19 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 
 type Item = { title: string; body: string }
 
+/** The words inside the picture of a Nuphos chat. */
+export type NuphosMockCopy = {
+  bot: string
+  cluster: string
+  found: string
+  ask: string
+  approve: string
+  wait: string
+  done: string
+  team: string
+  invite: string
+}
+
 export type FromZeaburCopy = PageBase & {
   prompt: string
   why: {
@@ -14,12 +27,13 @@ export type FromZeaburCopy = PageBase & {
   }
   compare: {
     title: string
-    /** Column headings: the option, where services run, who looks after the servers, what you pay. */
+    /** Column headings: the option, what services run on, where permissions live, which tools work. */
     head: [string, string, string, string]
     rows: [string, string, string, string][]
     note: string
   }
   steps: { title: string; items: Item[]; you: string }
+  nuphos: { title: string; body: string; link: string; mock: NuphosMockCopy }
   faq: { title: string; items: { q: string; a: string }[] }
   guide: string
 }
@@ -76,23 +90,18 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur 替代方案比較",
-      head: ["方案", "服務在哪裡執行", "誰維護主機", "費用"],
+      head: ["方案", "底層", "權限管在哪裡", "能用哪些工具"],
       rows: [
         [
           "Zeabur 開源版",
-          "你自己的主機",
-          "你或你的團隊",
-          "Zeabur 開源版不收費。主機等基礎設施的費用付給服務商",
+          "Kubernetes（K3s），可以加主機",
+          "Kubernetes 的角色，每個專案分開設定",
+          "kubectl、helm 和任何 Kubernetes 工具",
         ],
-        [
-          "Coolify",
-          "你自己的主機",
-          "你或你的團隊",
-          "自架不收費，只付主機費用。另有付費的 Coolify Cloud 代管控制台，執行服務的主機仍由你維護",
-        ],
-        ["Render、Railway、Fly.io", "平台的主機", "平台", "依方案或用量付費給平台，部分有免費額度"],
+        ["Coolify、Dokploy", "Docker", "平台的面板", "平台的面板和 API"],
+        ["Render、Railway、Fly.io", "平台的主機", "平台帳號", "平台的面板和 CLI"],
       ],
-      note: "不想自己維護主機，選由平台提供主機的服務。想沿用 Zeabur 的專案和範本，又要資料在自己手上，選 Zeabur 開源版：專案、服務和範本的用法一樣，還有一份給 AI 照著做的搬家指南。",
+      note: "Zeabur 開源版的專案角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都照同一套權限。每個服務都是一般的 Kubernetes 物件，換到別的叢集也能用。",
     },
     steps: {
       title: "AI 怎麼幫你搬",
@@ -113,6 +122,23 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
       you: "舊服務還沒刪、方案也還沒到期，就能把 DNS 改回去、重新啟動舊服務來切回去。切換後寫進新主機的資料，要先複製回去。",
     },
+    nuphos: {
+      title: "不想自己維護主機？",
+      body: "Nuphos 原生支援 Zeabur 開源版。綁定雲端帳號後，它的 AI SRE 會自動處理主機的問題，再把經過回報給你。要改動主機之前，它會先等你核准。團隊成員也能加進來，一起使用同一個 AI SRE。",
+      link: "認識 Nuphos",
+      mock: {
+        bot: "Server Manager",
+        cluster: "Zeabur 開源版 · tpe 叢集",
+        found:
+          "lax-2 的 calico 一直重新啟動。原因是 Tailscale 開了 nft 模式，我想把它切回 iptables。",
+        ask: "要切換 lax-2 的 Tailscale 模式嗎？",
+        approve: "核准",
+        wait: "先不要",
+        done: "修好了，3 個節點都正常。報告已貼到團隊群組。",
+        team: "團隊",
+        invite: "邀請",
+      },
+    },
     faq: {
       title: "常見問題",
       items: [
@@ -130,7 +156,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "主機要多大？",
-          a: "服務在以前的 Zeabur 上用掉多少記憶體，新主機就要放得下。另外 K3s 約需 1900 MiB，也要留一些給 Zeabur 開源版。要從 Git 建置，至少 4 GiB。磁碟至少空出 30 GiB，再加上要搬的資料，並留些餘裕。",
+          a: "服務在以前的 Zeabur 上用掉多少記憶體，新主機就要放得下。另外要留一些給 K3s 和 Zeabur 開源版。要從 Git 建置，至少 4 GiB。磁碟至少空出 30 GiB，再加上要搬的資料，並留些餘裕。",
         },
         {
           q: "資料庫和磁碟的資料會一起搬嗎？",
@@ -138,7 +164,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "不想自己維護主機怎麼辦？",
-          a: "選 Render、Railway 或 Fly.io 這類由平台提供主機的服務。用 Zeabur 開源版，升級、備份和主機都由你或你的團隊負責。",
+          a: "用 Nuphos。它原生支援 Zeabur 開源版，綁定雲端帳號後，AI SRE 會幫你處理主機的問題並回報，改動主機之前會先問你。",
         },
       ],
     },
@@ -192,28 +218,18 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur 替代方案对比",
-      head: ["方案", "服务运行在哪里", "谁维护服务器", "费用"],
+      head: ["方案", "底层", "权限在哪里管理", "能用哪些工具"],
       rows: [
         [
           "Zeabur 开源版",
-          "你自己的服务器",
-          "你或你的团队",
-          "Zeabur 开源版不收费。服务器等基础设施的费用付给云服务商",
+          "Kubernetes（K3s），可以加服务器",
+          "Kubernetes 的角色，每个项目单独设置",
+          "kubectl、helm 和任何 Kubernetes 工具",
         ],
-        [
-          "Coolify",
-          "你自己的服务器",
-          "你或你的团队",
-          "自托管不收费，只付服务器费用。另有付费的 Coolify Cloud 托管控制台，运行服务的服务器仍由你维护",
-        ],
-        [
-          "Render、Railway、Fly.io",
-          "平台的服务器",
-          "平台",
-          "按套餐或用量向平台付费，部分有免费额度",
-        ],
+        ["Coolify、Dokploy", "Docker", "平台的面板", "平台的面板和 API"],
+        ["Render、Railway、Fly.io", "平台的服务器", "平台账号", "平台的面板和 CLI"],
       ],
-      note: "不想自己维护服务器，选由平台提供服务器的服务。想沿用 Zeabur 的项目和模板，又要数据在自己手上，选 Zeabur 开源版：项目、服务和模板的用法一样，还有一份给 AI 照着做的迁移指南。",
+      note: "Zeabur 开源版的项目角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都遵循同一套权限。每个服务都是普通的 Kubernetes 对象，换到别的集群也能用。",
     },
     steps: {
       title: "AI 怎么帮你迁移",
@@ -234,6 +250,22 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
       you: "旧服务还没删、套餐也还没到期，就能把 DNS 改回去、重启旧服务来切回去。切换后写进新服务器的数据，要先复制回去。",
     },
+    nuphos: {
+      title: "不想自己维护服务器？",
+      body: "Nuphos 原生支持 Zeabur 开源版。绑定云账号后，它的 AI SRE 会自动处理服务器的问题，再把经过汇报给你。要改动服务器之前，它会先等你批准。团队成员也能加进来，一起使用同一个 AI SRE。",
+      link: "了解 Nuphos",
+      mock: {
+        bot: "Server Manager",
+        cluster: "Zeabur 开源版 · tpe 集群",
+        found: "lax-2 的 calico 一直重启。原因是 Tailscale 开了 nft 模式，我想把它切回 iptables。",
+        ask: "要切换 lax-2 的 Tailscale 模式吗？",
+        approve: "批准",
+        wait: "先不要",
+        done: "修好了，3 个节点都正常。报告已发到团队群聊。",
+        team: "团队",
+        invite: "邀请",
+      },
+    },
     faq: {
       title: "常见问题",
       items: [
@@ -251,7 +283,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "服务器需要什么配置？",
-          a: "服务在以前的 Zeabur 上用掉多少内存，新服务器就要放得下。另外 K3s 约需 1900 MiB，也要给 Zeabur 开源版留一些。要从 Git 构建，至少 4 GiB。磁盘至少空出 30 GiB，再加上要迁移的数据，并留些余量。",
+          a: "服务在以前的 Zeabur 上用掉多少内存，新服务器就要放得下。另外要给 K3s 和 Zeabur 开源版留一些。要从 Git 构建，至少 4 GiB。磁盘至少空出 30 GiB，再加上要迁移的数据，并留些余量。",
         },
         {
           q: "数据库和磁盘的数据会一起迁移吗？",
@@ -259,7 +291,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "不想自己维护服务器怎么办？",
-          a: "选 Render、Railway 或 Fly.io 这类由平台提供服务器的服务。用 Zeabur 开源版，升级、备份和服务器都由你或你的团队负责。",
+          a: "用 Nuphos。它原生支持 Zeabur 开源版，绑定云账号后，AI SRE 会帮你处理服务器的问题并汇报，改动服务器之前会先问你。",
         },
       ],
     },
@@ -313,28 +345,23 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur alternatives compared",
-      head: ["Option", "Where services run", "Who looks after the servers", "What you pay"],
+      head: ["Option", "Runs on", "Where permissions live", "Tools you can use"],
       rows: [
         [
           "Zeabur OSS",
-          "Your own server",
-          "You or your team",
-          "No Zeabur OSS fee. You pay your provider for the infrastructure",
+          "Kubernetes (K3s), with room to add servers",
+          "Kubernetes roles, set per project",
+          "kubectl, helm, and any Kubernetes tool",
         ],
-        [
-          "Coolify",
-          "Your own server",
-          "You or your team",
-          "Nothing when self-hosted; you pay for the server. Coolify Cloud runs the panel for a fee, and you still look after the servers your apps run on",
-        ],
+        ["Coolify, Dokploy", "Docker", "The platform's panel", "The platform's panel and API"],
         [
           "Render, Railway, Fly.io",
           "The platform's servers",
-          "The platform",
-          "The platform charges by plan or usage; some have a free allowance",
+          "Your platform account",
+          "The platform's panel and CLI",
         ],
       ],
-      note: "If you do not want to look after a server, pick a platform that runs your services on its own servers. If you want to keep Zeabur's projects and templates and keep your data on your own server, pick Zeabur OSS: projects, services, and templates work the same way, and a migration guide tells an AI agent each step.",
+      note: "In Zeabur OSS, a project role is a Kubernetes RoleBinding, so the panel, kubectl, and AI tools all follow the same permissions. Every service is a plain Kubernetes object that works on any other cluster too.",
     },
     steps: {
       title: "How the AI moves your services",
@@ -358,6 +385,23 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
       you: "While the old services exist and your plan is active, you can switch back: restore the DNS records and restart the old services. Copy back any data written to the new server first.",
     },
+    nuphos: {
+      title: "Rather not look after a server?",
+      body: "Nuphos supports Zeabur OSS out of the box. Connect your cloud account, and its AI SRE handles problems on your servers and reports what it did. It waits for your approval before it changes a server. Invite your team, and everyone works with the same AI SRE.",
+      link: "Meet Nuphos",
+      mock: {
+        bot: "Server Manager",
+        cluster: "Zeabur OSS · tpe cluster",
+        found:
+          "calico keeps restarting on lax-2. Tailscale turned on its nft mode, so I want to switch it back to iptables.",
+        ask: "Switch the Tailscale mode on lax-2?",
+        approve: "Approve",
+        wait: "Not now",
+        done: "Fixed. All 3 nodes are healthy, and the report is in the team chat.",
+        team: "Team",
+        invite: "Invite",
+      },
+    },
     faq: {
       title: "Questions",
       items: [
@@ -375,7 +419,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "How big a server do I need?",
-          a: "Enough memory for what your services used on the old Zeabur, plus about 1900 MiB for K3s and some room for Zeabur OSS. To build from Git, use at least 4 GiB. Keep at least 30 GiB of disk free, plus the size of the data you move and some spare room.",
+          a: "Enough memory for what your services used on the old Zeabur, plus some room for K3s and Zeabur OSS. To build from Git, use at least 4 GiB. Keep at least 30 GiB of disk free, plus the size of the data you move and some spare room.",
         },
         {
           q: "Do database and disk data move too?",
@@ -383,7 +427,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "What if I do not want to look after a server?",
-          a: "Pick a platform that runs your services on its own servers, such as Render, Railway, or Fly.io. With Zeabur OSS, you or your team handle upgrades, backups and the server.",
+          a: "Use Nuphos. It supports Zeabur OSS out of the box: connect your cloud account, and its AI SRE handles problems on your servers, reports back, and asks you before it changes a server.",
         },
       ],
     },
