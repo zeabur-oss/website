@@ -1,0 +1,116 @@
+---
+// The same three situations on each option: removing the panel, fixing a problem, handing it to AI.
+import type { ThreeWaysCopy } from "./copy/from-zeabur.ts"
+
+interface Props {
+  t: ThreeWaysCopy
+}
+const { t } = Astro.props
+const mark = { yes: "✓", no: "✕", also: "!" } as const
+---
+
+<figure class="ar">
+  <figcaption class="ar-task">{t.task}</figcaption>
+  <div class="ar-cols">
+    {t.cols.map((col, i) => (
+      <section class:list={["ar-col", i === 0 && "is-ours"]}>
+        <h3>{col.name}</h3>
+        <p class="ar-how">{col.how}</p>
+        <ul>
+          {col.rows.map((r) => (
+            <li class:list={["ar-row", `is-${r.state}`]}>
+              <span class="ar-mark" aria-hidden="true">
+                {mark[r.state]}
+              </span>
+              <span class="ar-svc">{r.what}</span>
+              <span class="ar-text">{r.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .ar-task {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .ar-cols {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .ar-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .ar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: var(--site-card);
+    box-shadow: 0 0 0 1px var(--site-line);
+  }
+  .ar-col.is-ours {
+    box-shadow: 0 0 0 2px var(--site-accent);
+  }
+  .ar-col h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .ar-col.is-ours h3 {
+    color: var(--site-accent);
+  }
+  .ar-how {
+    font-size: 0.875rem;
+    color: var(--site-muted);
+  }
+  .ar-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ar-row {
+    display: grid;
+    grid-template-columns: 1.5rem 5.5rem 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    background: var(--site-bg-soft);
+  }
+  .ar-mark {
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .is-yes .ar-mark {
+    background: #2f9e63;
+  }
+  .is-no .ar-mark {
+    background: var(--site-line-strong);
+  }
+  .is-also .ar-mark {
+    background: var(--orange, #ee430e);
+  }
+  .ar-svc {
+    font-weight: 600;
+  }
+  .ar-text {
+    color: var(--site-muted);
+  }
+  .is-also .ar-text {
+    color: inherit;
+  }
+</style>

@@ -4,6 +4,7 @@ import { docsUrl, localePrefix, type SiteLocale } from "../lib/urls.ts"
 
 /** The use cases with a page of their own, in the order the menu lists them. */
 export const useCasePages = [
+  "from-zeabur",
   "hosts",
   "high-availability",
   "existing-cluster",
@@ -15,7 +16,7 @@ export type UseCasePage = (typeof useCasePages)[number]
 export const useCasesUrl = (locale: string) => `${localePrefix(locale)}/use-cases`
 export const useCaseUrl = (locale: string, page: UseCasePage) => `${useCasesUrl(locale)}/${page}`
 
-type CardId = UseCasePage | "migrate" | "kubesolo" | "team"
+type CardId = UseCasePage | "kubesolo" | "team"
 type Card = { tag: string; title: string; line: string }
 type Group = { title: string; cards: [CardId, CardId] }
 
@@ -36,7 +37,7 @@ export type HubCopy = {
 const groups = (titles: string[]): Group[] =>
   (
     [
-      ["migrate", "hosts"],
+      ["from-zeabur", "hosts"],
       ["high-availability", "kubesolo"],
       ["existing-cluster", "team"],
       ["ai", "security"],
@@ -64,7 +65,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "用 AI 寫程式的人",
     ]),
     cards: {
-      migrate: {
+      "from-zeabur": {
         tag: "搬家",
         title: "從以前的 Zeabur 搬家",
         line: "照搬家指南，用 Claude Code 或 Codex 把服務和資料搬到你的主機。",
@@ -124,7 +125,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "用 AI 写代码的人",
     ]),
     cards: {
-      migrate: {
+      "from-zeabur": {
         tag: "迁移",
         title: "从以前的 Zeabur 迁移",
         line: "按迁移指南，用 Claude Code 或 Codex 把服务和数据迁到你的服务器。",
@@ -187,7 +188,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       "You code with AI",
     ]),
     cards: {
-      migrate: {
+      "from-zeabur": {
         tag: "Move",
         title: "Move off the old Zeabur",
         line: "Follow the moving guide: Claude Code or Codex moves your services and data to your server.",
@@ -233,7 +234,6 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
 
 /** Where each card of the hub goes. */
 export function cardUrl(locale: SiteLocale, id: CardId) {
-  if (id === "migrate") return docsUrl(locale, "zeabur", "get-started/from-zeabur-com")
   if (id === "kubesolo") return docsUrl(locale, "zeabur", "install/one-command")
   if (id === "team") return docsUrl(locale, "zeabur", "cluster/members")
   return useCaseUrl(locale, id)
@@ -241,7 +241,7 @@ export function cardUrl(locale: SiteLocale, id: CardId) {
 
 /** The hub card's colour. */
 export const cardTone: Record<CardId, "violet" | "ink" | "paper" | "orange"> = {
-  migrate: "violet",
+  "from-zeabur": "violet",
   hosts: "ink",
   "high-availability": "ink",
   kubesolo: "paper",

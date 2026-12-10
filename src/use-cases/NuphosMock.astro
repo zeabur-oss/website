@@ -1,0 +1,226 @@
+---
+// A picture of a Nuphos chat: a person asks in a few words, the AI SRE finds the cause on a
+// Zeabur OSS server, waits for approval and reports the fix to the team.
+import type { NuphosMockCopy } from "./copy/from-zeabur.ts"
+
+interface Props {
+  t: NuphosMockCopy
+}
+const { t } = Astro.props
+---
+
+<div class="nx" aria-hidden="true">
+  <div class="nx-side">
+    {["nx-bot-a", "nx-bot-b", "nx-bot-c"].map((c, i) => (
+      <span class:list={["nx-ava", c, i === 0 && "on"]}>
+        <svg viewBox="0 0 40 40">
+          <rect x="6" y="9" width="28" height="24" rx="9" class="nx-head" />
+          <circle cx="15" cy="20" r="2.4" class="nx-eye" />
+          <circle cx="25" cy="20" r="2.4" class="nx-eye" />
+          <path d="M16.5 26 q3.5 3 7 0" class="nx-smile" />
+          <line x1="20" y1="9" x2="20" y2="4" class="nx-ant" />
+          <circle cx="20" cy="4" r="2" class="nx-ant-dot" />
+        </svg>
+      </span>
+    ))}
+  </div>
+  <div class="nx-main">
+    <div class="nx-top">
+      <strong>{t.bot}</strong>
+      <span class="nx-chip">{t.cluster}</span>
+    </div>
+    <p class="nx-msg nx-you">{t.you}</p>
+    <p class="nx-msg">{t.found}</p>
+    <div class="nx-ask">
+      <p>{t.ask}</p>
+      <div class="nx-buttons">
+        <span class="nx-btn nx-btn-on">{t.approve}</span>
+        <span class="nx-btn">{t.wait}</span>
+      </div>
+    </div>
+    <p class="nx-msg nx-done">
+      <svg viewBox="0 0 16 16" class="nx-check">
+        <path d="M3.5 8.5 l3 3 l6 -7" />
+      </svg>
+      {t.done}
+    </p>
+  </div>
+  <div class="nx-team">
+    <span class="nx-team-label">{t.team}</span>
+    <span class="nx-people">
+      {["#f6c445", "#7dd3a8", "#f59e8b"].map((c) => (
+        <span class="nx-person" style={`background:${c}`} />
+      ))}
+    </span>
+    <span class="nx-invite">+ {t.invite}</span>
+  </div>
+</div>
+
+<style>
+  .nx {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+    padding-bottom: 2.25rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .nx-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 0.75rem;
+    border-radius: 1rem 0 0 1rem;
+    background: var(--site-bg-soft);
+    box-shadow: 0 0 0 1px var(--site-line);
+  }
+  .nx-ava {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.125rem;
+    border-radius: 0.75rem;
+    opacity: 0.55;
+  }
+  .nx-ava.on {
+    opacity: 1;
+    background: var(--site-accent-soft);
+  }
+  .nx-head {
+    fill: #ececf0;
+    stroke: #c7c7ce;
+    stroke-width: 1.5;
+  }
+  .nx-bot-b .nx-head {
+    fill: #f3dcb0;
+    stroke: #c99545;
+  }
+  .nx-bot-c .nx-head {
+    fill: #d8ecdf;
+    stroke: #8cbf9f;
+  }
+  .nx-eye {
+    fill: #3a3a44;
+  }
+  .nx-smile,
+  .nx-ant {
+    fill: none;
+    stroke: #3a3a44;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .nx-ant-dot {
+    fill: var(--site-accent);
+  }
+  .nx-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 1.5rem;
+    border-radius: 0 1rem 1rem 0;
+    background: var(--site-card);
+    box-shadow: 0 0 0 1px var(--site-line);
+  }
+  .nx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .nx-chip {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: var(--site-accent-soft);
+    color: var(--site-accent);
+  }
+  .nx-msg {
+    align-self: flex-start;
+    max-width: 92%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.25rem 1rem 1rem 1rem;
+    background: var(--site-bg-soft);
+  }
+  .nx-you {
+    align-self: flex-end;
+    border-radius: 1rem 0.25rem 1rem 1rem;
+    background: var(--site-accent);
+    color: #fff;
+  }
+  .nx-ask {
+    max-width: 92%;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1.5px var(--site-accent);
+  }
+  .nx-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+  }
+  .nx-btn {
+    padding: 0.25rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    box-shadow: 0 0 0 1px var(--site-line-strong);
+  }
+  .nx-btn-on {
+    background: var(--site-accent);
+    color: #fff;
+    box-shadow: none;
+  }
+  .nx-done {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .nx-check {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.1875rem;
+    fill: none;
+    stroke: #2f9e63;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nx-team {
+    position: absolute;
+    right: 1rem;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    background: var(--site-card);
+    box-shadow:
+      0 0 0 1px var(--site-line),
+      0 8px 20px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.4));
+  }
+  .nx-team-label {
+    color: var(--site-muted);
+  }
+  .nx-people {
+    display: flex;
+  }
+  .nx-person {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: -0.375rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--site-card);
+  }
+  .nx-person:first-child {
+    margin-left: 0;
+  }
+  .nx-invite {
+    font-weight: 600;
+    color: var(--site-accent);
+  }
+</style>

@@ -1,0 +1,275 @@
+---
+// The drawings of the from-zeabur page, in the shapes of the header menu's drawings.
+interface Props {
+  kind: "move" | "data" | "free" | "same" | "ai"
+  class?: string
+}
+const { kind, class: className } = Astro.props
+const server = (x: number, y: number, s: number) => `translate(${x} ${y}) scale(${s})`
+const box = (x: number, y: number, r = 0) => `translate(${x} ${y}) rotate(${r})`
+---
+
+<svg
+  viewBox={kind === "move" ? "0 0 480 320" : "0 0 320 200"}
+  aria-hidden="true"
+  class:list={["fz-art", className]}
+>
+  {kind === "move" && (
+    <g>
+      <g class="off">
+        <rect x="40" y="112" width="150" height="44" rx="22" class="cloud" />
+        <circle cx="84" cy="112" r="30" class="cloud" />
+        <circle cx="128" cy="98" r="40" class="cloud" />
+        <circle cx="166" cy="118" r="26" class="cloud" />
+      </g>
+      <g transform="translate(176 92)">
+        <circle r="16" class="stop" />
+        <line x1="-8" y1="8" x2="8" y2="-8" class="stop-bar" />
+      </g>
+      <path d="M150 168 C 210 180, 230 250, 300 238" class="link" />
+      <g transform={box(196, 186, -8)}>
+        <rect x="-18" y="-16" width="36" height="32" rx="5" class="box-face" />
+        <rect x="-18" y="-16" width="36" height="9" rx="4" class="box-lid" />
+        <rect x="-3" y="-16" width="6" height="14" class="box-tape" />
+      </g>
+      <g transform={box(246, 230, 6)}>
+        <rect x="-15" y="-13" width="30" height="26" rx="5" class="box-face" />
+        <rect x="-15" y="-13" width="30" height="8" rx="4" class="box-lid" />
+        <rect x="-2.5" y="-13" width="5" height="11" class="box-tape" />
+      </g>
+      <g transform={server(374, 250, 1.15)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <circle cx="-14" cy="4" r="3.2" class="eye" />
+        <circle cx="14" cy="4" r="3.2" class="eye" />
+        <path d="M-7 12 q7 6 14 0" class="smile" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <rect x="-47" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+      {[334, 374, 414].map((x, i) => (
+        <rect
+          x={x - 16}
+          y="196"
+          width="32"
+          height="18"
+          rx="9"
+          class={i === 2 ? "chip-moved" : "chip-on"}
+        />
+      ))}
+      <path d="M418 160 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 z" class="spark" />
+    </g>
+  )}
+  {kind === "data" && (
+    <g>
+      <g transform={server(160, 150, 1.2)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <circle cx="-14" cy="4" r="3.2" class="eye" />
+        <circle cx="14" cy="4" r="3.2" class="eye" />
+        <path d="M-7 12 q7 6 14 0" class="smile" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+      {[124, 196].map((x) => (
+        <g>
+          <path d={`M${x - 24} 66 v40 a24 9 0 0 0 48 0 v-40`} class="db-body" />
+          <path d={`M${x - 24} 86 a24 9 0 0 0 48 0`} class="db-band" />
+          <ellipse cx={x} cy="66" rx="24" ry="9" class="db-top" />
+        </g>
+      ))}
+      <g transform="translate(236 132)">
+        <circle r="17" class="badge" />
+        <path d="M-5 -2 v-4 a5 5 0 0 1 10 0 v4" class="badge-shackle" />
+        <rect x="-8" y="-3" width="16" height="12" rx="3" class="badge-lock" />
+      </g>
+    </g>
+  )}
+  {kind === "free" && (
+    <g>
+      <path
+        d="M92 22 h116 a8 8 0 0 1 8 8 v130 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 v-140 a8 8 0 0 1 8 -8 z"
+        class="card"
+      />
+      <rect x="106" y="40" width="44" height="9" rx="4.5" class="chip-off" />
+      {[70, 94, 118].map((y) => (
+        <g>
+          <rect x="106" y={y} width="88" height="9" rx="4.5" class="chip-off" />
+          <line x1="100" y1={y + 4.5} x2="200" y2={y + 4.5} class="strike" />
+        </g>
+      ))}
+      <rect x="106" y="140" width="64" height="12" rx="6" class="chip-on" />
+      <line x1="170" y1="146" x2="214" y2="146" class="link" />
+      <g transform={server(258, 150, 0.6)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <circle cx="-14" cy="4" r="3.2" class="eye" />
+        <circle cx="14" cy="4" r="3.2" class="eye" />
+        <path d="M-7 12 q7 6 14 0" class="smile" />
+        <circle cx="58" cy="5" r="4" class="led" />
+      </g>
+    </g>
+  )}
+  {kind === "same" && (
+    <g>
+      {[38, 182].map((x, side) => (
+        <g class:list={[side === 0 && "off"]}>
+          <rect x={x} y="36" width="100" height="128" rx="12" class="card" />
+          <rect x={x + 12} y="50" width="36" height="8" rx="4" class="chip-off" />
+          {[72, 96, 120].map((y, i) => (
+            <rect
+              x={x + 12}
+              y={y}
+              width={i === 1 ? 54 : 76}
+              height="14"
+              rx="7"
+              class={i === 0 ? "chip-on" : "chip-off"}
+            />
+          ))}
+          <rect x={x + 12} y="144" width="28" height="8" rx="4" class="chip-off" />
+        </g>
+      ))}
+      <rect x="148" y="90" width="24" height="6" rx="3" class="hub" />
+      <rect x="148" y="104" width="24" height="6" rx="3" class="hub" />
+    </g>
+  )}
+  {kind === "ai" && (
+    <g>
+      <rect x="36" y="40" width="120" height="82" rx="10" class="card" />
+      <rect x="50" y="56" width="60" height="8" rx="4" class="chip-on" />
+      <rect x="50" y="72" width="90" height="8" rx="4" class="chip-off" />
+      <rect x="50" y="88" width="72" height="8" rx="4" class="chip-off" />
+      <path d="M22 126 h148 l-12 14 h-124 z" class="front" />
+      <path d="M158 30 l4 -11 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 z" class="spark" />
+      <path d="M170 96 C 204 92, 222 112, 236 126" class="link" />
+      <g transform={box(206, 100, -10)}>
+        <rect x="-14" y="-12" width="28" height="24" rx="4" class="box-face" />
+        <rect x="-14" y="-12" width="28" height="7" rx="3.5" class="box-lid" />
+        <rect x="-2.5" y="-12" width="5" height="10" class="box-tape" />
+      </g>
+      <g transform={server(250, 160, 0.75)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <circle cx="-14" cy="4" r="3.2" class="eye" />
+        <circle cx="14" cy="4" r="3.2" class="eye" />
+        <path d="M-7 12 q7 6 14 0" class="smile" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .fz-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .link {
+    fill: none;
+    stroke: var(--site-accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+  }
+  .card {
+    fill: var(--site-bg);
+    stroke: var(--site-line-strong);
+    stroke-width: 2;
+  }
+  .cloud {
+    fill: var(--site-line-strong);
+  }
+  .top {
+    fill: #ececf0;
+    stroke: #c7c7ce;
+    stroke-width: 1.5;
+  }
+  .front {
+    fill: #c7c7ce;
+  }
+  .port {
+    fill: #75757e;
+  }
+  .led {
+    fill: #fff;
+  }
+  .eye {
+    fill: #3a3a44;
+  }
+  .smile {
+    fill: none;
+    stroke: #3a3a44;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .hub,
+  .chip-on {
+    fill: var(--site-accent);
+  }
+  .chip-off {
+    fill: var(--site-line-strong);
+  }
+  .chip-moved {
+    fill: var(--site-accent-soft);
+    stroke: var(--site-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+  }
+  .db-body {
+    fill: light-dark(#e6dcff, #3b2a63);
+    stroke: var(--site-accent);
+    stroke-width: 2;
+  }
+  .db-band {
+    fill: none;
+    stroke: var(--site-accent);
+    stroke-width: 2;
+  }
+  .badge {
+    fill: var(--site-accent);
+  }
+  .badge-shackle {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .badge-lock {
+    fill: #fff;
+  }
+  .db-top {
+    fill: var(--site-accent);
+    stroke: var(--site-accent);
+    stroke-width: 2;
+  }
+  .strike {
+    stroke: var(--orange);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .spark {
+    fill: #f6c445;
+  }
+  .box-face {
+    fill: #e2b66f;
+  }
+  .box-lid {
+    fill: #c99545;
+  }
+  .box-tape {
+    fill: #f3dcb0;
+  }
+  .off {
+    opacity: 0.4;
+  }
+  .stop {
+    fill: var(--orange);
+  }
+  .stop-bar {
+    stroke: #fff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+</style>
