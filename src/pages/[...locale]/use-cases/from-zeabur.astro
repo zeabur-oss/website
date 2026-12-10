@@ -6,7 +6,7 @@ import { fromZeaburCopy } from "../../../use-cases/copy/from-zeabur.ts"
 import FromZeaburArt from "../../../use-cases/FromZeaburArt.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import NuphosMock from "../../../use-cases/NuphosMock.astro"
-import AiReach from "../../../use-cases/AiReach.astro"
+import ThreeWays from "../../../use-cases/ThreeWays.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
@@ -77,7 +77,7 @@ const schema = {
   <section class="wrap uc-section reveal" aria-labelledby="compare">
     <Heading id="compare" title={t.compare.title} />
     <div class="mt-10 mb-14">
-      <AiReach t={t.compare.reach} />
+      <ThreeWays t={t.compare.ways} />
     </div>
     <div class="uc-compare">
       <table>

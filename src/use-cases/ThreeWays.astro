@@ -1,9 +1,9 @@
 ---
-// One task, three setups: what an AI asked to fix one service can reach on each.
-import type { AiReachCopy } from "./copy/from-zeabur.ts"
+// The same three situations on each option: removing the panel, fixing a problem, handing it to AI.
+import type { ThreeWaysCopy } from "./copy/from-zeabur.ts"
 
 interface Props {
-  t: AiReachCopy
+  t: ThreeWaysCopy
 }
 const { t } = Astro.props
 const mark = { yes: "✓", no: "✕", also: "!" } as const
@@ -27,17 +27,6 @@ const mark = { yes: "✓", no: "✕", also: "!" } as const
             </li>
           ))}
         </ul>
-        {col.watch && (
-          <p class="ar-watch">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="6" y="9" width="28" height="24" rx="9" class="ar-head" />
-              <circle cx="15" cy="20" r="2.4" />
-              <circle cx="25" cy="20" r="2.4" />
-              <path d="M16.5 26 q3.5 3 7 0" class="ar-smile" />
-            </svg>
-            {col.watch}
-          </p>
-        )}
       </section>
     ))}
   </div>
@@ -88,7 +77,7 @@ const mark = { yes: "✓", no: "✕", also: "!" } as const
   }
   .ar-row {
     display: grid;
-    grid-template-columns: 1.5rem 4.5rem 1fr;
+    grid-template-columns: 1.5rem 5.5rem 1fr;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
@@ -116,7 +105,6 @@ const mark = { yes: "✓", no: "✕", also: "!" } as const
     background: var(--orange, #ee430e);
   }
   .ar-svc {
-    font-family: var(--font-mono, ui-monospace, monospace);
     font-weight: 600;
   }
   .ar-text {
@@ -124,31 +112,5 @@ const mark = { yes: "✓", no: "✕", also: "!" } as const
   }
   .is-also .ar-text {
     color: inherit;
-  }
-  .ar-watch {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: auto;
-    padding-top: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--site-accent);
-  }
-  .ar-watch svg {
-    flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    fill: #3a3a44;
-  }
-  .ar-head {
-    fill: #f8d8a2;
-    stroke: #c99545;
-    stroke-width: 1.5;
-  }
-  .ar-smile {
-    fill: none;
-    stroke: #3a3a44;
-    stroke-width: 1.8;
-    stroke-linecap: round;
   }
 </style>

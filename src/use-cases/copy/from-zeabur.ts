@@ -3,14 +3,13 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 
 type Item = { title: string; body: string }
 
-/** One task, three setups: what an AI asked to fix one service can reach. */
-export type AiReachCopy = {
+/** The same three situations on each option. */
+export type ThreeWaysCopy = {
   task: string
   cols: {
     name: string
     how: string
     rows: { what: string; state: "yes" | "no" | "also"; text: string }[]
-    watch?: string
   }[]
 }
 
@@ -39,11 +38,11 @@ export type FromZeaburCopy = PageBase & {
   }
   compare: {
     title: string
-    /** Column headings: the option, what services run on, where permissions live, which tools work. */
+    /** Column headings: the option, what services run on, where service settings live, which tools work. */
     head: [string, string, string, string]
     rows: [string, string, string, string][]
     note: string
-    reach: AiReachCopy
+    ways: ThreeWaysCopy
   }
   steps: { title: string; items: Item[]; you: string }
   nuphos: { title: string; body: string; link: string; mock: NuphosMockCopy }
@@ -103,46 +102,50 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur 替代方案比較",
-      head: ["方案", "底層", "權限管在哪裡", "能用哪些工具"],
+      head: ["方案", "底層", "服務設定存在哪裡", "能用哪些工具"],
       rows: [
         [
           "Zeabur 開源版",
           "Kubernetes（K3s），可以加主機",
-          "Kubernetes 的角色，每個專案分開設定",
+          "你的主機上，Kubernetes 通用格式",
           "kubectl、helm 和任何 Kubernetes 工具",
         ],
-        ["Coolify、Dokploy", "Docker", "平台的面板", "平台的面板和 API"],
-        ["Render、Railway、Fly.io", "平台的主機", "平台帳號", "平台的面板和 CLI"],
+        ["Coolify、Dokploy", "Docker", "平台自己的資料", "平台的面板和 API"],
+        ["Render、Railway、Fly.io", "平台的主機", "平台", "平台的面板和 CLI"],
       ],
-      note: "Zeabur 開源版的專案角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都照同一套權限。每個服務都是一般的 Kubernetes 物件，換到別的叢集也能用。",
-      reach: {
-        task: "同一件事：讓 AI 修好 blog 這個服務",
+      note: "Zeabur 開源版不另外存一份平台資料。面板、kubectl 和 AI 工具改的都是你主機上同一份設定，不用面板了，網站照樣開得起來。",
+      ways: {
+        task: "用了一段時間之後",
         cols: [
           {
             name: "Zeabur 開源版",
-            how: "給 AI 一個只管 blog 專案的角色",
+            how: "服務用業界通用的 Kubernetes 格式存在你的主機上，不綁在面板裡",
             rows: [
-              { what: "blog", state: "yes", text: "可以修" },
-              { what: "shop", state: "no", text: "沒有權限" },
-              { what: "主機", state: "no", text: "不需要登入主機" },
+              { what: "不用面板了", state: "yes", text: "網站照樣開得起來" },
+              { what: "出問題時", state: "yes", text: "用的人多，網路上找得到解法" },
+              {
+                what: "交給 AI",
+                state: "yes",
+                text: "Claude Code、Codex 和 Nuphos 都懂，直接就能接手",
+              },
             ],
-            watch: "Nuphos 在旁邊看著，改動前先問你",
           },
           {
             name: "Coolify、Dokploy",
-            how: "給 AI 主機的 SSH",
+            how: "服務的設定存在平台自己的資料裡",
             rows: [
-              { what: "blog", state: "yes", text: "可以修" },
-              { what: "shop", state: "also", text: "也碰得到" },
-              { what: "主機", state: "also", text: "整台都碰得到" },
+              { what: "不用面板了", state: "also", text: "網址要另外設定才連得到" },
+              { what: "出問題時", state: "yes", text: "查平台的文件和社群" },
+              { what: "交給 AI", state: "also", text: "AI 要先弄懂這個平台怎麼操作" },
             ],
           },
           {
             name: "Render、Railway、Fly.io",
-            how: "給 AI 平台的 CLI",
+            how: "服務放在平台的主機上",
             rows: [
-              { what: "blog", state: "yes", text: "用平台的指令修" },
-              { what: "主機", state: "no", text: "碰不到，平台沒開放的就做不了" },
+              { what: "不用平台了", state: "no", text: "要整個搬家，重新部署" },
+              { what: "出問題時", state: "yes", text: "主機的問題由平台處理" },
+              { what: "交給 AI", state: "also", text: "只能做平台開放的事" },
             ],
           },
         ],
@@ -263,46 +266,50 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur 替代方案对比",
-      head: ["方案", "底层", "权限在哪里管理", "能用哪些工具"],
+      head: ["方案", "底层", "服务配置存在哪里", "能用哪些工具"],
       rows: [
         [
           "Zeabur 开源版",
           "Kubernetes（K3s），可以加服务器",
-          "Kubernetes 的角色，每个项目单独设置",
+          "你的服务器上，Kubernetes 通用格式",
           "kubectl、helm 和任何 Kubernetes 工具",
         ],
-        ["Coolify、Dokploy", "Docker", "平台的面板", "平台的面板和 API"],
-        ["Render、Railway、Fly.io", "平台的服务器", "平台账号", "平台的面板和 CLI"],
+        ["Coolify、Dokploy", "Docker", "平台自己的数据", "平台的面板和 API"],
+        ["Render、Railway、Fly.io", "平台的服务器", "平台", "平台的面板和 CLI"],
       ],
-      note: "Zeabur 开源版的项目角色就是 Kubernetes 的 RoleBinding，所以面板、kubectl 和 AI 工具都遵循同一套权限。每个服务都是普通的 Kubernetes 对象，换到别的集群也能用。",
-      reach: {
-        task: "同一件事：让 AI 修好 blog 这个服务",
+      note: "Zeabur 开源版不另外存一份平台数据。面板、kubectl 和 AI 工具改的都是你服务器上同一份配置，不用面板了，网站照样打得开。",
+      ways: {
+        task: "用了一段时间之后",
         cols: [
           {
             name: "Zeabur 开源版",
-            how: "给 AI 一个只管 blog 项目的角色",
+            how: "服务用业界通用的 Kubernetes 格式存在你的服务器上，不绑在面板里",
             rows: [
-              { what: "blog", state: "yes", text: "可以修" },
-              { what: "shop", state: "no", text: "没有权限" },
-              { what: "服务器", state: "no", text: "不需要登录服务器" },
+              { what: "不用面板了", state: "yes", text: "网站照样打得开" },
+              { what: "出问题时", state: "yes", text: "用的人多，网上找得到解法" },
+              {
+                what: "交给 AI",
+                state: "yes",
+                text: "Claude Code、Codex 和 Nuphos 都懂，直接就能接手",
+              },
             ],
-            watch: "Nuphos 在旁边看着，改动前先问你",
           },
           {
             name: "Coolify、Dokploy",
-            how: "给 AI 服务器的 SSH",
+            how: "服务的配置存在平台自己的数据里",
             rows: [
-              { what: "blog", state: "yes", text: "可以修" },
-              { what: "shop", state: "also", text: "也能动" },
-              { what: "服务器", state: "also", text: "整台都能动" },
+              { what: "不用面板了", state: "also", text: "网址要另外配置才能访问" },
+              { what: "出问题时", state: "yes", text: "查平台的文档和社区" },
+              { what: "交给 AI", state: "also", text: "AI 要先搞懂这个平台怎么操作" },
             ],
           },
           {
             name: "Render、Railway、Fly.io",
-            how: "给 AI 平台的 CLI",
+            how: "服务放在平台的服务器上",
             rows: [
-              { what: "blog", state: "yes", text: "用平台的命令修" },
-              { what: "服务器", state: "no", text: "碰不到，平台没开放的就做不了" },
+              { what: "不用平台了", state: "no", text: "要整个迁走，重新部署" },
+              { what: "出问题时", state: "yes", text: "服务器的问题由平台处理" },
+              { what: "交给 AI", state: "also", text: "只能做平台开放的事" },
             ],
           },
         ],
@@ -423,51 +430,67 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     compare: {
       title: "Zeabur alternatives compared",
-      head: ["Option", "Runs on", "Where permissions live", "Tools you can use"],
+      head: ["Option", "Runs on", "Where service settings live", "Tools you can use"],
       rows: [
         [
           "Zeabur OSS",
           "Kubernetes (K3s), with room to add servers",
-          "Kubernetes roles, set per project",
+          "On your server, in the standard Kubernetes format",
           "kubectl, helm, and any Kubernetes tool",
         ],
-        ["Coolify, Dokploy", "Docker", "The platform's panel", "The platform's panel and API"],
+        ["Coolify, Dokploy", "Docker", "The platform's own data", "The platform's panel and API"],
         [
           "Render, Railway, Fly.io",
           "The platform's servers",
-          "Your platform account",
+          "The platform",
           "The platform's panel and CLI",
         ],
       ],
-      note: "In Zeabur OSS, a project role is a Kubernetes RoleBinding, so the panel, kubectl, and AI tools all follow the same permissions. Every service is a plain Kubernetes object that works on any other cluster too.",
-      reach: {
-        task: "One task: have an AI fix the blog service",
+      note: "Zeabur OSS keeps no separate platform data. The panel, kubectl, and AI tools all change the same settings on your server, so your site still opens without the panel.",
+      ways: {
+        task: "After a while",
         cols: [
           {
             name: "Zeabur OSS",
-            how: "Give the AI a role for the blog project only",
+            how: "Your services sit on your server in Kubernetes, a format the whole industry uses, not inside the panel",
             rows: [
-              { what: "blog", state: "yes", text: "Can fix it" },
-              { what: "shop", state: "no", text: "No access" },
-              { what: "Server", state: "no", text: "No server login needed" },
+              { what: "Panel gone", state: "yes", text: "Your site still opens" },
+              {
+                what: "Trouble",
+                state: "yes",
+                text: "Lots of people use it, so answers are easy to find",
+              },
+              {
+                what: "Hand to AI",
+                state: "yes",
+                text: "Claude Code, Codex, and Nuphos already know it and can take over",
+              },
             ],
-            watch: "Nuphos watches and asks you before it changes anything",
           },
           {
             name: "Coolify, Dokploy",
-            how: "Give the AI SSH access to the server",
+            how: "Service settings live in the platform's own data",
             rows: [
-              { what: "blog", state: "yes", text: "Can fix it" },
-              { what: "shop", state: "also", text: "Can change it too" },
-              { what: "Server", state: "also", text: "Can change all of it" },
+              {
+                what: "Panel gone",
+                state: "also",
+                text: "Your web address needs setting up again",
+              },
+              { what: "Trouble", state: "yes", text: "Check the platform's docs and community" },
+              {
+                what: "Hand to AI",
+                state: "also",
+                text: "The AI first has to learn how the platform works",
+              },
             ],
           },
           {
             name: "Render, Railway, Fly.io",
-            how: "Give the AI the platform's CLI",
+            how: "Your services sit on the platform's servers",
             rows: [
-              { what: "blog", state: "yes", text: "Fixes it with the platform's commands" },
-              { what: "Server", state: "no", text: "Out of reach; only what the platform offers" },
+              { what: "Platform gone", state: "no", text: "You move everything and deploy again" },
+              { what: "Trouble", state: "yes", text: "The platform handles server problems" },
+              { what: "Hand to AI", state: "also", text: "Only what the platform allows" },
             ],
           },
         ],
