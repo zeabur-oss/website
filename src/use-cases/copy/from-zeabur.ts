@@ -216,7 +216,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "自架要自己負責哪些維護？",
-          a: "升級 Zeabur 開源版、設定備份並試著還原一次，還有照顧主機，例如系統更新和硬碟空間。不想自己做，可以交給 Nuphos。",
+          a: "主要是兩件事：有新版本時升級，以及在面板上設定備份。升級可以交給 Claude Code 或 Codex 照文件做。主機出問題，例如硬碟快滿了，可以交給 Nuphos，它處理之前會先問你。",
         },
         {
           q: "搬家時網站會暫停嗎？",
@@ -392,7 +392,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "自建要自己负责哪些运维？",
-          a: "升级 Zeabur 开源版、配置备份并试着恢复一次，还有照看服务器，比如系统更新和磁盘空间。不想自己做，可以交给 Nuphos。",
+          a: "主要是两件事：有新版本时升级，以及在面板上配置备份。升级可以交给 Claude Code 或 Codex 按文档操作。服务器出问题，比如磁盘快满了，可以交给 Nuphos，它处理之前会先问你。",
         },
         {
           q: "迁移时网站会中断吗？",
@@ -589,7 +589,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "What do I have to maintain when I self-host?",
-          a: "Upgrading Zeabur OSS, setting up backups and testing a restore once, and looking after the server, such as system updates and disk space. If you would rather not do it yourself, Nuphos can.",
+          a: "Mainly two things: upgrade when a new version comes out, and set up backups in the panel. Claude Code or Codex can do the upgrade by following the docs. When the server has a problem, such as a nearly full disk, Nuphos can handle it and asks you before it changes anything.",
         },
         {
           q: "Will my site go down while I move?",
