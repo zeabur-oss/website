@@ -208,7 +208,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "Zeabur 開源版可以裝在哪些主機商？",
-          a: "任何有公開 IP 的 Linux 主機都可以，例如 AWS、GCP、Hetzner、DigitalOcean、Vultr 或 Linode，80 和 443 埠要能從網路連進來。已經有 Kubernetes 叢集，也可以直接裝進去。",
+          a: "任何有公開 IP 的 Linux 主機都可以，例如 AWS、GCP、阿里雲、騰訊雲、Hetzner、DigitalOcean、Vultr、Linode、Lazco Cloud 或 NCSE，80 和 443 埠要能從網路連進來。已經有 Kubernetes 叢集，也可以直接裝進去。",
         },
         {
           q: "主機要多大？",
@@ -384,7 +384,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "Zeabur 开源版可以装在哪些云服务商？",
-          a: "任何有公网 IP 的 Linux 服务器都可以，例如 AWS、GCP、Hetzner、DigitalOcean、Vultr 或 Linode，80 和 443 端口要能从公网访问。已经有 Kubernetes 集群，也可以直接装进去。",
+          a: "任何有公网 IP 的 Linux 服务器都可以，例如 AWS、GCP、阿里云、腾讯云、Hetzner、DigitalOcean、Vultr、Linode、Lazco Cloud 或 NCSE，80 和 443 端口要能从公网访问。已经有 Kubernetes 集群，也可以直接装进去。",
         },
         {
           q: "服务器需要什么配置？",
@@ -581,7 +581,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "Which providers can I install Zeabur OSS on?",
-          a: "Any Linux server with a public IP address, such as AWS, GCP, Hetzner, DigitalOcean, Vultr, or Linode. Ports 80 and 443 must be reachable from the internet. If you already have a Kubernetes cluster, you can install it there.",
+          a: "Any Linux server with a public IP address, such as AWS, GCP, Alibaba Cloud, Tencent Cloud, Hetzner, DigitalOcean, Vultr, Linode, Lazco Cloud, or NCSE. Ports 80 and 443 must be reachable from the internet. If you already have a Kubernetes cluster, you can install it there.",
         },
         {
           q: "How big a server do I need?",
