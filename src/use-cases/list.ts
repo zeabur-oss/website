@@ -5,6 +5,7 @@ import { docsUrl, localePrefix, type SiteLocale } from "../lib/urls.ts"
 /** The use cases with a page of their own, in the order the menu lists them. */
 export const useCasePages = [
   "from-zeabur",
+  "from-cloud",
   "hosts",
   "high-availability",
   "existing-cluster",
@@ -18,7 +19,7 @@ export const useCaseUrl = (locale: string, page: UseCasePage) => `${useCasesUrl(
 
 type CardId = UseCasePage | "kubesolo" | "team"
 type Card = { tag: string; title: string; line: string }
-type Group = { title: string; cards: [CardId, CardId] }
+type Group = { title: string; cards: CardId[] }
 
 export type HubCopy = {
   meta: { title: string; description: string }
@@ -37,11 +38,12 @@ export type HubCopy = {
 const groups = (titles: string[]): Group[] =>
   (
     [
-      ["from-zeabur", "hosts"],
-      ["high-availability", "kubesolo"],
-      ["existing-cluster", "team"],
+      ["from-zeabur", "from-cloud"],
+      ["hosts", "kubesolo"],
+      ["high-availability", "team"],
+      ["existing-cluster"],
       ["ai", "security"],
-    ] as [CardId, CardId][]
+    ] as CardId[][]
   ).map((cards, i) => {
     return { title: titles[i] ?? "", cards }
   })
@@ -51,7 +53,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "使用情境：搬家、多台主機、接上現有叢集",
       description:
-        "從以前的 Zeabur 搬家、自己選主機商、三台主機組成叢集、讓現有叢集變好用、用 AI 工具操作叢集、擋下 AI 攻擊工具。",
+        "從以前的 Zeabur 或 Railway、Render 搬家、自己選主機商、三台主機組成叢集、讓現有叢集變好用、用 AI 工具操作叢集、擋下 AI 攻擊工具。",
     },
     label: "使用情境",
     title: "搬家、多台主機、\n接上現有叢集",
@@ -59,8 +61,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     related: "其他使用情境",
     cta: { title: "貼給 Claude Code 或 Codex，開始安裝。", link: "所有安裝提示詞" },
     groups: groups([
-      "用過以前的 Zeabur",
+      "要搬家的人",
       "自己架站的開發者",
+      "多台主機和團隊",
       "已經在用 Kubernetes",
       "用 AI 寫程式的人",
     ]),
@@ -69,6 +72,11 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         tag: "搬家",
         title: "從以前的 Zeabur 搬家",
         line: "照搬家指南，用 Claude Code 或 Codex 把服務和資料搬到你的主機。",
+      },
+      "from-cloud": {
+        tag: "搬家",
+        title: "從 Railway、Render 搬到自己的主機",
+        line: "Heroku 和 Fly.io 也可以。服務、變數和資料庫，交給 Claude Code 或 Codex 搬。",
       },
       hosts: {
         tag: "主機",
@@ -111,7 +119,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "使用场景：迁移、多台服务器、接入现有集群",
       description:
-        "从以前的 Zeabur 迁移、自己选云服务商、三台服务器组成集群、让现有集群更好用、用 AI 工具操作集群、挡住 AI 攻击工具。",
+        "从以前的 Zeabur 或 Railway、Render 迁移、自己选云服务商、三台服务器组成集群、让现有集群更好用、用 AI 工具操作集群、挡住 AI 攻击工具。",
     },
     label: "使用场景",
     title: "迁移、多台服务器、\n接入现有集群",
@@ -119,8 +127,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     related: "其他使用场景",
     cta: { title: "用 Claude Code 或 Codex 安装。", link: "所有安装提示词" },
     groups: groups([
-      "用过以前的 Zeabur",
+      "要迁移的人",
       "自己建站的开发者",
+      "多台服务器和团队",
       "已经在用 Kubernetes",
       "用 AI 写代码的人",
     ]),
@@ -129,6 +138,11 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         tag: "迁移",
         title: "从以前的 Zeabur 迁移",
         line: "按迁移指南，用 Claude Code 或 Codex 把服务和数据迁到你的服务器。",
+      },
+      "from-cloud": {
+        tag: "迁移",
+        title: "从 Railway、Render 迁到自己的服务器",
+        line: "Heroku 和 Fly.io 也可以。服务、变量和数据库，交给 Claude Code 或 Codex 迁移。",
       },
       hosts: {
         tag: "服务器",
@@ -171,7 +185,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "Use cases: move in, scale out, or bring your own cluster",
       description:
-        "Move off the old Zeabur, pick your own provider, run three servers as one cluster, open an existing cluster to your team, let AI tools use the cluster, and stop AI attack tools.",
+        "Move off the old Zeabur, Railway or Render, pick your own provider, run three servers as one cluster, open an existing cluster to your team, let AI tools use the cluster, and stop AI attack tools.",
     },
     label: "Use cases",
     title: "Move in, scale out,\nor bring your own cluster",
@@ -182,8 +196,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       link: "All install prompts",
     },
     groups: groups([
-      "You used the old Zeabur",
+      "You are moving",
       "You host your own projects",
+      "Several servers and a team",
       "You already run Kubernetes",
       "You code with AI",
     ]),
@@ -192,6 +207,11 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         tag: "Move",
         title: "Move off the old Zeabur",
         line: "Follow the moving guide: Claude Code or Codex moves your services and data to your server.",
+      },
+      "from-cloud": {
+        tag: "Move",
+        title: "Move from Railway or Render to your own server",
+        line: "Heroku and Fly.io too. Claude Code or Codex moves your services, variables, and databases.",
       },
       hosts: {
         tag: "Servers",
@@ -242,6 +262,7 @@ export function cardUrl(locale: SiteLocale, id: CardId) {
 /** The hub card's colour. */
 export const cardTone: Record<CardId, "violet" | "ink" | "paper" | "orange"> = {
   "from-zeabur": "violet",
+  "from-cloud": "ink",
   hosts: "ink",
   "high-availability": "ink",
   kubesolo: "paper",
