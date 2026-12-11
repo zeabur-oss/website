@@ -56,9 +56,9 @@ const prompt = (locale: SiteLocale, text: string) =>
 export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
   "zh-TW": {
     meta: {
-      title: "Zeabur 停止營運後搬去哪？替代方案比較與搬家方式",
+      title: "Zeabur 停止營運後搬去哪？替代品比較與搬家方式",
       description:
-        "Zeabur 在 2026 年 12 月 31 日停止營運。比較 Zeabur 開源版、Coolify、Render、Railway 和 Fly.io，再用 Claude Code 或 Codex 把服務和資料搬到自己的主機。",
+        "Zeabur 的替代品比較：Zeabur 開源版、Coolify、Render、Railway 和 Fly.io。Zeabur 在 2026 年 12 月 31 日停止營運，可以用 Claude Code 或 Codex 把服務和資料搬到自己的主機。",
     },
     title: "Zeabur 停止營運，",
     accent: "把服務搬到自己的主機。",
@@ -101,7 +101,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
     },
     compare: {
-      title: "Zeabur 替代方案比較",
+      title: "Zeabur 替代品比較",
       head: ["方案", "底層", "服務設定存在哪裡", "能用哪些工具"],
       rows: [
         [
@@ -191,6 +191,10 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常見問題",
       items: [
         {
+          q: "Zeabur 有哪些替代品？",
+          a: "想照以前的方式用專案、服務和範本，選 Zeabur 開源版，裝在你自己的主機上。其他選擇有 Coolify、Dokploy 這類自架面板，以及 Render、Railway、Fly.io 這類雲端平台，差別見上面的比較。",
+        },
+        {
           q: "Zeabur 開源版只能用來搬以前的 Zeabur 專案嗎？",
           a: "不是。它是一般的部署面板，新的專案也能從 Git、映像檔或範本部署。從其他平台搬來的服務也一樣。",
         },
@@ -228,9 +232,9 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "Zeabur 停止运营后迁到哪？替代方案对比与迁移方法",
+      title: "Zeabur 停止运营后迁到哪？替代品对比与迁移方法",
       description:
-        "Zeabur 在 2026 年 12 月 31 日停止运营。对比 Zeabur 开源版、Coolify、Render、Railway 和 Fly.io，再用 Claude Code 或 Codex 把服务和数据迁到自己的服务器。",
+        "Zeabur 的替代品对比：Zeabur 开源版、Coolify、Render、Railway 和 Fly.io。Zeabur 在 2026 年 12 月 31 日停止运营，可以用 Claude Code 或 Codex 把服务和数据迁到自己的服务器。",
     },
     title: "Zeabur 停止运营，",
     accent: "把服务迁到自己的服务器。",
@@ -273,7 +277,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
     },
     compare: {
-      title: "Zeabur 替代方案对比",
+      title: "Zeabur 替代品对比",
       head: ["方案", "底层", "服务配置存在哪里", "能用哪些工具"],
       rows: [
         [
@@ -363,6 +367,10 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常见问题",
       items: [
         {
+          q: "Zeabur 有哪些替代品？",
+          a: "想按以前的方式用项目、服务和模板，选 Zeabur 开源版，装在你自己的服务器上。其他选择有 Coolify、Dokploy 这类自建面板，以及 Render、Railway、Fly.io 这类云平台，区别见上面的对比。",
+        },
+        {
           q: "Zeabur 开源版只能用来迁移以前的 Zeabur 项目吗？",
           a: "不是。它是通用的部署面板，新项目也能从 Git、镜像或模板部署。从其他平台迁过来的服务也一样。",
         },
@@ -402,7 +410,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     meta: {
       title: "Zeabur is shutting down: alternatives and how to move",
       description:
-        "Zeabur shuts down on December 31, 2026. Compare Zeabur OSS, Coolify, Render, Railway, and Fly.io, then move your services and data to your own server with Claude Code or Codex.",
+        "Zeabur alternatives compared: Zeabur OSS, Coolify, Render, Railway, and Fly.io. Zeabur shuts down on December 31, 2026, and Claude Code or Codex can move your services and data to your own server.",
     },
     title: "Zeabur is shutting down.",
     accent: "Move your services to your own server.",
@@ -555,6 +563,10 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     faq: {
       title: "Questions",
       items: [
+        {
+          q: "What are the alternatives to Zeabur?",
+          a: "To keep using projects, services, and templates the way you did, choose Zeabur OSS and run it on your own server. Other options are self-hosted panels such as Coolify and Dokploy, and cloud platforms such as Render, Railway, and Fly.io. The comparison above shows how they differ.",
+        },
         {
           q: "Is Zeabur OSS only for moving old Zeabur projects?",
           a: "No. It is a general deploy panel, and new projects deploy from Git, an image, or a template. Services you move from other platforms work the same way.",
