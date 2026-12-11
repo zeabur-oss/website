@@ -56,9 +56,9 @@ const prompt = (locale: SiteLocale, text: string) =>
 export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
   "zh-TW": {
     meta: {
-      title: "Zeabur 停止營運後搬去哪？替代方案比較與搬家方式",
+      title: "Zeabur 停止營運後搬去哪？替代品比較與搬家方式",
       description:
-        "Zeabur 在 2026 年 12 月 31 日停止營運。比較 Zeabur 開源版、Coolify、Render、Railway 和 Fly.io，再用 Claude Code 或 Codex 把服務和資料搬到自己的主機。",
+        "Zeabur 的替代品比較：Zeabur 開源版、Coolify、Render、Railway 和 Fly.io。Zeabur 在 2026 年 12 月 31 日停止營運，可以用 Claude Code 或 Codex 把服務和資料搬到自己的主機。",
     },
     title: "Zeabur 停止營運，",
     accent: "把服務搬到自己的主機。",
@@ -101,7 +101,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
     },
     compare: {
-      title: "Zeabur 替代方案比較",
+      title: "Zeabur 替代品比較",
       head: ["方案", "底層", "服務設定存在哪裡", "能用哪些工具"],
       rows: [
         [
@@ -191,28 +191,40 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常見問題",
       items: [
         {
-          q: "Zeabur 什麼時候停止營運？",
-          a: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。你的方案可能更早到期，以自己的到期日安排搬家。",
+          q: "Zeabur 有哪些替代品？",
+          a: "想照以前的方式用專案、服務和範本，選 Zeabur 開源版，裝在你自己的主機上。其他選擇有 Coolify、Dokploy 這類自架面板，以及 Render、Railway、Fly.io 這類雲端平台，差別見上面的比較。",
         },
         {
-          q: "有和 Zeabur 用法一樣的替代方案嗎？",
-          a: "Zeabur 開源版。專案、服務、網域、變數和範本的用法一樣，差別是在你自己的主機上執行，由你維護。",
+          q: "Zeabur 開源版只能用來搬以前的 Zeabur 專案嗎？",
+          a: "不是。它是一般的部署面板，新的專案也能從 Git、映像檔或範本部署。從其他平台搬來的服務也一樣。",
         },
         {
-          q: "Zeabur 開源版要錢嗎？",
-          a: "不收費，也沒有用量計費。主機和 S3 備份等基礎設施的費用，付給你選的服務商。",
+          q: "不會 Kubernetes，可以用 Zeabur 開源版嗎？",
+          a: "可以。部署、網域和變數都在面板上操作，和以前的 Zeabur 一樣。遇到問題時，可以請 Claude Code 或 Codex 用 kubectl 幫你查。",
+        },
+        {
+          q: "自架和雲端平台，長期用哪個划算？",
+          a: "Zeabur 開源版不收費，也沒有用量計費。自架的費用是主機和備份儲存空間，付給你選的服務商，另外加上你維護主機的時間。雲端平台的費用裡已經包含主機的維護。",
+        },
+        {
+          q: "Zeabur 開源版可以裝在哪些主機商？",
+          a: "任何有公開 IP 的 Linux 主機都可以，例如 AWS、GCP、阿里雲、騰訊雲、Hetzner、DigitalOcean、Vultr、Linode、Lazco Cloud 或 NCSE，80 和 443 埠要能從網路連進來。已經有 Kubernetes 叢集，也可以直接裝進去。",
         },
         {
           q: "主機要多大？",
           a: "服務在以前的 Zeabur 上用掉多少記憶體，新主機就要放得下。另外要留一些給 K3s 和 Zeabur 開源版。要從 Git 建置，至少 4 GiB。磁碟至少空出 30 GiB，再加上要搬的資料，並留些餘裕。",
         },
         {
-          q: "資料庫和磁碟的資料會一起搬嗎？",
-          a: "會。你選好要搬的服務，AI 就匯出這些服務的資料庫和磁碟資料，在新主機上還原，測試過、你也確認後才切換。",
+          q: "自架要自己負責哪些維護？",
+          a: "主要是兩件事：有新版本時升級，以及在面板上設定備份。升級可以交給 Claude Code 或 Codex 照文件做。主機出問題，例如硬碟快滿了，可以交給 Nuphos，它處理之前會先問你。",
         },
         {
-          q: "不想自己維護主機怎麼辦？",
-          a: "用 Nuphos。它原生支援 Zeabur 開源版，綁定雲端帳號後，AI SRE 會幫你處理主機的問題並回報，改動主機之前會先問你。",
+          q: "搬家時網站會暫停嗎？",
+          a: "會暫停一下。新主機上的服務測試好之後才切換：停掉舊的服務、最後同步一次資料，再改 DNS。暫停的時間是最後一次同步加上 DNS 生效的時間。",
+        },
+        {
+          q: "資料庫和磁碟的資料會一起搬嗎？",
+          a: "會。你選好要搬的服務，AI 就匯出這些服務的資料庫和磁碟資料，在新主機上還原，測試過、你也確認後才切換。",
         },
       ],
     },
@@ -220,9 +232,9 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "Zeabur 停止运营后迁到哪？替代方案对比与迁移方法",
+      title: "Zeabur 停止运营后迁到哪？替代品对比与迁移方法",
       description:
-        "Zeabur 在 2026 年 12 月 31 日停止运营。对比 Zeabur 开源版、Coolify、Render、Railway 和 Fly.io，再用 Claude Code 或 Codex 把服务和数据迁到自己的服务器。",
+        "Zeabur 的替代品对比：Zeabur 开源版、Coolify、Render、Railway 和 Fly.io。Zeabur 在 2026 年 12 月 31 日停止运营，可以用 Claude Code 或 Codex 把服务和数据迁到自己的服务器。",
     },
     title: "Zeabur 停止运营，",
     accent: "把服务迁到自己的服务器。",
@@ -265,7 +277,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       ],
     },
     compare: {
-      title: "Zeabur 替代方案对比",
+      title: "Zeabur 替代品对比",
       head: ["方案", "底层", "服务配置存在哪里", "能用哪些工具"],
       rows: [
         [
@@ -355,28 +367,40 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常见问题",
       items: [
         {
-          q: "Zeabur 什么时候停止运营？",
-          a: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。你的套餐可能更早到期，按自己的到期日安排迁移。",
+          q: "Zeabur 有哪些替代品？",
+          a: "想按以前的方式用项目、服务和模板，选 Zeabur 开源版，装在你自己的服务器上。其他选择有 Coolify、Dokploy 这类自建面板，以及 Render、Railway、Fly.io 这类云平台，区别见上面的对比。",
         },
         {
-          q: "有和 Zeabur 用法一样的替代方案吗？",
-          a: "Zeabur 开源版。项目、服务、域名、变量和模板的用法一样，区别是运行在你自己的服务器上，由你维护。",
+          q: "Zeabur 开源版只能用来迁移以前的 Zeabur 项目吗？",
+          a: "不是。它是通用的部署面板，新项目也能从 Git、镜像或模板部署。从其他平台迁过来的服务也一样。",
         },
         {
-          q: "Zeabur 开源版要钱吗？",
-          a: "不收费，也没有按用量计费。服务器和 S3 备份等基础设施的费用，付给你选的云服务商。",
+          q: "不会 Kubernetes，可以用 Zeabur 开源版吗？",
+          a: "可以。部署、域名和变量都在面板上操作，和以前的 Zeabur 一样。遇到问题时，可以让 Claude Code 或 Codex 用 kubectl 帮你排查。",
+        },
+        {
+          q: "自建和云平台，长期用哪个更划算？",
+          a: "Zeabur 开源版不收费，也没有按用量计费。自建的费用是服务器和备份存储，付给你选的云服务商，另外加上你维护服务器的时间。云平台的费用里已经包含服务器的维护。",
+        },
+        {
+          q: "Zeabur 开源版可以装在哪些云服务商？",
+          a: "任何有公网 IP 的 Linux 服务器都可以，例如 AWS、GCP、阿里云、腾讯云、Hetzner、DigitalOcean、Vultr、Linode、Lazco Cloud 或 NCSE，80 和 443 端口要能从公网访问。已经有 Kubernetes 集群，也可以直接装进去。",
         },
         {
           q: "服务器需要什么配置？",
           a: "服务在以前的 Zeabur 上用掉多少内存，新服务器就要放得下。另外要给 K3s 和 Zeabur 开源版留一些。要从 Git 构建，至少 4 GiB。磁盘至少空出 30 GiB，再加上要迁移的数据，并留些余量。",
         },
         {
-          q: "数据库和磁盘的数据会一起迁移吗？",
-          a: "会。你选好要迁移的服务，AI 就导出这些服务的数据库和磁盘数据，在新服务器上恢复，测试通过、你也确认后才切换。",
+          q: "自建要自己负责哪些运维？",
+          a: "主要是两件事：有新版本时升级，以及在面板上配置备份。升级可以交给 Claude Code 或 Codex 按文档操作。服务器出问题，比如磁盘快满了，可以交给 Nuphos，它处理之前会先问你。",
         },
         {
-          q: "不想自己维护服务器怎么办？",
-          a: "用 Nuphos。它原生支持 Zeabur 开源版，绑定云账号后，AI SRE 会帮你处理服务器的问题并汇报，改动服务器之前会先问你。",
+          q: "迁移时网站会中断吗？",
+          a: "会中断一会儿。新服务器上的服务测试好之后才切换：停掉旧的服务、最后同步一次数据，再改 DNS。中断的时间是最后一次同步加上 DNS 生效的时间。",
+        },
+        {
+          q: "数据库和磁盘的数据会一起迁移吗？",
+          a: "会。你选好要迁移的服务，AI 就导出这些服务的数据库和磁盘数据，在新服务器上恢复，测试通过、你也确认后才切换。",
         },
       ],
     },
@@ -386,7 +410,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     meta: {
       title: "Zeabur is shutting down: alternatives and how to move",
       description:
-        "Zeabur shuts down on December 31, 2026. Compare Zeabur OSS, Coolify, Render, Railway, and Fly.io, then move your services and data to your own server with Claude Code or Codex.",
+        "Zeabur alternatives compared: Zeabur OSS, Coolify, Render, Railway, and Fly.io. Zeabur shuts down on December 31, 2026, and Claude Code or Codex can move your services and data to your own server.",
     },
     title: "Zeabur is shutting down.",
     accent: "Move your services to your own server.",
@@ -540,28 +564,40 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "Questions",
       items: [
         {
-          q: "When does Zeabur shut down?",
-          a: "The old Zeabur closes on December 31, 2026. Your plan may end earlier, so plan the move around your own end date.",
+          q: "What are the alternatives to Zeabur?",
+          a: "To keep using projects, services, and templates the way you did, choose Zeabur OSS and run it on your own server. Other options are self-hosted panels such as Coolify and Dokploy, and cloud platforms such as Render, Railway, and Fly.io. The comparison above shows how they differ.",
         },
         {
-          q: "Is there an alternative that works like Zeabur?",
-          a: "Zeabur OSS. Projects, services, domains, variables, and templates work the same way. The difference is that it runs on your own server and you look after it.",
+          q: "Is Zeabur OSS only for moving old Zeabur projects?",
+          a: "No. It is a general deploy panel, and new projects deploy from Git, an image, or a template. Services you move from other platforms work the same way.",
         },
         {
-          q: "Does Zeabur OSS cost anything?",
-          a: "No, and there is no usage billing. You pay your provider for the infrastructure, such as the server and S3 backup storage.",
+          q: "Can I use Zeabur OSS without knowing Kubernetes?",
+          a: "Yes. You deploy, add domains, and set variables in the panel, as on the old Zeabur. When something goes wrong, Claude Code or Codex can look into it with kubectl for you.",
+        },
+        {
+          q: "Is self-hosting cheaper than a cloud platform in the long run?",
+          a: "Zeabur OSS is free, with no usage billing. Self-hosting costs the server and backup storage, paid to your provider, plus the time you spend looking after the server. A cloud platform's price already includes looking after its servers.",
+        },
+        {
+          q: "Which providers can I install Zeabur OSS on?",
+          a: "Any Linux server with a public IP address, such as AWS, GCP, Alibaba Cloud, Tencent Cloud, Hetzner, DigitalOcean, Vultr, Linode, Lazco Cloud, or NCSE. Ports 80 and 443 must be reachable from the internet. If you already have a Kubernetes cluster, you can install it there.",
         },
         {
           q: "How big a server do I need?",
           a: "Enough memory for what your services used on the old Zeabur, plus some room for K3s and Zeabur OSS. To build from Git, use at least 4 GiB. Keep at least 30 GiB of disk free, plus the size of the data you move and some spare room.",
         },
         {
-          q: "Do database and disk data move too?",
-          a: "Yes. The AI exports the database and disk data of the services you chose, restores it on the new server, and switches over only after the tests pass and you agree.",
+          q: "What do I have to maintain when I self-host?",
+          a: "Mainly two things: upgrade when a new version comes out, and set up backups in the panel. Claude Code or Codex can do the upgrade by following the docs. When the server has a problem, such as a nearly full disk, Nuphos can handle it and asks you before it changes anything.",
         },
         {
-          q: "What if I do not want to look after a server?",
-          a: "Use Nuphos. It supports Zeabur OSS out of the box: connect your cloud account, and its AI SRE handles problems on your servers, reports back, and asks you before it changes a server.",
+          q: "Will my site go down while I move?",
+          a: "Briefly. You switch over only after the services on the new server pass their tests: stop the old services, sync the data one last time, then change DNS. The pause lasts as long as that last sync plus the time DNS takes to update.",
+        },
+        {
+          q: "Do database and disk data move too?",
+          a: "Yes. The AI exports the database and disk data of the services you chose, restores it on the new server, and switches over only after the tests pass and you agree.",
         },
       ],
     },
