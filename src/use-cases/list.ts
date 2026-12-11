@@ -61,7 +61,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     related: "其他使用情境",
     cta: { title: "貼給 Claude Code 或 Codex，開始安裝。", link: "所有安裝提示詞" },
     groups: groups([
-      "要搬家的人",
+      "從其他平台遷移",
       "自己架站的開發者",
       "多台主機和團隊",
       "已經在用 Kubernetes",
@@ -127,7 +127,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     related: "其他使用场景",
     cta: { title: "用 Claude Code 或 Codex 安装。", link: "所有安装提示词" },
     groups: groups([
-      "要迁移的人",
+      "从其他平台迁移",
       "自己建站的开发者",
       "多台服务器和团队",
       "已经在用 Kubernetes",
@@ -196,7 +196,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       link: "All install prompts",
     },
     groups: groups([
-      "You are moving",
+      "Moving from another platform",
       "You host your own projects",
       "Several servers and a team",
       "You already run Kubernetes",
