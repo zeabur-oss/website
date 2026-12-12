@@ -126,11 +126,11 @@ const zhTW: LandingCopy = {
   stage: {
     main: {
       id: "project-services",
-      alt: "shop 專案的服務清單，右邊是網域、儲存空間、資料庫和備份",
+      alt: "shop 專案的服務清單，右邊是網域、儲存空間和備份",
     },
     templates: { id: "template-list", alt: "應用程式範本：搜尋 n8n，列出可以直接部署的版本" },
     tagTemplates: "範本：搜尋 n8n，選一個部署",
-    tagProject: "專案頁：網域、資料庫、備份",
+    tagProject: "專案頁：服務、網域、備份",
   },
   intro: {
     title: "在自己的伺服器上\n部署、加網域、備份資料庫。",
@@ -174,7 +174,7 @@ const zhTW: LandingCopy = {
       },
       {
         id: "rollback-review",
-        alt: "回滾到 #2 之前，先列出會撤銷哪些變更",
+        alt: "回滾到 #1 之前，先列出會撤銷哪些變更",
         before: "git revert 再部署一次",
         title: "新版有問題，退回上一版",
         body: "從部署紀錄挑一版退回去，套用前先看會改什麼。",
@@ -254,11 +254,11 @@ const zhTW: LandingCopy = {
         slug: "cluster/diagnosis",
         main: {
           id: "service-problem",
-          alt: "服務概覽的出了什麼問題：worker 反覆崩潰，附怎麼處理和開啟日誌、終端機按鈕",
+          alt: "worker 反覆崩潰，服務概覽提供日誌、終端機和複製診斷的按鈕",
         },
         detail: {
           id: "home-problems",
-          alt: "首頁的需要你處理，依原因分組",
+          alt: "首頁列出問題，依原因分組",
           label: "同一個原因，合成一組",
         },
       },
@@ -394,10 +394,10 @@ const zhCN: LandingCopy = {
 每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
   },
   stage: {
-    main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储、数据库和备份" },
+    main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储和备份" },
     templates: { id: "template-list", alt: "应用模板：搜索 n8n，列出可以直接部署的版本" },
     tagTemplates: "模板：搜索 n8n，选一个部署",
-    tagProject: "项目页：域名、数据库、备份",
+    tagProject: "项目页：服务、域名、备份",
   },
   intro: {
     title: "在自己的服务器上\n部署应用、绑定域名、备份数据库。",
@@ -441,7 +441,7 @@ const zhCN: LandingCopy = {
       },
       {
         id: "rollback-review",
-        alt: "回滚到 #2 之前，先列出会撤销哪些变更",
+        alt: "回滚到 #1 之前，先列出会撤销哪些变更",
         before: "git revert 再部署一次",
         title: "新版有问题，回到上一版",
         body: "从部署记录挑一版回滚，应用前先看会改什么。",
@@ -521,11 +521,11 @@ const zhCN: LandingCopy = {
         slug: "cluster/diagnosis",
         main: {
           id: "service-problem",
-          alt: "服务概览的出了什么问题：worker 反复崩溃，附有怎么处理以及打开日志、终端按钮",
+          alt: "worker 反复崩溃，服务概览提供日志、终端和复制诊断按钮",
         },
         detail: {
           id: "home-problems",
-          alt: "首页的需要你处理，按原因分组",
+          alt: "首页列出问题，按原因分组",
           label: "同一个原因，合成一组",
         },
       },
@@ -663,14 +663,14 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   stage: {
     main: {
       id: "project-services",
-      alt: "The shop project's services. Domains, storage, databases and backups are on the right",
+      alt: "The shop project's services. Domains, storage and backups are on the right",
     },
     templates: {
       id: "template-list",
       alt: "App templates: a search for n8n lists versions ready to deploy",
     },
     tagTemplates: "Templates: search n8n and deploy one",
-    tagProject: "Project page: domains, databases, backups",
+    tagProject: "Project page: services, domains, backups",
   },
   intro: {
     title: "Deploy, add domains, and back up databases\non your own servers.",
@@ -719,7 +719,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
       {
         id: "rollback-review",
-        alt: "Before the rollback to #2, a list of the changes it undoes",
+        alt: "Before the rollback to #1, a list of the changes it undoes",
         before: "git revert, deploy again",
         title: "Bad release? Go back",
         body: "Pick an earlier release from the deploy history and see what changes before you apply it.",
@@ -799,11 +799,11 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         slug: "cluster/diagnosis",
         main: {
           id: "service-problem",
-          alt: "What's wrong on the service Overview: worker keeps crashing, with What to do and buttons for logs and the terminal",
+          alt: "The worker service keeps crashing. Its overview offers logs, a terminal and Copy diagnosis",
         },
         detail: {
           id: "home-problems",
-          alt: "Needs you on Home, grouped by cause",
+          alt: "Problems on Home, grouped by cause",
           label: "One cause, one group",
         },
       },

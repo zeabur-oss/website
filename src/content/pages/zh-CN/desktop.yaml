@@ -57,17 +57,17 @@ how:
         alt: "“项目”页的“其他 Namespace”列出集群中尚未成为项目的 Namespace"
       detail:
         id: "project-services"
-        alt: "项目页列出导入后的各个服务"
+        alt: "shop 项目列出服务、副本数和资源用量"
         label: "就是你熟悉的项目页"
     - title: 哪里要处理，一眼就能看到
       body: 首页列出整个集群里需要处理的服务，用直白的话说明原因和接下来能做什么，比如内存不够时直接调整。
       icon: first_aid_kit
       main:
         id: "home-problems"
-        alt: "首页的需要你处理，按原因分为节点、集群外部、配置、应用出错等组，每项附有日志或事件按钮"
+        alt: "首页列出问题，按原因分为节点、集群外部、配置、应用出错等组，每项附有日志或事件按钮"
       detail:
         id: "service-problem"
-        alt: "服务概览的出了什么问题：worker 反复崩溃，附有怎么处理以及打开日志、终端按钮"
+        alt: "worker 反复崩溃，服务概览提供日志、终端和复制诊断按钮"
         label: "原因和怎么处理写在一起"
 details:
   title: 各版本怎么安装和更新

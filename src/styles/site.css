@@ -312,7 +312,7 @@
     border: var(--stroke) solid var(--site-line);
     border-radius: 0.375rem;
     object-fit: cover;
-    object-position: top left;
+    object-position: bottom left;
     @media (width >= 48rem) {
       display: block;
       width: calc(100% - 2rem);

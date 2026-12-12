@@ -4,6 +4,7 @@
 import { expect, test } from "bun:test"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
+import { OG_HEIGHT, OG_WIDTH } from "../src/lib/seo.ts"
 import { group } from "../src/lib/capture.ts"
 
 const dist = join(import.meta.dir, "..", "dist")
@@ -43,7 +44,7 @@ test("docs text links stay on the site", () => {
   expect(wrong).toEqual([])
 })
 
-test("every page's social image is built", () => {
+test("every page's social image is a PNG with the advertised dimensions", () => {
   const missing: string[] = []
   for (const page of [...pages(dist), join(dist, "404.html")]) {
     const html = readFileSync(page, "utf8")
@@ -53,8 +54,40 @@ test("every page's social image is built", () => {
       /<meta property="og:image" content="https:\/\/oss\.zeabur\.com([^"]+)"/,
     )
     if (!image) missing.push(`${page.slice(dist.length)}: no og:image`)
-    else if (!existsSync(join(dist, group(image))))
-      missing.push(`${page.slice(dist.length)}: ${group(image)}`)
+    else {
+      const path = join(dist, group(image))
+      if (!existsSync(path)) {
+        missing.push(`${page.slice(dist.length)}: ${group(image)}`)
+        continue
+      }
+      // PNG signature and IHDR width and height.
+      const png = readFileSync(path)
+      expect(png.toString("hex", 0, 8), path).toBe("89504e470d0a1a0a")
+      expect(png.readUInt32BE(16), path).toBe(OG_WIDTH)
+      expect(png.readUInt32BE(20), path).toBe(OG_HEIGHT)
+    }
+  }
+  expect(missing).toEqual([])
+})
+
+test("local images and picture sources resolve on every built page", () => {
+  const missing: string[] = []
+  for (const page of [...pages(dist), join(dist, "404.html")]) {
+    const html = readFileSync(page, "utf8")
+    const base = new URL(page.slice(dist.length), "https://oss.zeabur.com")
+    for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
+      for (const match of tag.matchAll(/\s(src|srcset)="([^"]*)"/g)) {
+        const value = match[2] ?? ""
+        if (value.startsWith("data:")) continue
+        for (const candidate of match[1] === "srcset" ? value.split(",") : [value]) {
+          const src = candidate.trim().split(/\s+/)[0] ?? ""
+          const url = new URL(src, base)
+          if (url.origin !== base.origin) continue
+          const file = join(dist, decodeURIComponent(url.pathname))
+          if (!src || !existsSync(file)) missing.push(`${base.pathname}: ${src}`)
+        }
+      }
+    }
   }
   expect(missing).toEqual([])
 })

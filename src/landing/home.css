@@ -301,6 +301,12 @@
   position: relative;
   padding-bottom: 3rem;
 }
+/* Keep the services in view when alerts grow above the table. */
+.stage-main {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: bottom;
+}
 .stage-shot {
   display: block;
   height: auto;
