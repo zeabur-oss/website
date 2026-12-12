@@ -34,6 +34,29 @@ const chip = (on: boolean) => (on ? "chip-on" : "chip-off")
       ))}
     </g>
   )}
+  {page === "from-cloud" && (
+    <g>
+      <line x1="132" y1="100" x2="196" y2="100" class="link" />
+      <g class="off">
+        <rect x="30" y="96" width="104" height="36" rx="18" class="cloud" />
+        <circle cx="62" cy="96" r="22" class="cloud" />
+        <circle cx="94" cy="86" r="30" class="cloud" />
+        <circle cx="118" cy="104" r="18" class="cloud" />
+      </g>
+      {[150, 178].map((x) => (
+        <rect x={x - 12} y="91" width="24" height="18" rx="9" class="chip-moved" />
+      ))}
+      <g transform={server(252, 112, 0.7)}>
+        <rect x="-72" y="-30" width="144" height="34" rx="14" class="top" />
+        <rect x="-72" y="-16" width="144" height="40" rx="10" class="front" />
+        <rect x="-58" y="0" width="5" height="10" rx="2.5" class="port" />
+        <circle cx="58" cy="5" r="3" class="led" />
+      </g>
+      {[222, 252, 282].map((x) => (
+        <rect x={x - 12} y="70" width="24" height="12" rx="6" class="chip-on" />
+      ))}
+    </g>
+  )}
   {page === "minis" && (
     <g>
       <line x1="8" y1="100" x2="34" y2="100" class="arrow" />
@@ -203,6 +226,9 @@ const chip = (on: boolean) => (on ? "chip-on" : "chip-off")
     stroke: var(--site-accent);
     stroke-width: 1.5;
     stroke-dasharray: 3 3;
+  }
+  .cloud {
+    fill: var(--site-line-strong);
   }
   .off {
     opacity: 0.35;

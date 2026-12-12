@@ -15,6 +15,7 @@ import { renderOg, sentences, type OgCard, type Scene } from "../../lib/og.ts"
 import { summary } from "../../lib/seo.ts"
 import { aiCopy } from "../../use-cases/copy/ai.ts"
 import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
+import { fromCloudCopy } from "../../use-cases/copy/from-cloud.ts"
 import { fromZeaburCopy } from "../../use-cases/copy/from-zeabur.ts"
 import { highAvailabilityCopy } from "../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../use-cases/copy/hosts.ts"
@@ -134,6 +135,7 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
 
 const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
   "from-zeabur": fromZeaburCopy,
+  "from-cloud": fromCloudCopy,
   hosts: hostsCopy,
   "high-availability": highAvailabilityCopy,
   "existing-cluster": existingClusterCopy,

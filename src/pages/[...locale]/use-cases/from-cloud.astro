@@ -1,0 +1,131 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
+import { fromCloudCopy } from "../../../use-cases/copy/from-cloud.ts"
+import FromZeaburArt from "../../../use-cases/FromZeaburArt.astro"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Prompt from "../../../use-cases/Prompt.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const locale = siteLocale(Astro.currentLocale)
+const t = fromCloudCopy[locale]
+const art = ["data", "free", "same", "ai"] as const
+const guide = docsUrl(locale, "zeabur", "get-started/from-other-platforms")
+const schema = {
+  "@type": "FAQPage",
+  name: t.meta.title,
+  description: t.meta.description,
+  mainEntity: t.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+}
+---
+
+<UseCasePage
+  page="from-cloud"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["hosts", "ai", "from-zeabur"]}
+  schema={schema}
+>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
+    <Prompt id="from-cloud-prompt" text={t.prompt} class="mt-10" />
+    <p class="mt-6">
+      <a href={guide} class="more">
+        {t.guide}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </p>
+    <div slot="aside" class="fz-hero-art">
+      <FromZeaburArt kind="move" />
+    </div>
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="why">
+    <Heading id="why" title={t.why.title} />
+    <ul class="fz-why">
+      {t.why.items.map((item, i) => (
+        <li class="fz-why-card">
+          <div class="fz-why-art">
+            <FromZeaburArt kind={art[i]!} />
+          </div>
+          <h3>
+            <HeadingText text={item.title} />
+          </h3>
+          <p>
+            <HeadingText text={item.body} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="map">
+    <Heading id="map" title={t.map.title} />
+    <div class="uc-compare mt-10">
+      <table>
+        <thead>
+          <tr>
+            {t.map.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.map.rows.map(([from, to]) => (
+            <tr>
+              <th scope="row">{from}</th>
+              <td>
+                <HeadingText text={to} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="uc-note mt-8 max-w-[44rem]">
+      <HeadingText text={t.map.note} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="steps">
+    <Heading id="steps" title={t.steps.title} />
+    <ol class="uc-cards uc-cards-4">
+      {t.steps.items.map((s, i) => (
+        <li class="uc-card">
+          <span class="uc-step-n">{i + 1}</span>
+          <h3>
+            <HeadingText text={s.title} />
+          </h3>
+          <p>
+            <HeadingText text={s.body} />
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="uc-note mt-10 max-w-[44rem]">
+      <HeadingText text={t.steps.you} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="faq">
+    <Heading id="faq" title={t.faq.title} />
+    <dl class="uc-rows">
+      {t.faq.items.map((item) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={item.q} />
+          </dt>
+          <dd>
+            <HeadingText text={item.a} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</UseCasePage>
