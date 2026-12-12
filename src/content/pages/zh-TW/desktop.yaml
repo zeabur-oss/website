@@ -57,17 +57,17 @@ how:
         alt: "「專案」頁的「其他 Namespace」列出叢集裡還不是專案的 Namespace"
       detail:
         id: "project-services"
-        alt: "專案頁列出匯入後的各個服務"
+        alt: "shop 專案列出服務、副本數和資源用量"
         label: "就是你熟悉的專案頁"
     - title: 哪裡要處理，一眼就看到
       body: 首頁列出整個叢集裡需要處理的服務，用白話說明原因和接下來能做什麼，例如記憶體不夠時直接調整。
       icon: first_aid_kit
       main:
         id: "home-problems"
-        alt: "首頁的需要你處理，依原因分成節點、叢集外部、設定、應用程式出錯等幾組，每項附日誌或事件按鈕"
+        alt: "首頁列出問題，依原因分成節點、叢集外部、設定、應用程式出錯等幾組，每項附日誌或事件按鈕"
       detail:
         id: "service-problem"
-        alt: "服務概覽的出了什麼問題：worker 反覆崩潰，附怎麼處理和開啟日誌、終端機按鈕"
+        alt: "worker 反覆崩潰，服務概覽提供日誌、終端機和複製診斷的按鈕"
         label: "原因和怎麼處理寫在一起"
 details:
   title: 各版本怎麼安裝和更新

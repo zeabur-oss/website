@@ -17,7 +17,7 @@ export type ProductCopy = {
 
 const zhTW: ProductCopy = {
   shots: {
-    project: "shop 專案頁。worker 反覆崩潰，排在「需要處理」第一列。",
+    project: "shop 專案頁。worker 反覆崩潰，列在「需要處理」中。",
     diagnosis:
       "worker 重新啟動了 14 次。錯誤在重新啟動前那一次執行的日誌裡，旁邊有開啟日誌的按鈕。",
     "change-review": "儲存 web 的變更前，先看 YAML 差異：NODE_ENV 從 production 改成 staging。",
@@ -43,7 +43,7 @@ const zhTW: ProductCopy = {
 
 const zhCN: ProductCopy = {
   shots: {
-    project: "shop 项目页。worker 反复崩溃，排在“需要处理”第一行。",
+    project: "shop 项目页。worker 反复崩溃，列在“需要处理”中。",
     diagnosis: "worker 重启了 14 次。错误在重启前那一次运行的日志里，旁边有打开日志的按钮。",
     "change-review": "保存 web 的变更前，先看 YAML 差异：NODE_ENV 从 production 改成 staging。",
     database:
@@ -68,7 +68,7 @@ const zhCN: ProductCopy = {
 
 const en: ProductCopy = {
   shots: {
-    project: "The shop project page. worker keeps crashing, so it is first under Needs attention.",
+    project: "The shop project page. worker keeps crashing, so it appears under Needs attention.",
     diagnosis:
       "worker has restarted 14 times. The error is in the logs of the run before the restart, and a button next to it opens them.",
     "change-review":

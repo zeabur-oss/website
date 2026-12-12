@@ -57,17 +57,17 @@ how:
         alt: "Other namespaces on the Projects page lists namespaces in the cluster that aren't projects yet"
       detail:
         id: "project-services"
-        alt: "Project page listing the imported services"
+        alt: "The shop project lists services, replica counts and resource usage"
         label: "Your projects, the page you know"
     - title: See what needs attention
       body: Home lists the services across the cluster that need attention, says why in plain words, and what you can do next, such as raising a memory limit.
       icon: first_aid_kit
       main:
         id: "home-problems"
-        alt: "Needs you on Home, grouped by cause into node, outside the cluster, settings, errors in the app, and similar groups, with a logs or events button on each item"
+        alt: "Problems on Home, grouped by cause into node, outside the cluster, settings, errors in the app, and similar groups, with a logs or events button on each item"
       detail:
         id: "service-problem"
-        alt: "What's wrong on the service Overview: worker keeps crashing, with What to do and buttons for logs and the terminal"
+        alt: "The worker service keeps crashing. Its overview offers logs, a terminal and Copy diagnosis"
         label: "The cause, with what to do"
 details:
   title: How each download installs and updates

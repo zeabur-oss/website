@@ -19,7 +19,7 @@ highlights:
       icon: git_branch
       main:
         id: "git-form"
-        alt: "從 Git 部署表單，上方是連結 GitHub，填好儲存庫網址，建置方式為 Railpack，下方是名稱、連接埠與儲存庫存取"
+        alt: "從 Git 網址部署，選用 Railpack 並填入服務名稱、連接埠和公開網域"
     - title: Railpack 建置不了，就讓 AI 寫 Dockerfile
       body: 沒有 Dockerfile、Railpack 也建置不起來時，可以改用 agent 建置方式：你選的模型會讀程式碼、寫 Dockerfile 並試著建置，建置成功才交給你。Anthropic、OpenAI，或自己架的 Ollama、vLLM 都能用，API 金鑰用你自己的。
       icon: ai

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs"
+import { anyShot, identityShot, shot, type ShotImage } from "../../landing/shots.ts"
 import sharp from "sharp"
 import type { APIRoute, GetStaticPaths } from "astro"
 import { getCollection } from "astro:content"
@@ -36,20 +36,22 @@ const agent: Scene = {
 type Crop = { left: number; top: number; width: number; height: number }
 
 /** Part of a screenshot from the docs, as a PNG for satori, which reads no AVIF. */
-async function shotScene(file: string, crop: Crop): Promise<Scene> {
-  const png = await sharp(file).extract(crop).resize({ width: 920 }).png().toBuffer()
+async function shotScene(image: ShotImage, crop: Crop): Promise<Scene> {
+  const png = await sharp(`public${image.src}`)
+    .extract(crop)
+    .resize({ width: 920 })
+    .png()
+    .toBuffer()
   const { width, height } = crop
   return { kind: "shot", src: `data:image/png;base64,${png.toString("base64")}`, width, height }
 }
 
-const docsShot = (locale: SiteLocale, id: string) => {
-  const local = `public/docs-assets/zeabur/docs/${locale}/images/shots/${id}.avif`
-  return existsSync(local) ? local : `public/docs-assets/zeabur/docs/images/shots/${id}.avif`
+// Anchor the last six service rows to the activity panel below them.
+// The number of alerts above the table varies.
+function services(locale: SiteLocale) {
+  const image = shot(locale, "project-services")
+  return shotScene(image, { left: 114, top: image.height - 916, width: 800, height: 600 })
 }
-
-/** The services of a project: name, status and replicas. */
-const services = (locale: SiteLocale) =>
-  shotScene(docsShot(locale, "project-services"), { left: 113, top: 592, width: 782, height: 746 })
 
 /** Templates in the catalog, by name only: the logos are their owners'. */
 const catalogApps = ["n8n", "WordPress", "Dify", "OpenClaw", "Ghost", "Gitea"]
@@ -58,10 +60,16 @@ const catalogApps = ["n8n", "WordPress", "Dify", "OpenClaw", "Ghost", "Gitea"]
 async function productScene(slug: string, locale: SiteLocale): Promise<Scene> {
   switch (slug) {
     case "zeabur":
-    case "desktop":
       return services(locale)
+    case "desktop":
+      return shotScene(anyShot(locale, "desktop:list"), {
+        left: 510,
+        top: 0,
+        width: 620,
+        height: 590,
+      })
     case "identity":
-      return shotScene("public/docs-assets/identity/docs/images/sign-in-light.avif", {
+      return shotScene(identityShot("sign-in"), {
         left: 0,
         top: 60,
         width: 1040,
