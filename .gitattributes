@@ -1,2 +1,3 @@
 # Made by scripts/line_seed.py.
 src/fonts/line-seed/** linguist-generated=true
+scripts/lib/catalog-api.generated.ts linguist-generated=true

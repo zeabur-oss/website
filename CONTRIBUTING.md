@@ -29,6 +29,7 @@ bun run build                     # also writes content/ and the route types tha
 scripts/fmt.sh && bun run lint && bun run typecheck
 bun run fallow dead-code && bun run fallow dupes
 bun run test                      # reads dist/, so it runs after the build
+bun scripts/gen-catalog-api.ts --check  # scripts/lib/catalog-api.generated.ts matches the catalog's schema
 shellcheck scripts/*.sh scripts/hooks/pre-commit
 ```
 

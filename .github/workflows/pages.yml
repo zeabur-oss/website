@@ -33,6 +33,10 @@ jobs:
         run: nix develop --command shellcheck scripts/*.sh scripts/hooks/pre-commit
       - name: Lint
         run: nix develop --command sh -c 'bun install --frozen-lockfile && scripts/fmt.sh && bun run lint && bun scripts/docs-check.ts . --name overview'
+      - name: Catalog types
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun scripts/gen-catalog-api.ts --check'
       - name: Build
         env:
           # The docs sync reads each repository's releases and tarballs from GitHub.
