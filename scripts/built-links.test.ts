@@ -141,7 +141,7 @@ test("every redirect in _redirects lands on a page in one hop", () => {
     const page = join(dist, to === "/" ? "" : to, "index.html")
     if (status !== "301" || !existsSync(page)) wrong.push(line)
     else if (readFileSync(page, "utf8").includes('http-equiv="refresh"')) wrong.push(line)
-    else if (!existsSync(join(dist, from, "index.html"))) wrong.push(line)
+    else if (!existsSync(join(dist, from.replace(/\/$/, ""), "index.html"))) wrong.push(line)
   }
   expect(wrong).toEqual([])
 })
