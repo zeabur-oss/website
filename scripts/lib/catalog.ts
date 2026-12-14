@@ -4,96 +4,9 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { z } from "zod"
 import { locales, type SiteLocale } from "../../src/lib/urls.ts"
+import { Catalog, ComponentFile, TemplateFile } from "./catalog-api.generated.ts"
 
-const localized = <T extends z.ZodRawShape>(shape: T) =>
-  z.object({
-    ...shape,
-    locales: z.record(z.string(), z.object(shape).partial()).optional(),
-  })
-
-const metadata = localized({ summary: z.string() }).extend({
-  name: z.string(),
-  license: z.string(),
-  homepage: z.string().url(),
-})
-
-const requirement = z.union([
-  z.object({ component: z.string() }),
-  z.object({ capability: z.string() }),
-])
-
-const quantities = z.object({ cpu: z.string(), memory: z.string() })
-
-const input = z.union([
-  z.object({
-    generate: z.object({}),
-    secretRef: z.object({ name: z.string(), key: z.string() }),
-  }),
-  localized({ label: z.string(), description: z.string() }).extend({
-    required: z.boolean(),
-    default: z.string().optional(),
-  }),
-])
-
-const measurement = z.object({
-  distribution: z.enum(["kind", "k3s", "rke2", "kubesolo"]),
-  nodes: z.number(),
-  platform: z.object({ os: z.string(), architecture: z.string() }),
-  /** Absent when the cluster never answered. */
-  kubernetesVersion: z.string().optional(),
-  result: z.enum(["passed", "failed"]),
-  pods: z
-    .array(z.object({ workload: z.string(), memory: z.string(), cpu: z.string() }))
-    .default([]),
-  sourceDigest: z.string(),
-  measuredOn: z.string(),
-})
-
-const entry = z.object({ id: z.string(), sourceDigest: z.string() })
-
-/** The locales that have a README next to the entry's file. */
-const readmeLocales = z.array(z.string()).min(1)
-
-const catalogFile = z.object({ components: z.array(entry), templates: z.array(entry) })
-
-const componentFile = entry.extend({
-  declaration: z.object({
-    metadata,
-    provides: z.object({ capability: z.string().optional() }),
-    requires: z.array(requirement).default([]),
-    distributions: z.array(z.string()),
-    releases: z.array(z.object({ name: z.string(), version: z.string().optional() })),
-    security: z.object({ summary: z.string() }),
-  }),
-  measurements: z.array(measurement),
-  readmes: readmeLocales,
-})
-
-const templateFile = entry.extend({
-  template: z.object({
-    metadata: localized({ summary: z.string() }).extend({
-      name: z.string(),
-      license: z.string(),
-      homepage: z.string().url(),
-      docs: z.string().url(),
-      version: z.string(),
-    }),
-    requires: z.array(z.object({ component: z.string() })).default([]),
-    services: z.array(
-      z.object({
-        name: z.string(),
-        ports: z.array(z.object({ name: z.string(), port: z.number() })).default([]),
-        resources: z.object({ requests: quantities, limits: quantities }),
-      }),
-    ),
-    inputs: z.array(input).default([]),
-    security: localized({ summary: z.string() }).extend({
-      risks: z.array(localized({ risk: z.string(), mitigation: z.string() })).default([]),
-    }),
-  }),
-  measurements: z.array(measurement),
-  readmes: readmeLocales,
-})
+type Measurement = ComponentFile["measurements"][number]
 
 /** A text in each site locale; a locale the catalog does not translate gets the English text. */
 export type Localized = Record<SiteLocale, string>
@@ -198,8 +111,21 @@ export type CatalogComponent = Entry & {
   readme: Record<SiteLocale, ReadmeSection<keyof typeof componentReadme>[]>
 }
 
+/** An input the person deploying gives; the catalog gives its label in English and each locale. */
+function provided(template: string, i: TemplateFile["template"]["inputs"][number]): ProvidedInput {
+  if (i.label === undefined) throw new Error(`${template}: the input ${i.name} has no label`)
+  const { default: fallback } = i.schema
+  return {
+    label: pick({ label: i.label, locales: i.locales }, "label"),
+    description: pick(i, "description"),
+    required: i.required,
+    ...(fallback !== undefined && { default: String(fallback) }),
+  }
+}
+
+/** The text of `key` in each site locale; a locale the catalog does not translate gets English. */
 function pick<K extends string>(
-  value: Record<K, string> & { locales?: Record<string, Partial<Record<K, string>>> },
+  value: Record<K, string> & { locales?: Record<string, Record<K, string>> },
   key: K,
 ): Localized {
   const out = {} as Localized
@@ -277,7 +203,7 @@ function mebibytesPer(unit: string): number {
  * catalog's docs/reference/installers.mdx without its filter on the pinned distribution versions,
  * so that runs on kind count: templates run only there.
  */
-function testsOf(measurements: z.infer<typeof measurement>[], sourceDigest: string): TestRun[] {
+function testsOf(measurements: Measurement[], sourceDigest: string): TestRun[] {
   const runs = measurements
     .filter((run) => run.sourceDigest === sourceDigest)
     .sort((a, b) => b.measuredOn.localeCompare(a.measuredOn) || a.nodes - b.nodes)
@@ -295,14 +221,15 @@ function testsOf(measurements: z.infer<typeof measurement>[], sourceDigest: stri
     )
     if (run.result !== "passed" || failedLater || run.kubernetesVersion === undefined) continue
     seen.add(key)
+    const pods = (run.pods ?? []).map(({ workload, memory, cpu }) => ({ workload, memory, cpu }))
     tests.push({
       distribution: run.distribution,
       nodes: run.nodes,
       platform,
       kubernetesVersion: run.kubernetesVersion,
       date: run.measuredOn,
-      memoryMiB: Math.round(run.pods.reduce((sum, pod) => sum + mebibytes(pod.memory), 0)),
-      pods: run.pods,
+      memoryMiB: Math.round(pods.reduce((sum, pod) => sum + mebibytes(pod.memory), 0)),
+      pods,
     })
   }
   return tests
@@ -310,14 +237,14 @@ function testsOf(measurements: z.infer<typeof measurement>[], sourceDigest: stri
 
 /** The catalog in the unpacked `api-v3.tar.gz` at `api`. */
 export function readCatalog(api: string) {
-  const index = readJson(catalogFile, api, "v3/catalog.json")
+  const index = readJson(Catalog, api, "v3/catalog.json")
   const components = index.components.map(({ id }): CatalogComponent => {
     const {
       sourceDigest,
       declaration: c,
       measurements,
       readmes: available,
-    } = readJson(componentFile, api, `v3/components/${id}.json`)
+    } = readJson(ComponentFile, api, `v3/components/${id}.json`)
     return {
       id,
       name: c.metadata.name,
@@ -326,10 +253,13 @@ export function readCatalog(api: string) {
       homepage: c.metadata.homepage,
       source: `components/${id}/component.yaml`,
       tests: testsOf(measurements, sourceDigest),
-      ...(c.provides.capability !== undefined && { capability: c.provides.capability }),
+      ...(c.provides?.capability !== undefined && { capability: c.provides.capability }),
       requires: c.requires,
       distributions: c.distributions,
-      releases: c.releases,
+      releases: c.releases.map((r) => ({
+        name: r.name,
+        ...("version" in r && { version: r.version }),
+      })),
       security: c.security.summary,
       readme: readmes(api, `v3/components/${id}`, available, componentReadme),
     }
@@ -340,7 +270,7 @@ export function readCatalog(api: string) {
       template: t,
       measurements,
       readmes: available,
-    } = readJson(templateFile, api, `v3/templates/${id}.json`)
+    } = readJson(TemplateFile, api, `v3/templates/${id}.json`)
     return {
       id,
       name: t.metadata.name,
@@ -352,27 +282,21 @@ export function readCatalog(api: string) {
       version: t.metadata.version,
       docs: t.metadata.docs,
       readme: readmes(api, `v3/templates/${id}`, available, templateReadme),
-      requires: t.requires.map((r) => r.component),
+      requires: t.requires.map((r) => {
+        if (!("component" in r)) throw new Error(`${id}: requires the capability ${r.capability}`)
+        return r.component
+      }),
       services: t.services.map((s) => ({
         name: s.name,
-        ports: s.ports,
+        ports: s.ports ?? [],
         requests: s.resources.requests,
         limits: s.resources.limits,
       })),
       provided: t.inputs.flatMap((i) =>
-        "secretRef" in i
-          ? []
-          : [
-              {
-                label: pick(i, "label"),
-                description: pick(i, "description"),
-                required: i.required,
-                ...(i.default !== undefined && { default: i.default }),
-              },
-            ],
+        i.secretRef !== undefined ? [] : [provided(t.metadata.name, i)],
       ),
       generated: t.inputs.flatMap((i) =>
-        "secretRef" in i ? [`${i.secretRef.name}/${i.secretRef.key}`] : [],
+        i.secretRef !== undefined ? [`${i.secretRef.name}/${i.secretRef.key}`] : [],
       ),
       security: {
         summary: pick(t.security, "summary"),

@@ -13,6 +13,7 @@
     "public",
     ".astro",
     "src/content/docs",
-    "src/fonts"
+    "src/fonts",
+    "scripts/lib/catalog-api.generated.ts"
   ]
 }

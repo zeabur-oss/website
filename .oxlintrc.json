@@ -27,5 +27,14 @@
       }
     ]
   },
-  "ignorePatterns": ["dist", "content", "public", ".astro", ".cache", ".local", "src/content/docs"]
+  "ignorePatterns": [
+    "dist",
+    "content",
+    "public",
+    ".astro",
+    ".cache",
+    ".local",
+    "src/content/docs",
+    "scripts/lib/catalog-api.generated.ts"
+  ]
 }
