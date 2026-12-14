@@ -3,7 +3,9 @@ import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
 import expressiveCode from "astro-expressive-code"
+import type { AstroIntegration } from "astro"
 import { defineConfig } from "astro/config"
+import { writeFileSync } from "node:fs"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { readContent } from "./src/lib/content.ts"
 import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
@@ -24,6 +26,23 @@ const redirects = Object.fromEntries([
   ]),
 ])
 
+// Cloudflare answers these with a 301 before it serves a file (cloudflare.config.ts), with and
+// without the trailing slash. Astro's meta-refresh pages stay for the local preview.
+function workersRedirects(table: Record<string, string>): AstroIntegration {
+  return {
+    name: "workers-redirects",
+    hooks: {
+      "astro:build:done": ({ dir }) => {
+        const lines = Object.entries(table).flatMap(([from, to]) => [
+          `${from} ${to} 301`,
+          `${from}/ ${to} 301`,
+        ])
+        writeFileSync(new URL("_redirects", dir), `${lines.join("\n")}\n`)
+      },
+    },
+  }
+}
+
 export default defineConfig({
   site: siteOrigin,
   trailingSlash: "never",
@@ -39,6 +58,7 @@ export default defineConfig({
     }),
   },
   integrations: [
+    workersRedirects(redirects),
     sitemap(),
     expressiveCode({
       themes: ["github-dark", "github-light"],

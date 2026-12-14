@@ -133,3 +133,15 @@ test("every docs page links to its built Markdown copy", () => {
   }
   expect(missing).toEqual([])
 })
+
+test("every redirect in _redirects lands on a page in one hop", () => {
+  const wrong: string[] = []
+  for (const line of readFileSync(join(dist, "_redirects"), "utf8").trim().split("\n")) {
+    const [from = "", to = "", status] = line.split(" ")
+    const page = join(dist, to === "/" ? "" : to, "index.html")
+    if (status !== "301" || !existsSync(page)) wrong.push(line)
+    else if (readFileSync(page, "utf8").includes('http-equiv="refresh"')) wrong.push(line)
+    else if (!existsSync(join(dist, from.replace(/\/$/, ""), "index.html"))) wrong.push(line)
+  }
+  expect(wrong).toEqual([])
+})
