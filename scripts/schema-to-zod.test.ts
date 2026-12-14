@@ -56,3 +56,9 @@ test("an object without properties is a record, and an unknown reference is an e
   expect(one({ type: "object" })).toContain("z.record(z.string(), z.unknown())")
   expect(() => one({ $ref: "#/$defs/Missing" })).toThrow("cannot resolve")
 })
+
+test("the output depends on the schemas only, not on the release they come from", () => {
+  const out = one({ type: "string" })
+  expect(out).not.toMatch(/v\d+\.\d+\.\d+/)
+  expect(one({ type: "string" })).toBe(out)
+})
