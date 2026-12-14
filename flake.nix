@@ -64,6 +64,9 @@
             };
           };
 
+          # The deploy job of .github/workflows/pages.yml.
+          deploy = pkgs.mkShellNoCC { packages = [ pkgs.wrangler ]; };
+
           # .github/actions/docs-check, in the CI of the repositories whose docs the site publishes.
           docs-check = pkgs.mkShellNoCC {
             packages = [

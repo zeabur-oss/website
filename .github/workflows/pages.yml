@@ -1,7 +1,7 @@
 name: Pages
 
-# Builds the site in the repository's Nix dev shell and, on main, deploys dist/ to GitHub Pages
-# (custom domain oss.zeabur.com, set in the repository's Pages settings). Pull requests only build.
+# Builds the site in the repository's Nix dev shell and, on main, deploys dist/ to Cloudflare
+# Workers (wrangler.jsonc, custom domain oss.zeabur.com). Pull requests only build.
 # The schedule picks up each repository's newest release every 6 hours.
 on:
   push:
@@ -44,21 +44,35 @@ jobs:
       - name: Test
         run: nix develop --command bun test scripts/
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: site
           path: dist
+          retention-days: 1
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
-    runs-on: ubuntu-slim
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      name: cloudflare
+      url: https://oss.zeabur.com
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The job holds the Cloudflare token, so it takes Nix packages only from signed caches.
+      - uses: zeabur-oss/.github/actions/ci-setup@2bf12cf06696a0319677f99d8fd74a02b805f5de # main
+        with:
+          nix-cache: "false"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: nix develop .#deploy --command wrangler deploy
