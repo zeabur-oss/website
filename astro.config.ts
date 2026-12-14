@@ -3,7 +3,8 @@ import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
 import expressiveCode from "astro-expressive-code"
-import type { AstroIntegration } from "astro"
+import type { AstroConfig, AstroIntegration, IntegrationResolvedRoute } from "astro"
+import { createRedirectsFromAstroRoutes, printAsRedirects } from "@astrojs/underscore-redirects"
 import { defineConfig } from "astro/config"
 import { writeFileSync } from "node:fs"
 import type { SiteData } from "./scripts/sync-docs.ts"
@@ -26,18 +27,33 @@ const redirects = Object.fromEntries([
   ]),
 ])
 
-// Cloudflare answers these with a 301 before it serves a file (cloudflare.config.ts), with and
-// without the trailing slash. Astro's meta-refresh pages stay for the local preview.
-function workersRedirects(table: Record<string, string>): AstroIntegration {
+// Cloudflare answers the redirects with a 301 before it serves a file (cloudflare.config.ts).
+// Astro's meta-refresh pages stay for `astro preview`.
+function workersRedirects(): AstroIntegration {
+  let config: AstroConfig
+  let buildOutput: "static" | "server"
+  let routes: IntegrationResolvedRoute[] = []
   return {
     name: "workers-redirects",
     hooks: {
-      "astro:build:done": ({ dir }) => {
-        const lines = Object.entries(table).flatMap(([from, to]) => [
-          `${from} ${to} 301`,
-          `${from}/ ${to} 301`,
-        ])
-        writeFileSync(new URL("_redirects", dir), `${lines.join("\n")}\n`)
+      "astro:config:done": (options) => {
+        config = options.config
+        buildOutput = options.buildOutput
+      },
+      "astro:routes:resolved": (options) => {
+        routes = options.routes
+      },
+      "astro:build:done": ({ dir, assets }) => {
+        const redirects = createRedirectsFromAstroRoutes({
+          config,
+          buildOutput,
+          dir,
+          assets,
+          routeToDynamicTargetMap: new Map(
+            routes.filter((route) => route.type === "redirect").map((route) => [route, ""]),
+          ),
+        })
+        writeFileSync(new URL("_redirects", dir), printAsRedirects(redirects))
       },
     },
   }
@@ -58,7 +74,7 @@ export default defineConfig({
     }),
   },
   integrations: [
-    workersRedirects(redirects),
+    workersRedirects(),
     sitemap(),
     expressiveCode({
       themes: ["github-dark", "github-light"],
