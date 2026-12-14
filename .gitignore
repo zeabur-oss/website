@@ -12,4 +12,5 @@ node_modules
 /public/llms.txt
 /public/docs-assets
 /dist
+/.cloudflare
 /.wrangler
