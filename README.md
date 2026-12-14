@@ -25,7 +25,6 @@ so Node must find it from the site's root. Move it with Starlight.
 ```
 scripts/sync-docs.ts        docs/ of each repository at its latest release -> content/ (not committed)
 scripts/docs-check.ts       checks a repository's docs/ (see below)
-scripts/serve.ts            static server for dist/
 scripts/review.ts           full-page screenshots at 390, 1440 and 1960 px, light and dark
 astro.config.ts             Astro and Starlight: locales, redirects, Markdown plugins
 src/pages/                  the landing, product, blog and social-image routes in each locale

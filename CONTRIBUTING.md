@@ -41,8 +41,9 @@ checks the built pages: a link between docs pages must stay on the site, not poi
 To look at the built site in a real browser:
 
 ```sh
-bun run preview &                                  # http://localhost:4321
+bun run preview --background                        # http://localhost:4321
 bun scripts/review.ts http://localhost:4321 /tmp/review
+bun run preview stop
 ```
 
 `review.ts` saves full-page screenshots of the landing, product, blog and a few docs pages at 390,

@@ -7,7 +7,7 @@
     "sync": "bun scripts/sync-docs.ts",
     "dev": "bun scripts/sync-docs.ts && astro dev",
     "build": "bun scripts/sync-docs.ts && astro build",
-    "preview": "bun scripts/serve.ts",
+    "preview": "astro preview",
     "docs-check": "bun scripts/docs-check.ts",
     "typecheck": "tsc && astro check --minimumSeverity warning",
     "test": "bun test scripts/",
