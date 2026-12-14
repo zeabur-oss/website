@@ -236,7 +236,24 @@ export async function sync() {
         (docs.missing.length ? `, ${docs.missing.length} listed without a file` : ""),
     )
   }
+  for (const locale of locales) {
+    site.redirects.push(
+      { from: `${localePrefix(locale)}/docs`, to: docsUrl(locale, "zeabur") },
+      // For people coming from zeabur.com.
+      {
+        from: `${localePrefix(locale)}/agent`,
+        to: docsUrl(locale, "zeabur", "get-started/from-zeabur-com"),
+      },
+    )
+  }
   writeFile(join(content, "site.json"), JSON.stringify(site, null, 2))
+  // Cloudflare answers these before it serves a file, with and without the trailing slash.
+  writeFile(
+    join(publicDir, "_redirects"),
+    site.redirects
+      .flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/ ${to} 301`])
+      .join("\n") + "\n",
+  )
   writeFile(join(content, "links.json"), JSON.stringify(links))
   writeFile(join(content, "nav.json"), JSON.stringify(nav, null, 2))
   writeFile(join(content, "catalog.json"), JSON.stringify(await catalogData(repos), null, 2))

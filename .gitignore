@@ -10,6 +10,7 @@ node_modules
 /public/zh-TW/docs
 /public/zh-CN/docs
 /public/llms.txt
+/public/_redirects
 /public/docs-assets
 /dist
 /.cloudflare

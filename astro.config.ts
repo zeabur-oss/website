@@ -6,7 +6,7 @@ import expressiveCode from "astro-expressive-code"
 import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { readContent } from "./src/lib/content.ts"
-import { docsUrl, localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
+import { locales, siteOrigin } from "./src/lib/urls.ts"
 import { rehypeReferences } from "./src/blog/rehype-references.ts"
 import { remarkTerms } from "./src/blog/remark-terms.ts"
 import { rehypeDocsHtml } from "./src/mdx/rehype-docs-html.ts"
@@ -14,15 +14,9 @@ import { remarkDocs } from "./src/mdx/remark-docs.ts"
 
 const site = readContent<SiteData>("site.json")
 
-const redirects = Object.fromEntries([
-  ...site.redirects.map(({ from, to }) => [from, to]),
-  ...locales.map((locale) => [`${localePrefix(locale)}/docs`, docsUrl(locale, "zeabur")]),
-  // /agent redirects to the docs page for people coming from zeabur.com.
-  ...locales.map((locale) => [
-    `${localePrefix(locale)}/agent`,
-    docsUrl(locale, "zeabur", "get-started/from-zeabur-com"),
-  ]),
-])
+// Cloudflare answers these with a 301 from public/_redirects (scripts/sync-docs.ts). Astro's
+// meta-refresh pages are for `astro preview`.
+const redirects = Object.fromEntries(site.redirects.map(({ from, to }) => [from, to]))
 
 export default defineConfig({
   site: siteOrigin,
