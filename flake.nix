@@ -64,6 +64,14 @@
             };
           };
 
+          # The deploy job of .github/workflows/pages.yml: cf (package.json) runs on Node, not Bun.
+          deploy = pkgs.mkShellNoCC {
+            packages = [
+              inputs.oss.inputs.nix-bun.packages.${system}.default
+              pkgs.nodejs_26
+            ];
+          };
+
           # .github/actions/docs-check, in the CI of the repositories whose docs the site publishes.
           docs-check = pkgs.mkShellNoCC {
             packages = [
