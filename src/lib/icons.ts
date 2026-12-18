@@ -38,7 +38,7 @@ export function iconBody(name: string, weight: IconWeight = "line") {
       : readFileSync(mingcuteFile(name, weight), "utf8")
           // MingCute's first path is an empty 24 × 24 frame.
           .replace(/<path d="M24 0v24H0V0h24Z[^"]*"\/>/, "")
-          .replace(/fill="#09244B"/g, 'fill="currentColor"')
+          .replace(/fill="#09244B"/gi, 'fill="currentColor"')
     body = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "")
     cache.set(key, body)
   }

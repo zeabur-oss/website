@@ -1,0 +1,930 @@
+---
+import { siteLocale } from "../../lib/urls.ts"
+import { figureCopy } from "./text.ts"
+import Icon from "../../components/Icon.astro"
+import "./figures.css"
+
+const copy = {
+  "zh-TW": {
+    compareLabel:
+      "Coolify 從自己的資料庫和 Docker 取得資料，Headlamp 透過 Kubernetes API 讀取叢集物件",
+    apiLabel: "我用面板或終端機，操作的都是同一座叢集",
+    routeLabel: "從網域到 Pod，請求怎麼走？",
+    countLabel:
+      "對外的 api 和對內的 api-internal 都指向同一個網站。worker 沒有 Service，仍會出現在 Zeabur 的服務清單。",
+    traceLabel: "副本數為 0 時，還能從網域找到 Deployment",
+    sharedLabel: "兩個 Deployment 讀的是同一份設定",
+    ownerLabel: "誰在管理這顆資料庫？",
+    vendorLabel: "怎麼分辨兩家的 PostgresCluster？",
+    checksLabel: "網站還在跑，哪些設定卻少了？",
+    portsLabel: "Service 轉到 8080，容器卻宣告 3000",
+    agentLabel: "Agent 改了 Service，面板就能讀到新的設定",
+    leaveLabel: "把 Zeabur 移除之後",
+    developer: "開發者",
+    dashboard: "用面板的我",
+    terminal: "用終端機的我",
+    template: "Pod 範本",
+    removed: "已移除",
+    postgres: "管理 PostgreSQL",
+    tls: "管理 TLS 憑證",
+    request: "瀏覽器送出請求",
+    backend: "依 Ingress 規則選擇後端",
+    selector: "selector 選出 app: api 的 Pod",
+    listen: "程式監聽 3000 port",
+    cards: "Zeabur 服務卡片",
+    external: "對外",
+    internal: "對內",
+    same: "同一個網站",
+    none: "沒有 Service",
+    worker: "背景工作",
+    policy: "缺少 NetworkPolicy",
+    memory: "未設定 limits.memory",
+    backup: "未開啟備份",
+    checkPort: "先確認程式實際監聽的 port，再檢查 Service 要把流量送到哪裡。",
+  },
+  "zh-CN": {
+    compareLabel:
+      "Coolify 从自己的数据库和 Docker 取得数据，Headlamp 透过 Kubernetes API 读取集群对象",
+    apiLabel: "我用面板或终端，操作的都是同一个集群",
+    routeLabel: "从域名到 Pod，请求怎么走？",
+    countLabel:
+      "对外的 api 和对内的 api-internal 都指向同一个网站。worker 没有 Service，仍会出现在 Zeabur 的服务清单。",
+    traceLabel: "副本数为 0 时，还能从域名找到 Deployment",
+    sharedLabel: "两个 Deployment 读的是同一份配置",
+    ownerLabel: "谁在管理这个数据库？",
+    vendorLabel: "怎么分辨两家的 PostgresCluster？",
+    checksLabel: "网站还在跑，哪些配置却少了？",
+    portsLabel: "Service 转到 8080，容器却声明 3000",
+    agentLabel: "Agent 改了 Service，面板就能读到新的配置",
+    leaveLabel: "把 Zeabur 移除之后",
+    developer: "开发者",
+    dashboard: "用面板的我",
+    terminal: "用终端的我",
+    template: "Pod 模板",
+    removed: "已移除",
+    postgres: "管理 PostgreSQL",
+    tls: "管理 TLS 证书",
+    request: "浏览器送出请求",
+    backend: "依 Ingress 规则选择后端",
+    selector: "selector 选出 app: api 的 Pod",
+    listen: "程序监听 3000 端口",
+    cards: "Zeabur 服务卡片",
+    external: "对外",
+    internal: "对内",
+    same: "同一个网站",
+    none: "没有 Service",
+    worker: "背景工作",
+    policy: "缺少 NetworkPolicy",
+    memory: "未配置 limits.memory",
+    backup: "未开启备份",
+    checkPort: "先确认程序实际监听的端口，再检查 Service 要把流量送到哪里。",
+  },
+  en: {
+    compareLabel:
+      "Coolify reads its database and Docker. Headlamp gets objects from the Kubernetes API.",
+    apiLabel: "The dashboard and terminal talk to the same cluster.",
+    routeLabel: "How does a request get from the domain to a Pod?",
+    countLabel:
+      "Both api and api-internal point to one website. Zeabur also lists the worker, even though it has no Service.",
+    traceLabel: "Tracing a domain to a Deployment with zero replicas",
+    sharedLabel: "Two Deployments read the same configuration.",
+    ownerLabel: "What manages this database?",
+    vendorLabel: "Telling two PostgresCluster kinds apart",
+    checksLabel: "Missing settings on a running site",
+    portsLabel: "The Service targets port 8080. The container declares port 3000.",
+    agentLabel: "The dashboard shows the changes the agent made to the Service.",
+    leaveLabel: "What stays after you remove Zeabur",
+    developer: "Developer",
+    dashboard: "Me in the dashboard",
+    terminal: "Me in the terminal",
+    template: "Pod template",
+    removed: "Removed",
+    postgres: "Manages PostgreSQL",
+    tls: "Manages TLS certificates",
+    request: "Browser sends a request",
+    backend: "Ingress rules select the backend",
+    selector: "Selects Pods labeled app: api",
+    listen: "App listens on port 3000",
+    cards: "Zeabur services",
+    external: "External",
+    internal: "Internal",
+    same: "One website",
+    none: "No Service",
+    worker: "Background job",
+    policy: "No NetworkPolicy",
+    memory: "No limits.memory",
+    backup: "Backups disabled",
+    checkPort: "Check which port the app listens on, then check where the Service sends traffic.",
+  },
+}
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
+
+const labels = {
+  compare: t.compareLabel,
+  api: t.apiLabel,
+  route: t.routeLabel,
+  count: t.countLabel,
+  trace: t.traceLabel,
+  shared: t.sharedLabel,
+  owner: t.ownerLabel,
+  vendor: t.vendorLabel,
+  checks: t.checksLabel,
+  ports: t.portsLabel,
+  agent: t.agentLabel,
+  leave: t.leaveLabel,
+}
+interface Props {
+  name: keyof typeof labels
+}
+const { name } = Astro.props
+const clients =
+  name === "agent"
+    ? [
+        ["robot", "AI Agent", "kubectl"],
+        ["layout", t.developer, "Zeabur OSS"],
+      ]
+    : [
+        ["layout", t.dashboard, "Zeabur OSS"],
+        ["terminal_box", t.terminal, "kubectl"],
+      ]
+const trace = [
+  ["Ingress", "api.example.com", "backend.service.name", "api"],
+  ["Service", "api", "selector", "app: api"],
+  [t.template, "app: api", "spec.template", "Deployment"],
+  ["Deployment", "api", "", ""],
+]
+---
+
+<figure class="post-figure map" data-mapping aria-label={labels[name]}>
+  <div class="canvas">
+    {name === "compare" && (
+      <div class="compare">
+        <div>
+          <div class="bus">
+            <Icon name="layout" /> Coolify
+          </div>
+          <div class="join fork"></div>
+          <div class="pair">
+            <div class="tile source">
+              <Icon name="storage" />
+              <strong>Coolify DB</strong>
+              <code>Project</code>
+              <code>Environment</code>
+              <code>Resource</code>
+            </div>
+            <div class="tile source">
+              <Icon name="si:docker" />
+              <strong>Docker</strong>
+              <code>Container</code>
+              <code>Network</code>
+              <code>Volume</code>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bus">
+            <Icon name="layout" /> Headlamp
+          </div>
+          <div class="stem"></div>
+          <div class="tile client">
+            <Icon name="layers" />
+            <strong>Kubernetes API</strong>
+          </div>
+          <div class="branches"></div>
+          <div class="kinds">
+            {["Deployment", "Service", "Ingress"].map((kind) => (
+              <div class="tile">
+                <code>{kind}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+
+    {(name === "api" || name === "agent" || name === "leave") && (
+      <>
+        <div class="pair">
+          {clients.map(([icon, who, tool], i) => (
+            <div class:list={["tile", "client", name === "leave" && i === 0 && "gone"]}>
+              <Icon name={icon} />
+              <div>
+                <small>{name === "leave" && i === 0 ? t.removed : who}</small>
+                <strong>{tool}</strong>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class:list={["join", name === "leave" && "single"]}></div>
+        <div class="bus">
+          <Icon name="layers" />
+          Kubernetes API
+        </div>
+        {name === "agent" ? (
+          <>
+            <div class="stem"></div>
+            <div class="tile change">
+              <span>Service / api</span>
+              <code>targetPort</code>
+              <s>8080</s>
+              <span>→</span>
+              <b>3000</b>
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="join fork"></div>
+            <div class="pair">
+              {(name === "leave"
+                ? [
+                    ["globe_2", "Ingress Controller", "api.example.com"],
+                    ["storage", "CloudNativePG", "PostgreSQL"],
+                  ]
+                : [
+                    ["storage", "CloudNativePG", t.postgres],
+                    ["globe_2", "cert-manager", t.tls],
+                  ]
+              ).map(([icon, tool, note]) => (
+                <div class="tile client">
+                  <Icon name={icon} />
+                  <div>
+                    <strong>{tool}</strong>
+                    <small>{note}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </>
+    )}
+    {name === "route" && (
+      <div class="route">
+        {[
+          ["globe_2", "api.example.com", t.request],
+          ["route", "Ingress Controller", t.backend],
+          ["layers", "Service / api", t.selector],
+          ["cube", "Pod / api-a", t.listen],
+        ].map(([icon, object, note]) => (
+          <div class="stop">
+            <span>
+              <Icon name={icon} />
+            </span>
+            <strong>{object}</strong>
+            <small>{note}</small>
+          </div>
+        ))}
+      </div>
+    )}
+    {name === "count" && (
+      <div class="counts">
+        <code>kubectl get svc</code>
+        <strong>{t.cards}</strong>
+        <div class="endpoints">
+          <div>
+            <code>api</code>
+            <small>{t.external}</small>
+          </div>
+          <div>
+            <code>api-internal</code>
+            <small>{t.internal}</small>
+          </div>
+        </div>
+        <svg class="merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0 25 C52 25 35 50 70 50 H100 M0 75 C52 75 35 50 70 50"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <div class="tile workload">
+          <Icon name="globe_2" />
+          <div>
+            <strong>api</strong>
+            <small>{t.same}</small>
+          </div>
+        </div>
+        <div class="absent">{t.none}</div>
+        <div class="tile workload">
+          <Icon name="terminal_box" />
+          <div>
+            <strong>worker</strong>
+            <small>{t.worker}</small>
+          </div>
+        </div>
+      </div>
+    )}
+    {name === "trace" && (
+      <div class="trace">
+        {trace.map(([kind, id, field, value], i) => (
+          <>
+            <div class:list={["tile", "obj", i === 3 && "accent"]}>
+              <Icon name={i === 2 ? "cube" : "layers"} />
+              <span>{kind}</span>
+              <b>{id}</b>
+            </div>
+            {field && (
+              <div class="edge">
+                <code>{field}</code>
+                <span>→ {value}</span>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+    )}
+    {name === "shared" && (
+      <>
+        <div class="pair">
+          {["api", "web"].map((id) => (
+            <div class="tile group">
+              <small>Deployment</small>
+              <strong>{id}</strong>
+              <code>envFrom</code>
+            </div>
+          ))}
+        </div>
+        <div class="join"></div>
+        <div class="bus">
+          <Icon name="file" />
+          ConfigMap / flags
+        </div>
+      </>
+    )}
+    {name === "owner" && (
+      <div class="flow">
+        {["Pod / db-0", "StatefulSet / db", "MariaDB / db"].map((v, i) => (
+          <>
+            {i > 0 && (
+              <div class="link">
+                ownerReference
+                <Icon name="arrow_right" />
+              </div>
+            )}
+            <div class:list={["tile", "group", i === 2 && "accent"]}>
+              <Icon name={i === 2 ? "storage" : "cube"} />
+              <strong>{v}</strong>
+            </div>
+          </>
+        ))}
+      </div>
+    )}
+    {name === "vendor" && (
+      <>
+        {["Percona", "Crunchy Data"].map((vendor, i) => (
+          <div class="tile vendor">
+            <strong>{vendor}</strong>
+            <code>PostgresCluster</code>
+            <b>{i === 0 ? "upstream.pgv2.percona.com" : "postgres-operator.crunchydata.com"}</b>
+          </div>
+        ))}
+        <div class="result">
+          database_engine(group, kind) → <b>PostgreSQL</b>
+        </div>
+      </>
+    )}
+    {name === "checks" && (
+      <div class="tile audit">
+        <div class="check">
+          <strong>Pod / api</strong>
+          <span class="live">● Running</span>
+        </div>
+        {[
+          ["Namespace", t.policy],
+          ["Container", t.memory],
+          ["PostgreSQL", t.backup],
+        ].map(([v, t]) => (
+          <div class="check">
+            <code>{v}</code>
+            <span>
+              <Icon name="warning" />
+              {t}
+            </span>
+          </div>
+        ))}
+      </div>
+    )}
+    {name === "ports" && (
+      <>
+        <div class="pair snippets">
+          {["Service / api", "Deployment / api"].map((v, i) => (
+            <div class="tile">
+              <small>{v}</small>
+              <pre>{i===0?"ports:\n  - port: 80\n    targetPort: ":"ports:\n  - containerPort: "}<b>{i===0?"8080":"3000"}</b></pre>
+            </div>
+          ))}
+        </div>
+        <div class="result">{t.checkPort}</div>
+      </>
+    )}
+  </div>
+</figure>
+
+<style>
+  .map {
+    container-type: inline-size;
+    border: 1px solid var(--site-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--site-card);
+    font: 14px/1.55 var(--font-stack-sans);
+    color: var(--site-text);
+    break-inside: avoid;
+  }
+  .canvas {
+    padding: clamp(14px, 4cqw, 32px);
+    background-color: var(--site-bg-soft);
+    background-image: radial-gradient(var(--site-line) 0.8px, transparent 0.8px);
+    background-size: 16px 16px;
+  }
+  .map :global(.icon) {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    color: var(--site-accent);
+  }
+  .map code,
+  .map pre,
+  .map b,
+  .link {
+    font: 500 13px/1.6 var(--font-stack-mono);
+    overflow-wrap: anywhere;
+  }
+  .map code,
+  .map pre {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .map b {
+    color: var(--site-accent);
+  }
+  .map small,
+  .link {
+    font-size: 13px;
+    color: var(--site-muted);
+  }
+  .tile {
+    border: 1px solid var(--site-line-strong);
+    background: var(--site-card);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: 0 3px 9px rgb(0 0 0/0.05);
+    min-width: 0;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .client,
+  .bus,
+  .change,
+  .obj,
+  .stop span,
+  .check,
+  .check span,
+  .link,
+  .vendor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .client {
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+  .client strong,
+  .client small {
+    display: block;
+  }
+  .gone {
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--site-muted);
+  }
+  .gone strong {
+    text-decoration: line-through;
+  }
+  .bus {
+    margin: auto;
+    width: fit-content;
+    justify-content: center;
+    padding: 10px 24px;
+    background: var(--site-accent);
+    color: light-dark(white, #160c29);
+    border-radius: var(--radius-md);
+    font: 600 14px/1.6 var(--font-stack-mono);
+  }
+  .bus :global(.icon) {
+    color: inherit;
+  }
+  .join {
+    position: relative;
+    margin: 0 auto 18px;
+    width: calc(50% + 8px);
+    height: 21px;
+    border: solid var(--site-accent);
+    border-width: 0 1.5px 1.5px;
+    border-radius: 0 0 10px 10px;
+  }
+  .join:after,
+  .stem {
+    content: "";
+    display: block;
+    width: 1.5px;
+    height: 18px;
+    background: var(--site-accent);
+    margin: auto;
+  }
+  .join:after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+  }
+  .single {
+    border-left: none;
+    width: calc(25% + 4px);
+    margin-left: 50%;
+    border-bottom-left-radius: 0;
+  }
+  .single:after {
+    left: 0;
+  }
+  .fork {
+    transform: rotate(180deg);
+    margin: 18px auto 0;
+  }
+  .change {
+    justify-content: center;
+    flex-wrap: wrap;
+    width: fit-content;
+    margin: auto;
+  }
+  .change s {
+    color: var(--site-muted);
+  }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 42px;
+    position: relative;
+  }
+  .compare:before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 1px dashed var(--site-line-strong);
+  }
+  .source {
+    display: grid;
+    text-align: center;
+    justify-items: center;
+    gap: 3px;
+  }
+  .source strong {
+    margin-bottom: 5px;
+  }
+  .source code {
+    color: var(--site-muted);
+  }
+  .compare .client {
+    display: flex;
+    padding: 13px;
+  }
+  .kinds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .kinds .tile {
+    text-align: center;
+    padding: 12px 0;
+  }
+  .kinds code {
+    font-size: clamp(11px, 1.6cqw, 13px);
+  }
+  .branches {
+    width: calc((100% + 6px) * 2 / 3);
+    height: 20px;
+    border: solid var(--site-accent);
+    border-width: 1.5px 1.5px 0;
+    margin: 20px auto 0;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+  }
+  .branches:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1.5px;
+    bottom: 0;
+    height: 40px;
+    background: var(--site-accent);
+  }
+  @container (max-width:730px) {
+    .compare {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .compare:before {
+      display: none;
+    }
+    .compare > div + div {
+      border-top: 1px dashed var(--site-line-strong);
+      padding-top: 24px;
+      margin-top: -12px;
+    }
+  }
+  .route {
+    max-width: 560px;
+    margin: auto;
+  }
+  .stop {
+    display: grid;
+    grid-template-columns: 38px 1fr 1.25fr;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+  .stop + .stop {
+    margin-top: 24px;
+  }
+  .stop:not(:last-child):before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    height: calc(100% + 24px);
+    background: var(--site-accent);
+    width: 2px;
+  }
+  .stop span {
+    z-index: 1;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--site-card);
+    color: var(--site-accent);
+    border: 1.5px solid;
+    height: 38px;
+  }
+  .group,
+  .link {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+  .group strong {
+    font-size: 16px;
+  }
+  .counts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18% minmax(0, 1fr);
+    align-items: center;
+    max-width: 580px;
+    margin-inline: auto;
+    row-gap: 14px;
+  }
+  .counts > strong,
+  .workload {
+    grid-column: 3;
+  }
+  .counts > strong,
+  .counts > code {
+    text-align: center;
+    font-size: 14px;
+  }
+  .endpoints > div,
+  .absent {
+    border: 1px solid var(--site-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--site-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    height: 44px;
+  }
+  .endpoints > div + div {
+    margin-top: 12px;
+  }
+  .merge {
+    width: 100%;
+    height: 100px;
+    color: var(--site-accent);
+  }
+  .workload {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border-color: var(--site-accent);
+    padding: 14px 20px;
+  }
+  .workload :global(.icon) {
+    width: 24px;
+    height: 24px;
+  }
+  .workload strong {
+    font-size: 17px;
+  }
+  .workload small {
+    display: block;
+  }
+  .absent {
+    justify-content: center;
+    border-style: dashed;
+    color: var(--site-muted);
+    background: transparent;
+    font-size: 13px;
+  }
+  @container (max-width:510px) {
+    .counts {
+      grid-template-columns: minmax(0, 1fr) 12% minmax(0, 1fr);
+    }
+    .counts > strong,
+    .counts > code {
+      font-size: 12px;
+    }
+    .endpoints > div {
+      padding: 0 6px;
+      height: 48px;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .endpoints small {
+      font-size: 11px;
+    }
+    .merge {
+      height: 108px;
+    }
+    .workload {
+      gap: 6px;
+      justify-content: center;
+    }
+    .workload :global(.icon) {
+      width: 16px;
+      height: 16px;
+    }
+    .workload strong {
+      font-size: 14px;
+    }
+    .workload small,
+    .absent {
+      font-size: 12px;
+    }
+  }
+  .map pre b {
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--site-accent-soft);
+  }
+  .trace {
+    max-width: 450px;
+    margin: auto;
+  }
+  .obj b {
+    margin-left: auto;
+  }
+  .edge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 25px;
+    border-left: 2px solid var(--site-accent);
+    padding: 7px 14px;
+    color: var(--site-muted);
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .accent {
+    border-color: var(--site-accent);
+    box-shadow: 0 0 0 2px var(--site-accent-soft);
+  }
+  .flow {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 10px;
+  }
+  .link {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .vendor {
+    flex-wrap: wrap;
+  }
+  .vendor + .vendor {
+    margin-top: 10px;
+  }
+  .vendor b {
+    margin-left: auto;
+  }
+  .result {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+  }
+  .audit {
+    padding-block: 0;
+  }
+  .check {
+    justify-content: space-between;
+    padding: 12px 0;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .check + .check {
+    border-top: 1px solid var(--site-line);
+  }
+  .check span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .live {
+    color: light-dark(#167654, #63d7a4);
+  }
+  .map pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    margin-top: 10px;
+  }
+  .snippets small {
+    display: block;
+    border-bottom: 1px solid var(--site-line);
+    padding-bottom: 8px;
+  }
+  @container (max-width:660px) {
+    .flow,
+    .snippets {
+      grid-template-columns: 1fr;
+    }
+    .link {
+      display: flex;
+      justify-content: center;
+    }
+    .link :global(svg) {
+      transform: rotate(90deg);
+    }
+    .vendor b {
+      width: 100%;
+    }
+  }
+  @container (max-width:510px) {
+    .stop {
+      grid-template-columns: 38px 1fr;
+      gap: 1px 12px;
+    }
+    .stop span {
+      grid-row: span 2;
+    }
+    .client {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .tile {
+      padding: 10px 8px;
+    }
+    .client strong,
+    .client small,
+    .map b,
+    .map code {
+      font-size: 12px;
+    }
+    .pair {
+      gap: 10px;
+    }
+    .join {
+      width: calc(50% + 5px);
+    }
+    .single {
+      width: calc(25% + 2.5px);
+    }
+    .edge span {
+      display: none;
+    }
+
+    .check span {
+      font-size: 12px;
+    }
+  }
+</style>
+<style is:global>
+  .prose:has(.map[data-mapping]) blockquote {
+    border-left: 3px solid var(--site-accent);
+    padding-inline-start: 1em;
+    margin-inline: 0;
+    color: var(--site-text);
+  }
+  .prose:has(.map[data-mapping]) blockquote p + p {
+    margin-top: 0.5em;
+  }
+  .prose:has(.map[data-mapping]) blockquote p:last-child {
+    font-size: 0.875em;
+    color: var(--site-muted);
+  }
+</style>

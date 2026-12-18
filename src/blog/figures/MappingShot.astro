@@ -1,0 +1,63 @@
+---
+import { siteLocale } from "../../lib/urls.ts"
+import { figureCopy } from "./text.ts"
+const copy = {
+  "zh-TW": {
+    coolify: "My first project 的 production 環境列出九項資源，包含正在執行的 Local PostgreSQL。",
+    headlamp: "Workloads 依 Pod、Deployment、StatefulSet 等物件分類，並列出各自的執行狀態。",
+    zeabur: "Zeabur 開源版",
+    topology:
+      "gateway 連到 admin、backend 和 public，backend 再連到 PostgreSQL。虛線是從變數推測的連線，實線是已設定的連線。",
+    zoom: "放大查看",
+  },
+  "zh-CN": {
+    coolify: "My first project 的 production 环境列出九项资源，包含正在运行的 Local PostgreSQL。",
+    headlamp: "Workloads 依 Pod、Deployment、StatefulSet 等对象分类，并列出各自的运行状态。",
+    zeabur: "Zeabur 开源版",
+    topology:
+      "gateway 连到 admin、backend 和 public，backend 再连到 PostgreSQL。虚线是从变量推测的连接，实线是已配置的连接。",
+    zoom: "放大查看",
+  },
+  en: {
+    coolify:
+      "The production environment in My first project lists nine resources, including a running Local PostgreSQL instance.",
+    headlamp:
+      "Headlamp groups workloads by kind, including Pods, Deployments and StatefulSets, and shows their status.",
+    zeabur: "Zeabur OSS",
+    topology:
+      "Gateway connects to admin, backend and public. Backend connects to PostgreSQL. Dashed lines indicate connections inferred from variables. Solid lines indicate configured connections.",
+    zoom: "Enlarge image of ",
+  },
+}
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
+
+const shots = {
+  coolify: [2880, 1800, "Coolify", t.coolify],
+  headlamp: [1311, 904, "Headlamp", t.headlamp],
+  zeabur: [2906, 1310, t.zeabur, t.topology],
+} as const
+interface Props {
+  name: keyof typeof shots
+}
+const { name } = Astro.props
+const [width, height, title, alt] = shots[name]
+const src = `/blog/kubernetes-object-projection/${name}.avif`
+---
+
+<figure class="post-figure shot">
+  <a href={src} aria-label={`${t.zoom}${title}`}>
+    <img {src} {width} {height} {alt} loading="lazy" decoding="async" />
+  </a>
+</figure>
+<style>
+  .shot a {
+    display: block;
+    text-decoration: none;
+    cursor: zoom-in;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    box-shadow: 0 5px 16px rgb(0 0 0 / 0.06);
+  }
+</style>

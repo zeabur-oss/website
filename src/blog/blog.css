@@ -102,6 +102,22 @@
     padding-left: 0;
   }
 }
+/* The illustration fills its half of the feature, unlike the inset product screenshots. */
+.blog-feature[data-slug="kubernetes-object-projection"] .blog-feature-image {
+  align-self: stretch;
+  padding: 0;
+  mask-image: radial-gradient(ellipse 100% 110% at 50% 110%, black 99.75%, transparent 100%);
+}
+.blog-feature[data-slug="kubernetes-object-projection"] .blog-feature-image img {
+  height: 100%;
+  object-position: center;
+  border-radius: 0;
+}
+@media (min-width: 1024px) {
+  .blog-feature[data-slug="kubernetes-object-projection"] .blog-feature-image {
+    mask-image: radial-gradient(ellipse 114% 138% at 114% 58%, black 99.75%, transparent 100%);
+  }
+}
 .blog-feature:hover .blog-feature-read {
   text-decoration-thickness: 2px;
 }

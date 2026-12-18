@@ -1,0 +1,123 @@
+---
+import { siteLocale } from "../../lib/urls.ts"
+import { figureCopy } from "./text.ts"
+const copy = {
+  "zh-TW": {
+    duck: "小鴨",
+    first: "我只是想幫網站接個資料庫，怎麼冒出這麼多東西？",
+    firstAlt: "小鴨看著一團糾纏的 Kubernetes 物件，Zeabur 探頭過來。",
+    second: "我幫你把它們整理好了。你看，網站連的就是這顆 PostgreSQL。",
+    secondAlt: "紫色機器人指著面板上網站與資料庫之間的連線。",
+    third: "我現在會用 kubectl 了，以後我自己來就好！",
+    thirdAlt: "小鴨打開終端機，Zeabur 在旁邊比了兩個讚。",
+    last: "好啊，那我先走啦！這顆資料庫就交給你照料囉！",
+    lastAlt: "Zeabur 提著行李和小鴨揮手道別，桌上的資料庫依然亮著綠燈。",
+    label: "小鴨和 Zeabur 的四格漫畫",
+  },
+  "zh-CN": {
+    duck: "小鸭",
+    first: "我只是想帮网站接个数据库，怎么冒出这么多东西？",
+    firstAlt: "小鸭看着一团纠缠的 Kubernetes 对象，Zeabur 探头过来。",
+    second: "我帮你把它们整理好了。你看，网站连的就是这个 PostgreSQL。",
+    secondAlt: "紫色机器人指着面板上网站与数据库之间的连接。",
+    third: "我现在会用 kubectl 了，以后我自己来就好！",
+    thirdAlt: "小鸭打开终端，Zeabur 在旁边比了两个赞。",
+    last: "好啊，那我先走啦！这个数据库就交给你照顾啦！",
+    lastAlt: "Zeabur 提着行李和小鸭挥手告别，桌上的数据库依然亮着绿灯。",
+    label: "小鸭和 Zeabur 的四格漫画",
+  },
+  en: {
+    duck: "Duck",
+    first: "All I wanted was a database for my site. Where did all this stuff come from?",
+    firstAlt: "Zeabur peeks in as Duck stares at a tangle of Kubernetes objects.",
+    second: "I sorted it out for you. See? Your site connects to this PostgreSQL database.",
+    secondAlt: "The purple robot points to the line connecting the website and database.",
+    third: "I know how to use kubectl now. I can take it from here!",
+    thirdAlt: "Duck opens a terminal. Zeabur gives two thumbs up.",
+    last: "Okay, I’m off! Take good care of our little database!",
+    lastAlt: "Zeabur waves goodbye, suitcase in hand. The green light on the database is still on.",
+    label: "Duck and Zeabur, a four-panel comic",
+  },
+}
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
+
+const panels = [
+  [t.duck, t.first, t.firstAlt],
+  ["Zeabur", t.second, t.secondAlt],
+  [t.duck, t.third, t.thirdAlt],
+  ["Zeabur", t.last, t.lastAlt],
+]
+---
+
+<figure class="post-figure farewell" aria-label={t.label}>
+  {panels.map(([speaker, line, alt], index) => (
+    <div class="panel">
+      <div class="scene">
+        <img
+          src="/blog/kubernetes-object-projection/farewell.avif"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+          alt={alt}
+          style={`${index % 2 ? "right" : "left"}:0;${index > 1 ? "bottom" : "top"}:0`}
+        />
+      </div>
+      <div class="dialogue">
+        <strong>{speaker}</strong>
+        <span>{line}</span>
+      </div>
+    </div>
+  ))}
+</figure>
+<style>
+  .farewell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    break-inside: avoid;
+  }
+  .panel {
+    background: var(--site-card);
+    border: 1px solid var(--site-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .scene {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    position: relative;
+  }
+  .farewell .scene img {
+    position: absolute;
+    width: 202%;
+    height: 202%;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    display: block;
+  }
+  .dialogue {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .dialogue strong {
+    color: var(--site-accent);
+    flex: none;
+  }
+  @media screen and (max-width: 700px) {
+    .farewell {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .dialogue {
+      font-size: 9pt;
+      padding: 6px;
+    }
+  }
+</style>
