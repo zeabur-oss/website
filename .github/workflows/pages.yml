@@ -45,6 +45,8 @@ jobs:
           # without it the site sends nothing.
           PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
         run: nix develop --command sh -c 'bun install --frozen-lockfile && bun run build'
+      - name: Typecheck
+        run: nix develop --command bun run typecheck
       - name: Test
         run: nix develop --command bun test scripts/
       - if: github.event_name != 'pull_request'
