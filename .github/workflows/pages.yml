@@ -24,39 +24,50 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: nix develop --command bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - name: Shellcheck
-        run: nix develop --command shellcheck scripts/*.sh scripts/hooks/pre-commit
-      - name: Lint
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && scripts/fmt.sh && bun run lint && bun scripts/docs-check.ts . --name overview'
-      - name: Catalog types
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun scripts/gen-catalog-api.ts --check'
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - parallel:
+          - name: ShellCheck
+            run: shellcheck scripts/*.sh scripts/hooks/pre-commit
+          - name: Lint
+            run: |
+              scripts/fmt.sh
+              bun run lint
+              bun scripts/docs-check.ts . --name overview
+          - name: Catalog types
+            env:
+              GITHUB_TOKEN: ${{ github.token }}
+            run: bun scripts/gen-catalog-api.ts --check
       - name: Sync docs and Astro types
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: nix develop --command sh -c 'bun run sync && bun run astro sync'
+        run: |
+          bun run sync
+          bun run astro sync
       - parallel:
           - name: Build
             env:
               # Only deployed builds send analytics.
               PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
-            run: nix develop --command bun run astro build
+            run: bun run astro build
           - name: Typecheck
-            run: nix develop --command bun run typecheck
+            run: bun run typecheck
           - name: Test
             run: |
-              nix develop --command bun test scripts/ \
+              bun test scripts/ \
                 --path-ignore-patterns='**/built-links.test.ts' \
                 --path-ignore-patterns='**/catalog.test.ts'
       # These suites read the completed site in dist/.
       - name: Test built pages
-        run: nix develop --command bun test ./scripts/built-links.test.ts ./scripts/catalog.test.ts
+        run: bun test ./scripts/built-links.test.ts ./scripts/catalog.test.ts
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
