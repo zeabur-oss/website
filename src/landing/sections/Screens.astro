@@ -19,7 +19,7 @@ const screens = ["sign-in", "setup"].map((name) => {
 <section class="wrap uc-section reveal" aria-labelledby="shots">
   <SectionHead id="shots" title={shots.title} />
   <div class="grid gap-10 md:grid-cols-2 md:gap-6">
-    {screens.map((s, i) => (
+    {screens.map((s) => (
       <div>
         <Shot src={s.src} alt={s.caption} caption={s.caption} sizes={sizes.half} />
       </div>
