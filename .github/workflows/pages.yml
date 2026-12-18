@@ -34,6 +34,12 @@ jobs:
       - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Sync docs and Astro types
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bun run sync
+          bun run astro sync
       - parallel:
           - name: ShellCheck
             run: shellcheck scripts/*.sh scripts/hooks/pre-commit
@@ -46,28 +52,15 @@ jobs:
             env:
               GITHUB_TOKEN: ${{ github.token }}
             run: bun scripts/gen-catalog-api.ts --check
-      - name: Sync docs and Astro types
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          bun run sync
-          bun run astro sync
-      - parallel:
-          - name: Build
-            env:
-              # Only deployed builds send analytics.
-              PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
-            run: bun run astro build
           - name: Typecheck
             run: bun run typecheck
-          - name: Test
-            run: |
-              bun test scripts/ \
-                --path-ignore-patterns='**/built-links.test.ts' \
-                --path-ignore-patterns='**/catalog.test.ts'
-      # These suites read the completed site in dist/.
-      - name: Test built pages
-        run: bun test ./scripts/built-links.test.ts ./scripts/catalog.test.ts
+      - name: Build
+        env:
+          # Only deployed builds send analytics.
+          PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
+        run: bun run astro build
+      - name: Test
+        run: bun run test
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
