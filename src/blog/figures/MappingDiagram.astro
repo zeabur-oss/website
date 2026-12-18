@@ -1,21 +1,137 @@
 ---
+import { siteLocale } from "../../lib/urls.ts"
+import { figureCopy } from "./text.ts"
 import Icon from "../../components/Icon.astro"
 import "./figures.css"
 
+const copy = {
+  "zh-TW": {
+    compareLabel:
+      "Coolify 從自己的資料庫和 Docker 取得資料，Headlamp 透過 Kubernetes API 讀取叢集物件",
+    apiLabel: "我用面板或終端機，操作的都是同一座叢集",
+    routeLabel: "從網域到 Pod，請求怎麼走？",
+    countLabel:
+      "對外的 api 和對內的 api-internal 都指向同一個網站。worker 沒有 Service，仍會出現在 Zeabur 的服務清單。",
+    traceLabel: "副本數為 0 時，還能從網域找到 Deployment",
+    sharedLabel: "兩個 Deployment 讀的是同一份設定",
+    ownerLabel: "誰在管理這顆資料庫？",
+    vendorLabel: "怎麼分辨兩家的 PostgresCluster？",
+    checksLabel: "網站還在跑，哪些設定卻少了？",
+    portsLabel: "Service 轉到 8080，容器卻宣告 3000",
+    agentLabel: "Agent 改了 Service，面板就能讀到新的設定",
+    leaveLabel: "把 Zeabur 移除之後",
+    developer: "開發者",
+    dashboard: "用面板的我",
+    terminal: "用終端機的我",
+    template: "Pod 範本",
+    removed: "已移除",
+    postgres: "管理 PostgreSQL",
+    tls: "管理 TLS 憑證",
+    request: "瀏覽器送出請求",
+    backend: "依 Ingress 規則選擇後端",
+    selector: "selector 選出 app: api 的 Pod",
+    listen: "程式監聽 3000 port",
+    cards: "Zeabur 服務卡片",
+    external: "對外",
+    internal: "對內",
+    same: "同一個網站",
+    none: "沒有 Service",
+    worker: "背景工作",
+    policy: "缺少 NetworkPolicy",
+    memory: "未設定 limits.memory",
+    backup: "未開啟備份",
+    checkPort: "先確認程式實際監聽的 port，再檢查 Service 要把流量送到哪裡。",
+  },
+  "zh-CN": {
+    compareLabel:
+      "Coolify 从自己的数据库和 Docker 取得数据，Headlamp 透过 Kubernetes API 读取集群对象",
+    apiLabel: "我用面板或终端，操作的都是同一个集群",
+    routeLabel: "从域名到 Pod，请求怎么走？",
+    countLabel:
+      "对外的 api 和对内的 api-internal 都指向同一个网站。worker 没有 Service，仍会出现在 Zeabur 的服务清单。",
+    traceLabel: "副本数为 0 时，还能从域名找到 Deployment",
+    sharedLabel: "两个 Deployment 读的是同一份配置",
+    ownerLabel: "谁在管理这个数据库？",
+    vendorLabel: "怎么分辨两家的 PostgresCluster？",
+    checksLabel: "网站还在跑，哪些配置却少了？",
+    portsLabel: "Service 转到 8080，容器却声明 3000",
+    agentLabel: "Agent 改了 Service，面板就能读到新的配置",
+    leaveLabel: "把 Zeabur 移除之后",
+    developer: "开发者",
+    dashboard: "用面板的我",
+    terminal: "用终端的我",
+    template: "Pod 模板",
+    removed: "已移除",
+    postgres: "管理 PostgreSQL",
+    tls: "管理 TLS 证书",
+    request: "浏览器送出请求",
+    backend: "依 Ingress 规则选择后端",
+    selector: "selector 选出 app: api 的 Pod",
+    listen: "程序监听 3000 端口",
+    cards: "Zeabur 服务卡片",
+    external: "对外",
+    internal: "对内",
+    same: "同一个网站",
+    none: "没有 Service",
+    worker: "背景工作",
+    policy: "缺少 NetworkPolicy",
+    memory: "未配置 limits.memory",
+    backup: "未开启备份",
+    checkPort: "先确认程序实际监听的端口，再检查 Service 要把流量送到哪里。",
+  },
+  en: {
+    compareLabel:
+      "Coolify reads its database and Docker. Headlamp gets objects from the Kubernetes API.",
+    apiLabel: "The dashboard and terminal talk to the same cluster.",
+    routeLabel: "How does a request get from the domain to a Pod?",
+    countLabel:
+      "Both api and api-internal point to one website. Zeabur also lists the worker, even though it has no Service.",
+    traceLabel: "Tracing a domain to a Deployment with zero replicas",
+    sharedLabel: "Two Deployments read the same configuration.",
+    ownerLabel: "What manages this database?",
+    vendorLabel: "Telling two PostgresCluster kinds apart",
+    checksLabel: "Missing settings on a running site",
+    portsLabel: "The Service targets port 8080. The container declares port 3000.",
+    agentLabel: "The dashboard shows the changes the agent made to the Service.",
+    leaveLabel: "What stays after you remove Zeabur",
+    developer: "Developer",
+    dashboard: "Me in the dashboard",
+    terminal: "Me in the terminal",
+    template: "Pod template",
+    removed: "Removed",
+    postgres: "Manages PostgreSQL",
+    tls: "Manages TLS certificates",
+    request: "Browser sends a request",
+    backend: "Ingress rules select the backend",
+    selector: "Selects Pods labeled app: api",
+    listen: "App listens on port 3000",
+    cards: "Zeabur services",
+    external: "External",
+    internal: "Internal",
+    same: "One website",
+    none: "No Service",
+    worker: "Background job",
+    policy: "No NetworkPolicy",
+    memory: "No limits.memory",
+    backup: "Backups disabled",
+    checkPort: "Check which port the app listens on, then check where the Service sends traffic.",
+  },
+}
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
+
 const labels = {
-  compare: "Coolify 從自己的資料庫和 Docker 取得資料，Headlamp 透過 Kubernetes API 讀取叢集物件",
-  api: "我用面板或終端機，操作的都是同一座叢集",
-  route: "從網域到 Pod，請求怎麼走？",
-  count:
-    "對外的 api 和對內的 api-internal 都指向同一個網站。worker 沒有 Service，仍會出現在 Zeabur 的服務清單。",
-  trace: "副本數為 0 時，還能從網域找到 Deployment",
-  shared: "兩個 Deployment 讀的是同一份設定",
-  owner: "誰在管理這顆資料庫？",
-  vendor: "怎麼分辨兩家的 PostgresCluster？",
-  checks: "網站還在跑，哪些設定卻少了？",
-  ports: "Service 轉到 8080，容器卻宣告 3000",
-  agent: "Agent 改了 Service，面板就能讀到新的設定",
-  leave: "把 Zeabur 移除之後",
+  compare: t.compareLabel,
+  api: t.apiLabel,
+  route: t.routeLabel,
+  count: t.countLabel,
+  trace: t.traceLabel,
+  shared: t.sharedLabel,
+  owner: t.ownerLabel,
+  vendor: t.vendorLabel,
+  checks: t.checksLabel,
+  ports: t.portsLabel,
+  agent: t.agentLabel,
+  leave: t.leaveLabel,
 }
 interface Props {
   name: keyof typeof labels
@@ -25,16 +141,16 @@ const clients =
   name === "agent"
     ? [
         ["robot", "AI Agent", "kubectl"],
-        ["layout", "開發者", "Zeabur OSS"],
+        ["layout", t.developer, "Zeabur OSS"],
       ]
     : [
-        ["layout", "用面板的我", "Zeabur OSS"],
-        ["terminal_box", "用終端機的我", "kubectl"],
+        ["layout", t.dashboard, "Zeabur OSS"],
+        ["terminal_box", t.terminal, "kubectl"],
       ]
 const trace = [
   ["Ingress", "api.example.com", "backend.service.name", "api"],
   ["Service", "api", "selector", "app: api"],
-  ["Pod 範本", "app: api", "spec.template", "Deployment"],
+  [t.template, "app: api", "spec.template", "Deployment"],
   ["Deployment", "api", "", ""],
 ]
 ---
@@ -93,7 +209,7 @@ const trace = [
             <div class:list={["tile", "client", name === "leave" && i === 0 && "gone"]}>
               <Icon name={icon} />
               <div>
-                <small>{name === "leave" && i === 0 ? "已移除" : who}</small>
+                <small>{name === "leave" && i === 0 ? t.removed : who}</small>
                 <strong>{tool}</strong>
               </div>
             </div>
@@ -125,8 +241,8 @@ const trace = [
                     ["storage", "CloudNativePG", "PostgreSQL"],
                   ]
                 : [
-                    ["storage", "CloudNativePG", "管理 PostgreSQL"],
-                    ["globe_2", "cert-manager", "管理 TLS 憑證"],
+                    ["storage", "CloudNativePG", t.postgres],
+                    ["globe_2", "cert-manager", t.tls],
                   ]
               ).map(([icon, tool, note]) => (
                 <div class="tile client">
@@ -145,10 +261,10 @@ const trace = [
     {name === "route" && (
       <div class="route">
         {[
-          ["globe_2", "api.example.com", "瀏覽器送出請求"],
-          ["route", "Ingress Controller", "依 Ingress 規則選擇後端"],
-          ["layers", "Service / api", "selector 選出 app: api 的 Pod"],
-          ["cube", "Pod / api-a", "程式監聽 3000 port"],
+          ["globe_2", "api.example.com", t.request],
+          ["route", "Ingress Controller", t.backend],
+          ["layers", "Service / api", t.selector],
+          ["cube", "Pod / api-a", t.listen],
         ].map(([icon, object, note]) => (
           <div class="stop">
             <span>
@@ -163,15 +279,15 @@ const trace = [
     {name === "count" && (
       <div class="counts">
         <code>kubectl get svc</code>
-        <strong>Zeabur 服務卡片</strong>
+        <strong>{t.cards}</strong>
         <div class="endpoints">
           <div>
             <code>api</code>
-            <small>對外</small>
+            <small>{t.external}</small>
           </div>
           <div>
             <code>api-internal</code>
-            <small>對內</small>
+            <small>{t.internal}</small>
           </div>
         </div>
         <svg class="merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -187,15 +303,15 @@ const trace = [
           <Icon name="globe_2" />
           <div>
             <strong>api</strong>
-            <small>同一個網站</small>
+            <small>{t.same}</small>
           </div>
         </div>
-        <div class="absent">沒有 Service</div>
+        <div class="absent">{t.none}</div>
         <div class="tile workload">
           <Icon name="terminal_box" />
           <div>
             <strong>worker</strong>
-            <small>背景工作</small>
+            <small>{t.worker}</small>
           </div>
         </div>
       </div>
@@ -276,9 +392,9 @@ const trace = [
           <span class="live">● Running</span>
         </div>
         {[
-          ["Namespace", "缺少 NetworkPolicy"],
-          ["Container", "未設定 limits.memory"],
-          ["PostgreSQL", "未開啟備份"],
+          ["Namespace", t.policy],
+          ["Container", t.memory],
+          ["PostgreSQL", t.backup],
         ].map(([v, t]) => (
           <div class="check">
             <code>{v}</code>
@@ -300,7 +416,7 @@ const trace = [
             </div>
           ))}
         </div>
-        <div class="result">先確認程式實際監聽的 port，再檢查 Service 要把流量送到哪裡。</div>
+        <div class="result">{t.checkPort}</div>
       </>
     )}
   </div>

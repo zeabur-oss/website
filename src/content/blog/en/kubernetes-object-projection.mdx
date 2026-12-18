@@ -1,0 +1,309 @@
+---
+title: Why use Zeabur if I can just use Kubernetes?
+description: Can you get the benefits of the Kubernetes ecosystem without knowing anything about Kubernetes? Starting with a custom domain, I’ll walk through how I built Zeabur OSS to turn a whole group of Kubernetes objects into a single service in the dashboard.
+pubDate: 2026-12-18
+author: pan93412
+image:
+  src: /blog/kubernetes-object-projection/cover.webp
+  alt: The Zeabur robot shows a duck how three Kubernetes objects come together in one service card.
+---
+
+import Term from "../../../blog/Term.astro";
+import Diagram from "../../../blog/figures/MappingDiagram.astro";
+import MappingFarewell from "../../../blog/figures/MappingFarewell.astro";
+import MappingStats from "../../../blog/figures/MappingStats.astro";
+import Shot from "../../../blog/figures/MappingShot.astro";
+
+A little while ago, someone on Threads finally asked me this question.
+
+> I haven’t used Zeabur. What I’ve heard in the pitch is that AI helps you out. But if all I need is an agent to help me, couldn’t I use pretty much any platform? The whole private network setup sounds a lot like K8s. If I’m going to host it myself, why wouldn’t I pick something more modular and mature?
+>
+> What exactly does Zeabur have going for it?
+>
+> — [@devork_bu](https://www.threads.com/@devork_bu/post/DhDN1chmF_0)
+
+I was genuinely touched that someone asked. I’d been looking for an excuse to sit down and tell you how Zeabur OSS works under the hood.
+
+And you’re absolutely right. Kubernetes is already modular and mature. Why go to the trouble of inventing something else?
+
+So I went ahead and used Kubernetes! 🎉
+
+I should explain that the hosted version of Zeabur and Zeabur OSS are two different products. Architecturally, the hosted service is a bit like Dokploy running on Kubernetes, with us hosting the control plane. Zeabur OSS is my attempt to answer a question that’s been bugging me for years.
+
+**Can someone who knows absolutely nothing about Kubernetes still get all the benefits of its ecosystem?**
+
+<Diagram name="api" />
+
+## How many objects does it take to connect a domain?
+
+Say you’ve built a website. Your app listens on port 3000, and you want people to be able to reach it at `api.example.com`.
+
+If you’d asked me how to do that on the original Zeabur, I could have told you in one sentence. Open the service, go to Networking, enter the domain, and follow the DNS instructions on the screen.
+
+How would you do it on Kubernetes?
+
+First you create a <Term word="Deployment">This is where you specify which container image to run and how many replicas you want. A ReplicaSet keeps the requested number of Pods running. During a rolling update, the Deployment gradually replaces Pods by scaling the old and new ReplicaSets.</Term>. The Deployment uses a ReplicaSet to create a <Term word="Pod">The smallest unit Kubernetes schedules. A Pod contains one or more containers that share a network namespace. In this example, one of those containers runs your website.</Term> for each replica.
+
+When a Pod gets replaced, its IP address can change. So you create a <Term word="Service">A Kubernetes object that gives a group of Pods a stable address. Other programs can keep connecting by name as the Pods change. A Service and a service card on the dashboard are two different things.</Term> with a <Term word="selector">A set of conditions for matching objects. A Service with the selector `app: api` selects Pods with that label in the same namespace.</Term> that picks out those Pods.
+
+Now let’s get traffic in from outside. If you go the <Term word="Ingress">Rules for routing HTTP or HTTPS requests. For instance, you can send requests for `/api` to the backend and everything else on the same domain to the frontend.</Term> route, you write an Ingress that says which Service and port should receive requests for the host `api.example.com`.
+
+Writing the rule alone won’t get anyone to accept incoming traffic. You also need an <Term word="Ingress Controller">Software that reads Ingress rules and configures a reverse proxy or load balancer to forward requests to the right backend.</Term>. And now you might come across another Service, this time for the Ingress Controller.
+
+By the time I’ve explained the second Service, the person I’m talking to is still asking, “So where exactly do I put the 3000?”
+
+<Diagram name="route" />
+
+I caught myself saying the same thing every time I got to this point. “Regular users have absolutely no interest in figuring all this out.” Well, neither do I!
+
+I used to run a Kubernetes cluster with over 100 nodes at Zeabur. When I get home from work and want to hook up a domain for a side project, I’d also love to just paste it somewhere and hit Save.
+
+Especially when the site won’t load.
+
+Follow the purple line in the diagram. I already know it’s `api.example.com` that I can’t reach. Why do I have to trace the Ingress back to the Service, check which Pods it selects, dig through several YAML files and a pile of logs, only to discover that I typed in the wrong port?
+
+I’ve already clicked on `api.example.com` in the dashboard. Could the dashboard follow that line for me and tell me, right next to the field where I entered the port, “You put 8080 here, but your container declares 3000”?
+
+Imagine keeping all the flexibility of Kubernetes and having it be that easy to run.
+
+## Abstraction or presentation?
+
+How do you make the interface easier to use? One common approach is to put a layer of abstraction on top.
+
+Coolify and Dokploy build their own concepts of projects, services and domains on top of Docker. Open Coolify and you’ll see “My first project.” Click through to “production” and there’s everything you’ve deployed[^shot-coolify].
+
+<Shot name="coolify" />
+
+I actually like this screen a lot. I know exactly where to look for my PostgreSQL database without anyone having to explain it to me.
+
+But suppose I handed you the machine. You run `docker ps` and get a list of all the containers. Could you reconstruct that entire dashboard?
+
+Labels, environment variables and network settings will give you some clues. For the project settings and deployment history, you’d have to read Coolify’s own database[^coolify-backup]. And services and containers don’t always map one to one.
+
+When we built the original Zeabur, we also had to figure out how our idea of a “service” mapped to the objects underneath. Later, when we started building AI agents, we got burned several times because the agent didn’t understand that mapping.
+
+I’ll call the other approach “presentation.” Open the sidebar in Headlamp and you’ll see Pods, Deployments, StatefulSets. They’re the same names I see every day in `kubectl`[^shot-headlamp].
+
+<Shot name="headlamp" />
+
+I feel right at home. But if all I know is that my website is called api, which one do I click first?
+
+It’s easier to see the difference if you draw what sits underneath each dashboard. Coolify asks its database which resources belong to the project and checks with Docker to see how the containers are doing. To list Deployments, Headlamp can just ask the Kubernetes API.
+
+<Diagram name="compare" />
+
+You can mix the two, of course. OpenShift has had an application topology view for a long time. I’m a little pickier about the experience I want, though.
+
+What if I like the feel of Coolify, but I also want to be able to uninstall the whole dashboard, reinstall it six months later, and see all the services other people deployed while it was gone?
+
+I wanted it to look like Railway to the person using it and like Kubernetes to everything underneath.
+
+## Piecing a service back together from Kubernetes objects
+
+Hand me a Kubernetes <Term word="Namespace">A way to separate resources within a cluster. Development and production can each have a Deployment named `api` if they’re in separate namespaces.</Term> with a few hundred objects in it. How do I know how many service cards to draw when you open Zeabur?
+
+You might ask, “Doesn’t Kubernetes already have a thing called a Service?”
+
+So you happily run `kubectl get svc`. It turns out your background worker doesn’t have a Service at all, while your website has two, one internal and one external. Draw a card for each and the website shows up twice. The worker disappears.
+
+<Diagram name="count" />
+
+I wrote a Rust crate called `zeabur-graph`[^graph] to try working backwards.
+
+Normally, when you click “Create service” on a <Term word="PaaS">Platform as a service. You supply code or a container image and the platform takes care of deploying it.</Term>, the platform knows which Kubernetes objects it needs to create. All I have are the objects that came out the other end. I have to piece together the “service” you originally clicked to create.
+
+So the first thing I had to decide was what counts as a service. I start with the <Term word="workloads">The applications running in your cluster. Here we identify them by the objects that manage their Pods, such as a Deployment for a website or a StatefulSet for a database.</Term> in the namespace and draw one card per workload. In our example the website and the worker each have a Deployment. That gives me two cards. Only then do I ask which workload each of those Services belongs to.
+
+What if I’ve just scaled the website down to zero replicas? There isn’t a single Pod to look at. Have I lost the domain, too?
+
+I can still find it. Open the Deployment’s YAML and look at `spec.template`. It tells you what the Pods will look like when they’re created. If the template has the label `app: api` and both Services have the selector `app: api`, those YAML files alone tell me that both Services belong to api. Now I can look at which Service the Ingress names as its backend, and there’s the domain[^relations].
+
+<Diagram name="trace" />
+
+You only entered the domain on the Ingress, yet when you open api in Zeabur I can put it on the Networking tab. You never had to tell Zeabur, “Oh, by the way, that URL belongs to api.”
+
+Come to think of it, this is a form of presentation too. Given the same Kubernetes objects, Headlamp lets you browse by kind. I want you to be able to browse by service. In `zeabur-graph`, I call the process of turning those objects into projects, services and the relationships you see in the dashboard a “projection.”
+
+The interesting part is that one object can belong to two services. Say api and web both use `envFrom` to read the same <Term word="ConfigMap">A Kubernetes object that stores non-sensitive configuration separately from your code. Containers can read it as environment variables or files, and several services can share it.</Term>. The ConfigMap’s <Term word="ownerReferences">A field that records which objects own this one. For example, when a ReplicaSet creates a Pod, the Pod records the ReplicaSet’s name and unique ID.</Term> won’t tell you who reads it. You have to look at the two Deployments to discover that they share it.
+
+<Diagram name="shared" />
+
+So far we’ve only read things. If you edit that ConfigMap on api’s page, what happens to web? That’s a whole other rabbit hole. If you’re interested, I could write another post about it.
+
+I’ve talked enough. Let me show you my dashboard.
+
+<Shot name="zeabur" />
+
+There’s gateway, the three private services behind it, and the PostgreSQL database that backend connects to. Five cards in all. Look closely and you’ll see that the three lines coming out of gateway are dashed. We inferred those connections from environment variables. The solid line from backend to PostgreSQL is a connection someone explicitly configured.
+
+### What if you deployed that site yourself with Helm six months ago?
+
+You’ve seen me flooding your Threads feed every day and finally thought, “Oh, all right. I’ll give it a try.”
+
+Here’s what I’d love to happen. You open the dashboard, click into your existing namespace, see the website you deployed six months ago and ask me, “Wait, did I ever add this to Zeabur?”
+
+Nope.
+
+That’s the most satisfying part of writing `zeabur-graph` for me. The first thing I did when I finished the proof of concept was point it at Zeabur’s own development cluster. Seeing how beautifully it pieced those relationships together was what convinced me this could actually work. It’s what kept me going.
+
+Of course I’d know what domain and environment variables you entered if you’d just clicked Deploy in my dashboard. But I was nowhere in the picture when you ran `helm install` on your own computer six months ago. I could still recover that information from the relationships between the objects.
+
+On a cluster that’s been around for years, some services might be leftovers from a former colleague. You might have run `kubectl apply` yourself for a few others and asked Claude Code or Meta Muse to set up another one last night.
+
+Whoever deployed the site, I want you to be able to open one interface and quickly find its domain, which image it’s running and how many Pods it has.
+
+Services deployed with <Term word="Helm">A Kubernetes package manager. A package, called a chart, can install a website’s Deployment, Service and Ingress together.</Term> or <Term word="Flux CD">A tool that continually compares the cluster with a configuration source. If Git says two replicas and you manually change that to three, Flux may change it back to two on the next sync.</Term> stay under their management. Zeabur can show you those services without taking over your deployment process. Once it recognizes the tool managing them, it makes them read-only[^provenance]. You don’t have to worry about Zeabur fiddling with objects that Flux manages.
+
+## Just when I thought I knew all the objects
+
+You’ve finally got websites and workers more or less figured out. The next person who opens the dashboard tells you they installed a database with an <Term word="Operator">A Kubernetes controller that automates the work of running a particular application. For example, you specify a replica count on a database object, and the Operator creates or adjusts the resources underneath it.</Term>.
+
+At least the objects we’ve seen so far come with Kubernetes. I can look those up in the docs. Kubernetes also lets you invent your own.
+
+Say I trace a Pod back to a <Term word="StatefulSet">A workload that gives each Pod a stable identity. If Kubernetes recreates `db-0`, it can keep its name and reconnect to the persistent storage originally allocated to it.</Term>, only to find a MariaDB object above it. I could happily let you edit the StatefulSet in the dashboard. Then the Operator would come along on its next pass and change everything back to match the MariaDB object. You’d be right to wonder what good the dashboard did you.
+
+So I need to find out who’s in charge. I follow each controller’s `ownerReference` up the chain, checking UIDs as I go. If someone deleted an object along the way and created another one with the same name, I need to be able to tell them apart.
+
+<Diagram name="owner" />
+
+Even if you tell me you’re using PostgresCluster, I still have to ask whose. Percona and Crunchy Data both have a kind called PostgresCluster. I need the <Term word="API group">Kubernetes groups related APIs under a common name. Even if two vendors both call their object `PostgresCluster`, the part before the slash in `apiVersion` tells you which group it belongs to.</Term> to tell them apart.
+
+<Diagram name="vendor" />
+
+I’ve listed the database objects we recognize so far in `operators.rs`[^operators]. And that’s just to display them. Backups, restores and other operations that change objects are a whole other story.
+
+### Where AI helped me most
+
+Honestly, before LLMs got this good, I’d have given up just thinking about spinning up a bunch of VMs, installing all those Operators one by one, watching which objects each one created and how they pointed to each other, then coming back to write the Rust code and tests.
+
+The funny thing is, lately I’ve been telling everyone how AI can help them use Zeabur OSS. For me, the biggest thing AI did was probably give me a shot at writing Zeabur OSS in the first place.
+
+With an LLM’s help, I finally worked out a routine for analyzing the relationships between objects, collecting examples and writing tests. When you open the dashboard, what runs is a set of rules written in Rust. The same snapshot should always produce the same projection. If I get something wrong, I can save that case and turn it into a unit test.
+
+<MappingStats />
+
+So my poor Mac did all that analysis up front. If I told you “You’ll need a Claude subscription to draw the graph,” what would be the engineering achievement in that? Neither of us would want to use it.
+
+## The site’s up. How do I know what I forgot to configure?
+
+On a side note, I brought some of the techniques we used to run Zeabur’s enormous Kubernetes cluster into this project too.
+
+That part is called `zeabur-gaps`[^gaps]. You can think of part of it as a <Term word="linter">A tool that checks your configuration against a set of rules. It can flag things worth a second look even when the application is running fine.</Term> for Kubernetes objects.
+
+When we ran the hosted service, customers didn’t need to know how we isolated their services from the project next door, or how the scheduler knew roughly how much memory a container would need. All of that landed on our ops team anyway.
+
+Now I’m handing you the keys. Say it’s your first time setting up Kubernetes. Your site loads, and you’ve got a whole row of green Running indicators. How would you know what you missed?
+
+Did you create the <Term word="NetworkPolicy">An object that specifies which traffic can reach or leave selected Pods. Your cluster’s network plugin has to support it for the rules to take effect.</Term> for your project? If you did, is the network plugin that enforces it running? Did you set CPU and memory <Term word="requests">The resources a container asks Kubernetes for. The scheduler uses these numbers to decide which node has room for the Pod. You set an upper bound with `limits`.</Term> for your containers? Did you set a memory limit? You spun up PostgreSQL. Did you remember to enable backups?
+
+You can skip several of those things today and your site will still run just fine. That’s why I wanted a linter. I’d like to catch those omissions before something actually goes wrong.
+
+<Diagram name="checks" />
+
+And when something’s already broken, where do you start looking?
+
+Say you diligently set `runAsNonRoot`, but the image you pulled runs as root by default, so the kubelet refuses to start the container. If all I do is print `CreateContainerConfigError` in red, you’re still wondering what it means and my dashboard is still a pain to use!
+
+Remember port 3000? Suppose you set `targetPort` to 8080 on the Service, but the container behind it declares 3000. Each YAML file looks fine on its own. Put them side by side and you start wondering why these two can’t agree on a port.
+
+The declarations alone can’t tell you which port the program is actually listening on. At least now you know where to look first.
+
+<Diagram name="ports" />
+
+When I worked in ops, I spent a lot of time asking developers “Did you remember to…?” I can finally turn those questions into rules, one by one. Even if there’s nobody from Zeabur support around, the rules still run on your machine.
+
+## “If I just want an agent to help me, couldn’t I use any platform?”
+
+Well, that was quite a detour. We’re finally back to your first question.
+
+What gives us the confidence to call Zeabur OSS agent-native?
+
+I came across an arXiv preprint called DSL-Bench[^dsl-bench] that tested seven models on 18 domain-specific languages (DSLs). One result caught my eye. Switching languages made a bigger difference to whether the model got the task right than switching models did.
+
+That got me thinking. So many people already use Kubernetes. The docs, examples and accounts of everything that’s gone wrong for people are all over the internet. Agents have picked up a lot of that knowledge. Why teach an agent my own DSL from scratch when it could use what it already knows?
+
+Take Dokploy. Suppose I ask an agent to “deploy an api to production.” It might know Docker better than I do. To get that api to show up under the right project in Dokploy, it still needs to know how Dokploy organizes Projects, Environments and Applications.
+
+Creating an Application takes an `environmentId`. Deploying it takes an `applicationId`[^dokploy]. If you just start a container with `docker run`, how would Docker know which Dokploy project’s production environment you meant?
+
+Dokploy supports <Term word="MCP">Model Context Protocol, a protocol that lets AI applications discover and call external tools. Here, an agent can use those tools to operate Dokploy.</Term> too. So yes, you’re absolutely right that an agent can work with other platforms.
+
+For me, the best thing about Zeabur OSS is that **the agent can go the entire time without even knowing Zeabur exists**.
+
+Have it use `kubectl` to deploy your site to the right Namespace and, while it’s there, fix that Service’s `targetPort` from 8080 to 3000. Open Zeabur afterward and there’s the service it just changed.
+
+<Diagram name="agent" />
+
+The agent gets to use Kubernetes, I get the dashboard I like, and your DevOps team keeps working with the Kubernetes concepts they already know. We can all get along just fine.
+
+## Come and go as you please
+
+For the past two weeks, I’ve spent every day thinking about how to get more people to try Zeabur OSS. I check reach, site visits and how many people actually install it. I’ve lost count of how many conversations I’ve had with ChatGPT about whether we even have product-market fit.
+
+And somehow one of my favorite pages in our docs is [Uninstall Zeabur OSS and keep your services](/docs/zeabur/leave/uninstall?utm_source=zeabur-blog&utm_medium=internal&utm_campaign=kubernetes-object-projection&utm_content=uninstall).
+
+It teaches you how to take Zeabur out and leave your services running.
+
+Say you set up PostgreSQL through Zeabur, with CloudNativePG managing it behind the scenes. A year later, you’re comfortable reading the CloudNativePG docs yourself. They’ve shipped a feature you really want to try, and I haven’t gotten around to adding a button for it.
+
+I’d love for your first thought to be “Oh, I’ll just edit that object myself.” And for you to actually be able to do it. You can talk to the upstream developers, buy support from them and use everything they’ve built over the past year without waiting around for my next release.
+
+A little later, you decide that `kubectl` and <Term word="GitOps">You keep your desired deployment configuration in Git, and a tool like Flux continually syncs it to your cluster. To see who changed the replica count from two to three, check the Git history.</Term> are all you need.
+
+Go ahead and remove the dashboard. The database Operator, Ingress Controller and certificate components you need stay put. Changing management interfaces shouldn’t mean moving a database that’s been running for a year.
+
+<Diagram name="leave" />
+
+The Zeabur I want to build is a bridge anyone can cross into the cloud native world. Maybe you had no idea what a Pod was when you started. Then one day you come back and ask me, “Hey, I know Kubernetes pretty well now. Why do I still need Zeabur?”
+
+Congratulations, you’re a seasoned SRE. (Though I’m not sure congratulations are in order.)
+
+I started this project because I wanted you to be able to come and go as you please. Even if the entire Zeabur team disbands someday, your services will still be the same Kubernetes objects. Anyone who knows the standard tools can keep them running.
+
+<MappingFarewell />
+
+## Why have I said so little about this on social media?
+
+I’ve always thought of this part of Zeabur a bit like an operating system kernel. When it works, you have no reason to care what’s going on underneath.
+
+You open Zeabur and there’s the service you installed with Helm six months ago. Click it and you see the domain and environment variables. You might think, “Well, where else would they be? That’s where I put them.”
+
+Exactly! That’s how a platform should work.
+
+So when I meet someone who already runs Kubernetes, I usually say, “You can open your existing cluster in Zeabur.” For most other people it’s something like, “AI is pretty good at driving it, and it’s easy to add a few more machines later.” Whoever I’m talking to, I really want them to know they can leave whenever they like.
+
+After all, if I tell someone who just wants to put a website online, “I wrote this kickass engine that pieces Kubernetes objects back together into services!” they’ll probably ask, “Okay, so where do I put my domain?”
+
+I have to admit, though, I’ve been dying to tell people how it works. At first I’d ask ChatGPT every day, “Don’t you think this is really cool too?” It would give me the encouragement I was fishing for, which made me happy and even more eager for someone to discover how Zeabur OSS works under the hood.
+
+So whenever someone tells me they’ve read through the Zeabur OSS source code, I’m genuinely touched. And I really, really hope they’ll come back afterward and say something like, “Damn, that’s cool.”
+
+Okay, I know how childish that sounds. But that’s my idea of romance as an engineer.
+
+Especially lately, I’ve spent every day trying to figure out how to introduce this product. I write a whole paragraph, decide it’s too technical and delete it. Write another, wonder what it has to do with the reader and delete that too. By the time I’m done, I can barely see why I was so excited to build this thing in the first place.
+
+So I’d love to hear what you think. Especially if you were already considering using Kubernetes directly, was there anything here that made you think, “I’d want that on my own cluster too”? Or are you perfectly happy with your current setup? I’m curious either way.
+
+Finally, thank you for asking. You gave me an excuse to write this ridiculously long post. At least I knew I’d have an audience of one who was interested in the technical details.
+
+_This article originally appeared on [Threads](https://www.threads.com/@pan93412/post/DhDc9--k_ok) as a series of replies to @devork_bu. I’ve collected them here to make them easier to read._
+
+[^shot-coolify]: Coolify, “Coolify – Self-hosting with superpowers,” screenshot of the production resource list. [Online]. Available: https://coolify.io/ (accessed Dec. 18, 2026).
+
+[^coolify-backup]: Coolify, “Back up Coolify,” _Coolify Docs_. [Online]. Available: https://coolify.io/docs/core/backup-and-recovery/instance-backup (accessed Dec. 18, 2026).
+
+[^shot-headlamp]: E. Skopelitis, “Headlamp in 2025: Project highlights,” _Kubernetes Blog_, Jan. 22, 2026, screenshot of the Workloads page. [Online]. Available: https://kubernetes.io/blog/2026/01/22/headlamp-in-2025-project-highlights/ (accessed Dec. 18, 2026).
+
+[^graph]: Zeabur, “zeabur-graph,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/tree/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-graph (accessed Dec. 18, 2026).
+
+[^relations]: Zeabur, “zeabur-graph/src/attribution.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/main/crates/zeabur-graph/src/attribution.rs (accessed Dec. 18, 2026).
+
+[^provenance]: Zeabur, “zeabur-model/src/adapters/provenance.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/main/crates/zeabur-model/src/adapters/provenance.rs (accessed Dec. 18, 2026).
+
+[^operators]: Zeabur, “zeabur-model/src/adapters/operators.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-model/src/adapters/operators.rs (accessed Dec. 18, 2026).
+
+[^gaps]: Zeabur, “zeabur-gaps,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/tree/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-gaps (accessed Dec. 18, 2026).
+
+[^dsl-bench]: Z. Zhou, M. Ye, Y. Gao, G. Wei, and Z. Zheng, “DSL-Bench: Evaluating and explaining LLM code generation across domain-specific languages,” _arXiv preprint_ arXiv:2611.05168, Nov. 2026, doi: [10.48550/arXiv.2611.05168](https://doi.org/10.48550/arXiv.2611.05168).
+
+[^dokploy]: Dokploy, “API,” _Dokploy Documentation_. [Online]. Available: https://docs.dokploy.com/docs/api (accessed Dec. 18, 2026).

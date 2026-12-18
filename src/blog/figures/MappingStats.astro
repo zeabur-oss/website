@@ -1,20 +1,68 @@
 ---
+import { siteLocale } from "../../lib/urls.ts"
+import { figureCopy } from "./text.ts"
+const copy = {
+  "zh-TW": {
+    projection: "服務投影",
+    diagnosis: "設定檢查與故障診斷",
+    label: "服務投影與維運診斷的測試規模，以及 Operator 資源辨識範圍",
+    tests: "項測試",
+    components: "個元件",
+    inputs: "部署清單作為測試輸入",
+    rules: "Operator 資源辨識規則",
+    engines: "資料庫與儲存引擎",
+    based: "依",
+    source: "原始碼統計",
+    unit: "項",
+    sets: "組",
+    kinds: "種",
+  },
+  "zh-CN": {
+    projection: "服务投影",
+    diagnosis: "配置检查与故障诊断",
+    label: "服务投影与运维诊断的测试规模，以及 Operator 资源识别范围",
+    tests: "项测试",
+    components: "个组件",
+    inputs: "部署清单作为测试输入",
+    rules: "Operator 资源识别规则",
+    engines: "数据库与存储引擎",
+    based: "依",
+    source: "源代码统计",
+    unit: "项",
+    sets: "组",
+    kinds: "种",
+  },
+  en: {
+    projection: "Service projection",
+    diagnosis: "Checks and diagnostics",
+    label: "Tests for service projection and diagnostics, and supported operator resources",
+    tests: "tests",
+    components: "components",
+    inputs: "Manifests used as test inputs",
+    rules: "Operator resource rules",
+    engines: "Database and storage engines",
+    based: "Source",
+    source: "",
+    unit: "",
+    sets: "",
+    kinds: "",
+  },
+}
+const t = figureCopy(copy, siteLocale(Astro.currentLocale))
+
 const suites = [
-  { name: "zeabur-graph", purpose: "服務投影", count: 130 },
-  { name: "zeabur-gaps", purpose: "設定檢查與故障診斷", count: 86 },
+  { name: "zeabur-graph", purpose: t.projection, count: 130 },
+  { name: "zeabur-gaps", purpose: t.diagnosis, count: 86 },
 ]
 const total = suites.reduce((sum, suite) => sum + suite.count, 0)
 const version = "7b23d95c5e7453b04ac2bfad294bac1674b50aab"
 ---
 
-<figure
-  class="post-figure ms-stats"
-  aria-label="服務投影與維運診斷的測試規模，以及 Operator 資源辨識範圍"
->
+<figure class="post-figure ms-stats" aria-label={t.label}>
   <div class="ms-body">
     <div class="ms-tests">
       <div class="ms-total">
-        <strong>{total}</strong> 項測試
+        <strong>{total}</strong> {t.tests}
       </div>
       <div>
         <div class="ms-bar" aria-hidden="true">
@@ -29,7 +77,8 @@ const version = "7b23d95c5e7453b04ac2bfad294bac1674b50aab"
                 <i></i>
                 {suite.name}
               </div>
-              <b>{suite.count}</b> 項<small>{suite.purpose}</small>
+              <b>{suite.count}</b> {t.unit}
+              <small>{suite.purpose}</small>
             </div>
           ))}
         </div>
@@ -37,21 +86,24 @@ const version = "7b23d95c5e7453b04ac2bfad294bac1674b50aab"
     </div>
     <div class="ms-scope">
       <div>
-        <b>29</b> 個元件<small>部署清單作為測試輸入</small>
+        <b>29</b> {t.components}
+        <small>{t.inputs}</small>
       </div>
       <div>
-        <b>10</b> 組<small>Operator 資源辨識規則</small>
+        <b>10</b> {t.sets}
+        <small>{t.rules}</small>
       </div>
       <div>
-        <b>6</b> 種<small>資料庫與儲存引擎</small>
+        <b>6</b> {t.kinds}
+        <small>{t.engines}</small>
       </div>
     </div>
     <div class="ms-source">
-      依{" "}
+      {t.based}{" "}
       <a href={`https://github.com/zeabur-oss/zeabur/tree/${version}`}>
         zeabur@{version.slice(0, 7)}
       </a>{" "}
-      原始碼統計
+      {t.source}
     </div>
   </div>
 </figure>
