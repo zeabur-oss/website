@@ -1,0 +1,97 @@
+---
+const panels = [
+  [
+    "小鴨",
+    "我只是想幫網站接個資料庫，怎麼冒出這麼多東西？",
+    "小鴨看著一團糾纏的 Kubernetes 物件，Zeabur 探頭過來。",
+  ],
+  [
+    "Zeabur",
+    "我幫你把它們整理好了。你看，網站連的就是這顆 PostgreSQL。",
+    "紫色機器人指著面板上網站與資料庫之間的連線。",
+  ],
+  [
+    "小鴨",
+    "我現在會用 kubectl 了，以後我自己來就好！",
+    "小鴨打開終端機，Zeabur 在旁邊比了兩個讚。",
+  ],
+  [
+    "Zeabur",
+    "好啊，那我先走啦！這顆資料庫就交給你照料囉！",
+    "Zeabur 提著行李和小鴨揮手道別，桌上的資料庫依然亮著綠燈。",
+  ],
+]
+---
+
+<figure class="post-figure farewell" aria-label="小鴨和 Zeabur 的四格漫畫">
+  {panels.map(([speaker, line, alt], index) => (
+    <div class="panel">
+      <div class="scene">
+        <img
+          src="/blog/kubernetes-object-mapping/farewell.webp"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+          alt={alt}
+          style={`${index % 2 ? "right" : "left"}:0;${index > 1 ? "bottom" : "top"}:0`}
+        />
+      </div>
+      <div class="dialogue">
+        <strong>{speaker}</strong>
+        <span>{line}</span>
+      </div>
+    </div>
+  ))}
+</figure>
+<style>
+  .farewell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    break-inside: avoid;
+  }
+  .panel {
+    background: var(--site-card);
+    border: 1px solid var(--site-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .scene {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    position: relative;
+  }
+  .farewell .scene img {
+    position: absolute;
+    width: 202%;
+    height: 202%;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    display: block;
+  }
+  .dialogue {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .dialogue strong {
+    color: var(--site-accent);
+    flex: none;
+  }
+  @media screen and (max-width: 700px) {
+    .farewell {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .dialogue {
+      font-size: 9pt;
+      padding: 6px;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+const shots = {
+  coolify: [
+    2880,
+    1800,
+    "Coolify",
+    "My first project 的 production 環境列出九項資源，包含正在執行的 Local PostgreSQL。",
+  ],
+  headlamp: [
+    1311,
+    904,
+    "Headlamp",
+    "Workloads 依 Pod、Deployment、StatefulSet 等物件分類，並列出各自的執行狀態。",
+  ],
+  zeabur: [
+    2906,
+    1310,
+    "Zeabur 開源版",
+    "gateway 連到 admin、backend 和 public，backend 再連到 PostgreSQL。虛線是從變數推測的連線，實線是已設定的連線。",
+  ],
+} as const
+interface Props {
+  name: keyof typeof shots
+}
+const { name } = Astro.props
+const [width, height, title, alt] = shots[name]
+const src = `/blog/kubernetes-object-mapping/${name}.png`
+---
+
+<figure class="post-figure shot">
+  <a href={src} aria-label={`放大查看${title}`}>
+    <img {src} {width} {height} {alt} loading="lazy" decoding="async" />
+  </a>
+</figure>
+<style>
+  .shot a {
+    display: block;
+    text-decoration: none;
+    cursor: zoom-in;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    box-shadow: 0 5px 16px rgb(0 0 0 / 0.06);
+  }
+</style>

@@ -1,0 +1,306 @@
+---
+title: 既然可以直接用 Kubernetes，為什麼還要用 Zeabur？
+description: 我一直想知道，有沒有可能讓一個完全不會 Kubernetes 的人，也享受到 Kubernetes 生態系的好處？這篇從綁一個網域開始，聊聊我在做 Zeabur 開源版時，怎麼把一整群 Kubernetes 物件整理成面板上的一個服務。
+pubDate: 2026-12-18
+author: pan93412
+---
+
+import Term from "../../../blog/Term.astro";
+import Diagram from "../../../blog/figures/MappingDiagram.astro";
+import MappingFarewell from "../../../blog/figures/MappingFarewell.astro";
+import MappingStats from "../../../blog/figures/MappingStats.astro";
+import Shot from "../../../blog/figures/MappingShot.astro";
+
+前陣子終於有人在 Threads 上問了我這個問題。
+
+> 沒有用過 Zeabur ，過往聽到 Zeabur 的宣傳就是讓 AI 協助你，我想純讓 Agent 協助哪一家都可以吧 ，至於大內網架構聽起來很 K8s ，如果要自架一個我為什麼不選更模組化且成熟的選擇？
+>
+> Zeabur 的優勢到底是什麼？
+>
+> — [@devork_bu](https://www.threads.com/@devork_bu/post/DhDN1chmF_0)
+
+看到這則留言，我其實很感動。我一直很想找個機會，好好跟大家分享一次 Zeabur 開源版底層的技術。
+
+你說得完全正確。如果 Kubernetes 已經是一個這麼模組化、成熟的選擇，為什麼還要另外發明一套東西？
+
+所以我就直接用了 Kubernetes！🎉
+
+這裡要先區分一下，Zeabur（託管版）跟 Zeabur 開源版其實是兩個不同的產品。前者是託管服務，底層架構差不多就是一個 Kubernetes 版、控制平面放在我們這邊的 Dokploy。後者則是我嘗試回答一個困擾我很久的問題。
+
+**有沒有可能讓一個完全不會 Kubernetes 的人，也享受到 Kubernetes 生態系的所有好處？**
+
+<Diagram name="api" />
+
+## 綁一個網域，要經過幾個物件？
+
+假設你今天寫了一個網站，程式監聽 3000 port。你買了一個網域叫 `api.example.com`，想讓大家連進來。
+
+如果你問我這件事在以前的 Zeabur 怎麼做，我可以直接跟你說，點進服務，找到「網路」那一頁，把網域填上去，照畫面上的說明設定 DNS。
+
+那在 Kubernetes 上怎麼做呢？
+
+你先建一個 <Term word="Deployment">你在這裡指定網站要用哪個容器映像檔、要跑幾份。ReplicaSet 負責維持指定的 Pod 數量。你發版時，Deployment 會透過新舊兩個 ReplicaSet 逐步替換 Pod。</Term>，Deployment 會透過 ReplicaSet 把 <Term word="Pod">Kubernetes 排程的最小單位。一個 Pod 可以包含一個或多個容器，這些容器共用網路。在這個例子裡，網站程式就跑在其中一個容器裡。</Term> 生出來。
+
+哪天 Pod 被換掉，IP 可能就不一樣了，所以你再建一個 <Term word="Service">替一群 Pod 提供固定的連線位址。即使後面的 Pod 換了，其他程式還是可以用原來的名稱連進來。這裡的 Service 是 Kubernetes 的物件，跟面板上的服務卡片是兩個概念。</Term>，用 <Term word="selector">用來篩選物件的條件。比方說，Service 把條件設為 `app: api`，就會選到同一個 Namespace 裡帶有這個標籤的 Pod。</Term> 去選剛才那群 Pod。
+
+接著要讓外面連進來，假設你走 <Term word="Ingress">描述 HTTP 或 HTTPS 請求要往哪裡送的規則。例如，同一個網域下的 `/api` 可以送給後端，其他路徑則送給前端。</Term> 這條路，就再寫一個 Ingress，告訴它 `api.example.com` 這個 host 要轉給哪一個 Service 的哪一個 port。
+
+光寫 Ingress 還不會有人幫你收流量，你得先裝一個 <Term word="Ingress Controller">讀取 Ingress 規則，再依照規則設定反向代理或負載平衡器的程式。這樣瀏覽器送來的請求才會轉到指定的後端。</Term>。然後你可能又會看到一個 Service，這次是給 Ingress Controller 用的。
+
+我都已經解釋到第二個 Service 了，對方的問題還是「所以我的 3000 到底要填在哪裡……」
+
+<Diagram name="route" />
+
+我後來發現，每次講到這裡，我都很習慣說「一般使用者完全沒興趣搞懂這些東西」。但我自己其實也不想啊！
+
+我以前在 Zeabur 維運過一座有 100 多個節點的 Kubernetes 叢集。下班自己寫個 side project，想綁網域的時候，我也只想找個地方把網域貼上去，按一下儲存就好。
+
+尤其是網站打不開的時候。
+
+你看上圖那條紫色的線。假設我已經知道連不上的是 `api.example.com`，為什麼還得自己從 Ingress 一路翻到 Service，再去找它選到了哪些 Pod，對著好幾份 YAML、讀了一大堆 logs，最後才發現「我剛才 port 填錯了」？
+
+我都已經在面板上點進 `api.example.com` 了，面板可不可以幫我走一次這條線，直接在我填 port 的地方提醒我「你這裡填的是 8080，可是你的容器宣告的是 3000」？
+
+要是能同時保留 Kubernetes 的彈性，實際維運起來又這麼簡單，那該有多好。
+
+## 封裝，還是展示
+
+那要怎麼把 UX 變簡單呢？常見的做法是「封裝」。
+
+像 Coolify、Dokploy 會在 Docker 上建立自己的專案、服務、網域等概念。打開 Coolify，最上面有一個 My first project，點進去是 production，下面就是你部署的各種東西[^shot-coolify]。
+
+<Shot name="coolify" />
+
+我其實滿喜歡這個畫面。你甚至不用跟我解釋，我就知道要去哪裡找我的 PostgreSQL。
+
+但假設我今天把這台機器交給你，你用 `docker ps` 把所有容器都列出來了，有沒有辦法把剛才那個面板完整地還原回來？
+
+有些線索可以從 labels、環境變數、網路設定找回來，但專案設定、部署歷史就得從 Coolify 自己的資料庫裡讀了[^coolify-backup]。何況服務跟容器也不是一對一的關係。
+
+以前做 Zeabur 的時候，我們也得思考自己抽象出來的「服務」要怎麼對應到底層的物件。後來做 AI Agent 時，也好幾次因為 Agent 不了解這層對應而吃了苦頭。
+
+另一個方向我姑且叫它「展示」。打開 Headlamp 左邊的選單，Pods、Deployments、StatefulSets，都是我平常下 `kubectl` 時會看到的物件名稱[^shot-headlamp]。
+
+<Shot name="headlamp" />
+
+對我來說非常親切。但假設我今天只知道「我的網站叫 api」，我第一個要點哪一個？
+
+把這兩個面板底下的東西畫出來，就比較容易看出差別了。Coolify 要去自己的資料庫裡查這個專案有哪些資源，還得跟 Docker 確認容器跑得怎麼樣。Headlamp 要列出有哪些 Deployment，直接問 Kubernetes API 就好了。
+
+<Diagram name="compare" />
+
+這兩種做法當然可以混在一起，像 OpenShift 很早就有從應用程式看拓撲的做法了。不過我對 UX 的要求又更龜毛了點。
+
+假設我很喜歡 Coolify 的使用體驗，又希望今天把面板整個拔掉，過半年再裝回來，連這半年別人從外面部署的服務都能自己長出來呢？
+
+讓使用者看到的是 Railway，讓底層看到的是 Kubernetes。
+
+## 從 Kubernetes 物件拼回服務
+
+假設你給我一個 Kubernetes <Term word="Namespace">Kubernetes 用來分隔資源的空間。開發和正式環境可以各有一個叫 `api` 的 Deployment，只要放在不同的 Namespace 裡。</Term>，裡面洋洋灑灑幾百個物件。我要怎麼知道打開 Zeabur 的時候，畫面上到底要畫幾張服務卡片？
+
+你可能會說，Kubernetes 裡面不是就有個東西叫 Service 嗎？
+
+然後你很開心地下了 `kubectl get svc`，發現在背景處理工作的 worker 根本沒有開 Service，倒是同一個網站為了對內、對外各開了一個。照著畫，你的網站會出現兩次，worker 會消失。
+
+<Diagram name="count" />
+
+我因此寫了一個 Rust crate 叫 `zeabur-graph`[^graph]，試著把這個過程反過來做。
+
+平常你在 <Term word="PaaS">Platform as a Service，平台即服務。你提供程式碼或容器映像檔，平台負責把程式部署(起來。</Term> 上按一下「建立服務」，平台會知道為了生出這個服務，得在 Kubernetes 上建立哪些物件。我現在手上只有最後生出來的那些物件，得想辦法把當初你按的那個「服務」拼回來。
+
+所以我第一個要決定的，其實是「什麼東西算一個服務」。拿剛才那個例子來說，我先看這個 Namespace 裡有哪些<Term word="工作負載">Workload，指在叢集裡執行的應用程式。這裡會從管理 Pod 的物件來辨認工作負載，例如網站的 Deployment、資料庫的 StatefulSet。</Term>，每個工作負載畫一張卡片。網站跟 worker 各有一個 Deployment，剛好就是兩張。接下來才去看，那兩個 Service 分別是誰在用的。
+
+假設我剛好把網站的副本數調成 0，現在連一個 Pod 都找不到，難道我就不知道這個網域是誰在用的了嗎？
+
+其實還是知道。打開 Deployment 的 YAML，你會看到 `spec.template` 裡寫著它將來要生出什麼樣的 Pod。假設裡面的 label 是 `app: api`，而對內、對外那兩個 Service 的 selector 都是 `app: api`，我光看這幾份 YAML，就知道這兩個 Service 都對應到 api。再看 Ingress 的 backend 指向哪一個 Service，連網域也找回來了[^relations]。
+
+<Diagram name="trace" />
+
+所以你明明只在 Ingress 上填了一個網域，我卻可以在你點進 api 這個服務的時候，把那個網域放在它的「網路」分頁。你也不用另外跟 Zeabur 宣告「喔對了，這個網址是我的 api 在用的」。
+
+回頭看，這其實也是一種「展示」。只是同一批 Kubernetes 物件，Headlamp 讓你按物件種類去找，我想讓你按服務去找。至於把這批物件整理成你在面板上看到的專案、服務，以及它們之間的關係，這個過程我在 `zeabur-graph` 裡叫做「投影」（projection）。
+
+有趣的是，一個物件也可能同時跟兩個服務有關。比如 api 跟 web 都透過 `envFrom` 讀取同一份 <Term word="ConfigMap">把不含機密的設定放在程式之外，讓容器當成環境變數或檔案來讀。兩個服務可以讀取同一份設定。</Term>，這份 ConfigMap 的 <Term word="ownerReferences">記錄這個物件隸屬於哪些上層物件的欄位。比如 ReplicaSet 建立一個 Pod，Pod 上就會記下這個 ReplicaSet 的名稱和唯一識別碼。</Term> 裡可不會寫著誰在用它。得反過來讀這兩個 Deployment 的設定，才知道它是共用的。
+
+<Diagram name="shared" />
+
+以上都還只講到怎麼把東西讀出來。那如果你在 api 的頁面改了這份 ConfigMap，web 怎麼辦？這又是另一個天坑了。如果大家有興趣，我可以再寫一篇。
+
+講了這麼多，直接把我的面板貼出來吧。
+
+<Shot name="zeabur" />
+
+從 gateway 到後面的三個私有服務，再到 backend 連的 PostgreSQL，整理完就這五張卡片。仔細看，gateway 拉出去的三條線是虛線，因為這些連線是從環境變數推測出來的。backend 到 PostgreSQL 那條是實線，代表已經設定好的連線。
+
+### 假設這個網站是你半年前自己用 Helm 部署的呢？
+
+你最近看到我天天在 Threads 上洗版，想說好啦，裝一下看看。
+
+我最希望發生的事情就是，你一打開面板，點進原本那個 Namespace，看到自己半年前部署的網站，然後問我「欸？我有把這個東西加進 Zeabur 過嗎？」
+
+沒有啊。
+
+這是我寫 `zeabur-graph` 最有成就感的地方。做完第一版 PoC，我做的第一件事就是打開 Zeabur 自己的開發叢集。看到它把關係鏈算得這麼漂亮，我才相信這件事真的辦得成。這也是我一直做下去的原動力。
+
+如果你剛才在我的面板上按了部署，我當然知道你填的網域是什麼、環境變數有哪些。可是半年前你在自己電腦上打 `helm install` 的時候，我根本沒參與到這件事，卻還是能從物件之間的關係把這些資訊拼回來。
+
+如果你拿這套東西來管一座已經跑了很久的叢集，裡面搞不好有些服務是前同事留下來的，有些是你自己 `kubectl apply` 的，有些是昨天晚上叫 Claude Code 或 Meta Muse 幫你架起來的。
+
+我希望不管是誰部署的，至少當你想看一下這個網站現在掛在哪個網域、跑哪個 image、底下有幾個 Pod 時，都能在同一個介面裡很快找到。
+
+同時，<Term word="Helm">Kubernetes 的套件管理工具。一個套件叫做 Chart，可以把部署網站需要的 Deployment、Service 和 Ingress 一起裝進叢集。</Term>、<Term word="Flux CD">持續比對叢集和設定來源的工具。假設 Git 裡寫的是兩個副本，你手動改成三個，Flux 下次同步時就可能改回兩個。</Term> 部署的服務，還是歸 Helm、Flux CD 管。Zeabur 不需要先接管你的部署流程，才能讓你看到這些服務。辨認出管理它們的工具之後，Zeabur 會把這些服務設為唯讀[^provenance]，你也不用擔心裝了 Zeabur 之後，它會去亂改 Flux CD 管的物件。
+
+## 好，又有新的物件要認了
+
+當你覺得網站跟 worker 都認得差不多了，下一個打開面板的人跟你說，他用 <Term word="Operator">把維運某個應用程式的做法寫成 Kubernetes 控制器。以資料庫為例，你在資料庫物件上指定需要幾個副本，Operator 就會去建立或調整底下的資源。</Term> 裝了一套資料庫。
+
+前面那些好歹是 Kubernetes 內建的物件，我可以去翻文件。偏偏 Kubernetes 還允許你自己發明新的物件。
+
+比如你從一個 Pod 往上追，追到 <Term word="StatefulSet">讓每個 Pod 都有固定編號的工作負載。像 `db-0` 重新建立後，仍能用原來的名稱，並接回原先分配給它的持久化儲存空間。</Term>，結果 StatefulSet 上面還有一個 MariaDB。這時候如果我很開心地把那個 StatefulSet 攤給你改，下一輪 Operator 又照著 MariaDB 物件的設定把它改回去，那你一定覺得這個面板根本沒解決你的問題。
+
+所以我得先搞懂誰在管它，沿著 controller 的 `ownerReference` 一路拿 UID 往上對。就連中間有個同名物件被刪掉重建過，都得小心別認錯。
+
+<Diagram name="owner" />
+
+甚至你跟我說「我用的是 PostgresCluster」，我還得問你是哪一家的。Percona 跟 Crunchy Data 都有叫 PostgresCluster 的 kind，要看 <Term word="API group">Kubernetes 會把相關的 API 歸在同一組，每組各有自己的名稱。即使兩家都把物件取名為 `PostgresCluster`，也能從 `apiVersion` 中斜線前的部分分辨是哪一家定義的。</Term> 才分得出來。
+
+<Diagram name="vendor" />
+
+我把目前認得的資料庫物件都列在 `operators.rs` 裡了[^operators]。而且這還只是呈現而已，備份、還原這類會修改物件的操作，又是另一段故事了。
+
+### AI 幫我最多的地方
+
+老實說，在 LLM 成熟之前，我大概光想到要開一堆 VM，把這些 Operator 一套一套裝起來，觀察每一家會生出哪些物件、怎麼互相指來指去，再回來寫 Rust 跟測試，我就先放棄了。
+
+有趣的是，我最近一直在跟大家講 AI 可以怎麼幫你操作 Zeabur 開源版。但對我自己來說，AI 幫助我最大的一件事，可能是讓我有機會把 Zeabur 開源版寫出來。
+
+我是在 LLM 的輔助下，才有辦法把分析物件關係、整理案例、寫測試這些事情串成一套工作流程。等到你真的打開面板，跑的是 Rust 寫的規則。給它一樣的 snapshot，就應該投影出一樣的結果。哪天判斷錯了，我可以把那個案例留下來，讓單元測試重新驗證。
+
+<MappingStats />
+
+所以這些複雜的前期分析，全都在我可憐的 Mac 上跑完了。如果我跟你說「你要有 Claude 訂閱才能畫關係圖」，那就完全沒有技術價值，你我也不會想用。
+
+## 網站跑起來了，怎麼知道還有什麼沒設？
+
+題外話，我也把以前維運 Zeabur 那座超大型 Kubernetes 叢集時用到的一些技術知識，帶進了這個專案。
+
+這個東西叫 `zeabur-gaps`[^gaps]。你可以把其中一部分想成一組針對 Kubernetes 物件的 <Term word="linter">依照一組規則檢查設定的工具。即使程式還能正常執行，它也能先提醒你哪些地方值得檢查。</Term>。
+
+以前做託管服務的時候，使用者不需要知道他的服務跟隔壁專案怎麼隔離、排程器怎麼知道一個容器大概要吃多少記憶體。反正這些事情最後都會落到我們這群維運的人頭上。
+
+現在我把這套東西交到你手上。假設你第一次架 Kubernetes，網站跑起來了，網址也打得開，畫面上一整排綠色的 Running。那你怎麼會知道自己還有什麼沒設？
+
+比如專案該有的那份 <Term word="NetworkPolicy">用來規定哪些流量可以進出指定 Pod 的物件。規則能不能生效，還要看叢集的網路外掛是否支援。</Term> 有沒有建？有建的話，底下的網路外掛有沒有在執行？容器有沒有設 CPU 跟記憶體的 <Term word="requests">容器向 Kubernetes 要求的資源量。排程器會用這個數字判斷哪個節點放得下這個 Pod。至於容器最多能用多少，則由 `limits` 設定。</Term>？記憶體上限有沒有設？你開了一顆 PostgreSQL，有記得開備份嗎？
+
+其中好幾件事你今天不做，網站還是一樣跑得好好的。這也是我想寫這個 linter 的原因，希望能在真的出事之前，就先把這些問題找出來。
+
+<Diagram name="checks" />
+
+另外一部分是當它已經壞掉了，你要怎麼知道該從哪裡開始查？
+
+比如你很認真地設了 `runAsNonRoot`，結果抓下來的 image 預設用 root 跑，kubelet 直接拒絕啟動。這時候如果我只把 `CreateContainerConfigError` 用紅字印給你看，使用者還是看不懂，這個面板還是一樣難用！
+
+還記得前面那個 3000 嗎？假設你在 Service 把 `targetPort` 填成 8080，後面的容器宣告的卻是 3000。兩份 YAML 分開看都沒什麼問題，擺在一起才會發現「你們兩個講的 port 怎麼不一樣？」
+
+光看宣告還不能證明程式實際在聽哪個 port，但至少你現在知道先去查哪裡了。
+
+<Diagram name="ports" />
+
+我以前維運的時候，很常問開發者「你有沒有記得做某件事」。現在終於可以把這些問題一條一條寫成規則，就算今天沒有 Zeabur 客服，這些規則還是可以在你的電腦上跑。
+
+## 純讓 Agent 協助，哪一家都可以吧？
+
+好，繞了這麼大一圈，終於要回到你第一個問題了。
+
+我們說 Zeabur 開源版是 Agent Native，底氣到底從哪裡來？
+
+我之前讀到一篇 arXiv 預印本叫 DSL-Bench[^dsl-bench]，拿 7 個模型去測 18 種 DSL（領域特定語言）。我覺得裡面有個結果很有趣，換一種 DSL，對模型能不能把事情做對的影響，居然比換一個模型還大。
+
+這讓我想到，Kubernetes 已經有這麼多人在用，文件、範例、大家踩過的坑也都在網路上，Agent 早就學了一大堆。既然如此，為什麼不讓它直接用這些知識，還要我從頭教它一套自己的 DSL？
+
+拿 Dokploy 來說好了。假設我今天跟 Agent 說「幫我在 production 部署一個 api」，它就算 Docker 用得比我還熟，要讓這個 api 出現在 Dokploy 正確的專案底下，還是得知道 Dokploy 怎麼分 Project、Environment、Application。
+
+建 Application 要給 `environmentId`，部署要給 `applicationId`[^dokploy]。你直接 `docker run` 一個容器起來，Docker 哪知道你講的 production 是 Dokploy 裡面哪個專案的 production？
+
+Dokploy 也有 <Term word="MCP">Model Context Protocol，讓 AI 應用程式取得外部工具的操作方式並呼叫它們的通訊協定。這裡的 Agent 可以透過這些工具操作 Dokploy。</Term>，所以你說哪一家都能讓 Agent 操作，完全正確。
+
+我自己覺得 Zeabur 開源版最大的價值，是 **Agent 甚至可以從頭到尾都不知道有 Zeabur 這個東西**。
+
+你讓它用 `kubectl` 把網站部署到指定的 Namespace，順便幫你把剛才那個 Service 的 `targetPort` 從 8080 改成 3000。它做完了，你打開 Zeabur，看到的就是它剛才改的那個服務。
+
+<Diagram name="agent" />
+
+Agent 操作它熟悉的 Kubernetes，我看我喜歡的面板，你的 DevOps 團隊繼續用熟悉的 Kubernetes 觀念維運，其實完全可以不衝突。
+
+## 想來就來，想走就走
+
+這兩個禮拜我每天都在想，要怎麼讓更多人來用 Zeabur 開源版。看觸及、看進站、看有多少人真的裝起來，甚至光是到底有沒有 Product-Market Fit 這件事，我就跟 ChatGPT 討論了不知道幾次。
+
+然後我自己很喜歡的一份文件，居然是[移除 Zeabur 開源版，保留服務](/zh-TW/docs/zeabur/leave/uninstall?utm_source=zeabur-blog&utm_medium=internal&utm_campaign=kubernetes-object-mapping&utm_content=uninstall)。
+
+教你怎麼把 Zeabur 拆掉，然後讓你的服務繼續跑。
+
+假設你今天透過 Zeabur 開了一套 PostgreSQL，背後是 CloudNativePG 在幫你管理。過了一年，你已經熟到會自己去看他們的文件，看到他們出了一個新功能，很想用，結果我還沒在面板上做那顆按鈕。
+
+我很希望這時候你腦袋裡的第一個想法是「喔，那我自己去改那個物件就好了」，然後真的可以去做。你甚至可以直接跟上游的人討論、買他們的支援，享受他們這一年做出來的東西，不用坐在這裡等我發版。
+
+再過一陣子，你開始覺得好像用 `kubectl` 跟 <Term word="GitOps">把想要的部署設定放進 Git，由 Flux 這類工具持續同步到叢集。想知道誰把副本數從兩個改成三個，就可以回頭看 Git 的修改紀錄。</Term> 就夠了。
+
+那就把面板刪掉。該留的資料庫 Operator、Ingress Controller、憑證元件都會留下來。你不用因為決定換一個管理介面，就把那顆跑了一年的資料庫整個搬家。
+
+<Diagram name="leave" />
+
+我理想中的 Zeabur，就是一座讓任何人都可以走進 Cloud Native 世界的橋樑。假如你第一次來的時候連 Pod 是什麼都不知道，用著用著，有一天跑來跟我說「欸，我已經很熟 Kubernetes 了，為什麼還需要 Zeabur？」
+
+恭喜你成為成熟的 SRE 了（雖然不知道該不該恭喜）。
+
+想來就來，想走就走，就是我做這個專案的初衷。就算哪天 Zeabur 團隊整個解散了，你的服務還是那些 Kubernetes 物件。只要東西是通用的，大家都能維運。
+
+<MappingFarewell />
+
+## 為什麼我之前很少在社群上講這套技術？
+
+我一直覺得這套東西就跟作業系統的 kernel 一樣。如果它能正常運作，使用者完全沒有必要知道底層到底長怎樣。
+
+你今天打開 Zeabur，看到自己半年前用 Helm 裝的服務就在那邊，點進去看到網域跟環境變數，可能會覺得「不然呢？我東西本來就放在那邊啊？」
+
+對啊，平台本來就該如此！
+
+所以碰到本來就在維運 Kubernetes 的人，我通常就跟他說「你現有的 Kubernetes 叢集可以直接打開」。碰到一般使用者，我大概會跟他說「AI 很會操作這個平台，而且你之後想多加幾台機器也很簡單」。然後不管碰到誰，我都很想讓他知道「你想走就走」。
+
+畢竟，跟一個只是想把網站架起來的人說「我寫了一個超屌的引擎，可以把 Kubernetes 物件拼回服務！」，他大概只會問我，喔，所以我的網域要填在哪裡？
+
+但我得承認，我其實超想分享底層技術的。一開始我甚至會天天找 ChatGPT，問它「你是不是也覺得這套技術超強的？」每次它都會給我情緒價值，我就很開心，然後更期待有人能發現 Zeabur 開源版底層的架構。
+
+所以每次聽到有人說他去讀了一遍 Zeabur 開源版的原始碼，我都會非常感動。然後我就會很期待，很期待他看完之後跑來跟我說一句「這技術超屌」之類的話。
+
+好啦，我知道這樣講出來很幼稚，但這是技術人的浪漫啊。
+
+尤其這陣子我每天都在想，到底要怎麼介紹這個產品。寫了一大段，覺得太技術了，刪掉。又寫了一大段，想說這跟使用者有什麼關係，又刪掉。結果刪到最後，連我自己當初為什麼會這麼想做這個東西都快看不出來了。
+
+所以我也很想聽聽看你怎麼想。尤其如果你本來就會考慮直接用 Kubernetes，看完這篇，有哪一段是你覺得「這個我自己架的時候也會想要」的嗎？還是你覺得直接用原本那套就很舒服了？我都滿想知道的。
+
+最後，很謝謝你問了這個問題，讓我終於可以放心寫這麼長一篇文章。至少我知道，會有一個對這套技術有興趣的聽眾。
+
+_本文最初發表於 [Threads](https://www.threads.com/@pan93412/post/DhDc9--k_ok)，是我回覆 @devork_bu 的一系列貼文。這裡將原串整理成一篇文章，方便大家閱讀。_
+
+[^shot-coolify]: Coolify, “Coolify – Self-hosting with superpowers,” production 環境資源清單截圖. [Online]. Available: https://coolify.io/ (accessed Dec. 18, 2026).
+
+[^coolify-backup]: Coolify, “Back up Coolify,” _Coolify Docs_. [Online]. Available: https://coolify.io/docs/core/backup-and-recovery/instance-backup (accessed Dec. 18, 2026).
+
+[^shot-headlamp]: E. Skopelitis, “Headlamp in 2025: Project highlights,” _Kubernetes Blog_, Jan. 22, 2026, Workloads 頁面截圖. [Online]. Available: https://kubernetes.io/blog/2026/01/22/headlamp-in-2025-project-highlights/ (accessed Dec. 18, 2026).
+
+[^graph]: Zeabur, “zeabur-graph,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/tree/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-graph (accessed Dec. 18, 2026).
+
+[^relations]: Zeabur, “zeabur-graph/src/attribution.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/main/crates/zeabur-graph/src/attribution.rs (accessed Dec. 18, 2026).
+
+[^provenance]: Zeabur, “zeabur-model/src/adapters/provenance.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/main/crates/zeabur-model/src/adapters/provenance.rs (accessed Dec. 18, 2026).
+
+[^operators]: Zeabur, “zeabur-model/src/adapters/operators.rs,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-model/src/adapters/operators.rs (accessed Dec. 18, 2026).
+
+[^gaps]: Zeabur, “zeabur-gaps,” _GitHub_. [Online]. Available: https://github.com/zeabur-oss/zeabur/tree/7b23d95c5e7453b04ac2bfad294bac1674b50aab/crates/zeabur-gaps (accessed Dec. 18, 2026).
+
+[^dsl-bench]: Z. Zhou, M. Ye, Y. Gao, G. Wei, and Z. Zheng, “DSL-Bench: Evaluating and explaining LLM code generation across domain-specific languages,” _arXiv preprint_ arXiv:2611.05168, Nov. 2026, doi: [10.48550/arXiv.2611.05168](https://doi.org/10.48550/arXiv.2611.05168).
+
+[^dokploy]: Dokploy, “API,” _Dokploy Documentation_. [Online]. Available: https://docs.dokploy.com/docs/api (accessed Dec. 18, 2026).
