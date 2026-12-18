@@ -9,7 +9,7 @@
     "build": "bun scripts/sync-docs.ts && astro build",
     "preview": "astro preview",
     "docs-check": "bun scripts/docs-check.ts",
-    "typecheck": "tsc && astro check --minimumSeverity warning",
+    "typecheck": "tsc --noEmit --runExternalCode",
     "test": "bun test scripts/",
     "lint": "oxlint --deny-warnings",
     "fallow": "bunx fallow@3.33.1",
@@ -45,7 +45,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.4.5",
     "@types/estree": "1.0.11",
@@ -60,7 +60,7 @@
     "playwright-core": "1.65.0",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vfile": "6.0.3"
   }
 }

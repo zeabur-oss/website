@@ -208,7 +208,7 @@ const last = t.actors.length - 1
               kind={item.kind}
               name={item.name}
               note={"note" in item ? item.note : undefined}
-              accent={"accent" in item && item.accent}
+              accent={"accent" in item && item.accent === true}
               stack
             />
           ))}

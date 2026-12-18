@@ -79,8 +79,10 @@ The settings are the ones `web/` in the zeabur repository uses.
   `@zeabur-oss/design-system/lint`, and refuses the component and motion libraries that `web/` also
   refuses. The `@shadcn/lint` rules of `web/` are left out: they check the class names on React
   components from `@zeabur-oss/design-system`, and the site has none.
-- `tsc` and `astro check` use the same strict settings as `web/` (`tsconfig.json`), plus
-  `noUncheckedIndexedAccess`.
+- `bun run typecheck` checks TypeScript and Astro files together using TypeScript 7.1 and
+  [Astro’s content mapper](https://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage).
+  The script passes `--runExternalCode` so `tsc` can execute the mapper registered in
+  `tsconfig.json`. Run it after the build generates the content and route types.
 
 ## Dependencies
 

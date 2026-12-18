@@ -103,7 +103,7 @@ const t = docsCopy[locale]
       }
     }
 
-    async function search() {
+    const search = async () => {
       const q = input.value.trim()
       query = q
       if (!q) return open(false)
@@ -198,7 +198,7 @@ const t = docsCopy[locale]
   }
 
   // "/" moves to the field when it is on screen, as on GitHub.
-  addEventListener("keydown", (e) => {
+  window.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return
     const target = e.target as HTMLElement
     if (target.closest("input, textarea, select, [contenteditable]")) return

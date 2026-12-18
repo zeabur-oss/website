@@ -19,7 +19,7 @@ const hub = { x: 540, y: 150 }
   role="img"
   aria-label={`${all.map((t) => t.name).join(", ")} → ${cluster.join(" ")}`}
 >
-  {all.map((t, i) => (
+  {all.map((_, i) => (
     <line x1="250" y1={y(i)} x2={hub.x - 60} y2={hub.y} class="link" />
   ))}
   {all.map((t, i) => (

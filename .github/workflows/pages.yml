@@ -24,29 +24,43 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: nix develop --command bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - name: Shellcheck
-        run: nix develop --command shellcheck scripts/*.sh scripts/hooks/pre-commit
-      - name: Lint
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && scripts/fmt.sh && bun run lint && bun scripts/docs-check.ts . --name overview'
-      - name: Catalog types
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Sync docs and Astro types
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun scripts/gen-catalog-api.ts --check'
+        run: |
+          bun run sync
+          bun run astro sync
+      - parallel:
+          - name: ShellCheck
+            run: shellcheck scripts/*.sh scripts/hooks/pre-commit
+          - name: Lint
+            run: |
+              scripts/fmt.sh
+              bun run lint
+              bun scripts/docs-check.ts . --name overview
+          - name: Catalog types
+            env:
+              GITHUB_TOKEN: ${{ github.token }}
+            run: bun scripts/gen-catalog-api.ts --check
+          - name: Typecheck
+            run: bun run typecheck
       - name: Build
         env:
-          # The docs sync reads each repository's releases and tarballs from GitHub.
-          GITHUB_TOKEN: ${{ github.token }}
-          # PostHog's project key (repository variable POSTHOG_KEY), only in builds that deploy;
-          # without it the site sends nothing.
+          # Only deployed builds send analytics.
           PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun run build'
+        run: bun run astro build
       - name: Test
-        run: nix develop --command bun test scripts/
+        run: bun run test
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

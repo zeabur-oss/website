@@ -29,6 +29,7 @@ type Card = {
   name: string
   summary: string
   search: string
+  memory: ReturnType<typeof idleMemory>
   tested?: string
   tag?: string
 }

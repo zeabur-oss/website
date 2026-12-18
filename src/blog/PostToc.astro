@@ -52,8 +52,8 @@ const toc = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
   // Marks the section being read: the last heading above the line under the header.
   function track() {
     const navs = [...document.querySelectorAll<HTMLElement>("[data-toc]")]
-    if (navs.length === 0) return
     const links = navs.map((nav) => [...nav.querySelectorAll<HTMLAnchorElement>("a")])
+    if (!links[0]) return
     const targets = links[0]
       .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
       .filter((el): el is HTMLElement => el !== null)

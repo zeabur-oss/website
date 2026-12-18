@@ -164,7 +164,7 @@ const tiles = copy[siteLocale(Astro.currentLocale)]
   <span class="cross cross-bl" aria-hidden="true"></span>
   <span class="cross cross-br" aria-hidden="true"></span>
   <ul class="cover-wall">
-    {tiles.map((t, i) => (
+    {tiles.map((t) => (
       <li
         class:list={["tile", t.size && `tile-${t.size}`]}
         style={`grid-area: ${t.area}`}
