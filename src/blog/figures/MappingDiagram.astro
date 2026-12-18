@@ -137,7 +137,8 @@ interface Props {
   name: keyof typeof labels
 }
 const { name } = Astro.props
-const clients =
+type DiagramRow = [icon: string, label: string, detail: string]
+const clients: DiagramRow[] =
   name === "agent"
     ? [
         ["robot", "AI Agent", "kubectl"],
@@ -147,6 +148,23 @@ const clients =
         ["layout", t.dashboard, "Zeabur OSS"],
         ["terminal_box", t.terminal, "kubectl"],
       ]
+const resources: DiagramRow[] =
+  name === "leave"
+    ? [
+        ["globe_2", "Ingress Controller", "api.example.com"],
+        ["storage", "CloudNativePG", "PostgreSQL"],
+      ]
+    : [
+        ["storage", "CloudNativePG", t.postgres],
+        ["globe_2", "cert-manager", t.tls],
+      ]
+
+const route: DiagramRow[] = [
+  ["globe_2", "api.example.com", t.request],
+  ["route", "Ingress Controller", t.backend],
+  ["layers", "Service / api", t.selector],
+  ["cube", "Pod / api-a", t.listen],
+]
 const trace = [
   ["Ingress", "api.example.com", "backend.service.name", "api"],
   ["Service", "api", "selector", "app: api"],
@@ -235,16 +253,7 @@ const trace = [
           <>
             <div class="join fork"></div>
             <div class="pair">
-              {(name === "leave"
-                ? [
-                    ["globe_2", "Ingress Controller", "api.example.com"],
-                    ["storage", "CloudNativePG", "PostgreSQL"],
-                  ]
-                : [
-                    ["storage", "CloudNativePG", t.postgres],
-                    ["globe_2", "cert-manager", t.tls],
-                  ]
-              ).map(([icon, tool, note]) => (
+              {resources.map(([icon, tool, note]) => (
                 <div class="tile client">
                   <Icon name={icon} />
                   <div>
@@ -260,12 +269,7 @@ const trace = [
     )}
     {name === "route" && (
       <div class="route">
-        {[
-          ["globe_2", "api.example.com", t.request],
-          ["route", "Ingress Controller", t.backend],
-          ["layers", "Service / api", t.selector],
-          ["cube", "Pod / api-a", t.listen],
-        ].map(([icon, object, note]) => (
+        {route.map(([icon, object, note]) => (
           <div class="stop">
             <span>
               <Icon name={icon} />
