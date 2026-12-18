@@ -37,18 +37,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: nix develop --command sh -c 'bun install --frozen-lockfile && bun scripts/gen-catalog-api.ts --check'
-      - name: Build
+      - name: Sync docs and Astro types
         env:
-          # The docs sync reads each repository's releases and tarballs from GitHub.
           GITHUB_TOKEN: ${{ github.token }}
-          # PostHog's project key (repository variable POSTHOG_KEY), only in builds that deploy;
-          # without it the site sends nothing.
-          PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
-        run: nix develop --command sh -c 'bun install --frozen-lockfile && bun run build'
-      - name: Typecheck
-        run: nix develop --command bun run typecheck
-      - name: Test
-        run: nix develop --command bun test scripts/
+        run: nix develop --command sh -c 'bun run sync && bun run astro sync'
+      - parallel:
+          - name: Build
+            env:
+              # Only deployed builds send analytics.
+              PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
+            run: nix develop --command bun run astro build
+          - name: Typecheck
+            run: nix develop --command bun run typecheck
+          - name: Test
+            run: |
+              nix develop --command bun test scripts/ \
+                --path-ignore-patterns='**/built-links.test.ts' \
+                --path-ignore-patterns='**/catalog.test.ts'
+      # These suites read the completed site in dist/.
+      - name: Test built pages
+        run: nix develop --command bun test ./scripts/built-links.test.ts ./scripts/catalog.test.ts
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
