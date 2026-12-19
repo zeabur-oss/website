@@ -54,6 +54,7 @@ export const localePaths = () =>
 export const homeUrl = (locale: string) => localePrefix(locale) || "/"
 export const productUrl = (locale: string, id: string) => `${localePrefix(locale)}/${id}`
 export const blogUrl = (locale: string) => `${localePrefix(locale)}/blog`
+export const brandUrl = (locale: string) => `${localePrefix(locale)}/brand`
 /** A prompt file in public/<locale>/prompts, by its full URL, for a sentence that asks an agent to read it. */
 export const promptUrl = (locale: string, name: string) =>
   `${siteOrigin}${localePrefix(locale)}/prompts/${name}.md`

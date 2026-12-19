@@ -39,6 +39,7 @@ type Chrome = {
   /** `short` fits the docs sidebar's product menu in two lines. */
   products: Record<ProductId, { short: string }>
   footer: { about: string; license: string; products: string; resources: string; source: string }
+  brand: { page: string }
 }
 
 const zhTW: Chrome = {
@@ -94,6 +95,7 @@ const zhTW: Chrome = {
     resources: "資源",
     source: "原始碼",
   },
+  brand: { page: "品牌素材" },
 }
 
 const zhCN: Chrome = {
@@ -149,6 +151,7 @@ const zhCN: Chrome = {
     resources: "资源",
     source: "源代码",
   },
+  brand: { page: "品牌素材" },
 }
 
 const en: Chrome = {
@@ -205,6 +208,7 @@ const en: Chrome = {
     resources: "Resources",
     source: "Source",
   },
+  brand: { page: "Brand assets" },
 }
 
 export const chrome: Record<SiteLocale, Chrome> = { en, "zh-TW": zhTW, "zh-CN": zhCN }

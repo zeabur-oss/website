@@ -1,0 +1,102 @@
+---
+import Icon from "../../components/Icon.astro"
+import Site from "../../layouts/Site.astro"
+import { brandCopy } from "../../brand/copy.ts"
+import { localePaths, siteLocale } from "../../lib/urls.ts"
+
+export const getStaticPaths = localePaths
+const locale = siteLocale(Astro.currentLocale)
+const t = brandCopy[locale]
+// The kit in public/brand; the Zeabur name, logo and mark are trademarks, not under Apache-2.0.
+const kit = "/brand/zeabur-brand-kit"
+const groups = [
+  { kind: "logo", dir: "01_Logos", ...t.logo },
+  { kind: "icon", dir: "02_Icons", ...t.icon },
+] as const
+const backgrounds = ["light", "dark"] as const
+const formats = ["svg", "png", "pdf"] as const
+---
+
+<Site title={t.meta.title} description={t.meta.description} image={`/og/brand/${locale}.png`}>
+  <section class="wrap hero">
+    <p class="eyebrow">{t.label}</p>
+    <h1 class="heavy text-(length:--fs-display) leading-(--lh-tight) text-balance">{t.title}</h1>
+    <p class="mt-6 max-w-[40rem] text-(length:--fs-lead) text-site-muted">{t.lead}</p>
+    <div class="mt-8">
+      <a href={`${kit}.zip`} download class="button primary large">
+        <Icon name="download" class="size-4" />
+        {t.download}
+      </a>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section class="wrap section" id={g.kind}>
+      <h2 class="heavy text-(length:--fs-h3)">{g.title}</h2>
+      <p class="mt-2 text-site-muted">{g.line}</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {backgrounds.map((bg) => (
+          <figure class="brand-card m-0">
+            <div class="brand-preview" data-bg={bg} data-kind={g.kind}>
+              <img
+                src={`${kit}/${g.dir}/SVG/zeabur-${g.kind}-${bg}.svg`}
+                alt={`Zeabur, ${t.bg[bg]}`}
+              />
+            </div>
+            <figcaption class="flex items-center justify-between gap-3 p-4">
+              <span class="text-sm">{t.bg[bg]}</span>
+              <span class="flex gap-2">
+                {formats.map((format) => (
+                  <a
+                    href={`${kit}/${g.dir}/${format.toUpperCase()}/zeabur-${g.kind}-${bg}.${format}`}
+                    download
+                    class="button"
+                  >
+                    {format.toUpperCase()}
+                  </a>
+                ))}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap section" id="usage">
+    <h2 class="heavy text-(length:--fs-h3)">{t.usage.title}</h2>
+    <ul class="mt-6 grid max-w-[40rem] list-none gap-2 p-0 text-site-muted">
+      {t.usage.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p class="mt-8 max-w-[40rem] text-sm text-site-faint">{t.trademark}</p>
+  </section>
+</Site>
+
+<style>
+  .brand-card {
+    overflow: hidden;
+    border: var(--stroke) solid var(--site-line);
+    border-radius: var(--radius-lg);
+    background: var(--site-card);
+  }
+  .brand-preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-bottom: var(--stroke) solid var(--site-line);
+  }
+  .brand-preview[data-bg="light"] {
+    background: rgb(var(--white));
+  }
+  .brand-preview[data-bg="dark"] {
+    background: rgb(var(--zGray-950));
+  }
+  .brand-preview[data-kind="logo"] img {
+    width: 55%;
+  }
+  .brand-preview[data-kind="icon"] img {
+    width: 22%;
+  }
+</style>

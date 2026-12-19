@@ -4,6 +4,7 @@ import type { APIRoute, GetStaticPaths } from "astro"
 import { getCollection } from "astro:content"
 import { dateFormat, postSlug, postsFor } from "../../blog/blog.ts"
 import { blogCopy } from "../../blog/copy.ts"
+import { brandCopy } from "../../brand/copy.ts"
 import { catalogCopy } from "../../catalog/copy.ts"
 import { catalog } from "../../catalog/data.ts"
 import { landingCopy } from "../../landing/copy.ts"
@@ -152,7 +153,7 @@ const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
 }
 
 // /og/home/<locale>.png, /og/use-cases/<locale>.png, /og/use-cases/<page>/<locale>.png,
-// /og/<product page>/<locale>.png, /og/blog/<locale>/index.png, /og/blog/<locale>/<slug>.png,
+// /og/<product page>/<locale>.png, /og/blog/<locale>/index.png, /og/brand/<locale>.png, /og/blog/<locale>/<slug>.png,
 // /og/catalog/<locale>/index.png, /og/catalog/<locale>/<templates|components>/<id>.png,
 // /og/<docs page path>.png for each page in the language it is written in, /og/404/<locale>.png.
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -202,6 +203,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
       })
     }
     add(`blog/${locale}/index`, { locale, title: t.title, sub: t.description })
+    add(`brand/${locale}`, { locale, title: brandCopy[locale].title, sub: brandCopy[locale].lead })
     const tc = catalogCopy[locale]
     add(`catalog/${locale}/index`, {
       locale,
