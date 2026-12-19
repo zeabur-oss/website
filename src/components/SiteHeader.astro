@@ -8,7 +8,15 @@ import { chrome } from "../lib/chrome.ts"
 import { starCount, starredRepo } from "../lib/github.ts"
 import { siteNav } from "../lib/nav.ts"
 import { shot } from "../landing/shots.ts"
-import { homeUrl, locales, pathInLocale, siteLocale, type SiteLocale } from "../lib/urls.ts"
+import { brandPath, kitName, variants } from "../brand/kit.ts"
+import {
+  brandUrl,
+  homeUrl,
+  locales,
+  pathInLocale,
+  siteLocale,
+  type SiteLocale,
+} from "../lib/urls.ts"
 
 interface Props {
   /** Which part of the site the page belongs to. */
@@ -27,6 +35,9 @@ const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
 // The product menu shows a screen of what its links lead to.
 const productShot = shot(locale, "project-services")
+// The right-click menu copies the mark for the background the page shows.
+const markSvg = (bg: "light" | "dark") =>
+  variants.find((v) => v.kind === "mark" && v.bg === bg)?.svg ?? ""
 const links = [
   { href: browseUrl(locale), text: t.nav.templates, on: section === "templates" },
   { href: nav.docs, text: t.nav.docs, on: section === "docs" },
@@ -37,16 +48,38 @@ const links = [
 
 <header class="site-header sticky top-0 z-50 h-(--header-height) border-b border-site-line bg-site-bg print:hidden [view-transition-name:site-header]">
   <div class="wrap flex h-full items-center gap-3 text-sm">
-    <a
-      href={homeUrl(locale)}
-      class="site-brand inline-flex items-center gap-2 whitespace-nowrap no-underline"
-      aria-label={`Zeabur ${t.nav.openSource}, ${t.nav.home}`}
-    >
-      <Logo />
-      <span class="label leading-none" translate="no">
-        {t.nav.openSource}
-      </span>
-    </a>
+    <div class="relative flex self-stretch" data-brand-menu>
+      <a
+        href={homeUrl(locale)}
+        class="site-brand inline-flex items-center gap-2 whitespace-nowrap no-underline"
+        aria-label={`Zeabur ${t.nav.openSource}, ${t.nav.home}`}
+      >
+        <Logo />
+        <span class="label leading-none" translate="no">
+          {t.nav.openSource}
+        </span>
+      </a>
+      <div class="menu-panel left-0 whitespace-nowrap" hidden>
+        <button
+          type="button"
+          data-copy-logo
+          data-copied={t.brand.copied}
+          data-light={markSvg("light")}
+          data-dark={markSvg("dark")}
+        >
+          <Icon name="copy" class="size-4" />
+          <span>{t.brand.copySvg}</span>
+        </button>
+        <a href={brandPath(kitName)} download>
+          <Icon name="download" class="size-4" />
+          {t.brand.download}
+        </a>
+        <a href={brandUrl(locale)}>
+          <Icon name="palette" class="size-4" />
+          {t.brand.page}
+        </a>
+      </div>
+    </div>
     <nav class="site-nav hidden items-center nav:flex" aria-label={`Zeabur ${t.nav.openSource}`}>
       <details class="menu static" data-menu>
         <summary class="nav-item" aria-current={current(section === "products")}>
@@ -196,6 +229,37 @@ const links = [
 </header>
 
 <script>
+  // A right-click on the logo opens the brand kit, as it did on zeabur.com.
+  const brandPanel = () => document.querySelector<HTMLElement>("[data-brand-menu] .menu-panel")
+  document.addEventListener("contextmenu", (event) => {
+    if (!(event.target as Element).closest?.(".site-brand")) return
+    event.preventDefault()
+    const panel = brandPanel()
+    if (panel) panel.hidden = false
+  })
+  document.addEventListener("click", async (event) => {
+    const panel = brandPanel()
+    const target = event.target as Element
+    const copy = target.closest<HTMLButtonElement>("[data-copy-logo]")
+    if (copy) {
+      const dark = document.documentElement.dataset.theme === "dark"
+      await navigator.clipboard.writeText((dark ? copy.dataset.dark : copy.dataset.light) ?? "")
+      const label = copy.querySelector("span")
+      const text = label?.textContent ?? ""
+      if (label) label.textContent = copy.dataset.copied ?? text
+      setTimeout(() => {
+        if (label) label.textContent = text
+        if (panel) panel.hidden = true
+      }, 1000)
+      return
+    }
+    if (panel && (!panel.contains(target) || target.closest("a"))) panel.hidden = true
+  })
+  document.addEventListener("keydown", (event) => {
+    const panel = brandPanel()
+    if (event.key === "Escape" && panel) panel.hidden = true
+  })
+
   // The use-case menu draws the link the pointer or focus is on, and keeps it until another one.
   const showArt = (event: Event) => {
     const link = (event.target as Element).closest?.(".menu-panel a[data-art]")

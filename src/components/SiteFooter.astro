@@ -3,7 +3,7 @@ import Logo from "./Logo.astro"
 import { githubOrg } from "../lib/site.ts"
 import { chrome } from "../lib/chrome.ts"
 import { siteNav } from "../lib/nav.ts"
-import { siteLocale } from "../lib/urls.ts"
+import { brandUrl, siteLocale } from "../lib/urls.ts"
 import { catalogCopy } from "../catalog/copy.ts"
 import { browseUrl } from "../catalog/data.ts"
 
@@ -26,6 +26,7 @@ const columns = [
       { name: t.nav.blog, href: nav.blog },
       { name: "RSS", href: `${nav.blog}/rss.xml` },
       { name: "GitHub", href: githubOrg },
+      { name: t.brand.page, href: brandUrl(locale) },
     ],
   },
 ]

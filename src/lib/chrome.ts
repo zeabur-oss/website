@@ -39,6 +39,8 @@ type Chrome = {
   /** `short` fits the docs sidebar's product menu in two lines. */
   products: Record<ProductId, { short: string }>
   footer: { about: string; license: string; products: string; resources: string; source: string }
+  /** The menu a right-click on the header logo opens. */
+  brand: { copySvg: string; copied: string; download: string; page: string }
 }
 
 const zhTW: Chrome = {
@@ -93,6 +95,12 @@ const zhTW: Chrome = {
     products: "專案",
     resources: "資源",
     source: "原始碼",
+  },
+  brand: {
+    copySvg: "複製圖示 SVG",
+    copied: "已複製",
+    download: "下載品牌素材包",
+    page: "品牌素材",
   },
 }
 
@@ -149,6 +157,12 @@ const zhCN: Chrome = {
     resources: "资源",
     source: "源代码",
   },
+  brand: {
+    copySvg: "复制图标 SVG",
+    copied: "已复制",
+    download: "下载品牌素材包",
+    page: "品牌素材",
+  },
 }
 
 const en: Chrome = {
@@ -204,6 +218,12 @@ const en: Chrome = {
     products: "Projects",
     resources: "Resources",
     source: "Source",
+  },
+  brand: {
+    copySvg: "Copy mark as SVG",
+    copied: "Copied",
+    download: "Download the brand kit",
+    page: "Brand assets",
   },
 }
 
