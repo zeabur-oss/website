@@ -2,18 +2,19 @@
 import Icon from "../../components/Icon.astro"
 import Site from "../../layouts/Site.astro"
 import { brandCopy } from "../../brand/copy.ts"
-import { brandPath, colors, fileName, kitName, variants } from "../../brand/kit.ts"
 import { localePaths, siteLocale } from "../../lib/urls.ts"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = brandCopy[locale]
-const groups = (["logo", "mark"] as const).map((kind) => ({
-  kind,
-  ...t[kind],
-  items: variants.filter((v) => v.kind === kind),
-}))
-const fileCount = variants.length * 2
+// The kit in public/brand; the Zeabur name, logo and mark are trademarks, not under Apache-2.0.
+const kit = "/brand/zeabur-brand-kit"
+const groups = [
+  { kind: "logo", dir: "01_Logos", ...t.logo },
+  { kind: "icon", dir: "02_Icons", ...t.icon },
+] as const
+const backgrounds = ["light", "dark"] as const
+const formats = ["svg", "png", "pdf"] as const
 ---
 
 <Site title={t.meta.title} description={t.meta.description} image={`/og/brand/${locale}.png`}>
@@ -21,12 +22,11 @@ const fileCount = variants.length * 2
     <p class="eyebrow">{t.label}</p>
     <h1 class="heavy text-(length:--fs-display) leading-(--lh-tight) text-balance">{t.title}</h1>
     <p class="mt-6 max-w-[40rem] text-(length:--fs-lead) text-site-muted">{t.lead}</p>
-    <div class="mt-8 flex flex-wrap items-center gap-4">
-      <a href={brandPath(kitName)} download class="button primary large">
+    <div class="mt-8">
+      <a href={`${kit}.zip`} download class="button primary large">
         <Icon name="download" class="size-4" />
         {t.download}
       </a>
-      <span class="label text-site-faint">{t.files(fileCount)}</span>
     </div>
   </section>
 
@@ -35,17 +35,24 @@ const fileCount = variants.length * 2
       <h2 class="heavy text-(length:--fs-h3)">{g.title}</h2>
       <p class="mt-2 text-site-muted">{g.line}</p>
       <div class="mt-8 grid gap-4 md:grid-cols-2">
-        {g.items.map((v) => (
+        {backgrounds.map((bg) => (
           <figure class="brand-card m-0">
-            <div class="brand-preview" data-bg={v.bg} data-kind={v.kind}>
-              <img src={brandPath(fileName(v, "svg"))} alt={`Zeabur, ${t.bg[v.bg]}`} />
+            <div class="brand-preview" data-bg={bg} data-kind={g.kind}>
+              <img
+                src={`${kit}/${g.dir}/SVG/zeabur-${g.kind}-${bg}.svg`}
+                alt={`Zeabur, ${t.bg[bg]}`}
+              />
             </div>
             <figcaption class="flex items-center justify-between gap-3 p-4">
-              <span class="text-sm">{t.bg[v.bg]}</span>
+              <span class="text-sm">{t.bg[bg]}</span>
               <span class="flex gap-2">
-                {(["svg", "png"] as const).map((ext) => (
-                  <a href={brandPath(fileName(v, ext))} download class="button">
-                    {ext.toUpperCase()}
+                {formats.map((format) => (
+                  <a
+                    href={`${kit}/${g.dir}/${format.toUpperCase()}/zeabur-${g.kind}-${bg}.${format}`}
+                    download
+                    class="button"
+                  >
+                    {format.toUpperCase()}
                   </a>
                 ))}
               </span>
@@ -56,26 +63,9 @@ const fileCount = variants.length * 2
     </section>
   ))}
 
-  <section class="wrap section" id="colors">
-    <h2 class="heavy text-(length:--fs-h3)">{t.colors.title}</h2>
-    <p class="mt-2 text-site-muted">{t.colors.line}</p>
-    <ul class="mt-8 grid list-none gap-4 p-0 sm:grid-cols-3 lg:grid-cols-5">
-      {colors.map((c) => (
-        <li class="brand-card">
-          <div class="brand-swatch" style={`background: ${c.css}`} />
-          <div class="grid gap-1 p-4">
-            <span class="text-sm font-semibold">{t.colors.names[c.id]}</span>
-            <code class="font-mono text-xs text-site-muted">{c.hex}</code>
-            <code class="font-mono text-xs text-site-faint">--{c.token}</code>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <section class="wrap section" id="usage">
     <h2 class="heavy text-(length:--fs-h3)">{t.usage.title}</h2>
-    <ul class="mt-6 grid max-w-[40rem] gap-2 pl-5 text-site-muted">
+    <ul class="mt-6 grid max-w-[40rem] list-none gap-2 p-0 text-site-muted">
       {t.usage.items.map((item) => (
         <li>{item}</li>
       ))}
@@ -106,11 +96,7 @@ const fileCount = variants.length * 2
   .brand-preview[data-kind="logo"] img {
     width: 55%;
   }
-  .brand-preview[data-kind="mark"] img {
+  .brand-preview[data-kind="icon"] img {
     width: 22%;
-  }
-  .brand-swatch {
-    aspect-ratio: 3 / 2;
-    border-bottom: var(--stroke) solid var(--site-line);
   }
 </style>

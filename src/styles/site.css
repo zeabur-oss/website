@@ -235,14 +235,7 @@
     background: var(--site-card);
     box-shadow: var(--shadow-float);
   }
-  .menu-panel button {
-    width: 100%;
-    border: 0;
-    background: none;
-    font: inherit;
-    cursor: pointer;
-  }
-  .menu-panel :is(a, button) {
+  .menu-panel a {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -253,7 +246,7 @@
     font-size: var(--text-sm);
     text-decoration: none;
   }
-  .menu-panel :is(a, button):hover {
+  .menu-panel a:hover {
     background: var(--site-hover);
   }
   .menu-panel a[aria-current] {
