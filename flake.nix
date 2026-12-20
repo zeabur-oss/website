@@ -38,6 +38,7 @@
             packages = with pkgs; [
               nodejs
               git
+              poppler-utils # pdftocairo converts printed blog diagrams to SVG paths.
 
               # fontTools, for scripts/line_seed.py.
               (python3.withPackages (p: [

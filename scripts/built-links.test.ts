@@ -145,3 +145,32 @@ test("every redirect in _redirects lands on a page in one hop", () => {
   }
   expect(wrong).toEqual([])
 })
+
+test("blog diagrams survive removal of site styles in reader mode", () => {
+  for (const prefix of ["", "zh-TW", "zh-CN"]) {
+    for (const slug of ["kubernetes-object-projection", "zero-trust-platform"]) {
+      const path = join(dist, prefix, "blog", slug, "index.html")
+      const html = readFileSync(path, "utf8")
+      let count = 0
+      new HTMLRewriter()
+        .on("figure.post-figure > img.blog-diagram", {
+          element(image) {
+            count++
+            expect(image.getAttribute("alt")?.trim()).toBeTruthy()
+            const src = image.getAttribute("src") ?? ""
+            expect(src).toMatch(/^\/_astro\/diagram-\w+\.svg$/)
+            const svg = readFileSync(join(dist, src), "utf8")
+            expect(svg).toContain("<path")
+            expect(svg).not.toMatch(/<image|<foreignObject/i)
+          },
+        })
+        .on("figure.post-figure > .fig, figure.post-figure[data-mapping] > .canvas", {
+          element() {
+            throw new Error("Unrendered HTML diagram in " + path)
+          },
+        })
+        .transform(html)
+      expect(count, path).toBeGreaterThan(0)
+    }
+  }
+})

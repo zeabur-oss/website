@@ -213,3 +213,24 @@
     display: none;
   }
 }
+
+.prose .post-figure:has(> .blog-diagram) {
+  border: none;
+  container-type: inline-size;
+}
+.prose .blog-diagram {
+  width: 100%;
+  border: none;
+}
+:root[data-theme="dark"] .blog-diagram {
+  content: var(--wide-dark);
+}
+@container (max-width: 560px) {
+  .prose .blog-diagram {
+    content: var(--small);
+    aspect-ratio: auto;
+  }
+  :root[data-theme="dark"] .blog-diagram {
+    content: var(--small-dark);
+  }
+}
