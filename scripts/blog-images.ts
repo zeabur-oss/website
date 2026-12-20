@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { chromium, type Locator } from "playwright-core"
 import { $ } from "bun"
 
-const dist = join(import.meta.dir, "../dist")
+const dist = process.argv[2] ?? join(import.meta.dir, "../dist")
 // The flake ships one full Chromium. Its revision can differ from Playwright's.
 const browsers = process.env.PLAYWRIGHT_BROWSERS_PATH
 const revision = browsers && readdirSync(browsers).find((name) => /^chromium-\d+$/.test(name))

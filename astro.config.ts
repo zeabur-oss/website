@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url"
+import { execFileSync } from "node:child_process"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
@@ -34,6 +36,14 @@ export default defineConfig({
   },
   integrations: [
     sitemap(),
+    {
+      name: "blog-diagrams",
+      hooks: {
+        "astro:build:done": ({ dir }) => {
+          execFileSync("bun", ["scripts/blog-images.ts", fileURLToPath(dir)], { stdio: "inherit" })
+        },
+      },
+    },
     expressiveCode({
       themes: ["github-dark", "github-light"],
       themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
