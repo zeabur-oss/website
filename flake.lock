@@ -45,17 +45,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414458,
-        "narHash": "sha256-Gb6N94oml1jJcj1k32EdTQoE2JcdY9jaKz4Y6siGXVo=",
+        "lastModified": 1797838856,
+        "narHash": "sha256-stxpKdbTufQY03RYu5TUWYABgYwo04aa5bCncz5n89M=",
         "owner": "zeabur-oss",
         "repo": ".github",
-        "rev": "504fcd8ea660e3472c75ced3b1ecfb45f6618cf0",
+        "rev": "a73eafaa64266e93f5e3e4a77731c880427b8b65",
         "type": "github"
       },
       "original": {
         "owner": "zeabur-oss",
         "repo": ".github",
-        "rev": "504fcd8ea660e3472c75ced3b1ecfb45f6618cf0",
+        "rev": "a73eafaa64266e93f5e3e4a77731c880427b8b65",
         "type": "github"
       }
     },
