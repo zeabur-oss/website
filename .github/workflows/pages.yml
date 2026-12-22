@@ -28,40 +28,44 @@ jobs:
       run:
         shell: nix develop --command bash -eo pipefail {0}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
       - name: Install dependencies
         run: bun install --frozen-lockfile
-      - name: Sync docs and Astro types
+      - name: Sync documentation
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          bun run sync
-          bun run astro sync
+        run: bun run sync
+      - name: Generate Astro types
+        run: bun run astro sync
       - parallel:
           - name: ShellCheck
             run: shellcheck scripts/*.sh scripts/hooks/pre-commit
+          - name: Check formatting
+            run: scripts/fmt.sh
           - name: Lint
-            run: |
-              scripts/fmt.sh
-              bun run lint
-              bun scripts/docs-check.ts . --name overview
+            run: bun run lint
+          - name: Validate overview docs
+            run: bun scripts/docs-check.ts . --name overview
           - name: Catalog types
             env:
               GITHUB_TOKEN: ${{ github.token }}
             run: bun scripts/gen-catalog-api.ts --check
           - name: Typecheck
             run: bun run typecheck
-      - name: Build
+      - name: Build Astro site
         env:
           # Only deployed builds send analytics.
           PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
         run: bun run astro build
       - name: Test
         run: bun run test
-      - if: github.event_name != 'pull_request'
+      - name: Upload build artifacts
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -77,14 +81,17 @@ jobs:
       name: cloudflare
       url: https://oss.zeabur.com
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # The job holds the Cloudflare token, so it takes Nix packages only from signed caches.
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
         with:
           nix-cache: "false"
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Download site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
           path: dist
@@ -95,4 +102,7 @@ jobs:
           DO_NOT_TRACK: "1"
         # The built dist/ as an assets-only Worker; cf would otherwise run astro build without the
         # docs sync.
-        run: nix develop .#deploy --command sh -c 'bun install --frozen-lockfile && node_modules/.bin/cf deploy ./dist'
+        shell: nix develop .#deploy --command bash -eo pipefail {0}
+        run: |
+          bun install --frozen-lockfile
+          node_modules/.bin/cf deploy ./dist
