@@ -17,6 +17,7 @@ export const moved: Record<string, string> = {
   "/models/:model": "/archive/changelog/aihub-shutdown",
   "/product/ai-hub": "/archive/changelog/aihub-shutdown",
   "/docs/marketplace": "/catalog",
+  "/docs/:language/marketplace/n8n": "/catalog/templates/n8n",
   "/docs/marketplace/dragonfly": "/catalog/templates/dragonfly",
   "/docs/marketplace/ghost": "/catalog/templates/ghost",
   "/docs/marketplace/halo": "/catalog/templates/halo",
