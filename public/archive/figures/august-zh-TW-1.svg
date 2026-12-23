@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" viewBox="-16 -16 800 750" xml:lang="zh-TW" role="img" aria-labelledby="title desc">
+<title id="title">事件路徑</title>
+<desc id="desc">虛線代表系統間原有的邊界；各箭頭標示攻擊者在該階段取得的權限。</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="750"/>
+<path class="line" d="M0 0.5h768" stroke-dasharray="4 3"/>
+<path class="line" d="M767.5 0v76.19" stroke-dasharray="4 3"/>
+<path class="line" d="M0 75.69h768" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 0v76.19" stroke-dasharray="4 3"/>
+<text class="heading" x="17" y="28.76" font-size="14" font-weight="600" textLength="98" lengthAdjust="spacingAndGlyphs">公網上的攻擊者</text>
+<text x="17" y="55.15" font-size="14" font-weight="400" textLength="210" lengthAdjust="spacingAndGlyphs">起點為一項對外開放的使用者服務</text>
+<path class="line" d="M0 97.19h324" stroke-dasharray="4 3"/>
+<text class="muted" x="336" y="101.27" font-size="12" font-weight="400" textLength="96" lengthAdjust="spacingAndGlyphs">邊界一　應用程式</text>
+<path class="line" d="M444 97.19h324" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 118.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="140.27" font-size="12" font-weight="400" textLength="334.48" lengthAdjust="spacingAndGlyphs">NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授權檢查不足</text>
+<path class="line" d="M0 166.69h768"/>
+<path class="line" d="M767.5 166.19v70.39"/>
+<path class="line" d="M0 236.08h768"/>
+<path class="line" d="M0.5 166.19v70.39"/>
+<text class="muted" x="17" y="192.27" font-size="12" font-weight="400" textLength="141.48" lengthAdjust="spacingAndGlyphs">共享叢集 user namespace</text>
+<text class="heading" x="17" y="216.95" font-size="14" font-weight="600" textLength="126" lengthAdjust="spacingAndGlyphs">容器內的程式執行權</text>
+<path class="line" d="M0 257.58h306" stroke-dasharray="4 3"/>
+<text class="muted" x="318" y="261.66" font-size="12" font-weight="400" textLength="132" lengthAdjust="spacingAndGlyphs">邊界二　共享叢集的內網</text>
+<path class="line" d="M462 257.58h306" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 278.58)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="300.66" font-size="12" font-weight="400" textLength="336" lengthAdjust="spacingAndGlyphs">共享叢集支援跨專案內網連線，相關活動經由內網存取路由快取</text>
+<path class="line" d="M0 327.08h768"/>
+<path class="line" d="M767.5 326.58v70.39"/>
+<path class="line" d="M0 396.47h768"/>
+<path class="line" d="M0.5 326.58v70.39"/>
+<text class="muted" x="17" y="352.66" font-size="12" font-weight="400" textLength="64.92" lengthAdjust="spacingAndGlyphs">Zeabur 平台</text>
+<text class="heading" x="17" y="377.34" font-size="14" font-weight="600" textLength="189.41" lengthAdjust="spacingAndGlyphs">團隊管理員的 Legacy API Key</text>
+<path class="line" d="M0 417.97h294" stroke-dasharray="4 3"/>
+<text class="muted" x="306" y="422.05" font-size="12" font-weight="400" textLength="156" lengthAdjust="spacingAndGlyphs">邊界三　平台帳號與雲端帳號</text>
+<path class="line" d="M474 417.97h294" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 438.97)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="461.05" font-size="12" font-weight="400" textLength="284.45" lengthAdjust="spacingAndGlyphs">內部管理服務的設定中包含長期使用的 AWS root 金鑰</text>
+<path class="line" d="M0 487.47h768"/>
+<path class="line" d="M767.5 486.97v70.39"/>
+<path class="line" d="M0 556.86h768"/>
+<path class="line" d="M0.5 486.97v70.39"/>
+<text class="muted" x="17" y="513.05" font-size="12" font-weight="400" textLength="52.41" lengthAdjust="spacingAndGlyphs">AWS 帳號</text>
+<text class="heading" x="17" y="537.73" font-size="14" font-weight="600" textLength="247.13" lengthAdjust="spacingAndGlyphs">AWS root 權限與東京共享叢集的控制權</text>
+<path class="line" d="M0 578.36h282" stroke-dasharray="4 3"/>
+<text class="muted" x="294" y="582.44" font-size="12" font-weight="400" textLength="180" lengthAdjust="spacingAndGlyphs">邊界四　共享叢集與核心正式環境</text>
+<path class="line" d="M486 578.36h282" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 599.36)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="621.44" font-size="12" font-weight="400" textLength="312" lengthAdjust="spacingAndGlyphs">既有維運任務具備連線至正式環境的私有網路和資料庫憑證</text>
+<path class="line" d="M0 647.86h768"/>
+<path class="line" d="M767.5 647.36v70.39"/>
+<path class="line" d="M0 717.25h768"/>
+<path class="line" d="M0.5 647.36v70.39"/>
+<text class="muted" x="17" y="673.44" font-size="12" font-weight="400" textLength="72" lengthAdjust="spacingAndGlyphs">核心正式環境</text>
+<text class="heading" x="17" y="698.12" font-size="14" font-weight="600" textLength="154" lengthAdjust="spacingAndGlyphs">核心正式資料庫的讀取權</text>
+</svg>

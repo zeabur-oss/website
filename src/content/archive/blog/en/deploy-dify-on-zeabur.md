@@ -83,4 +83,4 @@ By standardizing the backend and operations of AI, Dify allows you to move from 
 
 ---
 
-*Ready to build? [Deploy the Dify Template on Zeabur](https://zeabur.com/templates/1D4DOW) or [Sign up for Zeabur](https://zeabur.com/signup) today to start your first Agent!*
+*Ready to build? [Deploy the Dify Template on Zeabur](/catalog/templates/dify) or Sign up for Zeabur today to start your first Agent!*

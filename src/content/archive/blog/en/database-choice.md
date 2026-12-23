@@ -31,23 +31,23 @@ Now let's get to know our players.
 
 #### **PostgreSQL: The Powerful and Extensible All-Rounder**
 
-[PostgreSQL](https://zeabur.com/templates/B20CX0) is a powerful, open-source database that operates on a client-server model, where a central "Postmaster" process manages incoming connections by creating separate processes for each user. This ensures stability and isolation. At its core, data is stored in files on your disk, organized into tables and sped up by indexes, much like a digital filing cabinet with a helpful card catalog. To handle many users at once without conflict, it cleverly uses a system called Multi-Version Concurrency Control (MVCC), which gives each user a consistent "snapshot" of the data, allowing for high concurrency without locking others out.
+[PostgreSQL](/catalog/templates/postgresql) is a powerful, open-source database that operates on a client-server model, where a central "Postmaster" process manages incoming connections by creating separate processes for each user. This ensures stability and isolation. At its core, data is stored in files on your disk, organized into tables and sped up by indexes, much like a digital filing cabinet with a helpful card catalog. To handle many users at once without conflict, it cleverly uses a system called Multi-Version Concurrency Control (MVCC), which gives each user a consistent "snapshot" of the data, allowing for high concurrency without locking others out.
 
 #### **MySQL & MariaDB: The Reliable and Battle-Tested Workhorses**
 
-[MySQL](https://zeabur.com/templates/DGLGRG) operates on a classic client-server architecture where the central server process manages all database instructions. Its key architectural feature is its pluggable storage engine model, which separates query processing from data storage. This allows you to choose different "storage engines" (like the popular, transaction-safe InnoDB) for different tables based on your needs. [MariaDB](https://zeabur.com/templates/46YKAR), a community-driven fork of MySQL, shares this core architecture but continues to develop its own high-performance engines, making both databases incredibly versatile and reliable workhorses that power a massive portion of the web.
+[MySQL](/catalog/templates/mysql) operates on a classic client-server architecture where the central server process manages all database instructions. Its key architectural feature is its pluggable storage engine model, which separates query processing from data storage. This allows you to choose different "storage engines" (like the popular, transaction-safe InnoDB) for different tables based on your needs. [MariaDB](/catalog/templates/mariadb), a community-driven fork of MySQL, shares this core architecture but continues to develop its own high-performance engines, making both databases incredibly versatile and reliable workhorses that power a massive portion of the web.
 
 #### **MongoDB: The King of Flexible, Document-Based Data**
 
-[MongoDB](https://zeabur.com/templates/KXL04P) is a leading NoSQL database that stores data in flexible, JSON-like documents using a binary-encoded format called BSON for efficiency. Instead of tables, data is organized into "collections" with no enforced schema, offering immense flexibility. To handle large datasets, MongoDB is built for horizontal scalability through "sharding," which partitions data across multiple servers. Its storage engine, WiredTiger, uses document-level concurrency control and in-memory caching to ensure high-performance read and write operations.
+[MongoDB](/catalog/templates/mongodb) is a leading NoSQL database that stores data in flexible, JSON-like documents using a binary-encoded format called BSON for efficiency. Instead of tables, data is organized into "collections" with no enforced schema, offering immense flexibility. To handle large datasets, MongoDB is built for horizontal scalability through "sharding," which partitions data across multiple servers. Its storage engine, WiredTiger, uses document-level concurrency control and in-memory caching to ensure high-performance read and write operations.
 
 #### **Redis: The In-Memory Speed Demon**
 
-[Redis](https://zeabur.com/templates/KQZHXT) (Remote Dictionary Server) is an in-memory key-value store, meaning it primarily holds the entire dataset in your computer's RAM. This is the secret to its blazing-fast performance. Architecturally, Redis is single-threaded and uses an event loop to handle requests, efficiently managing concurrent clients without the overhead of multithreading. While it's more than a simple key-value store, supporting rich data structures like lists, sets, and hashes, its primary strength lies in its speed, making it an unparalleled choice for caching and real-time tasks.
+[Redis](/catalog/templates/dragonfly) (Remote Dictionary Server) is an in-memory key-value store, meaning it primarily holds the entire dataset in your computer's RAM. This is the secret to its blazing-fast performance. Architecturally, Redis is single-threaded and uses an event loop to handle requests, efficiently managing concurrent clients without the overhead of multithreading. While it's more than a simple key-value store, supporting rich data structures like lists, sets, and hashes, its primary strength lies in its speed, making it an unparalleled choice for caching and real-time tasks.
 
 #### **Supabase: The Modern Backend-as-a-Service on Postgres**
 
-[Supabase](https://zeabur.com/templates/SUPABS) isn't a new database but a developer-friendly platform built directly on PostgreSQL. Every Supabase project is a dedicated Postgres instance, but with a powerful suite of open-source tools layered on top. This includes an authentication system that uses Postgres's own Row-Level Security, an API gateway that automatically generates RESTful APIs from your schema, and a real-time server that broadcasts database changes to subscribed clients. It gives you the power of Postgres with the convenience of a modern BaaS.
+[Supabase](/catalog/templates/supabase) isn't a new database but a developer-friendly platform built directly on PostgreSQL. Every Supabase project is a dedicated Postgres instance, but with a powerful suite of open-source tools layered on top. This includes an authentication system that uses Postgres's own Row-Level Security, an API gateway that automatically generates RESTful APIs from your schema, and a real-time server that broadcasts database changes to subscribed clients. It gives you the power of Postgres with the convenience of a modern BaaS.
 
 ### **Head-to-Head: The Comparison Matrix**
 
@@ -172,5 +172,5 @@ Here is the step-by-step workflow illustrated by the images:
 
 #### Additional Resources
 
-- [Zeabur Documentation](https://zeabur.com/docs)
+- Zeabur Documentation
 Explore more about using Zeabur for your deployment needs.

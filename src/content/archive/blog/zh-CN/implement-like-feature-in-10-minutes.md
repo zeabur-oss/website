@@ -10,7 +10,7 @@ Let us help you implement a like feature in your application in less than 10 min
 
 ## Deploy Likit
 
-You can deploy likit on Zeabur by [this template](https://zeabur.com/templates/KZOLHA?referralCode=CorrectRoadH).
+You can deploy likit on Zeabur by this template.
 
 ![](/archive/images/cabb029eab36263d.avif)
 

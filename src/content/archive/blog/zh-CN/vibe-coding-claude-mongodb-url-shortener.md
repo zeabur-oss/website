@@ -25,9 +25,9 @@
 
 以往，由于不熟悉转址 DNS 等技术细节，再加上没有合适的 **MarTech（营销科技）工具** 来降低自主开发门槛，这类问题通常需要技术团队介入。对于没有程序背景的人来说，开发一款符合需求的"专属工具"几乎是天方夜谭，只能委屈求全，使用现有解决方案。
 
-然而，通过 Cursor 及 Claude 等 AI 协作与低程序门槛的 PaaS（Platform as a Service）部署服务如 [Zeabur](https://zeabur.com/zh-TW)，即使没有程序背景的人也能在短时间内完成开发部署并应用。
+然而，通过 Cursor 及 Claude 等 AI 协作与低程序门槛的 PaaS（Platform as a Service）部署服务如 Zeabur，即使没有程序背景的人也能在短时间内完成开发部署并应用。
 
-这次，我尝试通过 Zeabur 的 Template 模板开发一款 [完全客制化的短网址生成器](https://deploy.zeabur.app/)，过程中我使用 Claude AI 生成代码、MongoDB 存储短网址资料，并一键部署到 Zeabur。短短 2-3 小时，我就开发出了一个运行中的小工具，并成功解决了原先的痛点。
+这次，我尝试通过 Zeabur 的 Template 模板开发一款 完全客制化的短网址生成器，过程中我使用 Claude AI 生成代码、MongoDB 存储短网址资料，并一键部署到 Zeabur。短短 2-3 小时，我就开发出了一个运行中的小工具，并成功解决了原先的痛点。
 
 ## 痛点与解决方案
 
@@ -37,7 +37,7 @@
 
 大多数短网址服务仍带有平台品牌，例如最知名的 Bitly，对于品牌行销（或是有强迫症的我）来说，这样的网址不够纯粹。
 
-我希望能够使用 [https://deploy.zeabur.app/buildtemplate](https://deploy.zeabur.app/buildtemplate) 这样 **完全客制化域名**。
+我希望能够使用 `https://deploy.zeabur.app/buildtemplate` 这样 **完全客制化域名**。
 
 ### 2. 链接管理功能简单
 

@@ -59,13 +59,13 @@ Once installed, you'll see a Zeabur logo button in the sidebar, including a "Dep
 
 ### Step 2: Log in to Your Zeabur Account
 
-Go to [https://zeabur.com/login](https://zeabur.com/login) in your browser, and log in using GitHub or Email.
+Go to `https://zeabur.com/login` in your browser, and log in using GitHub or Email.
 
 ![](/archive/images/e8be5a4dab1ff2df.avif)
 
 ### Step 3: Purchase or Link Your Hetzner Server
 
-Visit [https://zeabur.com/servers](https://zeabur.com/servers) and click the “Add” button at the top right. You’ll see two options: Link existing server or Buy from Zeabur.
+Visit `https://zeabur.com/servers` and click the “Add” button at the top right. You’ll see two options: Link existing server or Buy from Zeabur.
 
 ![](/archive/images/b1eb17a85e299279.avif)
 

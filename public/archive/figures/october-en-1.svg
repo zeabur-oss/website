@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="907" viewBox="-16 -16 800 907" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Incident path</title>
+<desc id="desc">The two paths met in the internal network. Next to each arrow is the credential or gap the attacker exploited at that step.</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="907"/>
+<text class="muted" x="0" y="13.08" font-size="12" font-weight="400" textLength="170.95" lengthAdjust="spacingAndGlyphs">Path A Shared cluster and AWS</text>
+<path class="line" d="M0 26.5h376" stroke-dasharray="4 3"/>
+<path class="line" d="M375.5 26v98.19" stroke-dasharray="4 3"/>
+<path class="line" d="M0 123.69h376" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 26v98.19" stroke-dasharray="4 3"/>
+<text class="muted" x="17" y="52.08" font-size="12" font-weight="400" textLength="74.94" lengthAdjust="spacingAndGlyphs">Starting point</text>
+<text class="heading" x="17" y="76.76" font-size="14" font-weight="600" textLength="325.92" lengthAdjust="spacingAndGlyphs">Already held AWS keys and cluster admin tokens</text>
+<text x="17" y="103.15" font-size="14" font-weight="400" textLength="290.64" lengthAdjust="spacingAndGlyphs">How they were obtained cannot be confirmed</text>
+<g class="arrow" transform="translate(16 136.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="149.27" font-size="12" font-weight="400" textLength="312.81" lengthAdjust="spacingAndGlyphs">Admin tokens had no expiry, and the admin interface was</text>
+<text class="muted" x="44" y="167.27" font-size="12" font-weight="400" textLength="144.7" lengthAdjust="spacingAndGlyphs">open to the public internet</text>
+<path class="line" d="M0 184.69h376"/>
+<path class="line" d="M375.5 184.19v92.78"/>
+<path class="line" d="M0 276.47h376"/>
+<path class="line" d="M0.5 184.19v92.78"/>
+<text class="muted" x="17" y="210.27" font-size="12" font-weight="400" textLength="146.33" lengthAdjust="spacingAndGlyphs">Shared cluster in 9 regions</text>
+<text class="heading" x="17" y="234.95" font-size="14" font-weight="600" textLength="318.38" lengthAdjust="spacingAndGlyphs">Environment variables of all services, 865 datab</text>
+<text class="heading" x="25.66" y="257.34" font-size="14" font-weight="600" textLength="98.37" lengthAdjust="spacingAndGlyphs">ase containers</text>
+<g class="arrow" transform="translate(16 288.97)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="311.05" font-size="12" font-weight="400" textLength="329.25" lengthAdjust="spacingAndGlyphs">Assessed: an over-privileged key read an old cluster backup</text>
+<path class="line" d="M0 337.47h376"/>
+<path class="line" d="M375.5 336.97v70.39"/>
+<path class="line" d="M0 406.86h376"/>
+<path class="line" d="M0.5 336.97v70.39"/>
+<text class="muted" x="17" y="363.05" font-size="12" font-weight="400" textLength="25.41" lengthAdjust="spacingAndGlyphs">AWS</text>
+<text class="heading" x="17" y="387.73" font-size="14" font-weight="600" textLength="264.59" lengthAdjust="spacingAndGlyphs">Key to the secrets management service</text>
+<g class="arrow" transform="translate(16 419.36)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="441.44" font-size="12" font-weight="400" textLength="193.34" lengthAdjust="spacingAndGlyphs">Confirmed: production secrets read</text>
+<path class="line" d="M0 467.86h376"/>
+<path class="line" d="M375.5 467.36v121.98"/>
+<path class="line" d="M0 588.84h376"/>
+<path class="line" d="M0.5 467.36v121.98"/>
+<text class="muted" x="17" y="493.44" font-size="12" font-weight="400" textLength="198.7" lengthAdjust="spacingAndGlyphs">Zeabur secrets management service</text>
+<text class="heading" x="17" y="518.12" font-size="14" font-weight="600" textLength="191.33" lengthAdjust="spacingAndGlyphs">About 53 production secrets</text>
+<text x="17" y="544.51" font-size="14" font-weight="400" textLength="322.77" lengthAdjust="spacingAndGlyphs">Including internal network admin credentials and a</text>
+<text x="17" y="568.31" font-size="14" font-weight="400" textLength="114.3" lengthAdjust="spacingAndGlyphs">database account</text>
+<path class="line" d="M188.0 589.34v16"/>
+<text class="muted" x="392" y="13.08" font-size="12" font-weight="400" textLength="167.3" lengthAdjust="spacingAndGlyphs">Path B GCP Dedicated Servers</text>
+<path class="line" d="M392 26.5h376" stroke-dasharray="4 3"/>
+<path class="line" d="M767.5 26v98.19" stroke-dasharray="4 3"/>
+<path class="line" d="M392 123.69h376" stroke-dasharray="4 3"/>
+<path class="line" d="M392.5 26v98.19" stroke-dasharray="4 3"/>
+<text class="muted" x="409" y="52.08" font-size="12" font-weight="400" textLength="74.94" lengthAdjust="spacingAndGlyphs">Starting point</text>
+<text class="heading" x="409" y="76.76" font-size="14" font-weight="600" textLength="212.48" lengthAdjust="spacingAndGlyphs">An old GCP service account key</text>
+<text x="409" y="103.15" font-size="14" font-weight="400" textLength="277.17" lengthAdjust="spacingAndGlyphs">The source of the leak cannot be confirmed</text>
+<g class="arrow" transform="translate(408 136.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="436" y="158.27" font-size="12" font-weight="400" textLength="315" lengthAdjust="spacingAndGlyphs">Assessed: root passwords read from initialization settings</text>
+<path class="line" d="M392 184.69h376"/>
+<path class="line" d="M767.5 184.19v70.39"/>
+<path class="line" d="M392 254.08h376"/>
+<path class="line" d="M392.5 184.19v70.39"/>
+<text class="muted" x="409" y="210.27" font-size="12" font-weight="400" textLength="128.11" lengthAdjust="spacingAndGlyphs">GCP Dedicated Servers</text>
+<text class="heading" x="409" y="234.95" font-size="14" font-weight="600" textLength="177.8" lengthAdjust="spacingAndGlyphs">Root access to 101 servers</text>
+<path class="line" d="M580.0 254.58v350.77"/>
+<path class="line" d="M579.5 605.34v20"/>
+<path class="line" d="M188 624.84h392"/>
+<path class="line" d="M188.5 605.34v20"/>
+<g class="arrow" transform="translate(142.69 625.34)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="170.69" y="647.42" font-size="12" font-weight="400" textLength="454.61" lengthAdjust="spacingAndGlyphs">Added a node from a compromised server using internal network admin credentials</text>
+<path class="line" d="M0 673.84h768"/>
+<path class="line" d="M767.5 673.34v70.39"/>
+<path class="line" d="M0 743.23h768"/>
+<path class="line" d="M0.5 673.34v70.39"/>
+<text class="muted" x="17" y="699.42" font-size="12" font-weight="400" textLength="130.47" lengthAdjust="spacingAndGlyphs">Zeabur internal network</text>
+<text class="heading" x="17" y="724.1" font-size="14" font-weight="600" textLength="205.63" lengthAdjust="spacingAndGlyphs">A node with production access</text>
+<g class="arrow" transform="translate(16 755.73)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="777.81" font-size="12" font-weight="400" textLength="523.36" lengthAdjust="spacingAndGlyphs">Internal network rules allowed the connection, then signed in with an internal read-only account</text>
+<path class="line" d="M0 804.23h768"/>
+<path class="line" d="M767.5 803.73v70.39"/>
+<path class="line" d="M0 873.62h768"/>
+<path class="line" d="M0.5 803.73v70.39"/>
+<text class="muted" x="17" y="829.81" font-size="12" font-weight="400" textLength="140.78" lengthAdjust="spacingAndGlyphs">Zeabur platform database</text>
+<text class="heading" x="17" y="854.49" font-size="14" font-weight="600" textLength="442.98" lengthAdjust="spacingAndGlyphs">Environment variables, account, and project data stored on Zeabur</text>
+</svg>

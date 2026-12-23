@@ -22,7 +22,7 @@ test("only archived blog HTML is eligible for indexing within the archive", () =
   }
 })
 
-test("the ordinary OSS build serves localized archive posts with local AVIF images", () => {
+test("the ordinary OSS build serves localized archive posts with local images and diagrams", () => {
   expect(Object.keys(stories).sort()).toEqual([...locales].sort())
   const sitemap = readFileSync("dist/sitemap-0.xml", "utf8")
   const images = new Set<string>()
@@ -48,14 +48,41 @@ test("the ordinary OSS build serves localized archive posts with local AVIF imag
         expect(sitemap).toContain("<loc>" + siteOrigin + path + "</loc>")
         expect(html).toContain('href="' + siteOrigin + path + '"')
       }
+      const body = html.split('class="prose post-body">')[1]?.split("</article>")[0]
+      if (/^(blog|newsletter|changelog)\//.test(file)) expect(body).toBeTruthy()
+      for (const [, href] of (body ?? "").matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+        if (!href || href.startsWith("#")) continue
+        expect(href).not.toMatch(/^https?:\/\/(?:(?:oss|dash)\.)?zeabur\.com(?:[/?#]|$)/i)
+        if (!href.startsWith("/")) continue
+        const dest = "dist" + new URL(href, siteOrigin).pathname
+        expect(
+          existsSync(dest + "/index.html") || (/\.\w+$/.test(dest) && existsSync(dest)),
+          path + " → " + href,
+        ).toBe(true)
+      }
+      if (file.endsWith("-2026-security-incident/index.html")) {
+        const count = file.includes("august-") ? 3 : 2
+        expect(body?.match(/<details>\s*<summary>/g)).toHaveLength(count)
+        const diagrams = [
+          ...(body ?? "").matchAll(
+            /<a href="(\/archive\/figures\/[^"]+\.svg)"><img [^>]*src="\1"/g,
+          ),
+        ]
+        expect(diagrams).toHaveLength(count)
+        for (const [, src] of diagrams) {
+          const svg = readFileSync("dist" + src, "utf8")
+          expect(svg).toContain("<svg ")
+          expect(svg).not.toMatch(/<(script|image|foreignObject)\b/i)
+        }
+      }
       for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
         if (src && !src.startsWith("/archive/") && src.startsWith("/")) continue
         if (src) images.add(src)
       }
     }
   }
-  const files = readdirSync("public/archive", { recursive: true, encoding: "utf8" }).filter((f) =>
-    f.endsWith(".avif"),
+  const files = readdirSync("public/archive", { recursive: true, encoding: "utf8" }).filter(
+    (f) => f.endsWith(".avif") || (f.startsWith("figures/") && f.endsWith(".svg")),
   )
   expect(images).toEqual(new Set(files.map((f) => "/archive/" + f)))
   for (const src of images) expect(existsSync("dist" + src)).toBe(true)

@@ -30,11 +30,11 @@ Here is a simple tutorial for deploying Notion Next to Zeabur in 3 minutes.
 
 First of all, you need a GitHub account and a Zeabur account. You can use your GitHub account to sign up Zeabur.
 
-You can check out [this link](https://github.com/signup) to get your GitHub account. After you’ve got one, head over to [https://zeabur.com](https://zeabur.com) and click on the Get Started button. A modal will appear showcasing a 'login with GitHub' button. Click on it, grant Zeabur permission to connect with your GitHub, and voila! You'll have your Zeabur account set up.
+You can check out [this link](https://github.com/signup) to get your GitHub account. After you’ve got one, head over to Zeabur and click on the Get Started button. A modal will appear showcasing a 'login with GitHub' button. Click on it, grant Zeabur permission to connect with your GitHub, and voila! You'll have your Zeabur account set up.
 
 ### Step 2: Find the Notion Next template on Zeabur templates
 
-After you’ve agreed Zeabur’s service terms and get your account ready, you can go to the templates gallery to find [the Notion Next template](https://zeabur.com/templates/7KPWBI).
+After you’ve agreed Zeabur’s service terms and get your account ready, you can go to the templates gallery to find the Notion Next template.
 
 ![](/archive/images/31376cfbc910d9c2.avif)
 
@@ -56,4 +56,4 @@ After the deployment is finished, you can bind a domain in the Networking tab in
 
 You can either use a free sub domain ends with .zeabur.app or use your own domain by updating your DNS record.
 
-You can also check a more detailed guide for binding domain for your blog website [here](https://zeabur.com/docs/deploy/domain-binding).
+You can also check a more detailed guide for binding domain for your blog website here.

@@ -106,4 +106,4 @@ Knowing about these features is great, but using them is even better. We're exci
 
 You can spin up a new, fully-configured PostgreSQL 18 service in just one click, putting all this new power—from Asynchronous I/O to native UUIDv7—right at your fingertips. Experience the breakthrough speed and major new features for yourself.
 
-[**Deploy PostgreSQL 18 Now**](https://zeabur.com/templates/B20CX0)
+[**Deploy PostgreSQL 18 Now**](/catalog/templates/postgresql)

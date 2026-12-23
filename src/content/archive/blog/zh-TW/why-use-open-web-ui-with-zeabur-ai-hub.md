@@ -17,13 +17,13 @@ Open Web UI 是一個強大且可自行託管的網頁介面，為您提供了�
 
 ---
 
-幾週前，我們推出了全新功能 [Zeabur AI Hub](https://zeabur.com/changelogs/aihub)，匯集了來自全球頂尖 AI 供應商的眾多非凡模型。為了強化我們 Zeabur 的功能，而 Open Web UI 正好可以同時展示該功能。當你將Open Web UI 與 Zeabur AI Hub 兩者結合時，Open Web UI 將成為 AI 的「門面」，AI Hub 則是驅動超過 20 種 AI 模型的「引擎」，而 Zeabur 將成為支撐這一切的「骨幹」。還聽不過癮嗎？以下是這個技術堆疊的具體威力：
+幾週前，我們推出了全新功能 [Zeabur AI Hub](/zh-TW/archive/changelog/aihub)，匯集了來自全球頂尖 AI 供應商的眾多非凡模型。為了強化我們 Zeabur 的功能，而 Open Web UI 正好可以同時展示該功能。當你將Open Web UI 與 Zeabur AI Hub 兩者結合時，Open Web UI 將成為 AI 的「門面」，AI Hub 則是驅動超過 20 種 AI 模型的「引擎」，而 Zeabur 將成為支撐這一切的「骨幹」。還聽不過癮嗎？以下是這個技術堆疊的具體威力：
 
 ### 1. 多模型測試
 
 雖然 Open Web UI 相容於各種不同的頂尖 AI 供應商，但如果您想要自行架設多家模型——前往不同的 AI API 平台、填寫信用卡資訊、獲取 AI API 金鑰、貼入 Open Web UI，並重複多次。
 
-- **這時候有了 Zeabur AI Hub：** **Zeabur AI Hub** 即時為您提供超過 [20 個頂級 AI 模型](https://zeabur.com/models)，可直接輸入即用 Open Web UI。最棒的是，你不用再擔心帳單四處各地，它將所有費用整合到您現有的 Zeabur 帳單中。
+- **這時候有了 Zeabur AI Hub：** **Zeabur AI Hub** 即時為您提供超過 20 個頂級 AI 模型，可直接輸入即用 Open Web UI。最棒的是，你不用再擔心帳單四處各地，它將所有費用整合到您現有的 Zeabur 帳單中。
 - **去感受 Open Web UI 的威力所在：同步模型比較**
 
     因為 Zeabur AI Hub 讓您即時存取整個模型生態系統，您可以最大化 Open Web UI 的「模型無關性」優勢。您可以在同一個聊天視窗中於 **GPT-5、Claude 4.5 Sonnet 和 Gemini 3 Pro** 之間切換，並排比較答案。您享受到 BYO（Bring Your Own，自帶模型）的靈活性，再也不用管理多個 BYO 帳號的煩惱。
@@ -31,7 +31,7 @@ Open Web UI 是一個強大且可自行託管的網頁介面，為您提供了�
 
 ### 2. 隱私主權與「打不死」的冗餘備份
 
-在 Zeabur 上使用 Open Web UI 賦予您第兩個關鍵優勢：資料庫的完全隔離。其他 AI 供應商無法像過去那樣獲取您的歷史對話數據，您不會再覺得「為什麼它這麼了解我」。另一個問題是，如果主要雲端供應商再次發生故障怎麼辦？就像我們之前報導過的 [Cloudflare](https://zeabur.com/blogs/what-is-cloudflare-and-why-it-broke) 和 [AWS](https://zeabur.com/blogs/aws-latest-outage) 當機事件，這也導致了大量 AI 供應商的重大服務中斷。別擔心，我們也為您準備了解決方案。
+在 Zeabur 上使用 Open Web UI 賦予您第兩個關鍵優勢：資料庫的完全隔離。其他 AI 供應商無法像過去那樣獲取您的歷史對話數據，您不會再覺得「為什麼它這麼了解我」。另一個問題是，如果主要雲端供應商再次發生故障怎麼辦？就像我們之前報導過的 [Cloudflare](/zh-TW/archive/blog/what-is-cloudflare-and-why-it-broke) 和 [AWS](/zh-TW/archive/blog/aws-latest-outage) 當機事件，這也導致了大量 AI 供應商的重大服務中斷。別擔心，我們也為您準備了解決方案。
 
 - **隱私盾牌：** 與免費的公共網頁介面（您的對話通常用於訓練模型）不同，透過 **Zeabur AI Hub** 連接 API 可確保企業級的隱私。您的對話歷史、敏感文件和上下文都安全地儲存在您自己的 **Zeabur 專案資料庫**中，而不是供應商的伺服器上。您擁有自己的數據，並且它與 AI 供應商保持隔離。
 - **使用情境：** 想像一下，您正使用 GPT-4o 趕著截止日期，結果 OpenAI 遭遇全球當機。下一步除了乾等還或許發個 X、發個脆文抱怨一下。
@@ -54,7 +54,7 @@ Open Web UI 是一個強大且可自行託管的網頁介面，為您提供了�
 
 首先，您需要一個正在運行的 Open Web UI 服務。您可以使用 Zeabur 預先配置好的模板進行一鍵部署。
 
-- 點擊 [Open Web UI 模板頁面](https://zeabur.com/templates/OSWTT7) 上的 **Deploy** 按鈕。
+- 點擊 [Open Web UI 模板頁面](/zh-TW/catalog/templates/open-webui) 上的 **Deploy** 按鈕。
 - 等待部署完成，然後打開 Zeabur 提供的網域連結。
 
 ### 步驟 2：進入管理員面板 (Admin Panel)

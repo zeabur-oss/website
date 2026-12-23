@@ -128,4 +128,4 @@ Open Agent Manager 可以并行执行任务；Nano Banana 则是“即时生成 
 **更多阅读：**
 
 另一篇指南，帮助你把 vibe coding 平台产出的代码迁移到 VS Code 替代方案（如 Google Antigravity）：
-[Zeabur 教程](https://zeabur.com/docs/zh-CN/tutorials/aistudio)
+Zeabur 教程

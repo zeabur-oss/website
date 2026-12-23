@@ -25,9 +25,9 @@ The intention for this entire project was that while sorting external links acro
 
 In the past, due to a lack of technical knowledge like DNS redirects, plus the lack of suitable **MarTech (marketing technology) tools** to lower the threshold for crafting your own solution, such issues would typically required support from the technical team. For someone without a programming background, developing a "custom tool" that met specific needs was almost a fantasy; one could only settle for existing solutions.
 
-However, through AI collaboration tools like Cursor and Claude, as well as low-code platform services like [Zeabur](https://zeabur.com/zh-TW), even those without a programming background can complete the entire development and deployment in a short period of time.
+However, through AI collaboration tools like Cursor and Claude, as well as low-code platform services like Zeabur, even those without a programming background can complete the entire development and deployment in a short period of time.
 
-I attempted to develop a [fully customized URL shortener](https://deploy.zeabur.app/) using Zeabur's template. During the process, I used Claude AI to generate code, stored URL data in MongoDB, and deployed it to Zeabur with a single click. In just 2-3 hours, I had created a functioning lil tool that effectively addressed the initial pain points.
+I attempted to develop a fully customized URL shortener using Zeabur's template. During the process, I used Claude AI to generate code, stored URL data in MongoDB, and deployed it to Zeabur with a single click. In just 2-3 hours, I had created a functioning lil tool that effectively addressed the initial pain points.
 
 ## Pain Points and Solutions on URL Shortening
 
@@ -37,7 +37,7 @@ Before diving into the details, let's discuss two major challenges of existing U
 
 Most URL shortening services still carry the platform's branding. For example, the most well-known one, Bitly, isn't pure enough for brand marketing (or for someone like me who has OCD that can't allow a sand in my work lol).
 
-I wanted to use a **completely customized domain** like [https://deploy.zeabur.app/buildtemplate](https://deploy.zeabur.app/buildtemplate).
+I wanted to use a **completely customized domain** like `https://deploy.zeabur.app/buildtemplate`.
 
 ### 2. Link Management Features
 

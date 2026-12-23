@@ -59,13 +59,13 @@ Hetzner 是一家位于德国的云主机提供商，以**超高性价比**着�
 
 ### Step 2：登录你的 Zeabur 账号
 
-先在浏览器打开 [https://zeabur.com/login](https://zeabur.com/login)，使用 GitHub 或 Email 登录你的 Zeabur 账号。
+先在浏览器打开 `https://zeabur.com/login`，使用 GitHub 或 Email 登录你的 Zeabur 账号。
 
 ![](/archive/images/e8be5a4dab1ff2df.avif)
 
 ### Step 3：购买或绑定 Hetzner 主机
 
-前往 [https://zeabur.com/servers](https://zeabur.com/servers)，点击右上角的「新增」按钮，会出现两个选项：绑定我的服务器、从 Zeabur 购买服务器。
+前往 `https://zeabur.com/servers`，点击右上角的「新增」按钮，会出现两个选项：绑定我的服务器、从 Zeabur 购买服务器。
 
 ![](/archive/images/b1eb17a85e299279.avif)
 

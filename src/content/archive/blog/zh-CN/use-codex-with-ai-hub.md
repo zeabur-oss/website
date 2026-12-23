@@ -7,7 +7,7 @@
 
 **Codex CLI** 是一个在终端与 AI 交互的强大接口。然而，把自己锁定在单一提供商身上会限制你的潜力。
 
-通过将 Codex CLI 连接到 [**Zeabur AI Hub**](https://zeabur.com/ai-hub)，你可以使用完全相同的工具将查询路由到**任何顶级模型**（如 Claude、Grok 或 Gemini）。此设置采用**按量付费**（pay-as-you-go）模式——无需为不同的 AI 提供商管理多个订阅。
+通过将 Codex CLI 连接到 **Zeabur AI Hub**，你可以使用完全相同的工具将查询路由到**任何顶级模型**（如 Claude、Grok 或 Gemini）。此设置采用**按量付费**（pay-as-you-go）模式——无需为不同的 AI 提供商管理多个订阅。
 
 以下是设置方法。
 

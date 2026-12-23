@@ -14,7 +14,7 @@ Here is how to migrate your Zeabur project safely.
 
 If you prefer to start with a clean slate rather than migrating an existing instance, we have released a pre-configured **Static n8n v2 Template**. It comes optimized for Zeabur out of the box.
 
-[**Deploy n8n v2 Template on Zeabur →**](https://zeabur.com/templates/JP88UN)
+[**Deploy n8n v2 Template on Zeabur →**](/catalog/templates/n8n)
 
 ---
 
@@ -59,8 +59,6 @@ n8n v2 changes how Python is handled. If you simply update the image tag, your P
 
 We have prepared a specific configuration guide for this scenario. Please verify your settings and environment variables against the guide below to ensure Pyodide continues to function on Zeabur:
 
-**👉 [Guide: Upgrading n8n v2 with Pyodide on Zeabur](https://gist.github.com/c-c-epr/53770cb3286ddc7ea6ae4c4cfcc572ce)**
-
 *Follow the steps in the link above to patch your current instance before expecting your Python workflows to run successfully.*
 
 ---
@@ -87,7 +85,7 @@ Not sure which path to take? Use this table to decide:
 | **Primary Code Language** | JavaScript only | JavaScript + Simple Python | All |
 | **External Pip Packages** | No | No (Standard Libs only) | - |
 | **Performance Needs** | Standard | Standard | Standard |
-| **Migration Action** | Update Image Tag | Update Tag + [Apply Config](https://gist.github.com/c-c-epr/53770cb3286ddc7ea6ae4c4cfcc572ce) | [**Use Template**](https://zeabur.com/templates/JP88UN) |
+| **Migration Action** | Update Image Tag | Update Tag + Apply Config | [**Use Template**](/catalog/templates/n8n) |
 | **Best For** | Most Users | Lightweight Python Users | **New / Clean Start** |
 
 ### Final Thought

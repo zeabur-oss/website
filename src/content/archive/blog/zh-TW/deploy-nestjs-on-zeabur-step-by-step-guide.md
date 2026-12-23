@@ -45,7 +45,7 @@ Now your NestJS is ready for deploying on Zeabur, all you need is to push the co
 
 After your repository is ready, you need to register a Zeabur account if you still don’t have one.
 
-Go to [https://zeabur.com](https://zeabur.com), press the Get Started button, and you will see a modal with a login with GitHub button, press the button and authorize Zeabur to access your GitHub, then you will get an account on Zeabur.
+Go to Zeabur, press the Get Started button, and you will see a modal with a login with GitHub button, press the button and authorize Zeabur to access your GitHub, then you will get an account on Zeabur.
 
 ![](/archive/images/52740d26fb251415.avif)
 
@@ -83,7 +83,7 @@ To visit your application, you need to bind a domain for it. Open the domain tab
 
 - **Zeabur Deployment**:
 
-- Register via GitHub at [https://zeabur.com](https://zeabur.com).
+- Register via GitHub at Zeabur.
 
 - Create a project, select region, then deploy the app using 'Deploy from GitHub'. Zeabur auto-detects the NestJS framework.
 

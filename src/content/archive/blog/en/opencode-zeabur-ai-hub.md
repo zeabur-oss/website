@@ -4,11 +4,11 @@
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
-Imagine a tool as powerful as [**Claude Code**](https://zeabur.com/blogs/use-claude-code-with-ai-hub), but with the ability to switch models from **GPT-5** to **Claude Sonnet 4.5** instantly—without manually managing multiple subscriptions and API keys.
+Imagine a tool as powerful as [**Claude Code**](/archive/blog/use-claude-code-with-ai-hub), but with the ability to switch models from **GPT-5** to **Claude Sonnet 4.5** instantly—without manually managing multiple subscriptions and API keys.
 
 [**OpenCode**](https://opencode.ai/) has emerged as the premier **OpenCode CLI** for developers who want a **GPT-5 terminal coding assistant**. However, configuring it effectively requires the right infrastructure. By integrating **Zeabur AI Hub**, developers can unlock a flexible model that provides access to top-tier LLMs without the burden of fixed monthly fees.
 
-In this article, we will explain what the OpenCode CLI and [Zeabur AI Hub](https://zeabur.com/models) are, and guide you through the setup process to get a **unified LLM API key for developers**.
+In this article, we will explain what the OpenCode CLI and Zeabur AI Hub are, and guide you through the setup process to get a **unified LLM API key for developers**.
 
 ## What is OpenCode?
 
@@ -20,7 +20,7 @@ OpenCode is an open-source AI coding assistant designed to live in your terminal
 
 **Zeabur** is a modern deployment platform that simplifies infrastructure for developers. The **Zeabur AI Hub** acts as a unified API gateway that aggregates various LLM providers (like OpenAI and Anthropic) into a single endpoint.
 
-This unified infrastructure is versatile—it powers not just OpenCode, but also other advanced integrations like [**Codex**](https://zeabur.com/blogs/use-codex-with-ai-hub), ensuring you have a consistent experience across all your AI tools.
+This unified infrastructure is versatile—it powers not just OpenCode, but also other advanced integrations like [**Codex**](/archive/blog/use-codex-with-ai-hub), ensuring you have a consistent experience across all your AI tools.
 
 **Key Benefits of this Integration:**
 

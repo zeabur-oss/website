@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="379" viewBox="-16 -16 800 379" xml:lang="zh-TW" role="img" aria-labelledby="title desc">
+<title id="title">由使用者服務連線至平台路由快取</title>
+<desc id="desc">攻擊者進入共享叢集後，經由內網連線至保存路由資訊的快取</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="379"/>
+<path class="line" d="M0 0.5h768"/>
+<path class="line" d="M767.5 0v188"/>
+<path class="line" d="M0 187.5h768"/>
+<path class="line" d="M0.5 0v188"/>
+<text class="muted" x="17" y="30.08" font-size="12" font-weight="400" textLength="121.31" lengthAdjust="spacingAndGlyphs">東京共享叢集（hnd1）</text>
+<path class="line" d="M17 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M311.5 47v124" stroke-dasharray="4 3"/>
+<path class="line" d="M17 170.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M17.5 47v124" stroke-dasharray="4 3"/>
+<text class="muted" x="34" y="73.08" font-size="12" font-weight="400" textLength="90.48" lengthAdjust="spacingAndGlyphs">user namespace</text>
+<text class="heading" x="34" y="97.76" font-size="14" font-weight="600" textLength="140.02" lengthAdjust="spacingAndGlyphs">NextChat 服務 v2.16.1</text>
+<text x="34" y="124.15" font-size="14" font-weight="400" textLength="252.98" lengthAdjust="spacingAndGlyphs">遭 CVE-2026-7644 利用後，攻擊者在容</text>
+<text x="34" y="147.95" font-size="14" font-weight="400" textLength="140" lengthAdjust="spacingAndGlyphs">器內取得程式執行能力</text>
+<text class="muted" x="330" y="72.08" font-size="12" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs">經由共享叢集內網連</text>
+<text class="muted" x="378" y="90.08" font-size="12" font-weight="400" textLength="12" lengthAdjust="spacingAndGlyphs">線</text>
+<g class="arrow" transform="translate(366 101)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="330" y="136.08" font-size="12" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs">當時的存取控制未能</text>
+<text class="muted" x="348" y="154.08" font-size="12" font-weight="400" textLength="72" lengthAdjust="spacingAndGlyphs">阻止這次連線</text>
+<path class="line" d="M456 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M750.5 47v124" stroke-dasharray="4 3"/>
+<path class="line" d="M456 170.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M456.5 47v124" stroke-dasharray="4 3"/>
+<text class="muted" x="473" y="73.08" font-size="12" font-weight="400" textLength="106.42" lengthAdjust="spacingAndGlyphs">ingress namespace</text>
+<text class="heading" x="473" y="97.76" font-size="14" font-weight="600" textLength="56" lengthAdjust="spacingAndGlyphs">路由快取</text>
+<text x="473" y="124.15" font-size="14" font-weight="400" textLength="249.67" lengthAdjust="spacingAndGlyphs">用於保存 ingress 路由資訊，其中也存有</text>
+<text x="473" y="147.95" font-size="14" font-weight="400" textLength="145.8" lengthAdjust="spacingAndGlyphs">Zeabur Legacy API Key</text>
+<g class="arrow" transform="translate(16 200)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="222.08" font-size="12" font-weight="400" textLength="132" lengthAdjust="spacingAndGlyphs">以取得的管理員金鑰呼叫</text>
+<path class="line" d="M0 248.5h768"/>
+<path class="line" d="M767.5 248v98.19"/>
+<path class="line" d="M0 345.69h768"/>
+<path class="line" d="M0.5 248v98.19"/>
+<text class="muted" x="17" y="274.08" font-size="12" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">平台控制面</text>
+<text class="heading" x="17" y="298.76" font-size="14" font-weight="600" textLength="72.47" lengthAdjust="spacingAndGlyphs">Zeabur API</text>
+<text x="17" y="325.15" font-size="14" font-weight="400" textLength="392.23" lengthAdjust="spacingAndGlyphs">請求紀錄顯示該身分被用來查詢帳號、AI Hub、專案與服務設定</text>
+</svg>

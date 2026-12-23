@@ -4,7 +4,7 @@
 
 As Zeabur will cease operations on December 31, 2026, this notice explains migration deadlines, account balance refunds, and claims for losses from the security incident.
 
-Please submit requests through [Zeabur Support](https://zeabur.com/support) **by November 30, 2026**. Account balance refunds and security incident claims are handled separately. Balance refund requests made after this deadline must be handled by email; the deadline for security incident claims remains unchanged:
+Please submit requests through Zeabur Support **by November 30, 2026**. Account balance refunds and security incident claims are handled separately. Balance refund requests made after this deadline must be handled by email; the deadline for security incident claims remains unchanged:
 
 - **Account balance refunds:** Once approved, refunds will be processed after the account's final charges are settled, with payments issued in batches.
 - **Security incident claims:** We will review each case and notify you individually by email or support ticket after verification.
@@ -23,11 +23,11 @@ Dedicated servers will be shut down and their data deleted on their respective e
 ## Service migration
 
 - **Recommended deadline: complete all migration by November 30**, leaving time to verify that the new environment works correctly.
-- **Migration guide:** See [Moving off Zeabur: give this guide to your coding agent](https://zeabur.com/en-US/blogs/migrate-from-zeabur). If you encounter any issues during migration, submit a Zeabur support ticket and our team will assist you.
+- **Migration guide:** See [Moving off Zeabur: give this guide to your coding agent](/archive/blog/migrate-from-zeabur). If you encounter any issues during migration, submit a Zeabur support ticket and our team will assist you.
 
 ## Account balance refunds
 
-**How to apply.** To request a refund of your account balance, **submit a request through [Zeabur Support](https://zeabur.com/support) by November 30, 2026**. We will check whether it meets the refund conditions. As Zeabur is preparing to cease operations, please apply before this deadline where possible to help us process refunds smoothly. For balance refund requests after the deadline, please contact us by email instead.
+**How to apply.** To request a refund of your account balance, **submit a request through Zeabur Support by November 30, 2026**. We will check whether it meets the refund conditions. As Zeabur is preparing to cease operations, please apply before this deadline where possible to help us process refunds smoothly. For balance refund requests after the deadline, please contact us by email instead.
 
 **Final settlement and payout timing.** Once your request is approved and all items that continue to incur charges in your account have stopped, we will settle the account and process the refund in one payment, then notify you through the support ticket system. These items include dedicated servers, subscription plans, running services on shared clusters, and email services. Stopping all services earlier allows an earlier refund. For accounts using services through the end of December, payouts are expected to be completed by January 10, 2027.
 

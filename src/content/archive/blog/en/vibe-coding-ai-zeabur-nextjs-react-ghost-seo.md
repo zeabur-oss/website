@@ -13,7 +13,7 @@ In my previous post [Vibe Coding for Beginners: How I Built My Website from Scra
 In short, my Vibe Coding journey was fueled by coffee and AI.
 
 ### Project Overview
-After deploying [Ghost.io](https://zeabur.com/templates/SHEU50) on Zeabur, I used [Claude.ai](http://claude.ai/) to break down requirements and generate code, then integrated various tools (Google Analytics, Search Console, etc.). Here's the detailed project overview:
+After deploying [Ghost.io](/catalog/templates/ghost) on Zeabur, I used [Claude.ai](http://claude.ai/) to break down requirements and generate code, then integrated various tools (Google Analytics, Search Console, etc.). Here's the detailed project overview:
 
 ```markdown
 - **Frontend Foundation & UI Component Development**
@@ -175,7 +175,7 @@ Three weeks later, I found Rybbit, an open-source website analytics tool. After 
 
 ![Rybbit interface](/archive/images/ebbe44ccf8f22ac7.avif "Rybbit interface")
 
-If you want to deploy Rybbit, try out Zeabur's new [Rybbit template](https://zeabur.com/templates/A839E9) for a more complete, user-friendly analytics dashboard. Without any further charge, every cost is included in your current plan!
+If you want to deploy Rybbit, try out Zeabur's new Rybbit template for a more complete, user-friendly analytics dashboard. Without any further charge, every cost is included in your current plan!
 
 ### New Content Category Filter
 When splitting client and server rendering, I reserved space on the Writing page for implementing a future tag/category filter. Once there are more articles, I'll add this cool feature and improve the binge view/next article navigation for a better reading experience.

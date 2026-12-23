@@ -29,7 +29,7 @@ Zeabur 不是另一个部署平台，而是你的 **AI DevOps Engineer**——�
 
 ## 如何安装 Zeabur Agent Skills？
 
-整个东西是一个 Claude Code plugin（用 `claude plugin` 命令装一次就好），里面封装了 30+ 个 skill——每个 skill 是一份 SKILL.md，教 Claude Code 怎么执行一项特定的 Zeabur 操作。不用申请 API key、不用维护配置文件，几秒钟就能让 Claude Code 多出操作 Zeabur 的能力。完整的 CLI 参数和 plugin 生态收在 [Zeabur Claude Code Skills 文档](https://zeabur.com/docs/developer/claude-code-skills)，下面列出日常会用到的几种安装方式：
+整个东西是一个 Claude Code plugin（用 `claude plugin` 命令装一次就好），里面封装了 30+ 个 skill——每个 skill 是一份 SKILL.md，教 Claude Code 怎么执行一项特定的 Zeabur 操作。不用申请 API key、不用维护配置文件，几秒钟就能让 Claude Code 多出操作 Zeabur 的能力。完整的 CLI 参数和 plugin 生态收在 Zeabur Claude Code Skills 文档，下面列出日常会用到的几种安装方式：
 
 **Claude Code（推荐）：**
 
@@ -79,7 +79,7 @@ Claude Code 会实时查各家的方案、地区、价格、网络出站流量�
 现在你只要说：
 > 「把这个项目部署到我的 Hetzner 服务器」
 
-Claude Code 自动识别框架、处理构建和上传，**38 秒后应用就跑在 `https://my-app.zeabur.app`**，如果 Dockerfile 有问题，Agent Skills 还会帮你自动生成或修复。想看 vibe coding 一路做到 SEO 上线的进阶案例，[这篇 Next.js + Ghost 实战](https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)从头跑过一遍。
+Claude Code 自动识别框架、处理构建和上传，**38 秒后应用就跑在 `https://my-app.zeabur.app`**，如果 Dockerfile 有问题，Agent Skills 还会帮你自动生成或修复。想看 vibe coding 一路做到 SEO 上线的进阶案例，[这篇 Next.js + Ghost 实战](/zh-CN/archive/blog/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)从头跑过一遍。
 
 ### 怎么不申请 API Key 就用上 GPT-4o 和 Claude？
 
@@ -88,7 +88,7 @@ Claude Code 自动识别框架、处理构建和上传，**38 秒后应用就跑
 你只要说：
 > 「我的 app 需要 AI 功能，帮我配置 API」
 
-Claude Code 会启用 Zeabur AI Hub，自动配好 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 环境变量，你的应用可以直接用标准 OpenAI SDK 调用 GPT-4o、Claude、[Gemini](https://deepmind.google/technologies/gemini/)、DeepSeek——**不用改一行代码，费用直接记在 Zeabur 账户上**。反过来也行，[直接让 Claude Code 本身跑在 AI Hub 上按量付费](https://zeabur.com/blogs/use-claude-code-with-ai-hub)，一个 token 都不浪费。
+Claude Code 会启用 Zeabur AI Hub，自动配好 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 环境变量，你的应用可以直接用标准 OpenAI SDK 调用 GPT-4o、Claude、[Gemini](https://deepmind.google/technologies/gemini/)、DeepSeek——**不用改一行代码，费用直接记在 Zeabur 账户上**。反过来也行，[直接让 Claude Code 本身跑在 AI Hub 上按量付费](/zh-CN/archive/blog/use-claude-code-with-ai-hub)，一个 token 都不浪费。
 
 ### 怎么在终端里直接查数据库、跑 SQL？
 
@@ -203,4 +203,4 @@ Claude Code 会依次执行：租机（$9/月）→ 识别框架并部署 → �
 claude plugin marketplace add zeabur/agent-skills && claude plugin install zeabur@zeabur
 ```
 
-装完打开 Claude Code，开始跟你的基础设施对话。完整功能展示和案例库看 [zeabur.com/skills](https://zeabur.com/skills)。
+装完打开 Claude Code，开始跟你的基础设施对话。完整功能展示和案例库看 zeabur.com/skills。

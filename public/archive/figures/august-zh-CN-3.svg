@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="-16 -16 800 272" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">共享集群连回生产环境的路径</title>
+<desc id="desc">生产环境数据库没有公开入口；共享集群中的运维任务可通过私有网络连接</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="272"/>
+<path class="line" d="M0 5.3h304" stroke-dasharray="4 3"/>
+<path class="line" d="M303.5 4.8v48.39" stroke-dasharray="4 3"/>
+<path class="line" d="M0 52.69h304" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 4.8v48.39" stroke-dasharray="4 3"/>
+<text class="heading" x="17" y="33.56" font-size="14" font-weight="600" textLength="28" lengthAdjust="spacingAndGlyphs">公网</text>
+<g class="arrow" transform="translate(366 0)">
+<path d="M0 8h31" stroke-dasharray="3 3"/>
+<path d="M27 4l5 4-5 4"/>
+<path d="M13 3l10 10M23 3L13 13"/>
+</g>
+<text class="muted" x="324" y="35.08" font-size="12" font-weight="400" textLength="120" lengthAdjust="spacingAndGlyphs">没有公开入口，连接被</text>
+<text class="muted" x="372" y="53.08" font-size="12" font-weight="400" textLength="24" lengthAdjust="spacingAndGlyphs">拦截</text>
+<path class="line" d="M0 70.5h304"/>
+<path class="line" d="M303.5 70v169.58"/>
+<path class="line" d="M0 239.08h304"/>
+<path class="line" d="M0.5 70v169.58"/>
+<text class="muted" x="17" y="96.08" font-size="12" font-weight="400" textLength="105.83" lengthAdjust="spacingAndGlyphs">AWS · 东京共享集群</text>
+<text class="heading" x="17" y="120.76" font-size="14" font-weight="600" textLength="168" lengthAdjust="spacingAndGlyphs">共享集群服务清理定时任务</text>
+<text x="17" y="147.15" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">这项任务因业务需要，持有一组权限超出任</text>
+<text x="17" y="170.95" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">务所需的核心数据库凭证，也能通过私有网</text>
+<text x="17" y="194.74" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">络连回核心系统；攻击者控制集群后两者一</text>
+<text x="17" y="218.54" font-size="14" font-weight="400" textLength="42" lengthAdjust="spacingAndGlyphs">并取得</text>
+<g class="arrow" transform="translate(366 134.78)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="325.78" y="169.86" font-size="12" font-weight="400" textLength="116.42" lengthAdjust="spacingAndGlyphs">私有网络 · 受信任流量</text>
+<path class="line" d="M464 47.39h304"/>
+<path class="line" d="M767.5 46.89v145.78"/>
+<path class="line" d="M464 192.17h304"/>
+<path class="line" d="M464.5 46.89v145.78"/>
+<text class="muted" x="481" y="72.97" font-size="12" font-weight="400" textLength="164.42" lengthAdjust="spacingAndGlyphs">核心生产环境 · 另一家云服务商</text>
+<text class="heading" x="481" y="97.65" font-size="14" font-weight="600" textLength="98" lengthAdjust="spacingAndGlyphs">生产环境数据库</text>
+<text x="481" y="124.04" font-size="14" font-weight="400" textLength="252" lengthAdjust="spacingAndGlyphs">攻击者以该服务身份读取项目环境变量：</text>
+<text x="481" y="147.84" font-size="14" font-weight="400" textLength="257.95" lengthAdjust="spacingAndGlyphs">07:54 出现首次确认的入侵记录，11:52 起</text>
+<text x="481" y="171.64" font-size="14" font-weight="400" textLength="84" lengthAdjust="spacingAndGlyphs">出现大量读取</text>
+</svg>

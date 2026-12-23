@@ -8,7 +8,7 @@
 
 ![一个经典的开发者笑话，当 vibe coding 被过度炒作时此类对话出现频率会大增](/archive/images/8f844e76347146b7.avif)
 
-但 vibe coding 真的是下一个开发者革命，还是只是当下的闪亮新事物？当我们探索从 DevOps 到 [VibeOps](https://zeabur.com/blogs/the-rise-of-vibeops-where-devops-meets-vibes-and-ai) 的演进时，今天的创新者不只是追求生产力——他们渴望无缝的流程、即时反馈，以及在不被运营开销淹没的情况下迭代疯狂想法的自由。在 Zeabur，我们将 vibe coding 视为缺失的环节：让构建者能够以前所未有的速度从想法到运行产品，平台融入背景，让创意优先。
+但 vibe coding 真的是下一个开发者革命，还是只是当下的闪亮新事物？当我们探索从 DevOps 到 [VibeOps](/zh-CN/archive/blog/the-rise-of-vibeops-where-devops-meets-vibes-and-ai) 的演进时，今天的创新者不只是追求生产力——他们渴望无缝的流程、即时反馈，以及在不被运营开销淹没的情况下迭代疯狂想法的自由。在 Zeabur，我们将 vibe coding 视为缺失的环节：让构建者能够以前所未有的速度从想法到运行产品，平台融入背景，让创意优先。
 
 ---
 
@@ -68,7 +68,7 @@ Vibe coding 的兴起很大程度上归功于让「提示 → 产品」无摩擦
 - **Zeabur**：DX 优先部署——没有 YAML，没有手动配置，纯粹从想法到即时应用程序的流程。
 - **Cloudflare 的 VibeSDK**：对于那些想要构建自己的 AI 驱动 vibe coding 平台的人，Cloudflare 最近开源了 [VibeSDK](https://blog.cloudflare.com/deploy-your-own-ai-vibe-coding-platform/)，允许用户在 Cloudflare 系统内运行整个编程流程。
 
-从哪里开始？如果你是新手，[比较 Lovable 和 Replit](https://zeabur.com/blogs/vibe-coding-tool-comparison-lovable-vs-replit)，探索像 Cursor 这样的 IDE，如果你想深入，检查 Cloudflare 的 VibeSDK，看看哪个最适合你的工作流程。我也在这个开发者视角的 [vibe coding 工具指南](https://medium.com/madhukarkumar/a-comprehensive-guide-to-vibe-coding-tools-2bd35e2d7b4f) 中找到了其他有趣的工具。
+从哪里开始？如果你是新手，[比较 Lovable 和 Replit](/zh-CN/archive/blog/vibe-coding-tool-comparison-lovable-vs-replit)，探索像 Cursor 这样的 IDE，如果你想深入，检查 Cloudflare 的 VibeSDK，看看哪个最适合你的工作流程。我也在这个开发者视角的 [vibe coding 工具指南](https://medium.com/madhukarkumar/a-comprehensive-guide-to-vibe-coding-tools-2bd35e2d7b4f) 中找到了其他有趣的工具。
 
 总的来说，这些工具旨在赋能 vibe coder 并自动化重复性工作，推动真正的洞察，突出创意。无论你是编程第一个应用程序还是在规模上迭代，将 vibe 工作流程与 Zeabur 和次世代基础设施平台配对意味着更少的忙碌工作，更多的动力——以及为创作者构建的开发者体验（DX）。
 
@@ -76,9 +76,9 @@ Vibe coding 的兴起很大程度上归功于让「提示 → 产品」无摩擦
 
 ![这是我在经过（无）数次迭代后 vibe code 出来的网站](/archive/images/f146e3564fc50a27.avif)
 
-如果你是 vibe coding 的新手，这里有一个基于构建个人网站的真实、简化工作流程——从构思一直到生产。从[分解需求和心态](https://thelingwu.com/writing/vibe-coding-for-beginners-how-i-built-my-website-from-scratch-with-ai)开始，然后跟进一个[逐步新手指南](https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)，展示 Claude 和 AI 工具如何帮助你生成代码、整合 SEO 最佳实践并自动化部署。即使是非技术用户也会找到使用 AI 和 Zeabur 将想法转为即时项目的实用技巧。
+如果你是 vibe coding 的新手，这里有一个基于构建个人网站的真实、简化工作流程——从构思一直到生产。从[分解需求和心态](https://thelingwu.com/writing/vibe-coding-for-beginners-how-i-built-my-website-from-scratch-with-ai)开始，然后跟进一个[逐步新手指南](/zh-CN/archive/blog/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)，展示 Claude 和 AI 工具如何帮助你生成代码、整合 SEO 最佳实践并自动化部署。即使是非技术用户也会找到使用 AI 和 Zeabur 将想法转为即时项目的实用技巧。
 
-准备好尝试你的第一个 vibe-coded 应用程序吗？查看我对第一次 vibe coding 尝试的文档：[Claude、MongoDB 和 URL 缩短器](https://zeabur.com/blogs/vibe-coding-claude-mongodb-url-shortener)。你会看到一个非技术构建者如何从提示到生产，包含故障排除策略和部署最佳实践。
+准备好尝试你的第一个 vibe-coded 应用程序吗？查看我对第一次 vibe coding 尝试的文档：[Claude、MongoDB 和 URL 缩短器](/zh-CN/archive/blog/vibe-coding-claude-mongodb-url-shortener)。你会看到一个非技术构建者如何从提示到生产，包含故障排除策略和部署最佳实践。
 
 ### 为什么 Vibe Coding 引起共鸣：开发者体验和新创建流程
 

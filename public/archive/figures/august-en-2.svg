@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="433" viewBox="-16 -16 800 433" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">From a user service to the platform routing cache</title>
+<desc id="desc">After entering the shared cluster, the attacker used the internal network to connect to the cache that held routing information</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="433"/>
+<path class="line" d="M0 0.5h768"/>
+<path class="line" d="M767.5 0v242"/>
+<path class="line" d="M0 241.5h768"/>
+<path class="line" d="M0.5 0v242"/>
+<text class="muted" x="17" y="30.08" font-size="12" font-weight="400" textLength="147.83" lengthAdjust="spacingAndGlyphs">Tokyo shared cluster (hnd1)</text>
+<path class="line" d="M17 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M311.5 47v178" stroke-dasharray="4 3"/>
+<path class="line" d="M17 224.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M17.5 47v178" stroke-dasharray="4 3"/>
+<text class="muted" x="34" y="73.08" font-size="12" font-weight="400" textLength="90.48" lengthAdjust="spacingAndGlyphs">user namespace</text>
+<text class="heading" x="34" y="97.76" font-size="14" font-weight="600" textLength="161.08" lengthAdjust="spacingAndGlyphs">NextChat service v2.16.1</text>
+<text x="34" y="124.15" font-size="14" font-weight="400" textLength="260.72" lengthAdjust="spacingAndGlyphs">After CVE-2026-7644 was exploited, the</text>
+<text x="34" y="147.95" font-size="14" font-weight="400" textLength="241.16" lengthAdjust="spacingAndGlyphs">attacker gained code execution inside</text>
+<text x="34" y="171.74" font-size="14" font-weight="400" textLength="84.98" lengthAdjust="spacingAndGlyphs">the container</text>
+<text class="muted" x="330.17" y="72.08" font-size="12" font-weight="400" textLength="107.66" lengthAdjust="spacingAndGlyphs">Connected over the</text>
+<text class="muted" x="328.27" y="90.08" font-size="12" font-weight="400" textLength="111.46" lengthAdjust="spacingAndGlyphs">shared cluster intern</text>
+<text class="muted" x="358.41" y="108.08" font-size="12" font-weight="400" textLength="58.03" lengthAdjust="spacingAndGlyphs">al network</text>
+<g class="arrow" transform="translate(366 119)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="329.55" y="154.08" font-size="12" font-weight="400" textLength="108.9" lengthAdjust="spacingAndGlyphs">The access controls</text>
+<text class="muted" x="331.31" y="172.08" font-size="12" font-weight="400" textLength="105.38" lengthAdjust="spacingAndGlyphs">in place at the time</text>
+<text class="muted" x="339.67" y="190.08" font-size="12" font-weight="400" textLength="88.66" lengthAdjust="spacingAndGlyphs">did not stop this</text>
+<text class="muted" x="353.69" y="208.08" font-size="12" font-weight="400" textLength="60.61" lengthAdjust="spacingAndGlyphs">connection</text>
+<path class="line" d="M456 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M750.5 47v178" stroke-dasharray="4 3"/>
+<path class="line" d="M456 224.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M456.5 47v178" stroke-dasharray="4 3"/>
+<text class="muted" x="473" y="73.08" font-size="12" font-weight="400" textLength="106.42" lengthAdjust="spacingAndGlyphs">ingress namespace</text>
+<text class="heading" x="473" y="97.76" font-size="14" font-weight="600" textLength="96.22" lengthAdjust="spacingAndGlyphs">Routing cache</text>
+<text x="473" y="124.15" font-size="14" font-weight="400" textLength="234.78" lengthAdjust="spacingAndGlyphs">Held ingress routing information, and</text>
+<text x="473" y="147.95" font-size="14" font-weight="400" textLength="226.89" lengthAdjust="spacingAndGlyphs">also stored Zeabur Legacy API Keys</text>
+<g class="arrow" transform="translate(16 254)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="276.08" font-size="12" font-weight="400" textLength="283.02" lengthAdjust="spacingAndGlyphs">Called with the administrator key that was obtained</text>
+<path class="line" d="M0 302.5h768"/>
+<path class="line" d="M767.5 302v98.19"/>
+<path class="line" d="M0 399.69h768"/>
+<path class="line" d="M0.5 302v98.19"/>
+<text class="muted" x="17" y="328.08" font-size="12" font-weight="400" textLength="121.81" lengthAdjust="spacingAndGlyphs">Platform control plane</text>
+<text class="heading" x="17" y="352.76" font-size="14" font-weight="600" textLength="72.47" lengthAdjust="spacingAndGlyphs">Zeabur API</text>
+<text x="17" y="379.15" font-size="14" font-weight="400" textLength="651.08" lengthAdjust="spacingAndGlyphs">Request logs show this identity being used to query accounts, AI Hub, and project and service settings</text>
+</svg>

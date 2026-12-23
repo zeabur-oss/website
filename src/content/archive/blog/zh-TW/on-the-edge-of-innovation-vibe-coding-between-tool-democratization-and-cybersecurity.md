@@ -10,7 +10,7 @@
 
 ### 人人都能用 AI 寫程式的 vibe coding 時代來臨
 
-近年來，AI 工具和無程式碼平台讓「寫程式」變得更加普及——不再只是工程師的專利。新興的 vibe coder 成為推動創意和自動化流程的新主力。所謂 [vibe coding](https://zeabur.com/blogs/vibe-coding-explained)，就是無論技術資歷，只要憑「解決問題」的火種及勇氣，每個人都能用 AI、API、SaaS 工具拼湊數位小幫手，甚至點亮自己的 MVP 產品。這場「眾人徙火」的 builder 時代已然來臨。
+近年來，AI 工具和無程式碼平台讓「寫程式」變得更加普及——不再只是工程師的專利。新興的 vibe coder 成為推動創意和自動化流程的新主力。所謂 [vibe coding](/zh-TW/archive/blog/vibe-coding-explained)，就是無論技術資歷，只要憑「解決問題」的火種及勇氣，每個人都能用 AI、API、SaaS 工具拼湊數位小幫手，甚至點亮自己的 MVP 產品。這場「眾人徙火」的 builder 時代已然來臨。
 
 ---
 

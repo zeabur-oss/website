@@ -10,14 +10,14 @@ Zeabur 即将于 2026 年 12 月 31 日结束运营。用户预先支付的账�
 
 泄露的凭证若被盗用并产生费用，多数云和 API 服务供应商设有申诉或减免渠道。
 
-我们已公开本次事件的[事故调查报告](https://zeabur.com/zh-CN/blogs/october-2026-security-incident)，你可以直接附给供应商作为说明。申诉时若供应商要求提供其他证明，请通过 [Zeabur 工单系统](https://zeabur.com/support)告知我们，我们会尽力提供相关资料。
+我们已公开本次事件的[事故调查报告](/zh-CN/archive/blog/october-2026-security-incident)，你可以直接附给供应商作为说明。申诉时若供应商要求提供其他证明，请通过 Zeabur 工单系统告知我们，我们会尽力提供相关资料。
 
 若你尚未撤销或更换存放在 Zeabur 上的密钥，请尽快处理，并检查相关账单是否有异常费用。
 
 ## 账户余额退款
 
-你的账户余额将按申请办法退款，不受本次事件影响，申请办法请参阅[原公告](https://zeabur.com/zh-CN/blogs/migration-refunds-and-security-claims)。
+你的账户余额将按申请办法退款，不受本次事件影响，申请办法请参阅[原公告](/zh-CN/archive/blog/migration-refunds-and-security-claims)。
 
-如有任何问题，欢迎通过 [Zeabur 工单系统](https://zeabur.com/support)与我们联系。
+如有任何问题，欢迎通过 Zeabur 工单系统与我们联系。
 
 Zeabur 团队

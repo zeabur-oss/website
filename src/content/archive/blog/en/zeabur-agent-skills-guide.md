@@ -29,7 +29,7 @@ Zeabur isn't another deployment platform — it's your **AI DevOps Engineer**, t
 
 ## How do you install Zeabur Agent Skills?
 
-It's one Claude Code plugin (installed once via `claude plugin`) that bundles 30+ individual skills — each a SKILL.md file teaching Claude Code a specific Zeabur operation. No API key to register, no config file to babysit, a few seconds to give your coding agent the know-how to operate Zeabur. The [Zeabur Claude Code Skills docs](https://zeabur.com/docs/developer/claude-code-skills) cover every CLI flag and plugin option; here are the install paths you'll actually use day to day:
+It's one Claude Code plugin (installed once via `claude plugin`) that bundles 30+ individual skills — each a SKILL.md file teaching Claude Code a specific Zeabur operation. No API key to register, no config file to babysit, a few seconds to give your coding agent the know-how to operate Zeabur. The Zeabur Claude Code Skills docs cover every CLI flag and plugin option; here are the install paths you'll actually use day to day:
 
 **Claude Code (recommended):**
 
@@ -79,7 +79,7 @@ You spent an afternoon building a complete Next.js app with Claude Code, and now
 Now you just say:
 > "Deploy this project to my Hetzner server"
 
-Claude Code auto-detects the framework, handles the build and upload, and **38 seconds later your app is live at `https://my-app.zeabur.app`**. If there's a Dockerfile issue, Agent Skills auto-generates or fixes it. For a full vibe-coding-to-production case study, [this Next.js + Ghost SEO build](https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo) walks it end to end.
+Claude Code auto-detects the framework, handles the build and upload, and **38 seconds later your app is live at `https://my-app.zeabur.app`**. If there's a Dockerfile issue, Agent Skills auto-generates or fixes it. For a full vibe-coding-to-production case study, [this Next.js + Ghost SEO build](/archive/blog/vibe-coding-ai-zeabur-nextjs-react-ghost-seo) walks it end to end.
 
 ### How do you use GPT-4o and Claude without signing up for API keys?
 
@@ -88,7 +88,7 @@ Your app needs AI capabilities but you'd rather not register yet another OpenAI 
 You just say:
 > "My app needs AI features, set up the API for me"
 
-Claude Code activates Zeabur AI Hub and auto-configures the `OPENAI_API_KEY` and `OPENAI_BASE_URL` environment variables, so your app can use the standard OpenAI SDK to call GPT-4o, Claude, [Gemini](https://deepmind.google/technologies/gemini/), DeepSeek and more — **no code changes needed, billed directly to your Zeabur account**. The reverse works too: [point Claude Code itself at AI Hub](https://zeabur.com/blogs/use-claude-code-with-ai-hub) for pay-as-you-go token usage, no wasted spend.
+Claude Code activates Zeabur AI Hub and auto-configures the `OPENAI_API_KEY` and `OPENAI_BASE_URL` environment variables, so your app can use the standard OpenAI SDK to call GPT-4o, Claude, [Gemini](https://deepmind.google/technologies/gemini/), DeepSeek and more — **no code changes needed, billed directly to your Zeabur account**. The reverse works too: [point Claude Code itself at AI Hub](/archive/blog/use-claude-code-with-ai-hub) for pay-as-you-go token usage, no wasted spend.
 
 ### How do you query your database directly from the terminal?
 
@@ -203,4 +203,4 @@ Claude Code executes in order: provision server ($9/month) → detect framework 
 claude plugin marketplace add zeabur/agent-skills && claude plugin install zeabur@zeabur
 ```
 
-Once installed, open Claude Code and start talking to your infrastructure. The full capability demo and example library live at [zeabur.com/skills](https://zeabur.com/skills).
+Once installed, open Claude Code and start talking to your infrastructure. The full capability demo and example library live at zeabur.com/skills.

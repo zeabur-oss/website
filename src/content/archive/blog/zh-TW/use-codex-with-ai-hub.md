@@ -7,7 +7,7 @@
 
 **Codex CLI** 是一個在 Terminal 與 AI 互動的強大介面。然而，你再也不需要被綁定在單一供應商身上。
 
-透過將 Codex CLI 連接到 [**Zeabur AI Hub**](https://zeabur.com/ai-hub)，你可以使用完全相同的工具將查詢路由到**任何頂級模型**（如 Claude、Grok 或 Gemini）。此設定採用**按量付費**（pay-as-you-go）模式——你只需要為實際使用的 Token 付費。
+透過將 Codex CLI 連接到 **Zeabur AI Hub**，你可以使用完全相同的工具將查詢路由到**任何頂級模型**（如 Claude、Grok 或 Gemini）。此設定採用**按量付費**（pay-as-you-go）模式——你只需要為實際使用的 Token 付費。
 
 ## 🧱 先決條件
 

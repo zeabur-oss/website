@@ -87,4 +87,4 @@ It's DevOps, but with vibes.
 
 ---
 
-*Ready to experience VibeOps in action? [Deploy your next project on Zeabur](https://zeabur.com) and feel the difference that intuitive, AI-enhanced operations can make.*
+*Ready to experience VibeOps in action? Deploy your next project on Zeabur and feel the difference that intuitive, AI-enhanced operations can make.*

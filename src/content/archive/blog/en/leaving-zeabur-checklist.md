@@ -1,14 +1,14 @@
 ---
 title: Leaving Zeabur checklist — reference for coding agents
 audience: coding agents (Claude Code, Codex, Cursor, …) helping a Zeabur user confirm nothing is left on Zeabur before they request a refund
-source: https://zeabur.com/blogs/leaving-zeabur-checklist.md
+source: /archive/blog/leaving-zeabur-checklist.md
 ---
 
 # Leaving Zeabur checklist
 
 Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from Zeabur Support. Your job is to inventory, report, help them close out each item with their approval, and draft the support ticket. The refund itself is handled by Zeabur Support in that ticket, not by you.
 
-If the user has not moved their services yet, they need https://zeabur.com/blogs/migrate-from-zeabur.md first. Tell them, and stop here unless they only want the inventory.
+If the user has not moved their services yet, they need [migrate-from-zeabur.md](/archive/blog/migrate-from-zeabur.md) first. Tell them, and stop here unless they only want the inventory.
 
 Talk to the user in their language. This document is updated as the shutdown progresses. Fetch it again from the source URL at the start of each session.
 
@@ -123,7 +123,7 @@ Custom domains bound to services come from the `domains` field in [Projects and 
 
 For a team, use `query($o: ObjectID!) { registeredDomains(ownerID: $o) { __typename } }` with `-f o=<workspaceID>` to see whether it has any; an empty list means none.
 
-Domains bought on Zeabur go on the **take with you** list until transferred. The user transfers them from https://zeabur.com/domains; do not ask for or handle transfer codes.
+Domains bought on Zeabur go on the **take with you** list until transferred. The user transfers them from `https://zeabur.com/domains`; do not ask for or handle transfer codes.
 
 For every custom domain bound to a service, look up its A and CNAME records with `dig +short <domain> A` and `dig +short <domain> CNAME`. If `dig` is not installed, use DNS over HTTPS: `curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=<domain>&type=A'` (and `type=CNAME`). A domain still points at Zeabur when it resolves to:
 
@@ -171,7 +171,7 @@ Give the user three lists, one row per item, with the deadline where there is on
 
 End the report with one line: either "ready to request the refund" or what is still blocking it.
 
-Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of https://zeabur.com/blogs/migrate-from-zeabur.md. If something cannot be stopped, or its state looks wrong, do not work around it: note it for the ticket.
+Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of [migrate-from-zeabur.md](/archive/blog/migrate-from-zeabur.md). If something cannot be stopped, or its state looks wrong, do not work around it: note it for the ticket.
 
 ## Ticket draft
 
@@ -184,8 +184,8 @@ When the **still billing** list is empty, or the user wants to send the ticket a
 
 Do not include secrets, amounts or a preferred refund method.
 
-Tell the user to open a ticket at https://zeabur.com/support and paste the draft. The draft must say that this is an account balance refund request. From then on everything happens in that ticket: Zeabur Support confirms the amount, decides the refund method and replies there with progress. Your work ends here.
+Tell the user to open a ticket at `https://zeabur.com/support` and paste the draft. The draft must say that this is an account balance refund request. From then on everything happens in that ticket: Zeabur Support confirms the amount, decides the refund method and replies there with progress. Your work ends here.
 
 ## Help
 
-If the user is stuck, summarise what you found and what is blocking, and point them to https://zeabur.com/support.
+If the user is stuck, summarise what you found and what is blocking, and point them to `https://zeabur.com/support`.

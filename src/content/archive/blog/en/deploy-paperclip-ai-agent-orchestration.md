@@ -6,7 +6,7 @@
 
 If OpenClaw is an employee, **Paperclip is the company**.
 
-The [OpenClaw explosion](https://zeabur.com/templates/VTZ4FX) showed the world that a single AI agent can replace an entire personal assistant. But what happens when you need more than one agent? What if you need a team—a marketing writer, a code reviewer, an email manager, a data analyst—all working together, all aligned to your business goals, and all running autonomously?
+The [OpenClaw explosion](/catalog/templates/openclaw) showed the world that a single AI agent can replace an entire personal assistant. But what happens when you need more than one agent? What if you need a team—a marketing writer, a code reviewer, an email manager, a data analyst—all working together, all aligned to your business goals, and all running autonomously?
 
 That's exactly what **[Paperclip](https://github.com/paperclipai/paperclip)** does. It's an open-source orchestration platform for teams of AI agents that operate a business with zero human intervention. Think of it as the **CEO dashboard for your AI workforce**.
 

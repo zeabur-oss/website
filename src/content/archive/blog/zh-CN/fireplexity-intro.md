@@ -105,7 +105,7 @@ Zeabur 是一个对开发者友好的平台，让您能以最少的力气部署�
 
 ### 步骤八：开始使用 Fireplexity
 
-- 现在您可以通过 [Zeabur.com](http://Zeabur.com) 访问 Fireplexity
+- 现在您可以通过 Zeabur.com 访问 Fireplexity
 
 ![](/archive/images/dfc5a8eae24a9c20.avif)
 

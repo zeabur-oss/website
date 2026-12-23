@@ -43,13 +43,13 @@ Find your platform below to see how Zeabur fixes the "Sandbox Limit":
 
 | Platform | The Limit | The Zeabur Fix | Guide |
 | --- | --- | --- | --- |
-| **Lovable** | Amazing UI, but hard to integrate custom backends. | **Hybrid Stack.** Power your Lovable UI with a real backend on Zeabur. | [**Migrate from Lovable**](https://zeabur.com/docs/en-US/tutorials/lovable) |
-| **Bolt.new** | Limited tokens/runs; hosting is an afterthought. | **Unlimited builds.** Bring your own domain without gatekeeping. | [**Migrate from Bolt.new**](https://zeabur.com/docs/en-US/tutorials/bolt) |
-| **Replit** | "Sleep mode" kills your app; "Always On" is expensive. | **Persistent uptime** is standard. Pay only for what you use. | [**Migrate from Replit**](https://zeabur.com/docs/en-US/tutorials/replit) |
-| **v0.dev** | Generates React components, not full running apps. | **Live Production.** Turn those snippets into a deployed Next.js/React site. | [**Migrate from v0**](https://zeabur.com/docs/en-US/tutorials/v0) |
-| **Google AI Studio** | Great logic (Gemini), but no way for users to access it. | **App Wrapper.** Turn your prompts into a public-facing tool. | [**Migrate from AI Studio**](https://zeabur.com/docs/en-US/tutorials/aistudio) |
-| **Emergent** | Agents running on localhost can't serve real traffic. | **24/7 Agents.** Host autonomous workflows that run while you sleep. | [**Migrate from Emergent**](https://zeabur.com/docs/en-US/tutorials/emergent) |
-| **GitHub** | Overpaying for Vercel/Heroku just to host a simple repo. | **Cheaper compute.** Deploy any repo automatically with zero config. | [**Deploy from GitHub**](https://zeabur.com/docs/en-US/tutorials/github) |
+| **Lovable** | Amazing UI, but hard to integrate custom backends. | **Hybrid Stack.** Power your Lovable UI with a real backend on Zeabur. | **Migrate from Lovable** |
+| **Bolt.new** | Limited tokens/runs; hosting is an afterthought. | **Unlimited builds.** Bring your own domain without gatekeeping. | **Migrate from Bolt.new** |
+| **Replit** | "Sleep mode" kills your app; "Always On" is expensive. | **Persistent uptime** is standard. Pay only for what you use. | **Migrate from Replit** |
+| **v0.dev** | Generates React components, not full running apps. | **Live Production.** Turn those snippets into a deployed Next.js/React site. | **Migrate from v0** |
+| **Google AI Studio** | Great logic (Gemini), but no way for users to access it. | **App Wrapper.** Turn your prompts into a public-facing tool. | **Migrate from AI Studio** |
+| **Emergent** | Agents running on localhost can't serve real traffic. | **24/7 Agents.** Host autonomous workflows that run while you sleep. | **Migrate from Emergent** |
+| **GitHub** | Overpaying for Vercel/Heroku just to host a simple repo. | **Cheaper compute.** Deploy any repo automatically with zero config. | **Deploy from GitHub** |
 
 ## Don't Let the Tool Own You!!
 
@@ -57,4 +57,4 @@ The best way to use AI tools is to generate the *base*, and then **export** to a
 
 Don't let your best ideas get stuck in a subscription loop. Take your code, save your money, and start building without limits.
 
-🚀 [**Explore All Migration Tutorials Now**](https://zeabur.com/docs/en-US/tutorials)
+🚀 **Explore All Migration Tutorials Now**

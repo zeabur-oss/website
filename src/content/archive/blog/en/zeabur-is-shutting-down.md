@@ -4,10 +4,10 @@
 
 > **Key points**
 >
-> - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through [Zeabur Support](https://zeabur.com/support). Domains can be transferred out yourself from the [Dashboard](https://zeabur.com/domains).
+> - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through Zeabur Support. Domains can be transferred out yourself from the Dashboard.
 > - **Starting December 1:** dedicated server renewals are disabled and each server shuts down on its own expiration date. All running services on shared clusters are paused; you can restart them manually to back up your data.
 > - **December 31:** all dedicated servers and shared clusters stop operating.
-> - **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/blogs/migrate-from-zeabur).
+> - **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/archive/blog/migrate-from-zeabur).
 > - **To be announced:** the data deletion date, final data export deadline, and Zeabur Support closing date.
 
 ## Full announcement
@@ -73,7 +73,7 @@ We will also explain how unresolved cases will be handled in a follow-up announc
 
 Our team will focus on investigating this incident, handling compensation and refunds, and helping you move your services.
 
-The [migration guide](/blogs/migrate-from-zeabur) is now available. It explains what Zeabur has been doing for you and what you need to replace after the move, and includes a Markdown version for coding agents such as Claude Code and Codex, so your agent can plan and carry out the migration for your situation. We will keep updating it to cover more commonly used services and migration scenarios.
+The [migration guide](/archive/blog/migrate-from-zeabur) is now available. It explains what Zeabur has been doing for you and what you need to replace after the move, and includes a Markdown version for coding agents such as Claude Code and Codex, so your agent can plan and carry out the migration for your situation. We will keep updating it to cover more commonly used services and migration scenarios.
 
 Every service has different data, configuration, and deployment requirements. You will still need to check that your backups are complete and that everything works in the new environment. If you're unsure where to start or get stuck along the way, please tell us about your situation through Zeabur Support.
 

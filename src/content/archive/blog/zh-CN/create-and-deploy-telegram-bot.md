@@ -12,7 +12,7 @@
 
 ## 什么是 Zeabur？
 
-[Zeabur](https://zeabur.com) 是一个部署服务平台，使开发者可以轻松地一键部署服务，无需担心服务器基础设施。
+Zeabur 是一个部署服务平台，使开发者可以轻松地一键部署服务，无需担心服务器基础设施。
 
 要持续运行 Telegram 机器人，我们有两种选择：
 
@@ -60,6 +60,6 @@ node bot.js
 
 ## 部署 Telegram 机器人模板
 
-如果您只是想要一个可以在 Telegram 上使用 ChatGPT 或 Gemini 的机器人，可以直接从 Zeabur 的模板市场部署几个机器人，如 [Gemini-Telegram-Bot](https://zeabur.com/templates/V2870T) 或 [ChatGPT-Telegram-Bot](https://zeabur.com/templates/R5JY5O)。点击部署后，Zeabur 将自动为您创建相应的仓库。您只需在部署期间输入机器人令牌和 API 密钥即可开始使用。
+如果您只是想要一个可以在 Telegram 上使用 ChatGPT 或 Gemini 的机器人，可以直接从 Zeabur 的模板市场部署几个机器人，如 Gemini-Telegram-Bot 或 ChatGPT-Telegram-Bot。点击部署后，Zeabur 将自动为您创建相应的仓库。您只需在部署期间输入机器人令牌和 API 密钥即可开始使用。
 
 ![](/archive/images/564a7f287a87f8d3.avif)

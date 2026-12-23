@@ -64,7 +64,7 @@ Stack the three layers and you get what management debt means at STR — not a q
 
 ## III. "Tech Debt" Is Sunny's Direct Concern About Vibe Coding
 
-STR is not anti-AI. The opposite — they've run a round of automation, hooked up RAG with Gemini Embedding, and Sunny herself writes Claude Code Skills. What she's worried about is something else — [the new AI management problem](/en-US/blogs/vibe-coding-shadow-it-governance). Near the end of the interview she said it bluntly:
+STR is not anti-AI. The opposite — they've run a round of automation, hooked up RAG with Gemini Embedding, and Sunny herself writes Claude Code Skills. What she's worried about is something else — [the new AI management problem](/archive/blog/vibe-coding-shadow-it-governance). Near the end of the interview she said it bluntly:
 
 > "STR is okay — operations and business model are stable. But a lot of younger companies, in the recent AI anxiety, have a sprint mindset. Everyone wants to make a lot of things, layer them on top of the existing product. The painful part is that people might build a hundred similar things that are basically duplicate work. Pushing vibe coding indiscriminately actually creates a bigger efficiency problem — more tech debt, and the operational debt that comes with it."
 
@@ -92,7 +92,7 @@ The answer to "construct without fear" is to look at every new system, at the so
 
 ## IV. The Systems Running on Zeabur
 
-Below are the products and systems STR Network runs on Zeabur. Some live on Zeabur's [shared cluster](https://zeabur.com/changelog/phasing-out-shared-cluster) (no new projects after 2026-02-23), some run on their own GCP machines through [BYOS](https://zeabur.com/docs/zh-TW/byos/gcp).
+Below are the products and systems STR Network runs on Zeabur. Some live on Zeabur's [shared cluster](/archive/changelog/phasing-out-shared-cluster) (no new projects after 2026-02-23), some run on their own GCP machines through BYOS.
 
 <div id="1-inviti-the-guest-invitation-system"></div>
 
@@ -186,4 +186,4 @@ The tools keep changing in the AI era — Apps Script to FastAPI, keyword matchi
 - He Pei-Shan and Chen Ying-Ying (2025-06-26). "[AI Pioneer STR Keeps Tearing It Down and Rebuilding — To Do AI, First Sort Out Your 'Management Debt.'](https://www.businessweekly.com.tw/Archive/Article?StrId=7012596)" *Business Weekly*, issue 1963.
 - Tseng Tzu-Hsuan (2025-02-27). "[Behind *The Night Night Show*: How STR's Team-Wide AI Adoption Leveled Everyone Up.](https://www.gvm.com.tw/article/119569)" *Global Views Monthly*.
 - Sunny (2026-04-02). "[How to Read the Vibes.](https://github.com/mseatingtpe/dev-diagnosis-skill)" Public Facebook post + GitHub repository `mseatingtpe/dev-diagnosis-skill`.
-- Yuanlin Lin (2026-02-23). "[Phasing out the shared cluster for new projects.](https://zeabur.com/changelog/phasing-out-shared-cluster)" Zeabur Changelog.
+- Yuanlin Lin (2026-02-23). "[Phasing out the shared cluster for new projects.](/archive/changelog/phasing-out-shared-cluster)" Zeabur Changelog.

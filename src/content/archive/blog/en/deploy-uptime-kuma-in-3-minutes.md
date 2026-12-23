@@ -64,4 +64,4 @@ Before starting, ensure you have a Zeabur account and understand the basics of n
 
 Deploying Uptime Kuma on Zeabur with one click is a seamless process that enhances your website monitoring capabilities. By following this guide, you can quickly set up a robust monitoring system.
 
-For more detailed tutorial, you can check [this documentation](https://zeabur.com/docs/marketplace/uptime-kuma).
+For more detailed tutorial, you can check [this documentation](/catalog/templates/uptime-kuma).

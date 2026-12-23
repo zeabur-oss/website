@@ -10,14 +10,14 @@ Zeabur will cease operations on December 31, 2026. Any prepaid account balance r
 
 If leaked credentials were misused and incurred charges, most cloud and API providers offer a dispute or fee-waiver process.
 
-We have published our [incident investigation report](https://zeabur.com/en-US/blogs/october-2026-security-incident), which you can attach to your request as supporting information. If a provider asks for additional proof, please let us know through [Zeabur Support](https://zeabur.com/support) and we will do our best to provide the relevant information.
+We have published our [incident investigation report](/archive/blog/october-2026-security-incident), which you can attach to your request as supporting information. If a provider asks for additional proof, please let us know through Zeabur Support and we will do our best to provide the relevant information.
 
 If you have not yet revoked or rotated the keys stored on Zeabur, please do so as soon as possible and check your related bills for unusual charges.
 
 ## Account balance refunds
 
-Your account balance will be refunded in accordance with the refund application procedure and is not affected by this incident. For how to apply, see the [original announcement](https://zeabur.com/en-US/blogs/migration-refunds-and-security-claims).
+Your account balance will be refunded in accordance with the refund application procedure and is not affected by this incident. For how to apply, see the [original announcement](/archive/blog/migration-refunds-and-security-claims).
 
-If you have any questions, please contact us through [Zeabur Support](https://zeabur.com/support).
+If you have any questions, please contact us through Zeabur Support.
 
 The Zeabur Team

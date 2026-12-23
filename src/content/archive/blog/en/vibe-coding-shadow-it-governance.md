@@ -51,13 +51,13 @@ This is more common than you'd think. Stack a few numbers together:
 
 Even if only half the workforce regularly uses AI, that half is already accumulating shadow AI that IT can't see.
 
-[Vibe coding](/en-US/blogs/vibe-coding-explained) changed the game: what employees do leveled up a notch, from "install a SaaS" to "run a backend + database + API of their own." AI tools ([Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Cursor, GitHub Copilot) spread the ability to write code from engineers to everyone, but the responsibility for running production didn't spread with it. Being able to build something doesn't mean you know that:
+[Vibe coding](/archive/blog/vibe-coding-explained) changed the game: what employees do leveled up a notch, from "install a SaaS" to "run a backend + database + API of their own." AI tools ([Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Cursor, GitHub Copilot) spread the ability to write code from engineers to everyone, but the responsibility for running production didn't spread with it. Being able to build something doesn't mean you know that:
 
 - Secrets shouldn't live in the repo.
 - Backups don't run by themselves.
 - A 10x traffic spike means doing something first.
 
-The result is a company quietly accumulating ten to thirty production services with zero governance record. They collect customer data, send email, hit the internal ERP — and the IT director can't even name them. This [tension between tool democratization and security](/en-US/blogs/on-the-edge-of-innovation-vibe-coding-between-tool-democratization-and-cybersecurity) is the underlying friction vibe coding governance can't get around.
+The result is a company quietly accumulating ten to thirty production services with zero governance record. They collect customer data, send email, hit the internal ERP — and the IT director can't even name them. This [tension between tool democratization and security](/archive/blog/on-the-edge-of-innovation-vibe-coding-between-tool-democratization-and-cybersecurity) is the underlying friction vibe coding governance can't get around.
 
 ## Why the Old Security Perimeter Can't Hold Vibe-Coded Output
 
@@ -241,7 +241,7 @@ A full stack usually mixes two or three layers. The choice isn't the point: gett
 
 Step 3: Set an audit cadence. Even if you don't have to pass a formal ISO or SOC 2, run a quarterly audit-log review and confirm every production service has an owner. This habit will save your life when a real audit shows up.
 
-Different industries each find their own understanding of the AI governance problem. [A two-person engine in comedy entertainment](/en-US/blogs/str-network) is a recent case: Sunny owns governance, Feng builds the systems, and they write all three layers above into their daily workflow.
+Different industries each find their own understanding of the AI governance problem. [A two-person engine in comedy entertainment](/archive/blog/str-network) is a recent case: Sunny owns governance, Feng builds the systems, and they write all three layers above into their daily workflow.
 
 ## Bringing Vibe Coding Systems Into Your IT Governance Framework
 
@@ -255,4 +255,4 @@ He didn't ban anyone from using AI. What he did was set up the sandbox, so emplo
 
 That's IT governance in the vibe coding era: design clearly where employees can run things, and who's allowed to build stops being the problem.
 
-To get hands-on and stand up the sandbox directly, pulling employee vibe coding into an environment IT can see, [Zeabur Team Plan](https://zeabur.com/pricing) is designed to do exactly this.
+To get hands-on and stand up the sandbox directly, pulling employee vibe coding into an environment IT can see, Zeabur Team Plan is designed to do exactly this.

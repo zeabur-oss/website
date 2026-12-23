@@ -45,6 +45,13 @@ The attacker took two paths that eventually met inside Zeabur's internal network
 
 The two paths met in the internal network. Next to each arrow is the credential or gap the attacker exploited at that step.
 
+[![Figure 1 · Incident path](/archive/figures/october-en-1.svg)](/archive/figures/october-en-1.svg)
+
+*Figure 1: This time, the attacker added the node from a server compromised through Path B, using internal network credentials obtained through Path A. However, compromising a customer server was not required to join the internal network.*
+
+<details>
+<summary>Figure 1 · Text version</summary>
+
 **Path A  Shared cluster and AWS**
 
 1. Starting point · Already held AWS keys and cluster admin tokens · How they were obtained cannot be confirmed
@@ -60,7 +67,7 @@ The two paths met in the internal network. Next to each arrow is the credential 
 1. Added a node from a compromised server using internal network admin credentials · Zeabur internal network · A node with production access
 2. Internal network rules allowed the connection, then signed in with an internal read-only account · Zeabur platform database · Environment variables, account, and project data stored on Zeabur
 
-*Figure 1: This time, the attacker added the node from a server compromised through Path B, using internal network credentials obtained through Path A. However, compromising a customer server was not required to join the internal network.*
+</details>
 
 **Some credentials rotated during the incident were later used without authorization.** Zeabur's daily cluster backups store all secrets, and on October 15, 15:04, the attacker read the access key for these backups. The new key we put in place at 15:40 was captured by the 16:00 backup, and the attacker used it at 20:30. We deleted the backup access key at 18:51 and rotated the affected credentials again at 21:47. That the new key was captured by the backup and later used is confirmed; whether the attacker downloaded that backup is assessed. The attacker may have obtained the backup before 18:51, so the use at 20:30 does not mean downloads were still possible after 18:51.
 
@@ -174,7 +181,7 @@ Please act now; do not wait for a notification email. Credentials you replaced a
 ### All users
 
 1. **Replace all credentials in your environment variables.** This includes API keys, cloud keys, database passwords, and signing and encryption keys. Revoke the old ones with the service provider first, then create new ones and redeploy. For projects that moved their environment variables to their own Dedicated Server after August, those variables are outside the scope of this platform database read; if the host itself was compromised, you still need to replace the credentials stored on it.
-2. **Sign in again and recreate your Access Tokens.** All old platform Access Tokens have been revoked. Create new tokens on the [Access Token management page](https://zeabur.com/account/api-keys), and check for any unfamiliar requests.
+2. **Sign in again and recreate your Access Tokens.** All old platform Access Tokens have been revoked. Create new tokens on the Access Token management page, and check for any unfamiliar requests.
 3. **zSend users:** Recreate your zSend API keys.
 4. **GitHub users:** Check your GitHub audit log for actions by the Zeabur GitHub App from October 15, 15:05 to 18:54. Look for:
    - Unexpected clones or pushes
@@ -244,6 +251,13 @@ This is Zeabur's second security incident in less than two months. Many users ma
 
 Attacker activity on each system and our actions from October 14 to 15, plotted in UTC
 
+[![Figure 2 · Attacker activity and our response](/archive/figures/october-en-2.svg)](/archive/figures/october-en-2.svg)
+
+*Figure 2: For each system, attacker activity is shown above and our actions below. The attacker used valid credentials and Zeabur's legitimate access paths, so the roughly 36 hours between the first known credential use (10/14 01:36) and the start of the investigation triggered no alerts. About 4 hours after the investigation started, the attacker's internal network node had been removed.*
+
+<details>
+<summary>Figure 2 · Text version</summary>
+
 10-15 13:56 UTC · Investigation started
 
 **Shared cluster admin interface**
@@ -294,7 +308,7 @@ Attacker activity on each system and our actions from October 14 to 15, plotted 
 - 10-15 20:25 – 10-15 20:26 UTC · Our response · Rotated the login signing key; all users signed out
 - 10-15 20:47 – 10-15 20:48 UTC · Our response · Revoked all zSend API keys
 
-*Figure 2: For each system, attacker activity is shown above and our actions below. The attacker used valid credentials and Zeabur's legitimate access paths, so the roughly 36 hours between the first known credential use (10/14 01:36) and the start of the investigation triggered no alerts. About 4 hours after the investigation started, the attacker's internal network node had been removed.*
+</details>
 
 | Time (UTC)             | Event                                                                                                                             |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -404,7 +418,7 @@ If you find any of the following indicators in your systems or your service prov
 
 ## Glossary
 
-- **Shared Cluster:** A Kubernetes cluster where services from many users run together. We [announced its retirement](/changelogs/phasing-out-shared-cluster) in February 2026; all affected services were deployed before that announcement.
+- **Shared Cluster:** A Kubernetes cluster where services from many users run together. We [announced its retirement](/archive/changelog/phasing-out-shared-cluster) in February 2026; all affected services were deployed before that announcement.
 - **Dedicated Server:** A server managed by Zeabur that runs services for a single user only.
 - **Admin token:** A credential that can manage an entire cluster. Its holder can read the settings of all services and run commands in any container.
 - **Secrets management service:** The AWS service Zeabur uses to store production secrets centrally.
@@ -413,10 +427,10 @@ If you find any of the following indicators in your systems or your service prov
 
 ## More information
 
-If you need help, or notice unusual access or unexplained charges, contact us through [Zeabur Support](https://zeabur.com/support). Before contacting us, revoke the related credentials and share only masked information. Do not post keys or passwords that are still valid in tickets or public channels.
+If you need help, or notice unusual access or unexplained charges, contact us through Zeabur Support. Before contacting us, revoke the related credentials and share only masked information. Do not post keys or passwords that are still valid in tickets or public channels.
 
 If your third-party API keys or cloud accounts incurred extra charges because of this incident, request compensation through a support ticket. We will check the provider's usage records and charges and explain the results.
 
-Zeabur has [announced that it will shut down on December 31, 2026](/blogs/zeabur-is-shutting-down), which is an operational decision. Until then, we will continue to handle support and compensation requests related to this incident, and keep updating this article and the [status page](https://status.zeabur.com). We apologize to all affected users.
+Zeabur has [announced that it will shut down on December 31, 2026](/archive/blog/zeabur-is-shutting-down), which is an operational decision. Until then, we will continue to handle support and compensation requests related to this incident, and keep updating this article and the [status page](https://status.zeabur.com). We apologize to all affected users.
 
 The Zeabur team

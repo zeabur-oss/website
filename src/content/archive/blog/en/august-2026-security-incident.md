@@ -32,15 +32,22 @@ The incident path we have confirmed traverses four system boundaries. The attack
 
 Dashed lines are the boundaries that existed between systems. Each arrow marks the access the attacker gained at that stage
 
+[![Figure 1 · Incident path](/archive/figures/august-en-1.svg)](/archive/figures/august-en-1.svg)
+
+*Figure 1: The incident path we have confirmed, and the access the attacker gained at each stage*
+
+<details>
+<summary>Figure 1 · Text version</summary>
+
 1. Attacker on the public internet · The starting point was a publicly accessible user service
 2. Boundary 1  Application · CVE-2026-7644 in NextChat v2.16.1: insufficient authorization checks in its MCP functionality · Shared cluster user namespace · Code execution inside the container
 3. Boundary 2  The shared cluster internal network · The shared cluster allowed cross-project internal connections, and the activity reached the routing cache over that network · Zeabur platform · A team administrator’s Legacy API Key
 4. Boundary 3  Platform account and cloud account · The internal management service settings contained a long-lived AWS root key · AWS account · AWS root access and control of the Tokyo shared cluster
 5. Boundary 4  Shared cluster and core production · An existing maintenance job had a private network connection to production and database credentials · Core production · Read access to the core production database
 
-*Figure 1: The incident path we have confirmed, and the access the attacker gained at each stage*
+</details>
 
-This path involved two legacy product mechanisms that were undergoing the retirement process prior to the incident: shared clusters and Zeabur Legacy API Keys. We [announced the shared cluster retirement plan](/changelogs/phasing-out-shared-cluster) in February 2026, disabled the creation of new projects in March, and disabled the creation of new services within existing projects in April. The service involved in this incident had been deployed before the service retirement announcement and was still running at the time.
+This path involved two legacy product mechanisms that were undergoing the retirement process prior to the incident: shared clusters and Zeabur Legacy API Keys. We [announced the shared cluster retirement plan](/archive/changelog/phasing-out-shared-cluster) in February 2026, disabled the creation of new projects in March, and disabled the creation of new services within existing projects in April. The service involved in this incident had been deployed before the service retirement announcement and was still running at the time.
 
 ### Stage one: entering the shared cluster's internal network through a public service
 
@@ -50,6 +57,13 @@ Our investigation confirmed that the attacker began with a [NextChat](https://gi
 
 After entering the shared cluster, the attacker used the internal network to connect to the cache that held routing information
 
+[![Figure 2 · From a user service to the platform routing cache](/archive/figures/august-en-2.svg)](/archive/figures/august-en-2.svg)
+
+*Figure 2: After entering the shared cluster through NextChat, the attacker obtained Legacy API Keys from the routing cache over the internal network*
+
+<details>
+<summary>Figure 2 · Text version</summary>
+
 Tokyo shared cluster (hnd1)
 
 1. user namespace · NextChat service v2.16.1 · After CVE-2026-7644 was exploited, the attacker gained code execution inside the container
@@ -57,7 +71,7 @@ Tokyo shared cluster (hnd1)
 3. ingress namespace · Routing cache · Held ingress routing information, and also stored Zeabur Legacy API Keys
 4. Called with the administrator key that was obtained · Platform control plane · Zeabur API · Request logs show this identity being used to query accounts, AI Hub, and project and service settings
 
-*Figure 2: After entering the shared cluster through NextChat, the attacker obtained Legacy API Keys from the routing cache over the internal network*
+</details>
 
 The cache was originally designed to hold the mapping between domains and services, and it also stored Zeabur Legacy API Keys. Once the attacker read the cache, their access was no longer limited to NextChat.
 
@@ -85,11 +99,18 @@ This scheduled job was designed to clean up services inside the designated share
 
 The production database had no public entry point. A maintenance job in the shared cluster could connect over the private network
 
+[![Figure 3 · The path from the shared cluster back to production](/archive/figures/august-en-3.svg)](/archive/figures/august-en-3.svg)
+
+*Figure 3: A maintenance job in the shared cluster held both a private network connection and database credentials, which is how the attacker was able to reach the production database*
+
+<details>
+<summary>Figure 3 · Text version</summary>
+
 1. Public internet · No public entry point, connections blocked
 2. AWS · Tokyo shared cluster · Shared cluster service cleanup job · For operational purpose, this job held a core database credential with more permissions than it required, and could connect back to the core systems over the private network. The attacker gained both after taking control of the cluster · Private network · trusted traffic
 3. Core production · a different cloud provider · Production database · The attacker used this service identity to read project environment variables: the first confirmed intrusion record appears at 07:54, with bulk reads from 11:52
 
-*Figure 3: A maintenance job in the shared cluster held both a private network connection and database credentials, which is how the attacker was able to reach the production database*
+</details>
 
 Database records confirm that the attacker assumed this service identity to read project environment variables in production. After comparing the query logs, we found no evidence that any other data had been read, and we have [revoked this credential](#production-access-response) and removed the shared cluster's path back to the core systems.
 
@@ -115,8 +136,8 @@ For the [confirmed scope described above](#confirmed-impact-scope), we first clo
 - <span id="api-authorization-response"></span>
   **API authorization and access records:** We strengthened the authorization
   checks in our existing APIs and added access records to the current Access
-  Tokens. On the [Access Token management
-  page](https://zeabur.com/account/api-keys) you can review when each token made
+  Tokens. On the Access Token management
+  page you can review when each token made
   a request, the source of that request, and the operation it performed, so that
   you can identify usage you do not recognize and investigate unusual access.
 - <span id="production-access-response"></span>
@@ -144,7 +165,7 @@ For the [confirmed scope described above](#confirmed-impact-scope), we first clo
 
 ## Product and security improvements
 
-After the incident, we reduced what we hold centrally and limited each service's permissions to what its work requires, following a review of how Zeabur stores and accesses confidential information. The [security update announcement](/changelogs/security-update) describes these features and how to implement them.
+After the incident, we reduced what we hold centrally and limited each service's permissions to what its work requires, following a review of how Zeabur stores and accesses confidential information. The [security update announcement](/archive/changelog/security-update) describes these features and how to implement them.
 
 ### Implemented
 
@@ -205,14 +226,14 @@ The table below lists out the confirmed timeline in UTC. The first recorded use 
 | August 30–31            | We communicate with AWS about the incident, continue strengthening security measures, and review compensation requests.                                                     |
 | August 31 – September 3 | We provide investigation findings to the relevant authorities and expand the retention of audit and forensic data.                                                          |
 | September 4–5           | We publish our interim results: the confirmed incident paths are closed, internal credentials have been rotated, and monitoring continues to be strengthened.               |
-| September 7             | We publish the [major security update](/changelogs/security-update), covering how environment variables and SSH credentials are stored, and the new SSH connection records. |
+| September 7             | We publish the [major security update](/archive/changelog/security-update), covering how environment variables and SSH credentials are stored, and the new SSH connection records. |
 | As of this update       | Correlation of the activity and credential sources in this incident is complete. We continue to review cross-system records and adjust security measures.                   |
 
 Earlier progress updates are available on the [incident status page](https://status.zeabur.com/incident/1037896).
 
 ## Support and compensation
 
-If you need help, or you find unusual access or charges you cannot account for, please contact us through [Zeabur Support](https://zeabur.com/support) and we will help you review the relevant records and the next steps. Before contacting us, please:
+If you need help, or you find unusual access or charges you cannot account for, please contact us through Zeabur Support and we will help you review the relevant records and the next steps. Before contacting us, please:
 
 - Revoke the affected credentials first, to reduce the risk of them being reused.
 - Provide only redacted identifying information.

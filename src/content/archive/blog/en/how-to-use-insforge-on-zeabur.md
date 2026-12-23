@@ -2,7 +2,7 @@
 
 > The easiest way to give your AI Agent a production-ready backend.
 
-We recently announce that a strategic [partnership](https://zeabur.com/blogs/zeabur-insforge-partnerships) with InsForge, the leading Backend-as-a-Service (BaaS) designed specifically for AI coding agents.
+We recently announce that a strategic [partnership](/archive/blog/zeabur-insforge-partnerships) with InsForge, the leading Backend-as-a-Service (BaaS) designed specifically for AI coding agents.
 
 You can generate a beautiful React frontend in seconds, but asking an AI to "set up a secure database, configure authentication, and deploy an API" often leads to a mess of Dockerfiles and broken config files. It breaks your flow.
 
@@ -14,7 +14,7 @@ In this guide, we’ll show you how to deploy Insforge on Zeabur in one click an
 
 ## Prerequisites
 
-- A [Zeabur Account](https://zeabur.com/) (You can start for free).
+- A Zeabur Account (You can start for free).
 - An AI Code Editor that supports MCP (like **Cursor** or **Antigravity**).
 
 ---
@@ -23,7 +23,7 @@ In this guide, we’ll show you how to deploy Insforge on Zeabur in one click an
 
 The biggest pain point in backend development is initial setup. Zeabur eliminates this with its pre-configured Integration.
 
-1. Log in to your [**Zeabur Dashboard**](https://zeabur.com/login).
+1. Log in to your **Zeabur Dashboard**.
 2. Create a **New Project** (or select an existing one).
 3. Click **Add Integration** → **Insforge**.
 4. Click **Enable Insforge**.
@@ -212,7 +212,7 @@ Yes. Zeabur isolates your services within a private network. By default, the com
 
 ### **6. Can I migrate my data out later?**
 
-Absolutely. Since Zeabur provides you with a standard PostgreSQL database, you are not locked in. You can perform a standard `pg_dump` to export your data at any time. You may [check out our lovable migration blog](https://zeabur.com/blogs/lovable-to-zeabur-insforge) for example solution.
+Absolutely. Since Zeabur provides you with a standard PostgreSQL database, you are not locked in. You can perform a standard `pg_dump` to export your data at any time. You may [check out our lovable migration blog](/archive/blog/lovable-to-zeabur-insforge) for example solution.
 
 ## Conclusion
 

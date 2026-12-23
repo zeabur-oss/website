@@ -26,7 +26,7 @@ Recently RSS3 has announced its Alpha Mainnet and allow holders to register Alph
 
 ### Register an Alpha Node
 
-Once you’ve prepared your RSS3 tokens and bridge them to VSL Mainnet, you can register a node on [the explorer](https://explorer.rss3.io/nodes/register) in several easy steps. Here is [a more detailed guide](https://rss3.io/blog/en/an-nfa-strategy-guide-for-joining-the-rss3-alpha-mainnet-tokenomics) from RSS3 team.
+Once you’ve prepared your RSS3 tokens and bridge them to VSL Mainnet, you can register a node on [the explorer](https://explorer.rss3.io/nodes/register) in several easy steps. Here is a more detailed guide from RSS3 team.
 
 ### Deploy from Template
 
@@ -36,7 +36,7 @@ Before you deploy the RSS3 Node template, you need to prepare two important vari
 
 - `NODE_DISCOVERY_MAINTAINER_EVM_ADDRESS` : The wallet address you use to register your node. You can get the evm address in your wallet that binds the explorer.
 
-Open the [template page](https://zeabur.com/templates/3WXYWU), click the deploy button, then you will see a modal like the following picture for you to fill in those two variables, choose a public domain and deployed region area.
+Open the template page, click the deploy button, then you will see a modal like the following picture for you to fill in those two variables, choose a public domain and deployed region area.
 
 ![](/archive/images/9a31c7994f7d27a7.avif)
 

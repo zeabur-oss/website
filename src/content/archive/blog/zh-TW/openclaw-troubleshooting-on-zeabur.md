@@ -63,7 +63,7 @@ Gateway 崩潰時，打開服務網址會自動顯示**輔助頁面**，裡面�
 4. 到**檔案**頁籤，找到 `/home/node/.openclaw/openclaw.json` 並修正問題
 5. 把啟動指令改回 `/opt/openclaw/startup.sh && /opt/openclaw/start_gateway.sh`，然後**重啟服務**
 
-> 想啟用輔助頁面？從 [OpenClaw 模板](https://zeabur.com/zh-TW/templates/VTZ4FX)重新部署即可。
+> 想啟用輔助頁面？從 [OpenClaw 模板](/zh-TW/catalog/templates/openclaw)重新部署即可。
 
 ---
 
@@ -332,7 +332,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ## 問題十二：備份與還原
 
-Zeabur 有內建的[備份功能](https://zeabur.com/docs/data-management/backup)，可以定期自動備份，建議先設定好。以下是手動備份的方式。
+Zeabur 有內建的備份功能，可以定期自動備份，建議先設定好。以下是手動備份的方式。
 
 **手動備份：**
 
@@ -453,8 +453,8 @@ curl https://api.telegram.org/bot<TOKEN>/deleteWebhook
 如果以上都試過了還是不行：
 
 1. 到日誌頁面截圖錯誤訊息
-2. 到 [Zeabur Forum](https://zeabur.com/forum) 開一張支援單，附上截圖
+2. 到 Zeabur Forum 開一張支援單，附上截圖
 
 ---
 
-如果這篇文章的內容有錯誤或過時，也歡迎到 [Zeabur Forum](https://zeabur.com/forum) 回報。
+如果這篇文章的內容有錯誤或過時，也歡迎到 Zeabur Forum 回報。

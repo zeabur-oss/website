@@ -92,6 +92,6 @@
 
 更多信息：
 
-[n8n 的 2025 年定价调整](https://zeabur.com/blogs/n8n-pricing-shift-self-hosting-business-costs-zeabur-guide)
+[n8n 的 2025 年定价调整](/zh-CN/archive/blog/n8n-pricing-shift-self-hosting-business-costs-zeabur-guide)
 
-[n8n 在 Zeabur 上的部署量突破 13,000](https://zeabur.com/blogs/n8n-intro)
+[n8n 在 Zeabur 上的部署量突破 13,000](/zh-CN/archive/blog/n8n-intro)

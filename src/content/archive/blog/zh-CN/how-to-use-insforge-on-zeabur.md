@@ -2,7 +2,7 @@
 
 > 为你的 AI 智能体提供生产就绪后端的最简单方式。
 
-我们最近宣布与 **InsForge** 建立[战略合作伙伴关系](https://zeabur.com/blogs/zeabur-insforge-partnerships)。InsForge 是专为 AI 编程 Agent 设计的领先 **Backend-as-a-Service (BaaS)** 平台。
+我们最近宣布与 **InsForge** 建立[战略合作伙伴关系](/zh-CN/archive/blog/zeabur-insforge-partnerships)。InsForge 是专为 AI 编程 Agent 设计的领先 **Backend-as-a-Service (BaaS)** 平台。
 
 你可以在几秒钟内生成一个漂亮的 React 前端，但如果你要求 AI “设置一个安全的数据库、配置身份验证并部署 API”，往往会得到一堆混乱的 Dockerfile 和损坏的配置文件。这会打断你的心流（Flow）。
 
@@ -14,7 +14,7 @@ Insforge 是一个 AI 原生的后端，旨在由 Agent（通过 MCP）进行管
 
 ## 前置条件
 
-- 一个 [Zeabur 账号](https://zeabur.com/)（可免费开始）。
+- 一个 Zeabur 账号（可免费开始）。
 - 一个支持 MCP 的 AI 代码编辑器（如 **Cursor** 或 **Antigravity**）。
 
 ---
@@ -23,7 +23,7 @@ Insforge 是一个 AI 原生的后端，旨在由 Agent（通过 MCP）进行管
 
 后端开发最大的痛点是初始设置。Zeabur 通过预配置的 Integration（集成）消除了这一痛点。
 
-1. 登录你的 [**Zeabur 控制台**](https://zeabur.com/login)。
+1. 登录你的 **Zeabur 控制台**。
 2. 创建一个 **New Project**（新项目，或选择现有项目）。
 3. 点击 **Add Integration**（添加集成）→ **Insforge**。
 4. 点击 **Enable Insforge**。

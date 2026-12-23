@@ -14,7 +14,7 @@
 
 如果你更喜歡從頭開始而不是遷移現有實例，我們發布了一個預先設定好的 **靜態 n8n v2 範本 (Static n8n v2 Template)**。它針對 Zeabur 進行了開箱即用的最佳化。
 
-[**在 Zeabur 上部署 n8n v2 範本 →**](https://zeabur.com/templates/JP88UN)
+[**在 Zeabur 上部署 n8n v2 範本 →**](/zh-TW/catalog/templates/n8n)
 
 ---
 
@@ -59,8 +59,6 @@ n8n v2 改變了 Python 的處理方式。如果你只是更新 Image Tag，基�
 
 我們為這種情況準備了特定的設定指南。請根據以下指南驗證你的設定和環境變數，以確保 Pyodide 繼續在 Zeabur 上運作：
 
-**👉 [指南：在 Zeabur 上升級帶 Pyodide 支援的 n8n v2](https://gist.github.com/c-c-epr/53770cb3286ddc7ea6ae4c4cfcc572ce)**
-
 *在期望 Python 工作流程成功執行之前，請務必按照上述連結中的步驟修補你目前的實例。*
 
 ---
@@ -87,7 +85,7 @@ n8n v2 改變了 Python 的處理方式。如果你只是更新 Image Tag，基�
 | **主要程式語言** | 僅 JavaScript | JavaScript + 簡單 Python | 全部 |
 | **外部 Pip 套件** | 無 | 無 (僅標準庫) | - |
 | **效能需求** | 標準 | 標準 | 標準 |
-| **遷移操作** | 更新 Image Tag | 更新 Tag + [應用 Config](https://gist.github.com/c-c-epr/53770cb3286ddc7ea6ae4c4cfcc572ce) | [**使用範本**](https://zeabur.com/templates/JP88UN) |
+| **遷移操作** | 更新 Image Tag | 更新 Tag + 應用 Config | [**使用範本**](/zh-TW/catalog/templates/n8n) |
 | **最適合** | 大多數用戶 | 輕量級 Python 用戶 | **全新 / 乾淨的開始** |
 
 ### 最後的想法

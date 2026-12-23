@@ -15,7 +15,7 @@
 
 If you are managing automation pipelines, you have likely noticed the turmoil regarding the latest **n8n pricing** update. For years, n8n was the darling of the open-source community because of its "fair-code" model. However, recent updates have introduced a complex split between casual users and high-volume business users.
 
-To understand the true **n8n self-hosted cost**, we must look at the fundamental changes in their billing philosophy which build upon the technical foundation established in [What's New in n8n 2.0](https://zeabur.com/blogs/whats-new-in-n8n-2-0).
+To understand the true **n8n self-hosted cost**, we must look at the fundamental changes in their billing philosophy which build upon the technical foundation established in [What's New in n8n 2.0](/archive/blog/whats-new-in-n8n-2-0).
 
 ### Key Changes in the New Model
 

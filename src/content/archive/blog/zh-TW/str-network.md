@@ -64,7 +64,7 @@ Sunny 對於把系統（指的是下方 [Jerry 開啟的禮賓系統 INVITI 專�
 
 ## 三、「技術債」是 Sunny 對 vibe coding 的直接擔心
 
-薩泰爾完全不抗拒 AI 工具——相反，他們已經跑了一輪自動化、用 Gemini Embedding 接 RAG、Sunny 自己用 Claude Code 寫 Skill 框架。她擔心的是另一件事 ——[新的 AI 管理問題](/zh-TW/blogs/vibe-coding-shadow-it-governance)。訪談快結束的時候她講得很直白：
+薩泰爾完全不抗拒 AI 工具——相反，他們已經跑了一輪自動化、用 Gemini Embedding 接 RAG、Sunny 自己用 Claude Code 寫 Skill 框架。她擔心的是另一件事 ——[新的 AI 管理問題](/zh-TW/archive/blog/vibe-coding-shadow-it-governance)。訪談快結束的時候她講得很直白：
 
 > 「薩泰爾還好，營運與業務模式是穩定的。可是很多剛起步的公司，在近期的 AI 焦慮下、大家都會有一個衝刺的心態，想著要做很多東西出來，長在原本的產品服務上。我覺得最讓人痛苦的事情是，大家可能會做一百個類似的東西，但彼此基本上是重工的。一味地推 vibe coding，其實它會造成更大的效率問題——更多技術債，也伴隨而來的維運債。」
 
@@ -92,7 +92,7 @@ Skill 不是工具，是公司治理寫進 markdown 的版本。Sunny 自己的�
 
 ## 四、跑在 Zeabur 上的幾個系統
 
-下面是薩泰爾娛樂在 Zeabur 上運行的產品與系統。一部分跑在 Zeabur [共享叢集](https://zeabur.com/changelog/phasing-out-shared-cluster)（自 2026-02-23 起不再開放），一部分透過 [BYOS](https://zeabur.com/docs/zh-TW/byos/gcp) 接到他們的自有 GCP 主機上。
+下面是薩泰爾娛樂在 Zeabur 上運行的產品與系統。一部分跑在 Zeabur [共享叢集](/zh-TW/archive/changelog/phasing-out-shared-cluster)（自 2026-02-23 起不再開放），一部分透過 BYOS 接到他們的自有 GCP 主機上。
 
 ### 1. 禮賓系統 INVITI
 
@@ -184,4 +184,4 @@ RAG 也有自我迭代機制：當系統查不到答案時，會反查為什麼�
 - 何佩珊、陳盈螢（2025-06-26）。〈[AI 先鋒薩泰爾為何不停打掉重練？做 AI，先理好你的「管理債」](https://www.businessweekly.com.tw/Archive/Article?StrId=7012596)〉。《商業周刊》第 1963 期。
 - 曾子軒（2025-02-27）。〈[《博恩夜夜秀》幕後功臣：薩泰爾團隊 AI 神用法，如何讓全員升級？](https://www.gvm.com.tw/article/119569)〉。《遠見雜誌》。
 - 鄭晴元（2026-04-02）。〈[How to Read the Vibes](https://github.com/mseatingtpe/dev-diagnosis-skill)〉。Facebook 公開貼文 + GitHub repository `mseatingtpe/dev-diagnosis-skill`。
-- Yuanlin Lin（2026-02-23）。〈[共享叢集將不再開放新專案](https://zeabur.com/changelog/phasing-out-shared-cluster)〉。Zeabur Changelog。
+- Yuanlin Lin（2026-02-23）。〈[共享叢集將不再開放新專案](/zh-TW/archive/changelog/phasing-out-shared-cluster)〉。Zeabur Changelog。

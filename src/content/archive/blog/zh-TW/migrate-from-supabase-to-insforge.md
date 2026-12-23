@@ -303,7 +303,7 @@ npm run update:storage-urls
 
 您的資料已遷移，但工作尚未完成。以下是讓您的應用程式在 Insforge 上執行的最後幾個步驟。
 
-1.  **更新應用程式碼：** 將您的應用程式用戶端設定指向您的 Insforge 執行個體，而不是 Supabase。有關使用 MCP 重新設定 SDK 的詳細指導，請查看我們的[配套部落格文章](https://zeabur.com/blogs/lovable-to-zeabur-insforge)。
+1.  **更新應用程式碼：** 將您的應用程式用戶端設定指向您的 Insforge 執行個體，而不是 Supabase。有關使用 MCP 重新設定 SDK 的詳細指導，請查看我們的[配套部落格文章](/zh-TW/archive/blog/lovable-to-zeabur-insforge)。
 
     ```jsx
     // 之前 (Supabase)

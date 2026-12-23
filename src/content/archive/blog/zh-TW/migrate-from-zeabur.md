@@ -1,7 +1,7 @@
 ---
 title: Migrating off Zeabur — reference for coding agents
 audience: coding agents (Claude Code, Codex, Cursor, …) helping a Zeabur user move their services
-source: https://zeabur.com/blogs/migrate-from-zeabur.md
+source: /zh-TW/archive/blog/migrate-from-zeabur.md
 ---
 
 # Migrating off Zeabur
@@ -356,4 +356,4 @@ Leave the user with:
 
 ## Help
 
-If the user is stuck, summarise the current state and errors for them, and point them to https://zeabur.com/support with their expiry date.
+If the user is stuck, summarise the current state and errors for them, and point them to `https://zeabur.com/support` with their expiry date.

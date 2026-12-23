@@ -107,7 +107,7 @@ After successful deployment:
 
 ### Step 8: Start Using Fireplexity
 
-- Now you can access Fireplexity through [Zeabur.com](http://Zeabur.com)
+- Now you can access Fireplexity through Zeabur.com
 
 ![](/archive/images/dfc5a8eae24a9c20.avif)
 

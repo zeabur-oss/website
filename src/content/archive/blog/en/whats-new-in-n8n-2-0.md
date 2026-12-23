@@ -77,6 +77,6 @@ The transition to **n8n 2.0** marks the platform's maturity. While the requireme
 
 Read More:
 
-[n8n's 2025 Pricing Shift](https://zeabur.com/blogs/n8n-pricing-shift-self-hosting-business-costs-zeabur-guide)
+[n8n's 2025 Pricing Shift](/archive/blog/n8n-pricing-shift-self-hosting-business-costs-zeabur-guide)
 
-[n8n Deployments Surpass 13,000 on Zeabur](https://zeabur.com/blogs/n8n-intro)
+[n8n Deployments Surpass 13,000 on Zeabur](/archive/blog/n8n-intro)

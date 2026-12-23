@@ -30,7 +30,7 @@ Now let’s walk through the full process. Just follow along and you’ll have y
 
 This part is super simple. Zeabur has already prepared a template for you:
 
-1. Open this link: [n8n Template](https://zeabur.com/en-US/templates/W2H4RW?utm_source=zeabur&utm_medium=blog&utm_campaign=use-mcp-tools-with-n8n)
+1. Open this link: [n8n Template](/catalog/templates/n8n)
 2. Click the "One-click Deploy" button
 3. Follow the on-screen instructions—done in about a minute!
 

@@ -43,13 +43,13 @@ AI 生成器在前端 UI 方面表現出色，但它們在**系統架構**方面
 
 | 平台 | 限制 | Zeabur 的解決方案 | 指南 |
 | --- | --- | --- | --- |
-| **Lovable** | 很棒的 UI，但難以整合自訂後端。 | **混合技術堆疊。** 用 Zeabur 上真正的後端為你的 Lovable UI 提供動力。 | [**從 Lovable 遷移**](https://zeabur.com/docs/en-US/tutorials/lovable) |
-| **Bolt.new** | 代幣/執行次數有限；託管只是事後諸葛。 | **無限構建。** 毫無門檻地帶上你自己的網域。 | [**從 Bolt.new 遷移**](https://zeabur.com/docs/en-US/tutorials/bolt) |
-| **Replit** | 「睡眠模式」會關閉你的應用程式；「Always On」很貴。 | **持久在線**是標配。按需付費。 | [**從 Replit 遷移**](https://zeabur.com/docs/en-US/tutorials/replit) |
-| **v0.dev** | 生成 React 元件，而不是完整的運行應用程式。 | **即時生產環境。** 將這些程式碼片段轉換為已部署的 Next.js/React 網站。 | [**從 v0 遷移**](https://zeabur.com/docs/en-US/tutorials/v0) |
-| **Google AI Studio** | 很棒的邏輯（Gemini），但使用者無法訪問。 | **應用程式封裝。** 將你的提示詞轉化為面向公眾的工具。 | [**從 AI Studio 遷移**](https://zeabur.com/docs/en-US/tutorials/aistudio) |
-| **Emergent** | 運行在 localhost 的 Agent 無法服務真實流量。 | **24/7 Agents。** 託管在你睡覺時也能運行的自主工作流。 | [**從 Emergent 遷移**](https://zeabur.com/docs/en-US/tutorials/emergent) |
-| **GitHub** | 僅僅為了託管簡單的儲存庫而在 Vercel/Heroku 上花冤枉錢。 | **更便宜的算力。** 零配置自動部署任何儲存庫。 | [**從 GitHub 部署**](https://zeabur.com/docs/en-US/tutorials/github) |
+| **Lovable** | 很棒的 UI，但難以整合自訂後端。 | **混合技術堆疊。** 用 Zeabur 上真正的後端為你的 Lovable UI 提供動力。 | **從 Lovable 遷移** |
+| **Bolt.new** | 代幣/執行次數有限；託管只是事後諸葛。 | **無限構建。** 毫無門檻地帶上你自己的網域。 | **從 Bolt.new 遷移** |
+| **Replit** | 「睡眠模式」會關閉你的應用程式；「Always On」很貴。 | **持久在線**是標配。按需付費。 | **從 Replit 遷移** |
+| **v0.dev** | 生成 React 元件，而不是完整的運行應用程式。 | **即時生產環境。** 將這些程式碼片段轉換為已部署的 Next.js/React 網站。 | **從 v0 遷移** |
+| **Google AI Studio** | 很棒的邏輯（Gemini），但使用者無法訪問。 | **應用程式封裝。** 將你的提示詞轉化為面向公眾的工具。 | **從 AI Studio 遷移** |
+| **Emergent** | 運行在 localhost 的 Agent 無法服務真實流量。 | **24/7 Agents。** 託管在你睡覺時也能運行的自主工作流。 | **從 Emergent 遷移** |
+| **GitHub** | 僅僅為了託管簡單的儲存庫而在 Vercel/Heroku 上花冤枉錢。 | **更便宜的算力。** 零配置自動部署任何儲存庫。 | **從 GitHub 部署** |
 
 ## 別讓工具綁架你！！
 
@@ -57,4 +57,4 @@ AI 生成器在前端 UI 方面表現出色，但它們在**系統架構**方面
 
 別讓你最好的想法被困在訂閱循環中。帶上你的程式碼，省下你的錢，開始無限制地構建吧。
 
-🚀 [**立即探索所有遷移教學**](https://zeabur.com/docs/en-US/tutorials)
+🚀 **立即探索所有遷移教學**

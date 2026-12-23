@@ -59,7 +59,7 @@ Zeabur 支持的不只是 WordPress。
 
 ![](/archive/images/ba2df8306f129069.avif)
 
-你可以在 [Zeabur 模板市场](/templates) 中找到各种模板，比如自动化工具 n8n、低代码 AI 平台 Dify、博客平台 Ghost、数据库 Supabase 等等。
+你可以在 [Zeabur 模板市场](/zh-CN/catalog) 中找到各种模板，比如自动化工具 n8n、低代码 AI 平台 Dify、博客平台 Ghost、数据库 Supabase 等等。
 
 ## 🧪 送给站长的新建议：与其换主机，不如换思路
 
@@ -73,7 +73,7 @@ Zeabur 支持的不只是 WordPress。
 
 **第一步：** 点击下方模板链接，进入 WordPress 页面，点击「部署」按钮
 
-👉 [立即试用 Zeabur 的 WordPress 模板](/templates/CV344X)
+👉 [立即试用 Zeabur 的 WordPress 模板](/zh-CN/catalog/templates/wordpress)
 
 ![](/archive/images/4a2f476885a1fedd.avif)
 
@@ -101,8 +101,6 @@ Zeabur 支持的不只是 WordPress。
 
 ![](/archive/images/60103f0549fe1c76.avif)
 
-**（可选）** 不想用共享集群？[点击这里](https://zeabur.com/servers) 在 Zeabur 选购 VPS 主机：
-
 ![](/archive/images/b92a0fd2307b5935.avif)
 
 目前 Zeabur 合作的 VPS 提供商包括 Hetzner、DigitalOcean、腾讯云，覆盖欧洲、全球及中国大陆机房，优惠价格只要官网价的 5–8 折，最低每月只需 $3 美元就能买到 4GB 内存的 VPS！
@@ -117,5 +115,5 @@ Zeabur 提供的，是另一个方向——给希望在新时代用**更简单�
 
 你不一定要换，但如果正好在考虑换，**不妨试试看这个新选择。**
 
-👉 [立即试用 Zeabur 的 WordPress 模板](/templates/CV344X)
-👉 [查看更多模板与部署方案](/templates)
+👉 [立即试用 Zeabur 的 WordPress 模板](/zh-CN/catalog/templates/wordpress)
+👉 [查看更多模板与部署方案](/zh-CN/catalog)

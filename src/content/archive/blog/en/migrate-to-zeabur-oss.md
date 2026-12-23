@@ -12,7 +12,7 @@ The AI assistant first lists your services on Zeabur, picks a server for you and
 
 > **Check your deadline first**
 >
-> Per the [shutdown announcement](/en-US/blogs/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. On December 31 all services stop. Plan around your own expiry date, and don't wait until the last day.
+> Per the [shutdown announcement](/archive/blog/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. On December 31 all services stop. Plan around your own expiry date, and don't wait until the last day.
 
 ---
 
@@ -29,7 +29,7 @@ When you run Zeabur yourself, you might worry: is it easier to hack? So we redes
 
 ![A typical platform compared with Zeabur OSS: a typical platform holds one master key that opens every service. Zeabur OSS has no master key, and each person holds their own pass that opens only their own project](/archive/images/745492c6f9192a14.avif)
 
-To learn more, read [Building a zero-trust PaaS](https://oss.zeabur.com/blog/zero-trust-platform/?utm_source=zeabur&utm_medium=blog&utm_campaign=migrate-to-zeabur-oss&utm_content=zero-trust).
+To learn more, read [Building a zero-trust PaaS](/blog/zero-trust-platform).
 
 Zeabur OSS also manages services in common, industry-standard formats, so it isn't something only Zeabur can read. An AI assistant can read how your services are set up and adjust them. Moving, fixing problems and everyday upkeep can all be handed to an AI assistant, so you don't have to wait for us to build a new feature for each one.
 
@@ -103,12 +103,12 @@ From there, the AI assistant picks a suitable way to rebuild each service and re
 
 ## Want to do it yourself?
 
-If you'd rather move things yourself, or want to know what the AI assistant does at each step, see the guide [Coming from Zeabur](https://oss.zeabur.com/docs/zeabur/get-started/from-zeabur-com/?utm_source=zeabur&utm_medium=blog&utm_campaign=migrate-to-zeabur-oss&utm_content=docs). To back up your data from Zeabur first, see [Moving out of Zeabur](/en-US/blogs/migrate-from-zeabur).
+If you'd rather move things yourself, or want to know what the AI assistant does at each step, see the guide [Coming from Zeabur](/docs/zeabur/get-started/from-zeabur-com). To back up your data from Zeabur first, see [Moving out of Zeabur](/archive/blog/migrate-from-zeabur).
 
 ---
 
 ## What if something goes wrong?
 
-First, ask the AI assistant to sum up where things stand and any error messages. For Zeabur OSS problems, find us on our [Discord](https://zeabur.com/dc). For services on Zeabur, exporting data or billing, keep going through [Zeabur Support](https://zeabur.com/support).
+First, ask the AI assistant to sum up where things stand and any error messages. For Zeabur OSS problems, find us on our Discord. For services on Zeabur, exporting data or billing, keep going through Zeabur Support.
 
 Zeabur the service is ending, but the way you deploy can stay with you on your own server. Give it a try, and keep sending us your suggestions.

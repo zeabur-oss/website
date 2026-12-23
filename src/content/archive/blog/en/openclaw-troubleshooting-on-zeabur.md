@@ -63,7 +63,7 @@ Older versions don't have the helper page, so you'll need to manually enter the 
 4. Go to the **Files** tab, find `/home/node/.openclaw/openclaw.json`, and fix the issue
 5. Change the startup command back to `/opt/openclaw/startup.sh && /opt/openclaw/start_gateway.sh`, then **Restart** the service
 
-> Want to enable the helper page? Simply redeploy from the [OpenClaw template](https://zeabur.com/en-US/templates/VTZ4FX).
+> Want to enable the helper page? Simply redeploy from the [OpenClaw template](/catalog/templates/openclaw).
 
 ---
 
@@ -332,7 +332,7 @@ Tell OpenClaw directly in the conversation what settings you want to change, and
 
 ## Issue 12: Backup and restore
 
-Zeabur has a built-in [backup feature](https://zeabur.com/docs/data-management/backup) that can perform automatic scheduled backups -- it's recommended to set this up first. Below is how to do a manual backup.
+Zeabur has a built-in backup feature that can perform automatic scheduled backups -- it's recommended to set this up first. Below is how to do a manual backup.
 
 **Manual backup:**
 
@@ -453,8 +453,8 @@ If the service has already crashed and you can't get in, use [**Rescue Mode**](#
 If you've tried everything above and it still doesn't work:
 
 1. Take a screenshot of the error messages from the Logs page
-2. Open a support ticket on the [Zeabur Forum](https://zeabur.com/forum) and attach the screenshots
+2. Open a support ticket on the Zeabur Forum and attach the screenshots
 
 ---
 
-If any content in this article is incorrect or outdated, feel free to report it on the [Zeabur Forum](https://zeabur.com/forum).
+If any content in this article is incorrect or outdated, feel free to report it on the Zeabur Forum.

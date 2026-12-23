@@ -12,7 +12,7 @@ Developing Telegram bots with JavaScript offers several options, such as node-te
 
 ## What is Zeabur?
 
-[Zeabur](https://zeabur.com) is a deployment service platform that makes it convenient for developers to deploy their services with one click, without worrying about server infrastructure.
+Zeabur is a deployment service platform that makes it convenient for developers to deploy their services with one click, without worrying about server infrastructure.
 
 To keep a Telegram bot running continuously, we have two options:
 
@@ -62,6 +62,6 @@ After creating the project, click to create a new service on the project page, c
 
 ## Deploying Telegram Bot Templates
 
-If you just want to have a bot that allows you to use ChatGPT or Gemini on Telegram, you can directly deploy a few bots from Zeabur's template market, such as [Gemini-Telegram-Bot](https://zeabur.com/templates/V2870T) or [ChatGPT-Telegram-Bot](https://zeabur.com/templates/R5JY5O). After clicking deploy, Zeabur will automatically create a corresponding repository for you. You only need to enter your bot token and API key during deployment to start using it.
+If you just want to have a bot that allows you to use ChatGPT or Gemini on Telegram, you can directly deploy a few bots from Zeabur's template market, such as Gemini-Telegram-Bot or ChatGPT-Telegram-Bot. After clicking deploy, Zeabur will automatically create a corresponding repository for you. You only need to enter your bot token and API key during deployment to start using it.
 
 ![](/archive/images/564a7f287a87f8d3.avif)

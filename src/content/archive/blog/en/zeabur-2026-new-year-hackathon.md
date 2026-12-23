@@ -18,7 +18,7 @@ Here is an overview of the winners:
 | --- | --- | --- | --- |
 | Winner | Earth Online | [Try it out](https://earth-online-system-log.zeabur.app/) | $300 |
 | Runner-up | Reaxo | [Try it out](https://reaxoappdemo.zeabur.app/) | $200 |
-| 3rd Place | HireReady | [Try it out](https://hireready.zeabur.app/en) | $100 |
+| 3rd Place | HireReady | — | $100 |
 
 Next, let's take a detailed look at what makes each winning project stand out.
 
@@ -31,7 +31,7 @@ Earth Online took the championship title with its stunning visual effects and te
 Earth Online is a full-stack application built on NestJS and React, designed to break the framework of traditional diaries. It views real life as a Massive Multiplayer Online Role-Playing Game (MMORPG), transforming users' daily trivia, failures, and achievements into an immutable "System Log."
 Through a Cyberpunk-style terminal interface, users can record vital signs (mood, energy), track quest progress, and receive AI automated feedback from the "Core System." It is a platform that rejects cheap positivity, focusing instead on recording real survival data, allowing every "player" to feel that their existence is being witnessed by the system.
 
-GitHub Repository: https://github.com/eru-Ryuuzaki/Earth-Online-SYSTEM-LOG
+GitHub Repository: `https://github.com/eru-Ryuuzaki/Earth-Online-SYSTEM-LOG`
 
 ### Judges' Comments: Why did it stand out?
 
@@ -102,8 +102,6 @@ The jury unanimously agreed that this project set a benchmark for full-stack dev
     From the exquisite responsive interface built with HeroUI to secure authentication integrated with Better Auth, and automated CI/CD processes, this project is not just a hackathon demo, but a rigorously architected mature product ready to serve real users at any time.
 
 ### Try the Project Now
-
-Looking for a job? Try the help provided by HireReady: https://hireready.zeabur.app/
 
 ## Behind the Scenes & Acknowledgments
 

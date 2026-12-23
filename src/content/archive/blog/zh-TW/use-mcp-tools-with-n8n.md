@@ -30,7 +30,7 @@ MCP（Model Context Protocol）是由 Anthropic 推出的一個開放標準，�
 
 這步超簡單，Zeabur 已經幫你準備好模板了：
 
-1. 開啟這個連結：[n8n 模板](https://zeabur.com/zh-TW/templates/W2H4RW?utm_source=zeabur&utm_medium=blog&utm_campaign=use-mcp-tools-with-n8n)
+1. 開啟這個連結：[n8n 模板](/zh-TW/catalog/templates/n8n)
 2. 點下「一鍵部署」按鈕
 3. 照著畫面指示完成設定，大概 1 分鐘就搞定！
 

@@ -4,10 +4,10 @@
 
 > **重点整理**
 >
-> - **即日起**：停止购买新的独立服务器和域名。账户余额退款、安全事件赔偿与迁移协助，请通过 [Zeabur Support](https://zeabur.com/support) 申请；域名可在 [Dashboard](https://zeabur.com/domains) 自助转出。
+> - **即日起**：停止购买新的独立服务器和域名。账户余额退款、安全事件赔偿与迁移协助，请通过 Zeabur Support 申请；域名可在 Dashboard 自助转出。
 > - **12 月 1 日起**：独立服务器停止续费，并根据各自的到期时间陆续关闭；共享集群暂停所有正在运行的服务，你仍然可以手动恢复运行以备份数据。
 > - **12 月 31 日**：所有独立服务器和共享集群停止服务。
-> - **迁移指南**：已上线，请见 [迁出 Zeabur：把这份指南交给你的 Coding Agent](/zh-CN/blogs/migrate-from-zeabur)。
+> - **迁移指南**：已上线，请见 [迁出 Zeabur：把这份指南交给你的 Coding Agent](/zh-CN/archive/blog/migrate-from-zeabur)。
 > - **另行公告**：数据删除日期、最晚数据导出期限以及 Zeabur Support 停止服务日期。
 
 ## 公告全文
@@ -73,7 +73,7 @@ Zeabur 成立至今大约三年半。过去一年，是我们增长最快的一�
 
 接下来，团队会将主要精力投入到本次事件的调查、赔偿与退款处理，以及协助大家迁移服务。
 
-[迁移指南](/zh-CN/blogs/migrate-from-zeabur)已经上线。它说明 Zeabur 过去替你做了哪些事、迁移后需要补上什么，并附有可交给 Claude Code、Codex 等 AI 编程助手（Coding Agent）读取的 Markdown 版本，让 agent 根据你的情况规划并协助迁移。我们会持续更新，覆盖更多常用服务与迁移场景。
+[迁移指南](/zh-CN/archive/blog/migrate-from-zeabur)已经上线。它说明 Zeabur 过去替你做了哪些事、迁移后需要补上什么，并附有可交给 Claude Code、Codex 等 AI 编程助手（Coding Agent）读取的 Markdown 版本，让 agent 根据你的情况规划并协助迁移。我们会持续更新，覆盖更多常用服务与迁移场景。
 
 不同服务的数据、配置和部署方式各不相同，因此在迁移过程中，仍然需要确认数据备份是否完整，以及服务能否在新环境中正常运行。
 

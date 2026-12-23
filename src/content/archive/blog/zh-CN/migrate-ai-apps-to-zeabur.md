@@ -43,13 +43,13 @@ AI 生成器在前端 UI 方面表现出色，但它们在**系统架构**方面
 
 | 平台 | 限制 | Zeabur 的解决方案 | 指南 |
 | --- | --- | --- | --- |
-| **Lovable** | 很棒的 UI，但难以整合自定义后端。 | **混合技术堆栈。** 用 Zeabur 上真正的后端为你的 Lovable UI 提供动力。 | [**从 Lovable 迁移**](https://zeabur.com/docs/en-US/tutorials/lovable) |
-| **Bolt.new** | 代币/执行次数有限；托管只是事后诸葛。 | **无限构建。** 毫无门槛地带上你自己的域。 | [**从 Bolt.new 迁移**](https://zeabur.com/docs/en-US/tutorials/bolt) |
-| **Replit** | 「睡眠模式」会关闭你的应用程序；「Always On」很贵。 | **持久在线**是标配。按需付费。 | [**从 Replit 迁移**](https://zeabur.com/docs/en-US/tutorials/replit) |
-| **v0.dev** | 生成 React 组件，而不是完整的运行应用程序。 | **即时生产环境。** 将这些代码片段转换为已部署的 Next.js/React 网站。 | [**从 v0 迁移**](https://zeabur.com/docs/en-US/tutorials/v0) |
-| **Google AI Studio** | 很棒的逻辑（Gemini），但使用者无法访问。 | **应用程序封装。** 将你的提示词转化为面向公众的工具。 | [**从 AI Studio 迁移**](https://zeabur.com/docs/en-US/tutorials/aistudio) |
-| **Emergent** | 运行在 localhost 的 Agent 无法服务真实流量。 | **24/7 Agents。** 托管在你睡觉时也能运行的自主工作流。 | [**从 Emergent 迁移**](https://zeabur.com/docs/en-US/tutorials/emergent) |
-| **GitHub** | 仅仅为了托管简单的储存库而在 Vercel/Heroku 上花冤枉钱。 | **更便宜的算力。** 零配置自动部署任何储存库。 | [**从 GitHub 部署**](https://zeabur.com/docs/en-US/tutorials/github) |
+| **Lovable** | 很棒的 UI，但难以整合自定义后端。 | **混合技术堆栈。** 用 Zeabur 上真正的后端为你的 Lovable UI 提供动力。 | **从 Lovable 迁移** |
+| **Bolt.new** | 代币/执行次数有限；托管只是事后诸葛。 | **无限构建。** 毫无门槛地带上你自己的域。 | **从 Bolt.new 迁移** |
+| **Replit** | 「睡眠模式」会关闭你的应用程序；「Always On」很贵。 | **持久在线**是标配。按需付费。 | **从 Replit 迁移** |
+| **v0.dev** | 生成 React 组件，而不是完整的运行应用程序。 | **即时生产环境。** 将这些代码片段转换为已部署的 Next.js/React 网站。 | **从 v0 迁移** |
+| **Google AI Studio** | 很棒的逻辑（Gemini），但使用者无法访问。 | **应用程序封装。** 将你的提示词转化为面向公众的工具。 | **从 AI Studio 迁移** |
+| **Emergent** | 运行在 localhost 的 Agent 无法服务真实流量。 | **24/7 Agents。** 托管在你睡觉时也能运行的自主工作流。 | **从 Emergent 迁移** |
+| **GitHub** | 仅仅为了托管简单的储存库而在 Vercel/Heroku 上花冤枉钱。 | **更便宜的算力。** 零配置自动部署任何储存库。 | **从 GitHub 部署** |
 
 ## 别让工具绑架你！！
 
@@ -57,4 +57,4 @@ AI 生成器在前端 UI 方面表现出色，但它们在**系统架构**方面
 
 别让你最好的想法被困在订阅循环中。带上你的代码，省下你的钱，开始无限制地构建吧。
 
-🚀 [**立即探索所有迁移教学**](https://zeabur.com/docs/en-US/tutorials)
+🚀 **立即探索所有迁移教学**

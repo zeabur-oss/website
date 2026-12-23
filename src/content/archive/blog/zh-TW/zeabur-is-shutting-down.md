@@ -4,10 +4,10 @@
 
 > **重點整理**
 >
-> - **即日起**：停止新的專用伺服器與網域購買。帳戶餘額退款、資安事件賠償與遷移協助，請透過 [Zeabur Support](https://zeabur.com/support) 申請；網域可在 [Dashboard](https://zeabur.com/domains) 自助轉出。
+> - **即日起**：停止新的專用伺服器與網域購買。帳戶餘額退款、資安事件賠償與遷移協助，請透過 Zeabur Support 申請；網域可在 Dashboard 自助轉出。
 > - **12 月 1 日起**：專用伺服器停用續費，並依各自的到期日陸續關閉；共享叢集暫停所有運行中的服務，你仍可手動恢復運行以備份資料。
 > - **12 月 31 日**：所有專用伺服器與共享叢集停止服務。
-> - **遷移指南**：已上線，請見 [搬出 Zeabur：把這份指南交給你的 Coding Agent](/zh-TW/blogs/migrate-from-zeabur)。
+> - **遷移指南**：已上線，請見 [搬出 Zeabur：把這份指南交給你的 Coding Agent](/zh-TW/archive/blog/migrate-from-zeabur)。
 > - **另行公告**：資料刪除日期、最晚資料匯出期限與 Zeabur Support 停止服務日期。
 
 ## 公告全文
@@ -71,7 +71,7 @@ Zeabur 成立至今約三年半。過去一年，是我們成長最快的一段�
 
 接下來，團隊會把心力放在本次事件的調查、賠償與退款處理，以及協助大家遷移服務。
 
-[遷移指南](/zh-TW/blogs/migrate-from-zeabur)已經上線。它說明 Zeabur 過去替你做了哪些事、搬家後需要補上什麼，並附上可交給 Claude Code、Codex 等 Coding Agent 讀取的 Markdown 版本，讓 agent 依你的情況規劃並協助搬遷。我們會持續更新，涵蓋更多常用服務與搬遷情境。
+[遷移指南](/zh-TW/archive/blog/migrate-from-zeabur)已經上線。它說明 Zeabur 過去替你做了哪些事、搬家後需要補上什麼，並附上可交給 Claude Code、Codex 等 Coding Agent 讀取的 Markdown 版本，讓 agent 依你的情況規劃並協助搬遷。我們會持續更新，涵蓋更多常用服務與搬遷情境。
 
 不同服務的資料、設定與部署方式不同，遷移時仍需要確認備份是否完整，以及新環境是否能正常運作。如果你不確定該怎麼開始，或在過程中遇到困難，請到 Zeabur Support 告訴我們你的情況。
 

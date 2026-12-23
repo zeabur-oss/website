@@ -4,11 +4,11 @@
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
-想象一下，有一款像 **[Claude Code](https://zeabur.com/blogs/use-claude-code-with-ai-hub)** 一样强大的工具，能够瞬间从 **GPT-5** 切换到 **Claude Sonnet 4.5**，而无需手动管理多个订阅和 API 密钥，这会是一种怎样的体验？
+想象一下，有一款像 **[Claude Code](/zh-CN/archive/blog/use-claude-code-with-ai-hub)** 一样强大的工具，能够瞬间从 **GPT-5** 切换到 **Claude Sonnet 4.5**，而无需手动管理多个订阅和 API 密钥，这会是一种怎样的体验？
 
 [**OpenCode**](https://opencode.ai) 已成为那些渴望拥有 **GPT-5 终端编程助手** 的开发者的首选 **OpenCode CLI**。然而，要高效地配置它，需要合适的基础设施。通过集成 **Zeabur AI Hub**，开发者可以解锁灵活的“按量付费”模式，无需承担固定的月费即可访问顶级 LLM。
 
-在本文中，我们将解释 OpenCode CLI 和 [Zeabur AI Hub](https://zeabur.com/models) 是什么，并指导您完成设置过程，获取**开发者专用的统一 LLM API 密钥**。
+在本文中，我们将解释 OpenCode CLI 和 Zeabur AI Hub 是什么，并指导您完成设置过程，获取**开发者专用的统一 LLM API 密钥**。
 
 ## 什么是 OpenCode？
 
@@ -20,7 +20,7 @@ OpenCode 是一款开源的 AI 编程助手，旨在驻留在您的终端中。�
 
 **Zeabur** 是一个现代化的部署平台，旨在简化开发者的基础设施。**Zeabur AI Hub** 充当统一的 API 网关，将各种 LLM 提供商（如 OpenAI 和 Anthropic）聚合到一个端点中。
 
-这种统一的基础设施非常通用——它不仅支持 OpenCode，还支持其他高级集成，如 **[Codex](https://zeabur.com/blogs/use-codex-with-ai-hub)**，确保您在所有 AI 工具中拥有通过一致的体验。
+这种统一的基础设施非常通用——它不仅支持 OpenCode，还支持其他高级集成，如 **[Codex](/zh-CN/archive/blog/use-codex-with-ai-hub)**，确保您在所有 AI 工具中拥有通过一致的体验。
 
 **此集成的核心优势：**
 

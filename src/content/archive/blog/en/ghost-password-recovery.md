@@ -48,4 +48,4 @@ Once you've double-checked the command, click "Execute." After it runs successfu
 You can now head back to your Ghost login page and sign in with your email and the **new password** you just set!
 
 More information:
-[https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo](https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)
+[Vibe Coding · Next.js, React & Ghost](/archive/blog/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)

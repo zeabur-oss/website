@@ -12,7 +12,7 @@ AI 助手会先列出你在 Zeabur 上的服务，帮你挑一台合适的主机
 
 > **先确认你的期限**
 >
-> 根据[停止运营公告](/zh-CN/blogs/zeabur-is-shutting-down)，专用服务器从 12 月 1 日起按各自的到期日陆续关闭。共享集群从 12 月 1 日起暂停所有服务，但你仍可手动恢复运行、备份数据。12 月 31 日起所有服务停止。建议按自己的到期日早点安排，别等到最后一天。
+> 根据[停止运营公告](/zh-CN/archive/blog/zeabur-is-shutting-down)，专用服务器从 12 月 1 日起按各自的到期日陆续关闭。共享集群从 12 月 1 日起暂停所有服务，但你仍可手动恢复运行、备份数据。12 月 31 日起所有服务停止。建议按自己的到期日早点安排，别等到最后一天。
 
 ---
 
@@ -29,7 +29,7 @@ Zeabur 这项服务即将结束，但我们不希望你因此失去用惯的开�
 
 ![一般平台与 Zeabur 开源版的比较：一般平台握有一把能进出所有服务的万能钥匙。Zeabur 开源版没有万能钥匙，每位成员只持有自己的通行证，只能进入自己的项目](/archive/images/2296286f1272a40f.avif)
 
-想知道更多，可以读读[构建 Zero-Trust PaaS](https://oss.zeabur.com/zh-CN/blog/zero-trust-platform/?utm_source=zeabur&utm_medium=blog&utm_campaign=migrate-to-zeabur-oss&utm_content=zero-trust)。
+想知道更多，可以读读[构建 Zero-Trust PaaS](/zh-CN/blog/zero-trust-platform)。
 
 Zeabur 开源版也改用业界通用的格式管理服务，不再是只有 Zeabur 看得懂的格式。AI 助手能直接看懂你的服务设置，也能帮你调整，所以搬家、排查问题或日常的照看，都可以交给 AI 助手，不用等我们推出新功能。
 
@@ -103,12 +103,12 @@ Zeabur 开源版也改用业界通用的格式管理服务，不再是只有 Zea
 
 ## 想自己动手？
 
-想自己搬，或想知道 AI 助手每一步在做什么，可以看看文档[从 Zeabur 过来](https://oss.zeabur.com/zh-CN/docs/zeabur/get-started/from-zeabur-com/?utm_source=zeabur&utm_medium=blog&utm_campaign=migrate-to-zeabur-oss&utm_content=docs)。想先把 Zeabur 上的数据备份下来，可以参考[搬出 Zeabur](/zh-CN/blogs/migrate-from-zeabur)。
+想自己搬，或想知道 AI 助手每一步在做什么，可以看看文档[从 Zeabur 过来](/zh-CN/docs/zeabur/get-started/from-zeabur-com)。想先把 Zeabur 上的数据备份下来，可以参考[搬出 Zeabur](/zh-CN/archive/blog/migrate-from-zeabur)。
 
 ---
 
 ## 遇到问题？
 
-可以先请 AI 助手整理目前的状况和错误信息。Zeabur 开源版的问题，欢迎到我们的 [Discord](https://zeabur.com/dc) 找我们。Zeabur 上的服务、数据导出或账务问题，一样通过 [Zeabur Support](https://zeabur.com/support) 联系我们。
+可以先请 AI 助手整理目前的状况和错误信息。Zeabur 开源版的问题，欢迎到我们的 Discord 找我们。Zeabur 上的服务、数据导出或账务问题，一样通过 Zeabur Support 联系我们。
 
 Zeabur 这项服务会结束，但你熟悉的部署方式，可以在自己的主机上继续下去。谢谢你一路陪着 Zeabur，欢迎试试 Zeabur 开源版，有任何想法都很欢迎告诉我们。

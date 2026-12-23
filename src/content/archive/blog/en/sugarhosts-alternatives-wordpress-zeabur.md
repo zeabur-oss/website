@@ -61,7 +61,7 @@ You can think of Zeabur as a **modern hybrid of VPS + PaaS** — made for people
 
 ![](/archive/images/ba2df8306f129069.avif)
 
-Check out [Zeabur’s template marketplace](/templates) — you’ll find workflows like n8n or Dify, CMS tools like Ghost, and even databases like Supabase, ready to deploy.
+Check out [Zeabur’s template marketplace](/catalog) — you’ll find workflows like n8n or Dify, CMS tools like Ghost, and even databases like Supabase, ready to deploy.
 
 ## 🧪 New Mindset for Site Owners: Don’t Just Switch Hosts — Rethink Hosting
 
@@ -75,7 +75,7 @@ But this could also be a chance to ask yourself:
 
 **Step 1:** Click the link below to go to the WordPress template page and hit “Deploy”
 
-👉 [Try Zeabur’s WordPress Template](/templates/CV344X)
+👉 [Try Zeabur’s WordPress Template](/catalog/templates/wordpress)
 
 ![](/archive/images/4a2f476885a1fedd.avif)
 
@@ -103,8 +103,6 @@ But this could also be a chance to ask yourself:
 
 ![](/archive/images/60103f0549fe1c76.avif)
 
-**(Optional)** Want to use your own VPS instead of shared cluster? [Click here](https://zeabur.com/servers) to browse options on Zeabur:
-
 ![](/archive/images/b92a0fd2307b5935.avif)
 
 We’ve partnered with Hetzner, DigitalOcean, and Tencent Cloud to offer discounted servers covering Europe, worldwide, and mainland China. You can get a 4GB RAM VPS starting at just **$3/month** — up to 50–80% off retail pricing.
@@ -120,5 +118,5 @@ But Zeabur is here to offer something different — a new approach for folks who
 You don’t have to switch. But if you’re thinking about it anyway,
 **this might be worth a look.**
 
-👉 [Try Zeabur’s WordPress Template](/templates/CV344X)
-👉 [Explore More Templates & Deployment Options](/templates)
+👉 [Try Zeabur’s WordPress Template](/catalog/templates/wordpress)
+👉 [Explore More Templates & Deployment Options](/catalog)

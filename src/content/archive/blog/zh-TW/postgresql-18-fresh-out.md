@@ -105,4 +105,4 @@ PostgreSQL 18 還包含了一些能夠減輕維運負擔、幫助您建構更穩
 
 您只需一鍵即可啟動一個全新的、完全設定好的 PostgreSQL 18 服務，將從非同步 I/O 到原生 UUIDv7 的所有強大功能盡握手中。親身體驗這場速度與功能的革命吧。
 
-[**立即部署 PostgreSQL 18**](https://zeabur.com/templates/B20CX0)
+[**立即部署 PostgreSQL 18**](/zh-TW/catalog/templates/postgresql)

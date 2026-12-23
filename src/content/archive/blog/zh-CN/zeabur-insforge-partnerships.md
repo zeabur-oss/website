@@ -59,7 +59,7 @@ InsForge 提供模块化组件——**AI/Vector Databases**、**Authentication**
 
 ### 3. 模板与 CI/CD 快速启动
 
-Zeabur 的 Integration 页面是 InsForge 项目的最佳起点。你可以在一分钟内完成整套栈（Frontend + InsForge 连接）的开通，并连接到 **GitHub repo** 进行持续集成；例如，查看我们关于如何 [**用 InsForge 将 Lovable 应用部署到 Zeabur**](https://zeabur.com/blogs/lovable-to-zeabur-insforge) 的指南。
+Zeabur 的 Integration 页面是 InsForge 项目的最佳起点。你可以在一分钟内完成整套栈（Frontend + InsForge 连接）的开通，并连接到 **GitHub repo** 进行持续集成；例如，查看我们关于如何 [**用 InsForge 将 Lovable 应用部署到 Zeabur**](/zh-CN/archive/blog/lovable-to-zeabur-insforge) 的指南。
 
 ### 4. 全球 Edge 网络与低延迟
 
@@ -71,7 +71,7 @@ Zeabur 将你的服务部署在全球边缘网络中。这确保你的应用尽�
 
 ## 真实的 Agentic 工作流：从 Prompt 到生产环境
 
-过去，你需要手动配置 Supabase 或编写 raw SQL （已经在用 Supabase？了解原因与迁移方式：查看如何 [从 Supabase 迁移到 InsForge](https://zeabur.com/blogs/migrate-from-supabase-to-insforge) 以获得更好的 agentic 控制）。现在，工作流会像这样：
+过去，你需要手动配置 Supabase 或编写 raw SQL （已经在用 Supabase？了解原因与迁移方式：查看如何 [从 Supabase 迁移到 InsForge](/zh-CN/archive/blog/migrate-from-supabase-to-insforge) 以获得更好的 agentic 控制）。现在，工作流会像这样：
 
 - **你下达 Prompt：** *“做一个带用户认证和图片上传的博客。”*
 - **你的 Agent（通过 InsForge）：**

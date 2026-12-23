@@ -324,7 +324,7 @@ And that's it! Your entire project is now migrated.
 
 Your data is migrated, but you're not done yet. Here are the final steps to get your application running on Insforge.
 
-1. **Update Application Code:** Change your application's client configuration to point to your Insforge instance instead of Supabase. For detailed guidance on reconfiguring the SDK using MCP, check out our [companion blog post](https://zeabur.com/blogs/lovable-to-zeabur-insforge).
+1. **Update Application Code:** Change your application's client configuration to point to your Insforge instance instead of Supabase. For detailed guidance on reconfiguring the SDK using MCP, check out our [companion blog post](/archive/blog/lovable-to-zeabur-insforge).
 
     ```jsx
     // Before (Supabase)

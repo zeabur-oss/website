@@ -42,7 +42,7 @@ Then, you just need to create a remote repository to store your codes.
 
 If you haven't set up a Zeabur account yet, you'll want to do so once your repository is prepared.
 
-Head over to [https://zeabur.com](https://zeabur.com) and click on the Get Started button. A modal will appear showcasing a 'login with GitHub' button. Click on it, grant Zeabur permission to connect with your GitHub, and voila! You'll have your Zeabur account set up.
+Head over to Zeabur and click on the Get Started button. A modal will appear showcasing a 'login with GitHub' button. Click on it, grant Zeabur permission to connect with your GitHub, and voila! You'll have your Zeabur account set up.
 
 ![](/archive/images/52740d26fb251415.avif)
 

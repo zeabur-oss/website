@@ -1,7 +1,6 @@
 import { Marked } from "marked"
 import { gfmHeadingId, getHeadingList } from "marked-gfm-heading-id"
 import sanitize from "sanitize-html"
-import { siteOrigin } from "../lib/urls.ts"
 import posts from "../content/archive/posts.json"
 import { stories } from "./stories.ts"
 
@@ -26,7 +25,7 @@ function articleBody(entry: Entry) {
       async: false,
     })
   return sanitize(raw, {
-    allowedTags: [...sanitize.defaults.allowedTags, "img"],
+    allowedTags: [...sanitize.defaults.allowedTags, "img", "details", "summary"],
     allowedAttributes: { ...sanitize.defaults.allowedAttributes, "*": ["id"] },
     allowedSchemes: ["http", "https", "mailto"],
     transformTags: {
@@ -71,7 +70,7 @@ export function archivePaths() {
         slug: group.id + "/" + entry.slug,
         article: {
           ...entry,
-          body: archiveLinks(articleBody(entry), base),
+          body: articleBody(entry),
           headings: entry.md
             ? getHeadingList()
                 .filter((h) => h.id)
@@ -90,20 +89,8 @@ export function archivePaths() {
   })
 }
 
-function archiveLinks(text: string, base: string) {
-  return text.replace(
-    /(https:\/\/zeabur\.com|[("])(?:\/(?:zh-TW|zh-CN|en-US|ja-JP|es-ES|id-ID))?\/(blogs|changelogs)\/([\w-]+)/g,
-    (_, start: string, section: string, slug: string) => {
-      // The Flask tutorial names the CLI release as a blog post, but it was a changelog.
-      const folder = section === "changelogs" || slug === "zeabur-cli" ? "changelog" : "blog"
-      return (start.startsWith("https:") ? siteOrigin : start) + base + "/" + folder + "/" + slug
-    },
-  )
-}
-
 export function postMarkdown(lang: string, slug: string) {
-  const md = read("src/content/archive/blog/" + lang + "/" + slug + ".md")
-  return archiveLinks(md, prefix(lang) + "/archive")
+  return read("src/content/archive/blog/" + lang + "/" + slug + ".md")
 }
 
 type Post = { date: string; author?: string; localizedDates?: Record<string, string> }

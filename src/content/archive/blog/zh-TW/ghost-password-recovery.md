@@ -48,4 +48,4 @@ UPDATE zeabur.users SET password='貼上你剛剛複製的加密密碼' WHERE em
 現在，你可以回到你的 Ghost 登入頁面，使用你的 Email 和剛剛設定的「新密碼」登入後台了！
 
 參考更多：
-[https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo](https://zeabur.com/blogs/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)
+[Vibe Coding · Next.js, React & Ghost](/zh-TW/archive/blog/vibe-coding-ai-zeabur-nextjs-react-ghost-seo)

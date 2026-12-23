@@ -8,9 +8,9 @@ After rolling out ChatGPT 3.5, you might experience how hard AI engineers work, 
 
 Usually, switching providers means rewriting code, breaking features, and wasting weeks of development time.
 
-That’s the reason that we’re rolling out [Zeabur AI hub](https://zeabur.com/ai-hub), A unified Models solution for every developer.
+That’s the reason that we’re rolling out Zeabur AI hub, A unified Models solution for every developer.
 
-**LiteLLM** is the underlying proxy for Zeabur AI hub and self hosted on [Zeabur](https://zeabur.com) as well.
+**LiteLLM** is the underlying proxy for Zeabur AI hub and self hosted on Zeabur as well.
 
 ## **What is LiteLLM?**
 
@@ -71,7 +71,7 @@ You can run LiteLLM on your own servers.
 
 ### **Option B: Zeabur AI Hub**
 
-[**Zeabur AI Hub**](https://zeabur.com/ai-hub) offers the best of both worlds. It provides the full power of the LiteLLM engine, but managed as a turnkey service.
+**Zeabur AI Hub** offers the best of both worlds. It provides the full power of the LiteLLM engine, but managed as a turnkey service.
 
 **Why you should choosing Zeabur AI Hub:**
 

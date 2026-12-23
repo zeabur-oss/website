@@ -113,7 +113,7 @@ Claude 會把這項技能放在「錦囊」裡。它不會一直去讀它（這�
 
 然而，如果你只是想嘗試一下，而不想承諾按月付費訂閱，你可以使用 Zeabur 最新的解決方案。它提供靈活的**按量付費（pay-as-you-go）** 模式，意味著你不需要固定訂閱——在嘗試這些強大功能時，你只需為你實際使用的部分付費。
 
-有關如何立即開始的完整教學，請查看我們的指南：[**如何在 AI Hub 中使用 Claude Code**](https://zeabur.com/blogs/use-claude-code-with-ai-hub)。
+有關如何立即開始的完整教學，請查看我們的指南：[**如何在 AI Hub 中使用 Claude Code**](/zh-TW/archive/blog/use-claude-code-with-ai-hub)。
 
 ---
 

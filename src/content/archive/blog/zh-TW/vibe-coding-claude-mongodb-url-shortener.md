@@ -25,9 +25,9 @@
 
 以往，由於不熟悉轉址 DNS 等技術細節，再加上沒有合適的 **MarTech（行銷科技）工具** 來降低自主開發門檻，這類問題通常需要技術團隊介入。對於沒有程式背景的人來說，開發一款符合需求的「專屬工具」幾乎是天方夜譚，只能委屈求全，使用現有解決方案。
 
-然而，透過 Cursor 及 Claude 等 AI 協作與低程式門檻的 PaaS（Platform as a Service）部署服務如 [Zeabur](https://zeabur.com/zh-TW)，即使沒有程式背景的人也能在短時間內完成開發部署並應用。
+然而，透過 Cursor 及 Claude 等 AI 協作與低程式門檻的 PaaS（Platform as a Service）部署服務如 Zeabur，即使沒有程式背景的人也能在短時間內完成開發部署並應用。
 
-這次，我嘗試透過 Zeabur 的 Template 模板開發一款 [完全客製化的短網址生成器](https://deploy.zeabur.app/)，過程中我使用 Claude AI 生成程式碼、MongoDB 儲存短網址資料，並一鍵部署到 Zeabur。短短 2-3 小時，我就開發出了一個運行中的小工具，並成功解決了原先的痛點。
+這次，我嘗試透過 Zeabur 的 Template 模板開發一款 完全客製化的短網址生成器，過程中我使用 Claude AI 生成程式碼、MongoDB 儲存短網址資料，並一鍵部署到 Zeabur。短短 2-3 小時，我就開發出了一個運行中的小工具，並成功解決了原先的痛點。
 
 ## 痛點與解決方案
 
@@ -37,7 +37,7 @@
 
 大多數短網址服務仍帶有平台品牌，例如最知名的 Bitly，對於品牌行銷（或是有強迫症的我）來說，這樣的網址不夠純粹。
 
-我希望能夠使用 [https://deploy.zeabur.app/buildtemplate](https://deploy.zeabur.app/buildtemplate) 這樣的 **完全客製化網域**。
+我希望能夠使用 `https://deploy.zeabur.app/buildtemplate` 這樣的 **完全客製化網域**。
 
 ### 2. 連結管理功能陽春
 

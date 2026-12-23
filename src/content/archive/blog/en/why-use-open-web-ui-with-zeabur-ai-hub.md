@@ -17,14 +17,14 @@ Open Web UI is a powerful, self-hosted web interface that gives you a unified pl
 
 ---
 
-Few weeks ago, we rolled out our brand new feature, [Zeabur AI Hub](https://zeabur.com/changelogs/aihub), amazing tool with many extraordinary Models from the top AI Vendors all around the world. It is not a another OpenRouter/LiteLLM Alternative, It is strengthen our Zeabur functionality, Open Web UI will be a great explanation. When these two combine together, Open Web UI will be the face of AI, AI Hub Will be the engine of More than 20 AI Models, And Zeabur will become the backbone of everything, not hear enough? Here is the specific power of this stack:
+Few weeks ago, we rolled out our brand new feature, [Zeabur AI Hub](/archive/changelog/aihub), amazing tool with many extraordinary Models from the top AI Vendors all around the world. It is not a another OpenRouter/LiteLLM Alternative, It is strengthen our Zeabur functionality, Open Web UI will be a great explanation. When these two combine together, Open Web UI will be the face of AI, AI Hub Will be the engine of More than 20 AI Models, And Zeabur will become the backbone of everything, not hear enough? Here is the specific power of this stack:
 
 ### 1. The "Universal Translator": Unified Access for Multi-Model Testing
 
 Although Open Web UI is compatible with various different top AI vendors, the setup process of everything is still cost certain amount of time and process-go to different AI API platform, fill in credit card credentials, acquire AI API keys, paste into Open Web UI, repeat multiple times.
 
 - **Without Zeabur AI Hub:** Even you set up everything correctly, the next headache you may encounter which when the invoices finally arrive, you’re left with scattered costs and no clear visibility into how much you’re spending on each model, sounds pretty chaotic?
-- **With Zeabur AI Hub:** This is your all-in-one solution. **Zeabur AI Hub** acts as a managed LiteLLM layer, instantly offering you more than [20 top-tier AI models](https://zeabur.com/ai-hub) ready to plug directly into Open Web UI. Best of all, it consolidates everything into your existing Zeabur billing.
+- **With Zeabur AI Hub:** This is your all-in-one solution. **Zeabur AI Hub** acts as a managed LiteLLM layer, instantly offering you more than 20 top-tier AI models ready to plug directly into Open Web UI. Best of all, it consolidates everything into your existing Zeabur billing.
 - **The Power: Simultaneous Model Comparison.**
 
     Because Zeabur AI Hub gives you instant access to the entire model ecosystem, you maximize Open Web UI’s "Model Agnostic" strength. You can toggle between **GPT-5, Claude 3.5 Sonnet, and Gemini 3 pro** in the same chat window to compare answers side-by-side. You get the flexibility of BYO (Bring Your Own) models without the fatigue of managing BYO accounts.
@@ -32,7 +32,7 @@ Although Open Web UI is compatible with various different top AI vendors, the se
 
 ### 2. Privacy Sovereignty & "Unkillable" Redundancy
 
-This setup grants you two critical advantages: total isolation of the database and with other AI vendors, other AI vendors won’t acquire previous chat data like you used to, you won’t feel why it knows me so well anymore. Another problem is What if major cloud provider failed again? Just like we’ve cover before the outage of [cloudflare](https://zeabur.com/blogs/what-is-cloudflare-and-why-it-broke) and [AWS](https://zeabur.com/blogs/aws-latest-outage), it also caused the major outage of tons AI vendors, don’t worry, we also have a solution for you.
+This setup grants you two critical advantages: total isolation of the database and with other AI vendors, other AI vendors won’t acquire previous chat data like you used to, you won’t feel why it knows me so well anymore. Another problem is What if major cloud provider failed again? Just like we’ve cover before the outage of [cloudflare](/archive/blog/what-is-cloudflare-and-why-it-broke) and [AWS](/archive/blog/aws-latest-outage), it also caused the major outage of tons AI vendors, don’t worry, we also have a solution for you.
 
 - **The Privacy Shield:** Unlike free public web interfaces where your conversations are often used to train the models, connecting via APIs through **Zeabur AI Hub** ensures enterprise-grade privacy. Your chat history, sensitive documents, and context are securely stored within your own **Zeabur project database**—not on a vendor's server. You own your data, and it stays isolated from the AI providers.
 - **The Scenario:** You are working on a deadline using GPT-4o, and OpenAI suffers a global outage. On a standard web interface, you would be stuck staring at an error screen.
@@ -53,7 +53,7 @@ Integrating Open Web UI with Zeabur AI Hub allows you to manage your local LLMs 
 ### Step 1: Deploy Open Web UI
 
 First, you need a running instance of Open Web UI. You can deploy this instantly using Zeabur's pre-configured template.
-- Click the **Deploy** button on the [Open Web UI Template page](https://zeabur.com/templates/OSWTT7).
+- Click the **Deploy** button on the [Open Web UI Template page](/catalog/templates/open-webui).
 - Wait for the deployment to finish, then open the domain provided by Zeabur.
 
 ### Step 2: Access the Admin Panel

@@ -30,11 +30,11 @@ Notion 是一個出色的內容管理系統，適合建立個人和商業部落�
 
 首先，您需要一個 GitHub 帳號和 Zeabur 帳號。您可以使用 GitHub 帳號註冊 Zeabur。
 
-您可以查看[此連結](https://github.com/signup)來取得 GitHub 帳號。取得帳號後，前往 [https://zeabur.com](https://zeabur.com) 並點選開始使用按鈕。會出現一個彈出視窗，顯示「使用 GitHub 登入」按鈕。點選它，授權 Zeabur 連接您的 GitHub，就完成了！您的 Zeabur 帳號就設定好了。
+您可以查看[此連結](https://github.com/signup)來取得 GitHub 帳號。取得帳號後，前往 Zeabur 並點選開始使用按鈕。會出現一個彈出視窗，顯示「使用 GitHub 登入」按鈕。點選它，授權 Zeabur 連接您的 GitHub，就完成了！您的 Zeabur 帳號就設定好了。
 
 ### 步驟 2：在 Zeabur 範本中找到 Notion Next 範本
 
-在您同意 Zeabur 的服務條款並準備好帳號後，可以前往範本庫找到 [Notion Next 範本](https://zeabur.com/templates/7KPWBI)。
+在您同意 Zeabur 的服務條款並準備好帳號後，可以前往範本庫找到 Notion Next 範本。
 
 ![](/archive/images/31376cfbc910d9c2.avif)
 
@@ -56,4 +56,4 @@ Notion 是一個出色的內容管理系統，適合建立個人和商業部落�
 
 您可以使用以 .zeabur.app 結尾的免費子網域，或透過更新 DNS 記錄使用您自己的網域。
 
-您也可以在[這裡](https://zeabur.com/docs/deploy/domain-binding)查看更詳細的部落格網站網域綁定指南。
+您也可以在這裡查看更詳細的部落格網站網域綁定指南。

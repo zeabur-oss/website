@@ -10,14 +10,14 @@ Zeabur 即將於 2026 年 12 月 31 日結束營運。使用者預先支付的�
 
 外洩的憑證若遭盜用並產生費用，多數雲端與 API 服務供應商設有申訴或減免管道。
 
-我們已公開本次事件的[事故調查報告](https://zeabur.com/zh-TW/blogs/october-2026-security-incident)，你可以直接檢附給供應商作為說明。申訴時若供應商要求提供其他證明，請透過 [Zeabur 工單系統](https://zeabur.com/support)告知我們，我們會盡力提供相關資料。
+我們已公開本次事件的[事故調查報告](/zh-TW/archive/blog/october-2026-security-incident)，你可以直接檢附給供應商作為說明。申訴時若供應商要求提供其他證明，請透過 Zeabur 工單系統告知我們，我們會盡力提供相關資料。
 
 若你尚未撤銷或更換存放在 Zeabur 上的金鑰，請儘速處理，並檢查相關帳單是否有異常費用。
 
 ## 帳戶餘額退款
 
-你的帳戶餘額將依申請辦法退款，不受本次事件影響，申請辦法請參閱[原公告](https://zeabur.com/zh-TW/blogs/migration-refunds-and-security-claims)。
+你的帳戶餘額將依申請辦法退款，不受本次事件影響，申請辦法請參閱[原公告](/zh-TW/archive/blog/migration-refunds-and-security-claims)。
 
-如有任何問題，歡迎透過 [Zeabur 工單系統](https://zeabur.com/support)與我們聯絡。
+如有任何問題，歡迎透過 Zeabur 工單系統與我們聯絡。
 
 Zeabur 團隊

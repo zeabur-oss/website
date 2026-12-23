@@ -90,4 +90,4 @@ Dify 的目标很简单:**让开发者专注于创新,而不是处理基础设�
 
 * * *
 
-_准备好开始构建了吗？立即 [在 Zeabur 上部署 Dify 模板](https://zeabur.com/templates/1D4DOW) 或 [注册 Zeabur](https://zeabur.com/signup) 以开始你的第一个 Agent！_
+_准备好开始构建了吗？立即 [在 Zeabur 上部署 Dify 模板](/zh-CN/catalog/templates/dify) 或 注册 Zeabur 以开始你的第一个 Agent！_

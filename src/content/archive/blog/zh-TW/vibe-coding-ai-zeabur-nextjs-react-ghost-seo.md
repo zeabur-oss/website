@@ -14,7 +14,7 @@
 總而言之，我的 Vibe Coding 故事充滿了咖啡與 AI。
 
 ### 專案全貌：Next.js + Ghost CMS 的 AI Coding 架站流程
-我使用 Zeabur 部署完 [Ghost.io](https://zeabur.com/templates/SHEU50) 後，用 Claude.ai 拆解需求、生成程式碼，最後再進行不同工具的串接（Google Analytics, Search Console 等），以下是整個專案的執行步驟：
+我使用 Zeabur 部署完 [Ghost.io](/zh-TW/catalog/templates/ghost) 後，用 Claude.ai 拆解需求、生成程式碼，最後再進行不同工具的串接（Google Analytics, Search Console 等），以下是整個專案的執行步驟：
 
 ```Markdown
 - **前端基礎建設與 UI 組件開發**
@@ -176,7 +176,7 @@ Key Events：
 
 ![Rybbit 介面](/archive/images/ebbe44ccf8f22ac7.avif "Rybbit 介面")
 
-如果想部署 Rybbit 可以用我們這週剛上架的 [Rybbit 模板](https://zeabur.com/templates/A839E9)，用這個更完整、使用者體驗良好的介面來追蹤你的網站流量！
+如果想部署 Rybbit 可以用我們這週剛上架的 Rybbit 模板，用這個更完整、使用者體驗良好的介面來追蹤你的網站流量！
 
 ### 新增文章分類篩選器
 先前在拆分 Client 及 Server 端時，有特地在 Writing 的頁面上先預留了後續可以新增標籤分類功能的區塊，接下來想等文章數量多一些後，把這個酷酷的功能更新上去，同時也把文章內的 binge view 下一頁功能完善化，改善閱讀體驗。

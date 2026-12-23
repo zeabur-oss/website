@@ -113,7 +113,7 @@ You can sign up for a monthly subscription directly at [Claude.ai](https://claud
 
 However, if you just want to test this out without committing to a recurring monthly subscription bundle, you can use Zeabur's newest solution. It offers a flexible **pay-as-you-go** model, meaning you don't need a fixed subscription—you simply pay for exactly what you use while trying out these powerful features.
 
-For a complete walkthrough on how to get started instantly, check out our guide on [**how to use Claude Code with AI Hub**](https://zeabur.com/blogs/use-claude-code-with-ai-hub).
+For a complete walkthrough on how to get started instantly, check out our guide on [**how to use Claude Code with AI Hub**](/archive/blog/use-claude-code-with-ai-hub).
 
 ---
 

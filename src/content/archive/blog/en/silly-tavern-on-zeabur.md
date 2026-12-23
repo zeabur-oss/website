@@ -8,13 +8,13 @@
 
 Have you ever dreamed of having your own private chat server populated with unique AI characters? Imagine crafting intricate storylines, engaging in dynamic group conversations, or simply having a friendly chat with a bot of your own creation. With the power of Silly Tavern and the ease of **Zeabur**, this is not just a dream—you can get it done within seconds.
 
-This guide will walk you through the entire process, from creating an AI API Key from [Zeabur AI Hub](https://zeabur.com/ai-hub) to creating lively group chats. We'll follow a practical use case to illustrate each step.
+This guide will walk you through the entire process, from creating an AI API Key from Zeabur AI Hub to creating lively group chats. We'll follow a practical use case to illustrate each step.
 
 ### **Step 1: Deploying Your Silly Tavern Instance on Zeabur**
 
 The first step is to get your Silly Tavern instance up and running.
 
-1. Navigate to the [Zeabur template page](https://zeabur.com/templates).
+1. Navigate to the [Zeabur template page](/catalog).
 2. Search for "Silly Tavern" and click deploy.
 3. During setup, choose a domain name (e.g., `my-tavern.zeabur.app`).
 4. Once the deployment shows "Running," click on your domain name to open your new Silly Tavern site.
@@ -29,7 +29,7 @@ This is the most crucial step. You need a "brain" for your chatbot, which requir
 
 **[👉 Navigation Note: Leave your Silly Tavern tab open. Open a NEW browser tab for this step.]**
 
-1. Navigate to the [Zeabur AI Hub](https://zeabur.com/ai-hub) page.
+1. Navigate to the Zeabur AI Hub page.
 2. Click on **"Create API Key."**
 3. Give your key a name and click **"Create Key."**
 4. **Copy the API Key** immediately and save it safely (it won't be shown again).

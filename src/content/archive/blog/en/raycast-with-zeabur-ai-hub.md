@@ -91,7 +91,7 @@ Integrates your system calendar to manage your day.
 
 While the Raycast Pro subscription is fantastic, many users prefer a "pay-as-you-go" approach using their own API keys, or simply want the freedom to manage multiple AI models (like Gemini, Claude, and GPT) in one place.
 
-This method allows **anyone** to connect Raycast to [**Zeabur AI Hub**](https://zeabur.com/models). It’s a powerful way to use premium models on your own terms—potentially saving money and giving you access to the exact AI tools you need.
+This method allows **anyone** to connect Raycast to **Zeabur AI Hub**. It’s a powerful way to use premium models on your own terms—potentially saving money and giving you access to the exact AI tools you need.
 
 ### Step 1: Get Your Zeabur API Key
 

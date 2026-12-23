@@ -18,7 +18,7 @@ Zeabur、MemU、Sealos、TEN Framework、OpenAgents 合办的黑客松已圆满�
 | --- | --- | --- | --- |
 | 冠军 | Earth Online | [点此体验](https://earth-online-system-log.zeabur.app/) | $300 |
 | 亚军 | Reaxo | [点此体验](https://reaxoappdemo.zeabur.app/) | $200 |
-| 季军 | HireReady | [点此体验](https://hireready.zeabur.app/en) | $100 |
+| 季军 | HireReady | — | $100 |
 
 接下来，让我们详细看看每个得奖项目的过人之处。
 
@@ -31,7 +31,7 @@ Earth Online 以其惊人的视觉效果与技术野心，获得了冠军的殊�
 Earth Online 是一个基于 NestJS 与 React 构建的全栈应用，旨在打破传统日记的框架。它将现实生活视为一场大型多人在线角色扮演游戏（MMORPG），将用户的日常琐事、失败与成就转化为不可篡改的“系统日志（System Log）”。
 透过赛博朋克（Cyberpunk）风格的终端机界面，用户可以记录生命体征（心情、能量）、追踪任务进度，并获得来自“核心系统”的 AI 自动反馈。这是一个拒绝廉价正能量，专注于记录真实生存数据的平台，让每一位“玩家”感受到自己的存在正被系统见证。
 
-GitHub 项目描述：https://github.com/eru-Ryuuzaki/Earth-Online-SYSTEM-LOG
+GitHub 项目描述：`https://github.com/eru-Ryuuzaki/Earth-Online-SYSTEM-LOG`
 
 ### 评审点评：为什么它能脱颖而出？
 
@@ -102,8 +102,6 @@ GitHub 项目描述：https://github.com/Mapleeeeeeeeeee/hireready
     从 HeroUI 打造的精美响应式界面，到整合 Better Auth 的安全认证，再到自动化 CI/CD 流程，该项目不仅仅是一个黑客松 Demo，更是一个架构严谨、随时可上线服务真实用户的成熟产品。
 
 ### **立即体验项目**
-
-正在求职吗？试试 HireReady 提供的帮助：https://hireready.zeabur.app/
 
 ## 幕后花絮与感谢
 

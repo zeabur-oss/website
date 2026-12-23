@@ -8,9 +8,9 @@
 
 通常情況下，假如你想要更換供應商意味著增加工作量、重構程式碼，並浪費數週的開發時間。
 
-這也是我們推出 [Zeabur AI hub](https://zeabur.com/ai-hub) 的原因——我們為每位開發者打造的統一模型解決方案。
+這也是我們推出 Zeabur AI hub 的原因——我們為每位開發者打造的統一模型解決方案。
 
-**LiteLLM** 是 Zeabur AI hub 的底層代理（Proxy），同時也支援在 [Zeabur](https://zeabur.com/) 上進行部署（Self-hosted）。
+**LiteLLM** 是 Zeabur AI hub 的底層代理（Proxy），同時也支援在 Zeabur 上進行部署（Self-hosted）。
 
 ## **什麼是 LiteLLM？**
 
@@ -71,7 +71,7 @@ LiteLLM 可以使用 Redis 自動快取回應。
 
 ### **選項 B：Zeabur AI Hub**
 
-[**Zeabur AI Hub**](https://zeabur.com/ai-hub) 提供了兩全其美的方案。它提供 LiteLLM 引擎的全部功能，但以「一鍵即用」的服務形式進行管理。
+**Zeabur AI Hub** 提供了兩全其美的方案。它提供 LiteLLM 引擎的全部功能，但以「一鍵即用」的服務形式進行管理。
 
 **為什麼你應該選擇 Zeabur AI Hub：**
 

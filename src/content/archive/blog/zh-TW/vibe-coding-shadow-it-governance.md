@@ -51,13 +51,13 @@ Shadow AI 是 shadow IT 在 AI 時代的版本，底層問題一模一樣：員�
 
 就算規律在用 AI 的只有一半，這一半就已經在累積 IT 看不見的 shadow AI。
 
-[vibe coding](/zh-TW/blogs/vibe-coding-explained) 把這個遊戲改了：員工做的事升級了一格，從「裝個 SaaS」變成「自己跑一套後端 + 資料庫 + API」。AI 工具（[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)、Cursor、GitHub Copilot）讓「寫 code 的能力」從工程師擴散到所有人，但「跑 production 的責任」沒有跟著擴散。寫得出來，並不代表知道：
+[vibe coding](/zh-TW/archive/blog/vibe-coding-explained) 把這個遊戲改了：員工做的事升級了一格，從「裝個 SaaS」變成「自己跑一套後端 + 資料庫 + API」。AI 工具（[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)、Cursor、GitHub Copilot）讓「寫 code 的能力」從工程師擴散到所有人，但「跑 production 的責任」沒有跟著擴散。寫得出來，並不代表知道：
 
 - secret 不該寫進 repo。
 - backup 不會自動跑。
 - 流量衝 10 倍進來時要先做點什麼。
 
-結果是公司不知不覺累積了十到三十個沒有任何治理紀錄的 production 服務。它們收客戶資料、發 email、串內部 ERP——而 IT 主管連名字都答不出來。這道[工具民主化與資安之間的拉扯](/zh-TW/blogs/on-the-edge-of-innovation-vibe-coding-between-tool-democratization-and-cybersecurity)，是 vibe coding 治理繞不開的底層張力。
+結果是公司不知不覺累積了十到三十個沒有任何治理紀錄的 production 服務。它們收客戶資料、發 email、串內部 ERP——而 IT 主管連名字都答不出來。這道[工具民主化與資安之間的拉扯](/zh-TW/archive/blog/on-the-edge-of-innovation-vibe-coding-between-tool-democratization-and-cybersecurity)，是 vibe coding 治理繞不開的底層張力。
 
 ## 舊安全邊界為什麼守不住 vibe coding 產出
 
@@ -243,7 +243,7 @@ Duolingo 是這個鴻溝公開化的代表案例：2025 年 4 月 28 日 CEO Lui
 
 第三步：設稽核走道。即使不用過正式 ISO 或 SOC 2，每季跑一次稽核日誌檢查、確認所有 production 服務都有負責人。這個習慣會在真正稽核到來時救你一命。
 
-不同產業的公司應對 AI 治理問題，各自有自己的理解。[喜劇娛樂業的兩人引擎](/zh-TW/blogs/str-network) 是一個近期案例：Sunny 主導管理、小馮工程實作，把上面三層治理寫進日常工作流。
+不同產業的公司應對 AI 治理問題，各自有自己的理解。[喜劇娛樂業的兩人引擎](/zh-TW/archive/blog/str-network) 是一個近期案例：Sunny 主導管理、小馮工程實作，把上面三層治理寫進日常工作流。
 
 ## 把 vibe coding 系統納入 IT 治理框架
 
@@ -257,4 +257,4 @@ Duolingo 是這個鴻溝公開化的代表案例：2025 年 4 月 28 日 CEO Lui
 
 這就是 vibe coding 時代的 IT 治理：把員工能跑在哪裡設計清楚，誰能寫就不再是問題。
 
-想直接動手把沙盒開起來、把員工的 vibe coding 收進 IT 看得到的環境，[Zeabur Team Plan](https://zeabur.com/pricing) 是設計來做這件事的。
+想直接動手把沙盒開起來、把員工的 vibe coding 收進 IT 看得到的環境，Zeabur Team Plan 是設計來做這件事的。

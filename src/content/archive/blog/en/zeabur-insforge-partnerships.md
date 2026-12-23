@@ -58,7 +58,7 @@ InsForge provides modular building blocks—**AI/Vector Databases**, **Authentic
 
 ### 3. Templates & CI/CD Quick Starts
 
-Zeabur’s robust Integration page is the perfect launchpad for InsForge projects. You can provision an entire stack (Frontend + InsForge connection) in under a minute and connect it to a **GitHub repo** for continuous integration; for instance, check out our guide on how to [**deploy a Lovable app to Zeabur with InsForge**](https://zeabur.com/blogs/lovable-to-zeabur-insforge).
+Zeabur’s robust Integration page is the perfect launchpad for InsForge projects. You can provision an entire stack (Frontend + InsForge connection) in under a minute and connect it to a **GitHub repo** for continuous integration; for instance, check out our guide on how to [**deploy a Lovable app to Zeabur with InsForge**](/archive/blog/lovable-to-zeabur-insforge).
 
 ### 4. Global Edge Network & Low Latency
 
@@ -70,7 +70,7 @@ Forget context switching. With InsForge handling backend complexity and Zeabur m
 
 ## Real-World Agentic Workflow: From Prompt to Production
 
-Previously, you had to manually configure Supabase or write raw SQL (Already using Supabase? See why and how to [migrate from Supabase to InsForge](https://zeabur.com/blogs/migrate-from-supabase-to-insforge) for better agentic control). Now, the workflow looks like this:
+Previously, you had to manually configure Supabase or write raw SQL (Already using Supabase? See why and how to [migrate from Supabase to InsForge](/archive/blog/migrate-from-supabase-to-insforge) for better agentic control). Now, the workflow looks like this:
 
 - **You Prompt:** *"Build a blog with user authentication and image uploads."*
 - **Your Agent (via InsForge):**

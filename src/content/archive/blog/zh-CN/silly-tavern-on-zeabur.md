@@ -8,13 +8,13 @@
 
 您是否曾经梦想过拥有一个充满独特 AI 角色的私人聊天服务器？幻想一下，精心编排复杂的故事线、参与动态的群组对话，或者只是与您亲手创造的机器人闲聊。借助 Silly Tavern 的强大功能和 **Zeabur** 的便利性，几秒钟内即可从想象变为现实。
 
-本指南将带您完成整个流程，从在 [Zeabur AI Hub](https://zeabur.com/ai-hub) 创建 AI API Key 到建立热闹的群组聊天。我们将通过一个实际案例来说明每个步骤。
+本指南将带您完成整个流程，从在 Zeabur AI Hub 创建 AI API Key 到建立热闹的群组聊天。我们将通过一个实际案例来说明每个步骤。
 
 ### **步骤 1：在 Zeabur 上部署您的 Silly Tavern 实例**
 
 第一步是让您的 Silly Tavern 实例运行起来。
 
-1. 前往 [Zeabur 模板页面](https://zeabur.com/templates)。
+1. 前往 [Zeabur 模板页面](/zh-CN/catalog)。
 2. 搜索 "Silly Tavern" 并点击部署（Deploy）。
 3. 在设置过程中，选择一个域名（例如：`my-tavern.zeabur.app`）。
 4. 当部署状态显示为 "Running"（运行中）时，点击您的域名以打开新的 Silly Tavern 网站。
@@ -29,7 +29,7 @@
 
 **[👉 页面提醒：保留您的 Silly Tavern 标签页开启。请为此步骤开启一个“新浏览器标签页”。]**
 
-1. 前往 [Zeabur AI Hub](https://zeabur.com/ai-hub) 页面。
+1. 前往 Zeabur AI Hub 页面。
 2. 点击 **"Create API Key"**（创建 API 密钥）。
 3. 为您的密钥命名，然后点击 **"Create Key"**。
 4. 立即 **复制 API Key** 并妥善保存（它不会再次显示）。

@@ -98,7 +98,7 @@
 
 ## 迁移挑战：大多数开发者卡关的地方
 
-[Ling](https://thelingwu.com/) 是 [Zeabur](https://zeabur.com/) 的运营总监，虽然他没有工程背景，但借由 AI 写代码工具，他仍然能够交付出色的前端，并结合 Ghost 提供的后端，最终托管在 Zeabur 上。他写了一篇反思文章，讲述他是如何在 AI 的帮助下完成这个令人惊艳的博客，以及 Zeabur 如何轻松地协助你让心爱的项目持续运行。
+[Ling](https://thelingwu.com/) 是 Zeabur 的运营总监，虽然他没有工程背景，但借由 AI 写代码工具，他仍然能够交付出色的前端，并结合 Ghost 提供的后端，最终托管在 Zeabur 上。他写了一篇反思文章，讲述他是如何在 AI 的帮助下完成这个令人惊艳的博客，以及 Zeabur 如何轻松地协助你让心爱的项目持续运行。
 
 ![Ling 的博客](/archive/images/9fddf25c4e13d013.avif)
 

@@ -91,7 +91,7 @@ Raycast 不仅仅是一个工具；它是一个平台。Raycast Store 充满了�
 
 虽然 Raycast Pro 订阅很棒，但许多用户更喜欢使用自己的 API 密钥的"按需付费"方法，或者只是想要在一个地方管理多个 AI 模型（如 Gemini、Claude 和 GPT）的自由。
 
-此方法允许**任何人**将 Raycast 连接到 [**Zeabur AI Hub**](https://zeabur.com/models)。这是一种强大的方式，可以按自己的条件使用高级模型——可能节省资金，并让你访问所需的确切 AI 工具。
+此方法允许**任何人**将 Raycast 连接到 **Zeabur AI Hub**。这是一种强大的方式，可以按自己的条件使用高级模型——可能节省资金，并让你访问所需的确切 AI 工具。
 
 ### 步骤 1：获取你的 Zeabur API 密钥
 

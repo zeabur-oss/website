@@ -93,14 +93,14 @@ When projects grow in complexity or require more functionality, the limitations 
 
 Ex Lovable user switch to cursor with supabase cli + MCP
 
-> [Learn How to redeploy your beloved project with Self-Hosted Supabase and Zeabur](https://zeabur.com/blogs/redeploying-lovable-project-with-supabase-on-zeabur)
+> [Learn How to redeploy your beloved project with Self-Hosted Supabase and Zeabur](/archive/blog/redeploying-lovable-project-with-supabase-on-zeabur)
 >
 
 ---
 
 ## The Migration Challenge: Where Most Builders Developers Get Stuck
 
-[Ling](https://thelingwu.com/), Head of Operation hear at [Zeabur](https://zeabur.com), although he has no engineering background, with the AI coding tools , he still could deliver a fabulous front end and backend is offered by ghost and hosting on [Zeabur](https://zeabur.com), He wrote a reflection about how could he accomplish this stunning blog with the help of AI and as well as how easy Zeabur is to assist you to keep your beloved  project alive.
+[Ling](https://thelingwu.com/), Head of Operation hear at Zeabur, although he has no engineering background, with the AI coding tools , he still could deliver a fabulous front end and backend is offered by ghost and hosting on Zeabur, He wrote a reflection about how could he accomplish this stunning blog with the help of AI and as well as how easy Zeabur is to assist you to keep your beloved  project alive.
 
 ![LIng’s Stunning Blog](/archive/images/9fddf25c4e13d013.avif)
 

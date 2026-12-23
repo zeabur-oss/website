@@ -61,7 +61,7 @@ Zeabur 的想法比較像是把「雲端主機」與「自動部署工具」結�
 
 ![](/archive/images/ba2df8306f129069.avif)
 
-你可以在 [Zeabur 模板市場](/templates) 找到各式各樣的模板，例如自動化工作流 n8n 或 Dify，或是架站工具如 Ghost，以及各式各樣的資料庫例如 Supabase 等等。
+你可以在 [Zeabur 模板市場](/zh-TW/catalog) 找到各式各樣的模板，例如自動化工作流 n8n 或 Dify，或是架站工具如 Ghost，以及各式各樣的資料庫例如 Supabase 等等。
 
 ## 🧪 給站長的新建議：別急著換主機，不如換思維
 
@@ -73,7 +73,7 @@ Zeabur 的想法比較像是把「雲端主機」與「自動部署工具」結�
 
 第一步：點擊下方模板連結，進入 WordPress 模板頁面，然後點擊「部署」按鈕
 
-👉 [立即試用 Zeabur 的 WordPress 模板](/templates/CV344X)
+👉 [立即試用 Zeabur 的 WordPress 模板](/zh-TW/catalog/templates/wordpress)
 
 ![](/archive/images/4a2f476885a1fedd.avif)
 
@@ -101,8 +101,6 @@ Zeabur 的想法比較像是把「雲端主機」與「自動部署工具」結�
 
 ![](/archive/images/60103f0549fe1c76.avif)
 
-（可選）如果你不想用共享集群，也可以點擊 [這裡](https://zeabur.com/servers) 在 Zeabur 選購 VPS 主機：
-
 ![](/archive/images/b92a0fd2307b5935.avif)
 
 目前，與 Zeabur 合作的 VPS 廠商有 Hetzner、DigitalOcean 以及騰訊雲，分別覆蓋了歐洲、全球以及中國大陸地區的機房選擇，價格是官方的五折到八折左右，最便宜的一個月只要 $3 美金就能買到 4GB 記憶體的 VPS！
@@ -117,5 +115,5 @@ Zeabur 則是提供另一種選擇——給那些希望在新時代下，**更�
 
 你不一定要換，但如果你正想換，**或許可以多看一眼。**
 
-👉 [立即試用 Zeabur 的 WordPress 模板](/templates/CV344X)
-👉 [探索更多模板與部署方式](/templates)
+👉 [立即試用 Zeabur 的 WordPress 模板](/zh-TW/catalog/templates/wordpress)
+👉 [探索更多模板與部署方式](/zh-TW/catalog)

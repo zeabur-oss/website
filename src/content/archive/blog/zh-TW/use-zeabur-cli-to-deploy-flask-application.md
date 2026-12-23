@@ -2,13 +2,13 @@
 
 ## Introduction
 
-This article will guide you to complete the building and deploying of a Flask back-end application from scratch using [Zeabur CLI](https://github.com/zeabur/cli) to [Zeabur](https://zeabur.com) within 10 minutes.
+This article will guide you to complete the building and deploying of a Flask back-end application from scratch using [Zeabur CLI](https://github.com/zeabur/cli) to Zeabur within 10 minutes.
 
 ## What is Zeabur CLI
 
-[Zeabur CLI](https://github.com/zeabur/cli) offers command-line operations for [Zeabur Dashboard](https://dash.zeabur.com), allowing developers to provide one-click deployment services for applications quickly without leaving the terminal. With just a few commands, the application can run in the cloud and be configured with a domain for access.
+[Zeabur CLI](https://github.com/zeabur/cli) offers command-line operations for Zeabur Dashboard, allowing developers to provide one-click deployment services for applications quickly without leaving the terminal. With just a few commands, the application can run in the cloud and be configured with a domain for access.
 
-For technical details of [Zeabur CLI](https://github.com/zeabur/cli), you can refer to [this article](https://zeabur.com/blogs/zeabur-cli).
+For technical details of [Zeabur CLI](https://github.com/zeabur/cli), you can refer to [this article](/zh-TW/archive/changelog/zeabur-cli).
 
 ## Using Zeabur CLI to Deploy a Simple Flask + MySQL Application
 
@@ -68,7 +68,7 @@ After successful operation, you can use debugging tools like [Postman](https://w
 
 ![](/archive/images/45c237c0852e13b8.avif)
 
-- For the application to run normally, we still need to create environment variables to connect to the database. Since the flask service and MySQL service are under the same Project, we can use [Private Networking](https://zeabur.com/docs/zh-CN/deploy/private-networking) to connect to the database more efficiently:
+- For the application to run normally, we still need to create environment variables to connect to the database. Since the flask service and MySQL service are under the same Project, we can use Private Networking to connect to the database more efficiently:
 Check the network information of the MySQL service, enter zeabur service network in the terminal and select the relevant service:
 
 ![](/archive/images/78dc9283e3eedab5.avif)

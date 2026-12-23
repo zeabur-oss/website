@@ -6,7 +6,7 @@
 
 The **Codex CLI** is a powerful interface for interacting with AI in your terminal. However, locking yourself into a single provider limits your potential.
 
-By connecting the Codex CLI to [**Zeabur AI Hub**](https://zeabur.com/ai-hub), you can route your queries to **any top-tier model** (like Claude, Grok, or Gemini) using the exact same tool. This setup works on a **pay-as-you-go** basis—no need to juggle multiple subscriptions for different AI providers.
+By connecting the Codex CLI to **Zeabur AI Hub**, you can route your queries to **any top-tier model** (like Claude, Grok, or Gemini) using the exact same tool. This setup works on a **pay-as-you-go** basis—no need to juggle multiple subscriptions for different AI providers.
 
 Here is how to set it up.
 

@@ -87,4 +87,4 @@ VibeOps 并非要取代 DevOps 工程师，而是要释放创造者的自由，�
 
 ---
 
-*准备体验VibeOps的实际运作吗？[在Zeabur上部署您的下一个项目](https://zeabur.com)，感受直观、AI增强的运营带来的差异。*
+*准备体验VibeOps的实际运作吗？在Zeabur上部署您的下一个项目，感受直观、AI增强的运营带来的差异。*

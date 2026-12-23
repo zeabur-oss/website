@@ -59,13 +59,13 @@ Hetzner 是一家位於德國的雲端主機提供商，以**超高性價比**�
 
 ### Step 2：登入你的 Zeabur 帳號
 
-先在瀏覽器開啟 [https://zeabur.com/login](https://zeabur.com/login)，使用 GitHub 或 Email 登入你的 Zeabur 帳號。
+先在瀏覽器開啟 `https://zeabur.com/login`，使用 GitHub 或 Email 登入你的 Zeabur 帳號。
 
 ![](/archive/images/e8be5a4dab1ff2df.avif)
 
 ### Step 3：購買或綁定 Hetzner 主機
 
-前往 [https://zeabur.com/servers](https://zeabur.com/servers)，點擊右上角的「新增」按鈕，會出現兩個選項：綁定我的伺服器、從 Zeabur 購買伺服器。
+前往 `https://zeabur.com/servers`，點擊右上角的「新增」按鈕，會出現兩個選項：綁定我的伺服器、從 Zeabur 購買伺服器。
 
 ![](/archive/images/b1eb17a85e299279.avif)
 
