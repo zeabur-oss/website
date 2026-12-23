@@ -1,6 +1,9 @@
-# Zeabur 开源版：在自己的主机上继续使用 Zeabur
-
-> 免费，用法和 Zeabur 一样，还多了零信任与默认加密。一句话交给 AI 助手，就能把服务迁移过去。
+---
+title: Zeabur 开源版：在自己的主机上继续使用 Zeabur
+description: 免费，用法和 Zeabur 一样，还多了零信任与默认加密。一句话交给 AI 助手，就能把服务迁移过去。
+date: 2026-11-25
+author: Zeabur Team
+---
 
 **TL;DR：** 打开 Claude Code、Codex 等能在你电脑上实际操作的 AI 助手，粘贴这句话：
 

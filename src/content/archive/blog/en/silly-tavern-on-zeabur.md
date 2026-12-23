@@ -1,6 +1,9 @@
-# Building a Personalized AI Bot with Silly Tavern on Zeabur
-
-> A step-by-step guide to self-hosting your own AI roleplay companion with zero maintenance.
+---
+title: Building a Personalized AI Bot with Silly Tavern on Zeabur
+description: A step-by-step guide to self-hosting your own AI roleplay companion with zero maintenance.
+date: 2025-12-01
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

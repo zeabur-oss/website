@@ -1,4 +1,8 @@
-# 使用 JavaScript 创建和部署 Telegram 机器人
+---
+title: 使用 JavaScript 创建和部署 Telegram 机器人
+date: 2024-03-08
+author: Yuhang
+---
 
 本教程将指导您从头开发一个简单的 Telegram 机器人，使用 GrammY 框架和 JavaScript，并在 Zeabur 上部署。
 

@@ -1,6 +1,9 @@
-# Zeabur service migration, refunds, and security incident claims
-
-> Important migration dates, account balance refund requests and payouts, and the information needed for security incident claims.
+---
+title: Zeabur service migration, refunds, and security incident claims
+description: Important migration dates, account balance refund requests and payouts, and the information needed for security incident claims.
+date: 2026-10-22
+author: Zeabur Team
+---
 
 As Zeabur will cease operations on December 31, 2026, this notice explains migration deadlines, account balance refunds, and claims for losses from the security incident.
 

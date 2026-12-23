@@ -6,14 +6,17 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { OG_HEIGHT, OG_WIDTH } from "../src/lib/seo.ts"
 import { group } from "../src/lib/capture.ts"
+import { siteOrigin } from "../src/lib/urls.ts"
 
 const dist = join(import.meta.dir, "..", "dist")
+/** The text with links to this site as paths. */
+const local = (text: string) => text.replaceAll(siteOrigin, "")
 
 function* pages(dir: string): Generator<string> {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) yield* pages(path)
-    else if (entry.name === "index.html") yield path
+    else if (entry.name === "index.html" || entry.name === "404.html") yield path
   }
 }
 
@@ -46,13 +49,11 @@ test("docs text links stay on the site", () => {
 
 test("every page's social image is a PNG with the advertised dimensions", () => {
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
     // Redirects for moved pages have no head of their own.
     if (html.includes('http-equiv="refresh"')) continue
-    const image = html.match(
-      /<meta property="og:image" content="https:\/\/oss\.zeabur\.com([^"]+)"/,
-    )
+    const image = local(html).match(/<meta property="og:image" content="(\/[^"]+)"/)
     if (!image) missing.push(`${page.slice(dist.length)}: no og:image`)
     else {
       const path = join(dist, group(image))
@@ -72,9 +73,9 @@ test("every page's social image is a PNG with the advertised dimensions", () => 
 
 test("local images and picture sources resolve on every built page", () => {
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
-    const base = new URL(page.slice(dist.length), "https://oss.zeabur.com")
+    const base = new URL(page.slice(dist.length), siteOrigin)
     for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
       for (const match of tag.matchAll(/\s(src|srcset)="([^"]*)"/g)) {
         const value = match[2] ?? ""
@@ -96,13 +97,11 @@ test("language links and hreflang alternates go to built pages", () => {
   const built = (path: string) =>
     path === "/" || existsSync(join(dist, path, "index.html")) || existsSync(join(dist, path))
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
     const links = [
       ...html.matchAll(/<a href="(\/[^"#]*)[^"]*" hreflang=/g),
-      ...html.matchAll(
-        /<link rel="alternate" hreflang="[^"]+" href="https:\/\/oss\.zeabur\.com(\/[^"#]*)/g,
-      ),
+      ...local(html).matchAll(/<link rel="alternate" hreflang="[^"]+" href="(\/[^"#]*)/g),
     ]
     for (const link of links) {
       const path = group(link)
@@ -114,7 +113,7 @@ test("language links and hreflang alternates go to built pages", () => {
 
 test("every link in llms.txt is a built Markdown page", () => {
   const text = readFileSync(join(dist, "llms.txt"), "utf8")
-  const missing = [...text.matchAll(/\]\(https:\/\/oss\.zeabur\.com(\/[^)]*)\)/g)]
+  const missing = [...local(text).matchAll(/\]\((\/[^)]*)\)/g)]
     .map((match) => group(match))
     .filter((path) => !path.endsWith(".md") || !existsSync(join(dist, path)))
   expect(missing).toEqual([])
@@ -125,23 +124,14 @@ test("every docs page links to its built Markdown copy", () => {
   for (const page of pages(join(dist, "docs"))) {
     const html = readFileSync(page, "utf8")
     if (html.includes('http-equiv="refresh"')) continue
-    const link =
-      /<link rel="alternate" type="text\/markdown" href="https:\/\/oss\.zeabur\.com([^"]+)"/.exec(
-        html,
-      )
+    const link = /<link rel="alternate" type="text\/markdown" href="(\/[^"]+)"/.exec(local(html))
     if (!link || !existsSync(join(dist, group(link)))) missing.push(page.slice(dist.length))
   }
   expect(missing).toEqual([])
 })
 
-test("every redirect in _redirects lands on a page in one hop", () => {
-  const wrong: string[] = []
-  for (const line of readFileSync(join(dist, "_redirects"), "utf8").trim().split("\n")) {
-    const [from = "", to = "", status] = line.trim().split(/\s+/)
-    const page = join(dist, to === "/" ? "" : to, "index.html")
-    if (status !== "301" || !existsSync(page)) wrong.push(line)
-    else if (readFileSync(page, "utf8").includes('http-equiv="refresh"')) wrong.push(line)
-    else if (!existsSync(join(dist, from.replace(/\/$/, ""), "index.html"))) wrong.push(line)
-  }
-  expect(wrong).toEqual([])
+test("robots.txt names the sitemap of this site", () => {
+  expect(readFileSync(join(dist, "robots.txt"), "utf8")).toContain(
+    `Sitemap: ${siteOrigin}/sitemap-index.xml`,
+  )
 })

@@ -1,6 +1,9 @@
-# n8n v2 migration guide
-
-> n8n v2 is Here: The Complete Migration Guide for Zeabur Users
+---
+title: n8n v2 migration guide
+description: "n8n v2 is Here: The Complete Migration Guide for Zeabur Users"
+date: 2025-12-30
+author: Kyle Chung
+---
 
 The wait is finally over. **n8n v2.0** has officially landed, bringing the highly anticipated **Autosave**, a massive performance boost, and a "Draft vs. Publish" workflow that changes how we build automations forever.
 

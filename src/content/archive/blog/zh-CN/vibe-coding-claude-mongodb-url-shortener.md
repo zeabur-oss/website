@@ -1,6 +1,9 @@
-# 营销人的救星：Vibe Coding 自制专属短网址生成器
-
-> 感谢 Claude + MongoDB + Zeabur 让我从科技麻瓜身份毕业了！
+---
+title: 营销人的救星：Vibe Coding 自制专属短网址生成器
+description: 感谢 Claude + MongoDB + Zeabur 让我从科技麻瓜身份毕业了！
+date: 2025-04-01
+author: Ling Wu
+---
 
 ## 文章结构
 

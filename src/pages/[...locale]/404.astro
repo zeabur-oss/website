@@ -1,0 +1,47 @@
+---
+import Site from "../../layouts/Site.astro"
+import { archiveUrl } from "../../archive/archive.ts"
+import { docsCopy } from "../../docs/copy.ts"
+import { chrome } from "../../lib/chrome.ts"
+import { blogUrl, docsUrl, homeUrl, localePaths, locales } from "../../lib/urls.ts"
+
+// The host serves this for every missing path of the language, so the language menu leads to each
+// home page.
+export const getStaticPaths = localePaths
+const { locale } = Astro.props
+const t = docsCopy[locale].notFound
+const alternates = Object.fromEntries(locales.map((l) => [l, homeUrl(l)]))
+---
+
+<Site
+  title={`${t.title} | Zeabur Open Source`}
+  description={t.body}
+  documentLang={locale}
+  alternates={alternates}
+  image={`/og/404/${locale}.png`}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="wrap grid min-h-[60vh] content-center gap-6 py-24">
+    <p class="font-mono text-sm text-site-faint">404</p>
+    <h1 class="text-(length:--fs-display) leading-(--lh-tight) font-extrabold tracking-(--track-tight) text-balance">
+      {t.title}
+    </h1>
+    <p class="max-w-[36rem] text-(length:--fs-lead) text-site-muted">{t.body}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href={homeUrl(locale)} class="button primary large">
+        {t.home}
+      </a>
+      <a href={docsUrl(locale, "zeabur")} class="button large">
+        {chrome[locale].nav.docs}
+      </a>
+      <a href={blogUrl(locale)} class="button large">
+        {chrome[locale].nav.blog}
+      </a>
+    </div>
+    <p class="text-sm text-site-muted">
+      <a href={archiveUrl(locale)} class="underline underline-offset-4">
+        {t.archive}
+      </a>
+    </p>
+  </section>
+</Site>

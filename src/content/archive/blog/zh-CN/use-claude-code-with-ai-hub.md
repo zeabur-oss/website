@@ -1,6 +1,9 @@
-# 拒绝月费绑架：用 Zeabur 实现 Claude Code“按量付费”
-
-> 免月费，通过 Zeabur AI Hub 按量付费运行 Claude Code CLI。
+---
+title: 拒绝月费绑架：用 Zeabur 实现 Claude Code“按量付费”
+description: 免月费，通过 Zeabur AI Hub 按量付费运行 Claude Code CLI。
+date: 2026-1-1
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

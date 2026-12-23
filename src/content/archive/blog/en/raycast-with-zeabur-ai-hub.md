@@ -1,6 +1,9 @@
-# Raycast AI Guide: Boost Mac Productivity
-
-> Master Raycast AI on Mac: instant answers, context-aware writing, chat presets, and custom models via Zeabur AI Hub
+---
+title: "Raycast AI Guide: Boost Mac Productivity"
+description: "Master Raycast AI on Mac: instant answers, context-aware writing, chat presets, and custom models via Zeabur AI Hub"
+date: 2026-01-12
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

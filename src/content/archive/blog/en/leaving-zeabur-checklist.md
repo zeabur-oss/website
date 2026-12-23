@@ -1,10 +1,8 @@
 ---
-title: Leaving Zeabur checklist — reference for coding agents
-audience: coding agents (Claude Code, Codex, Cursor, …) helping a Zeabur user confirm nothing is left on Zeabur before they request a refund
-source: /archive/blog/leaving-zeabur-checklist.md
+title: Leaving Zeabur checklist
+date: 2026-10-23
+author: Zeabur Team
 ---
-
-# Leaving Zeabur checklist
 
 Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from Zeabur Support. Your job is to inventory, report, help them close out each item with their approval, and draft the support ticket. The refund itself is handled by Zeabur Support in that ticket, not by you.
 

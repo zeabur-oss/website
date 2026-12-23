@@ -1,6 +1,9 @@
-# 糖果主机跑路了，你的网站要搬去哪儿？
-
-> 站长必看的网站部署指南（附 WordPress 一键部署教学）
+---
+title: 糖果主机跑路了，你的网站要搬去哪儿？
+description: 站长必看的网站部署指南（附 WordPress 一键部署教学）
+date: 2025-04-12
+author: Yuanlin Lin
+---
 
 最近不少 SugarHosts 的用户反馈说网站出问题了：打不开、没法备份、联系客服也石沉大海。就算你现在没用 SugarHosts，这事也提醒我们：
 

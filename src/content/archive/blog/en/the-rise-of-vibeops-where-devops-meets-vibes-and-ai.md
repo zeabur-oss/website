@@ -1,6 +1,9 @@
-# The Rise of VibeOps: Where DevOps Meets Vibes and AI
-
-> Explore the emerging trend of VibeOps, where traditional DevOps practices merge with modern vibes and AI-driven automation to create more intuitive and efficient development workflows.
+---
+title: "The Rise of VibeOps: Where DevOps Meets Vibes and AI"
+description: Explore the emerging trend of VibeOps, where traditional DevOps practices merge with modern vibes and AI-driven automation to create more intuitive and efficient development workflows.
+date: 2025-09-08
+author: Ling Wu
+---
 
 ## The Rise of VibeOps — Where DevOps Meets Vibes and AI
 

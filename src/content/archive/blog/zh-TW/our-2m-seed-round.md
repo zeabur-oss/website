@@ -1,6 +1,9 @@
-# 我們的 200 萬美元天使輪融資
-
-> 我們募了 200 萬美元來打造你的 AI DevOps 工程師
+---
+title: 我們的 200 萬美元天使輪融資
+description: 我們募了 200 萬美元來打造你的 AI DevOps 工程師
+date: 2025-11-11
+author: Yuanlin Lin
+---
 
 我們很高興宣布：**Zeabur 完成了 200 萬美元天使輪融資（Seed Round）**，將用於打造全球第一個 **AI DevOps Engineer** —— 一個能幫助開發者自動化部署、擴展與管理基礎設施的平台。
 

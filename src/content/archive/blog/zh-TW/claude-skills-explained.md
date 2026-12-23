@@ -1,6 +1,9 @@
-# Claude Skills 詳解：如何將 Claude 打造成你的個人化專家
-
-> 透過可節省時間並提升效率的 Skills，讓 Claude 成為你的個人化專家。
+---
+title: Claude Skills 詳解：如何將 Claude 打造成你的個人化專家
+description: 透過可節省時間並提升效率的 Skills，讓 Claude 成為你的個人化專家。
+date: 2026-01-19
+author: Kyle Chung
+---
 
 如果你經常使用像 Claude 這樣的 AI 工具，你一定知道那條黃金法則：**指令越清晰，結果越出色。**
 

@@ -3,7 +3,6 @@ node_modules
 .direnv
 /.astro
 /.cache
-/.local
 /content
 /src/content/docs
 /public/docs
@@ -15,7 +14,3 @@ node_modules
 /dist
 /.cloudflare
 /.wrangler
-
-/src/worker/dist
-/src/worker/.cloudflare
-/src/worker/.wrangler

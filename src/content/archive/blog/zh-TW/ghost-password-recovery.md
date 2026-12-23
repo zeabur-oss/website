@@ -1,6 +1,9 @@
-# Ghost 密碼重設
-
-> Zeabur 部署的快速解決指南
+---
+title: Ghost 密碼重設
+description: Zeabur 部署的快速解決指南
+date: 2025-10-14
+author: Kyle Chung
+---
 
 ## 忘記 Ghost 部落格的管理員密碼？別擔心，跟著步驟就能重設！
 

@@ -1,6 +1,9 @@
-# 2026 New Year Tech Challenge Hackathon Winners Officially Announced
-
-> The Zeabur New Year Tech Hackathon has come to a successful close! Check out how Reaxo, Earth Online, and HireReady stood out as the top 3 winning projects. This article dives into the technical highlights of the winning entries and shares comments from the judges. Click to view the full list of winners!
+---
+title: 2026 New Year Tech Challenge Hackathon Winners Officially Announced
+description: The Zeabur New Year Tech Hackathon has come to a successful close! Check out how Reaxo, Earth Online, and HireReady stood out as the top 3 winning projects. This article dives into the technical highlights of the winning entries and shares comments from the judges. Click to view the full list of winners!
+date: 2026-01-27
+author: Kyle Chung
+---
 
 The hackathon co-hosted by Zeabur, MemU, Sealos, TEN Framework, and OpenAgents has come to a successful conclusion. First and foremost, we want to thank all developers for their enthusiastic participation and outstanding contributions. In this technical challenge, we witnessed countless exceptional projects go rapidly from an **Idea** to **Ship It**, perfectly embodying the core spirit of the event. This article will proudly unveil the final winners of this developer competition and provide an in-depth look at their championship projects.
 

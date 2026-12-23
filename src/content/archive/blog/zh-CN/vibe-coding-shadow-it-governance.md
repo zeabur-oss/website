@@ -1,6 +1,9 @@
-# Vibe Coding 时代的 AI 治理：当 Shadow IT 变成 Shadow AI
-
-> 当 AI 让市场、HR、销售都能自己跑后端，Shadow IT 变成了 Shadow AI。从现象、成因到一套可用的治理框架，看 AI 治理在 vibe coding 时代的新难题。
+---
+title: Vibe Coding 时代的 AI 治理：当 Shadow IT 变成 Shadow AI
+description: 当 AI 让市场、HR、销售都能自己跑后端，Shadow IT 变成了 Shadow AI。从现象、成因到一套可用的治理框架，看 AI 治理在 vibe coding 时代的新难题。
+date: 2026-05-14
+author: Ling Wu
+---
 
 2026 年 5 月，以色列资安公司 RedAccess 扫出 38 万个 vibe coding 做的、公开挂在网络上的应用，其中约 5,000 个装着真实的公司机密：巴西一家银行的资金流数据、英国一项临床试验的患者记录、一家医院的医患对话与员工排班表、一所学校的上课录像与学生个资。这些 app 跑在 Lovable、Replit、Base44、Netlify 这类平台上。[根据 Axios 报道](https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy)，大多不是被黑，是平台默认公开、没人手动关成私有，于是被搜索引擎直接收录。
 

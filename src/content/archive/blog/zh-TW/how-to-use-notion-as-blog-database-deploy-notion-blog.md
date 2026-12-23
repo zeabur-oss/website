@@ -1,4 +1,8 @@
-# 如何使用 Notion 作為部落格資料庫 - 3 分鐘部署 Notion 部落格
+---
+title: 如何使用 Notion 作為部落格資料庫 - 3 分鐘部署 Notion 部落格
+date: 2024-01-15
+author: Yuhang
+---
 
 ![](/archive/images/fc5ffe96c6ff54a4.avif)
 

@@ -1,6 +1,9 @@
-# VibeOps 的崛起 —— 當 DevOps 遇上 Vibes 與 AI
-
-> 探索 VibeOps 新興趨勢，傳統 DevOps 實踐與 Vibe Coding 和 AI 驅動的自動化流程相結合，創造更直觀高效的開發工作流程。
+---
+title: VibeOps 的崛起 —— 當 DevOps 遇上 Vibes 與 AI
+description: 探索 VibeOps 新興趨勢，傳統 DevOps 實踐與 Vibe Coding 和 AI 驅動的自動化流程相結合，創造更直觀高效的開發工作流程。
+date: 2025-09-08
+author: Ling Wu
+---
 
 ## 前言：為什麼 DevOps 需要新的 Vibe
 

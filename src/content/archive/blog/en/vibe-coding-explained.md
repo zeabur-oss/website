@@ -1,6 +1,9 @@
-# Vibe Coding Explained: Creative Process and Developer Experience
-
-> Unlock a new creative workflow with vibe coding—AI-powered, flow-state software development for indie devs, startups, and anyone ready to build without barriers. Learn mindset shifts, practical guides, and real-world examples to start coding and deploying with pure vibes.
+---
+title: "Vibe Coding Explained: Creative Process and Developer Experience"
+description: Unlock a new creative workflow with vibe coding—AI-powered, flow-state software development for indie devs, startups, and anyone ready to build without barriers. Learn mindset shifts, practical guides, and real-world examples to start coding and deploying with pure vibes.
+date: 2025-09-25
+author: Ling Wu
+---
 
 ## Introduction: Why Vibe Coding Is Trending
 

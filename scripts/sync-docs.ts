@@ -8,6 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { dirname, join } from "node:path"
 import { stringify as toYaml } from "yaml"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
+import { moved, retiredLocales } from "../src/redirects.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
 import { llmsTxt } from "./lib/llms.ts"
@@ -247,12 +248,23 @@ export async function sync() {
     )
   }
   writeFile(join(content, "site.json"), JSON.stringify(site, null, 2))
-  // Cloudflare answers these before it serves a file, with and without the trailing slash.
+  // Cloudflare answers these before it serves a file. It wants rows with a placeholder last.
+  const rows = [
+    ...site.redirects,
+    ...locales.flatMap((locale) =>
+      Object.entries(moved).map(([from, to]) => ({
+        from: localePrefix(locale) + from,
+        to: localePrefix(locale) + to,
+      })),
+    ),
+    ...retiredLocales.map((locale) => ({ from: `/${locale}`, to: "/" })),
+  ].sort((a, b) => Number(a.from.includes(":")) - Number(b.from.includes(":")))
   writeFile(
     join(publicDir, "_redirects"),
-    site.redirects
-      .flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/ ${to} 301`])
-      .join("\n") + "\n",
+    [
+      ...rows.flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/ ${to} 301`]),
+      ...retiredLocales.map((locale) => `/${locale}/* /:splat 301`),
+    ].join("\n") + "\n",
   )
   writeFile(join(content, "links.json"), JSON.stringify(links))
   writeFile(join(content, "nav.json"), JSON.stringify(nav, null, 2))

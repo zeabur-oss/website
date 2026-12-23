@@ -1,6 +1,9 @@
-# Paperclip：用 AI 代理人團隊打造零人力公司
-
-> 如何在 Zeabur 上部署 Paperclip，並編排自主 AI 代理人團隊，讓它們全天候運營你的事業。
+---
+title: Paperclip：用 AI 代理人團隊打造零人力公司
+description: 如何在 Zeabur 上部署 Paperclip，並編排自主 AI 代理人團隊，讓它們全天候運營你的事業。
+date: 2026-03-22
+author: Bohan
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

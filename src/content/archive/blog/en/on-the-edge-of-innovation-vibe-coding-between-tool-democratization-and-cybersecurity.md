@@ -1,6 +1,9 @@
-# On the Edge of Innovation: Vibe Coding Between Tool Democratization and Cybersecurity
-
-> Explore the double-edged nature of vibe coding democratization: how AI tools empower everyone to build while creating new security challenges. Learn about Taiwan's recent incidents and the responsibility balance between innovation and safety.
+---
+title: "On the Edge of Innovation: Vibe Coding Between Tool Democratization and Cybersecurity"
+description: "Explore the double-edged nature of vibe coding democratization: how AI tools empower everyone to build while creating new security challenges. Learn about Taiwan's recent incidents and the responsibility balance between innovation and safety."
+date: 2025-10-03
+author: Ling Wu
+---
 
 ## The Double-Edged Blade of Tool Innovation: Prometheus and the Fire of Enlightenment
 

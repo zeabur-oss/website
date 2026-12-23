@@ -1,6 +1,9 @@
-# Replit to Zeabur: Easy Deployment
-
-> A guide to migrating your project for production-level scale.
+---
+title: "Replit to Zeabur: Easy Deployment"
+description: A guide to migrating your project for production-level scale.
+date: 2025-10-27
+author: Kyle Chung
+---
 
 ## **Time to Graduate: Why Your Next Deployment Should Be on Zeabur, Not Replit**
 

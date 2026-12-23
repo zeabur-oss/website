@@ -1,4 +1,8 @@
-# Deploy Uptime Kuma in 3 Minutes
+---
+title: Deploy Uptime Kuma in 3 Minutes
+date: 2023-12-06
+author: Yuhang
+---
 
 ## ****Introduction****
 

@@ -1,6 +1,9 @@
-# 在 Zeabur 上使用 Silly Tavern 打造個人化 AI 機器人
-
-> 一步步教你零維護自託管屬於你的 AI 角色扮演伴侶。
+---
+title: 在 Zeabur 上使用 Silly Tavern 打造個人化 AI 機器人
+description: 一步步教你零維護自託管屬於你的 AI 角色扮演伴侶。
+date: 2025-12-01
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

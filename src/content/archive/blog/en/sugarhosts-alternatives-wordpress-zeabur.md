@@ -1,6 +1,9 @@
-# SugarHosts Is Down — Where Should You Move Your Website?
-
-> A Practical Hosting Guide for WordPress Users (With One-Click Deployment Tutorial)
+---
+title: SugarHosts Is Down — Where Should You Move Your Website?
+description: A Practical Hosting Guide for WordPress Users (With One-Click Deployment Tutorial)
+date: 2025-04-12
+author: Yuanlin Lin
+---
 
 Lately, SugarHosts users have been reporting major service issues — sites going offline, backups failing, and support going silent. Even if you're not currently using SugarHosts, it's a good reminder:
 

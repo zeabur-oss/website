@@ -1,6 +1,9 @@
-# MinIO on Zeabur
-
-> One‑Click Object Storage for Modern Apps
+---
+title: MinIO on Zeabur
+description: One‑Click Object Storage for Modern Apps
+date: 2025-10-10
+author: Kyle Chung
+---
 
 In today's development landscape, the need for reliable, scalable, and cost-effective object storage is more critical than ever. Whether you're building an AI-powered application, a full-stack backend, or a feature-rich chatbot, managing files, documents, and media is a core requirement. While cloud giants offer powerful solutions, they often come with complex pricing and the risk of vendor lock-in.
 

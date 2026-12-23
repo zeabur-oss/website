@@ -1,6 +1,9 @@
-# Fireplexity: The Open-Source Answer to AI-Powered Search
-
-> Deploy and customize your own AI-powered answer engine with Fireplexity and Zeabur.
+---
+title: "Fireplexity: The Open-Source Answer to AI-Powered Search"
+description: Deploy and customize your own AI-powered answer engine with Fireplexity and Zeabur.
+date: 2025-09-11
+author: Kyle Chung
+---
 
 Tired of sifting through endless links to find a simple answer? Fireplexity is here to change that. As an open-source "answer engine," it provides direct, summarized answers to your questions, complete with citations from its sources. It’s a powerful alternative to tools like Perplexity AI, with a key difference: you can host it yourself, giving you full control over your data and how it works.
 

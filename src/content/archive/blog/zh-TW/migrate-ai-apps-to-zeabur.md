@@ -1,6 +1,9 @@
-# 為什麼應該將產品遷移到Zeabur？
-
-> 擺脫沙盒限制。節省成本，透過Zeabur釋放全棧能力。
+---
+title: 為什麼應該將產品遷移到Zeabur？
+description: 擺脫沙盒限制。節省成本，透過Zeabur釋放全棧能力。
+date: 2025-12-24
+author: Kyle Chung
+---
 
 像 **Lovable**、**Bolt.new** 和 **Replit** 這樣的工具在激發靈感方面是相當完美。它們讓你能夠透過自然語言並在幾分鐘內將原型變為現實。
 

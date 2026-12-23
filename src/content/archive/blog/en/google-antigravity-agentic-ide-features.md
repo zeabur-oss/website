@@ -1,6 +1,9 @@
-# Google Antigravity: 5 Key Features of the Next-Gen Agentic IDE
-
-> An in-depth look at Google Antigravity, the Gemini 3 powered IDE that uses autonomous agents to transform software engineering.
+---
+title: "Google Antigravity: 5 Key Features of the Next-Gen Agentic IDE"
+description: An in-depth look at Google Antigravity, the Gemini 3 powered IDE that uses autonomous agents to transform software engineering.
+date: 2025-12-19
+author: Kyle Chung
+---
 
 ## TL;DR
 

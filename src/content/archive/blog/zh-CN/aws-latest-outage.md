@@ -1,6 +1,9 @@
-# AWS 当机启示录
-
-> 深度洞察：云原生 vs VPS，以及 AI DevOps 带来的第三种选择
+---
+title: AWS 当机启示录
+description: 深度洞察：云原生 vs VPS，以及 AI DevOps 带来的第三种选择
+date: 2025-10-23
+author: Kyle Chung
+---
 
 ## **AWS大宕机，你的服务也跟着停摆了吗？云原生之外的另一条路**
 

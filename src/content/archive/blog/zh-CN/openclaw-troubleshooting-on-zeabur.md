@@ -1,6 +1,9 @@
-# OpenClaw on Zeabur 疑难排解
-
-> 从真实客服记录整理出来的解法，让你五分钟内自己搞定。
+---
+title: OpenClaw on Zeabur 疑难排解
+description: 从真实客服记录整理出来的解法，让你五分钟内自己搞定。
+date: 2026-02-21
+author: Can Yu
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

@@ -1,6 +1,9 @@
-# Introducing: Template Bounty Hunter
-
-> Request templates, build templates, get paid—just that simple
+---
+title: "Introducing: Template Bounty Hunter"
+description: Request templates, build templates, get paid—just that simple
+date: 2025-10-30
+author: Kyle Chung
+---
 
 ## Zeabur Template Bounty Hunter: Build Templates, Earn Bounties, and Grow the Community!
 

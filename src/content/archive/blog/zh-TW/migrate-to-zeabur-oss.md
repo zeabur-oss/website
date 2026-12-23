@@ -1,6 +1,9 @@
-# Zeabur 開源版：在自己的主機上繼續使用 Zeabur
-
-> 免費，用法和 Zeabur 一樣，還多了零信任與預設加密。一句話交給 AI 助手，就能把服務搬過去。
+---
+title: Zeabur 開源版：在自己的主機上繼續使用 Zeabur
+description: 免費，用法和 Zeabur 一樣，還多了零信任與預設加密。一句話交給 AI 助手，就能把服務搬過去。
+date: 2026-11-25
+author: Zeabur Team
+---
 
 **TL;DR：** 打開 Claude Code、Codex 等能在你電腦上實際操作的 AI 助手，貼上這句話：
 

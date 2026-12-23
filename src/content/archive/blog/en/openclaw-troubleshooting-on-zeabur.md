@@ -1,6 +1,9 @@
-# OpenClaw on Zeabur Troubleshooting
-
-> Solutions distilled from real support tickets so you can fix it yourself in five minutes.
+---
+title: OpenClaw on Zeabur Troubleshooting
+description: Solutions distilled from real support tickets so you can fix it yourself in five minutes.
+date: 2026-02-21
+author: Can Yu
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

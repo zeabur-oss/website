@@ -1,6 +1,9 @@
-# OpenClaw 評測：開源 AI 助理的終極指南
-
-> 如何將你的電腦變成一個主動、可自行託管的智慧代理人，來管理你的生活。
+---
+title: OpenClaw 評測：開源 AI 助理的終極指南
+description: 如何將你的電腦變成一個主動、可自行託管的智慧代理人，來管理你的生活。
+date: 2026-01-26
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

@@ -1,6 +1,9 @@
-# Getting Started with n8n + MCP
-
-> Enable your n8n automation workflows to use the latest MCP tools!
+---
+title: Getting Started with n8n + MCP
+description: Enable your n8n automation workflows to use the latest MCP tools!
+date: 2025-03-24
+author: Yuanlin Lin
+---
 
 Want to integrate AI tools into your workflow without writing tons of code? This article will guide you step-by-step: using n8n with Claude’s MCP (Model Context Protocol) tools to create smarter automation flows. And we’ll use Zeabur for one-click deployment—the whole process is super easy. You’ll be ready to go in no time!
 

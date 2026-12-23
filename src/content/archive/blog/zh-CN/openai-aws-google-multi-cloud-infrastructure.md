@@ -1,6 +1,9 @@
-# OpenAI 的多云未来：携手 AWS 与 Google Cloud
-
-> 深入解析 OpenAI 为降低风险、获得竞争优势而进行的多云基础架构战略转型。
+---
+title: OpenAI 的多云未来：携手 AWS 与 Google Cloud
+description: 深入解析 OpenAI 为降低风险、获得竞争优势而进行的多云基础架构战略转型。
+date: 2025-11-05
+author: Kyle Chung
+---
 
 ## 为什么 OpenAI 要在多云领域分散投资，以及为什么你也应该这样做
 

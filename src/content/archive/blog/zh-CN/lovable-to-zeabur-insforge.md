@@ -1,6 +1,9 @@
-# 用 InsForge + Zeabur 迁移 Lovable 项目
-
-> AI 重部署更轻松：MCP、迁移 Supabase、环境变量设置
+---
+title: 用 InsForge + Zeabur 迁移 Lovable 项目
+description: AI 重部署更轻松：MCP、迁移 Supabase、环境变量设置
+date: 2025-11-10
+author: Kyle Chung
+---
 
 ## 如何在 Zeabur 上使用 Insforge 模板重新部署 Lovable 项目
 

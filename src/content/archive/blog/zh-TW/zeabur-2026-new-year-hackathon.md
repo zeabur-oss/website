@@ -1,6 +1,9 @@
-# 2026 New Year Tech Challenge hackathon優勝名單正式公布
-
-> Zeabur New Year Tech 駭客松圓滿落幕！快來看看 Reaxo、Earth Online、HireReady 這 3 個優勝專案如何脫穎而出。本文將深入介紹得獎作品的技術亮點，並分享評審點評。點擊查看完整優勝名單!
+---
+title: 2026 New Year Tech Challenge hackathon優勝名單正式公布
+description: Zeabur New Year Tech 駭客松圓滿落幕！快來看看 Reaxo、Earth Online、HireReady 這 3 個優勝專案如何脫穎而出。本文將深入介紹得獎作品的技術亮點，並分享評審點評。點擊查看完整優勝名單!
+date: 2026-01-27
+author: Kyle Chung
+---
 
 Zeabur, MemU, Sealos, TEN Framework, OpenAgents 合辦的黑客松已圓滿結束，我們首先要感謝所有開發者的熱情參與和卓越貢獻。在這場技術挑戰中，我們見證了無數傑出專案從一個點子（Idea）快速部署上線（Ship It），完美體現了活動的核心精神。本文將為大家隆重揭曉本次開發者競賽的最終優勝者，並深入介紹他們的冠軍專案。
 

@@ -1,6 +1,9 @@
-# Claude Skills Explained: How to Turn Claude into Your Personalized Expert
-
-> Turn Claude into a personalized expert with Skills that save time and boost efficiency.
+---
+title: "Claude Skills Explained: How to Turn Claude into Your Personalized Expert"
+description: Turn Claude into a personalized expert with Skills that save time and boost efficiency.
+date: 2026-01-19
+author: Kyle Chung
+---
 
 If you use AI tools like Claude frequently, you know the golden rule: **The better your instructions, the better the results.**
 

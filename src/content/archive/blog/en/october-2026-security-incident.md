@@ -1,6 +1,9 @@
-# Zeabur October 2026 security incident (preliminary report)
-
-> An attacker compromised the shared cluster and GCP Dedicated Servers and read the environment variables stored in the Zeabur platform database. This post explains what happened, what data was affected, what we have done, and what you need to do.
+---
+title: Zeabur October 2026 security incident (preliminary report)
+description: An attacker compromised the shared cluster and GCP Dedicated Servers and read the environment variables stored in the Zeabur platform database. This post explains what happened, what data was affected, what we have done, and what you need to do.
+date: 2026-10-19
+author: Yuanlin Lin
+---
 
 **All times in this article are in Coordinated Universal Time (UTC). The investigation is ongoing, and we will update this article as it progresses.**
 

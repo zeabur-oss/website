@@ -1,4 +1,8 @@
-# Deploy NestJS Application on Zeabur: A Step by Step Guide
+---
+title: "Deploy NestJS Application on Zeabur: A Step by Step Guide"
+date: 2023-10-13
+author: Yuhang
+---
 
 ![](/archive/images/3519d45a26da4e45.avif)
 

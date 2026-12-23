@@ -1,6 +1,9 @@
-# Google Antigravity 是什麼？定義下一代 Agentic IDE 的 5 大核心功能
-
-> 全面解析 Google 全新 AI 編輯器 Antigravity，利用 Gemini 3 與自主代理人大幅提升開發效率。
+---
+title: Google Antigravity 是什麼？定義下一代 Agentic IDE 的 5 大核心功能
+description: 全面解析 Google 全新 AI 編輯器 Antigravity，利用 Gemini 3 與自主代理人大幅提升開發效率。
+date: 2025-12-19
+author: Kyle Chung
+---
 
 ## TL;DR
 

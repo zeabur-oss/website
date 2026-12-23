@@ -1,6 +1,9 @@
-# Deploy Silly Tavern on Zeabur
-
-> Deploy your personal storytelling engine in minutes with Silly Tavern and Zeabur
+---
+title: Deploy Silly Tavern on Zeabur
+description: Deploy your personal storytelling engine in minutes with Silly Tavern and Zeabur
+date: 2025-10-13
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

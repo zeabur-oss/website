@@ -1,6 +1,9 @@
-# Ghost 密码重置
-
-> Zeabur 部署 Ghost实例快速指南
+---
+title: Ghost 密码重置
+description: Zeabur 部署 Ghost实例快速指南
+date: 2025-10-14
+author: Kyle Chung
+---
 
 ## 部署在 Zeabur 上的 Ghost 博客忘记密码了？别担心，按这篇教程即可重置！
 

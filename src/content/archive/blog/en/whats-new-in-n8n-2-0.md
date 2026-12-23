@@ -1,6 +1,9 @@
-# What's New in n8n 2.0? Features, Changes, and Improvements Explained
-
-> Discover n8n 2.0's game-changing features including Publish vs Save workflow management, improved sub-workflows, enhanced security with Task Runners, and a modern UI redesign. Complete v1 vs v2 comparison guide.
+---
+title: What's New in n8n 2.0? Features, Changes, and Improvements Explained
+description: Discover n8n 2.0's game-changing features including Publish vs Save workflow management, improved sub-workflows, enhanced security with Task Runners, and a modern UI redesign. Complete v1 vs v2 comparison guide.
+date: 2025-12-10
+author: Kyle Chung
+---
 
 The landscape of low-code automation is continue shifting. With the newest release of **n8n 2.0**, the [n8n](https://n8n.io) is moving beyond being a flexible tool for hackers and hobbyists to becoming a hardened, enterprise-grade solution.
 

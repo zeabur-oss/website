@@ -1,6 +1,9 @@
-# Cloudflare 是什麼？為什麼它會大當機？
-
-> 簡單介紹 Cloudflare 的功能、與其他服務的比較，以及最近大當機的原因。
+---
+title: Cloudflare 是什麼？為什麼它會大當機？
+description: 簡單介紹 Cloudflare 的功能、與其他服務的比較，以及最近大當機的原因。
+date: 2025-12-02
+author: Kyle Chung
+---
 
 ## **什麼是 Cloudflare？**
 

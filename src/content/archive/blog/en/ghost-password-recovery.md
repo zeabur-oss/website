@@ -1,6 +1,9 @@
-# Ghost Password Recovery
-
-> Your Quick Fix for Zeabur Deployments
+---
+title: Ghost Password Recovery
+description: Your Quick Fix for Zeabur Deployments
+date: 2025-10-14
+author: Kyle Chung
+---
 
 ## Locked Out of Your Ghost Blog on Zeabur? Don't Panic, Here's How to Reset Your Admin Password
 

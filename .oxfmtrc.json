@@ -10,7 +10,6 @@
     "src/content/archive",
     "dist",
     ".cache",
-    ".local",
     "public",
     ".astro",
     "src/content/docs",

@@ -1,6 +1,9 @@
-# LiteLLM 是什么？通用 AI 网关
-
-> 告别供应商锁定。通过一个生产级 API 统一编排 OpenAI、Anthropic 和本地模型。
+---
+title: LiteLLM 是什么？通用 AI 网关
+description: 告别供应商锁定。通过一个生产级 API 统一编排 OpenAI、Anthropic 和本地模型。
+date: 2025-12-31
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

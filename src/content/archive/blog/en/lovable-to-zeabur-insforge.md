@@ -1,6 +1,9 @@
-# Migrate Lovable Projects with InsForge + Zeabur
-
-> AI redeploy made easy: MCP, Migrate Supabase, and env setup
+---
+title: Migrate Lovable Projects with InsForge + Zeabur
+description: "AI redeploy made easy: MCP, Migrate Supabase, and env setup"
+date: 2025-11-10
+author: Kyle Chung
+---
 
 ## How to Redeploy a Lovable Project on Zeabur Using an Insforge Template
 

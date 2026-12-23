@@ -1,4 +1,8 @@
-# How to Use Zeabur CLI to Deploy a Simple Flask Application
+---
+title: How to Use Zeabur CLI to Deploy a Simple Flask Application
+date: 2024-02-05
+author: Eason
+---
 
 ## Introduction
 

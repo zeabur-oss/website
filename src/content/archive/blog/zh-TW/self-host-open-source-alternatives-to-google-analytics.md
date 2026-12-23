@@ -1,4 +1,8 @@
-# Top 5 Self-Hosted, Open Source Alternatives to Google Analytics
+---
+title: Top 5 Self-Hosted, Open Source Alternatives to Google Analytics
+date: 2023-12-08
+author: Yuhang
+---
 
 ## **Introduction**
 

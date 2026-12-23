@@ -1,6 +1,9 @@
-# Raycast AI 使用指南：提高 Mac 工作效率
-
-> 精通 Mac 上的 Raycast AI：即時答案、上下文感知寫作、預設，以及通過 Zeabur AI Hub 使用自定義模型
+---
+title: Raycast AI 使用指南：提高 Mac 工作效率
+description: 精通 Mac 上的 Raycast AI：即時答案、上下文感知寫作、預設，以及通過 Zeabur AI Hub 使用自定義模型
+date: 2026-01-12
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

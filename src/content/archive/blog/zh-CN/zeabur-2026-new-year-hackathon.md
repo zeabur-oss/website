@@ -1,6 +1,9 @@
-# 2026 New Year Tech Challenge hackathon优胜名单正式公布
-
-> Zeabur New Year Tech 黑客松圆满落幕！快来看看 Reaxo、Earth Online、HireReady 这 3 个优胜项目如何脱颖而出。本文将深入介绍得奖作品的技术亮点，并分享评审点评。点击查看完整优胜名单！
+---
+title: 2026 New Year Tech Challenge hackathon优胜名单正式公布
+description: Zeabur New Year Tech 黑客松圆满落幕！快来看看 Reaxo、Earth Online、HireReady 这 3 个优胜项目如何脱颖而出。本文将深入介绍得奖作品的技术亮点，并分享评审点评。点击查看完整优胜名单！
+date: 2026-01-27
+author: Kyle Chung
+---
 
 Zeabur、MemU、Sealos、TEN Framework、OpenAgents 合办的黑客松已圆满结束，我们首先要感谢所有开发者的热情参与和卓越贡献。在这场技术挑战中，我们见证了无数杰出项目从一个点子（Idea）快速部署上线（Ship It），完美体现了活动的核心精神。本文将为大家隆重揭晓本次开发者竞赛的最终优胜者，并深入介绍他们的冠军项目。
 

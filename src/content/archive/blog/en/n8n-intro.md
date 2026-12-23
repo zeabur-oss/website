@@ -1,6 +1,9 @@
-# n8n Deployments Surpass 13,000 on Zeabur
-
-> 5 Life-Changing Automation Shortcuts
+---
+title: n8n Deployments Surpass 13,000 on Zeabur
+description: 5 Life-Changing Automation Shortcuts
+date: 2025-10-14
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

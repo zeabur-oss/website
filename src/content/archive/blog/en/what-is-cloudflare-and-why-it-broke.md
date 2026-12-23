@@ -1,6 +1,9 @@
-# What is Cloudflare? The Backbone of the Internet and the Recent Outage Explained
-
-> Understanding Cloudflare's services, how it compares to AWS and Open Source, and a technical post-mortem of the recent global outage.
+---
+title: What is Cloudflare? The Backbone of the Internet and the Recent Outage Explained
+description: Understanding Cloudflare's services, how it compares to AWS and Open Source, and a technical post-mortem of the recent global outage.
+date: 2025-12-02
+author: Kyle Chung
+---
 
 ## **What is Cloudflare?**
 

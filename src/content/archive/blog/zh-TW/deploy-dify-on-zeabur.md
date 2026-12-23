@@ -1,6 +1,9 @@
-# 在 Zeabur 上一鍵部署 Dify：零門檻構建 LLM 應用
-
-> 告別繁瑣的後端開發。本文教你如何利用 Zeabur 快速部署 Dify，幾分鐘內搭建並擴展生產級 AI Agent 和 RAG 工作流。
+---
+title: 在 Zeabur 上一鍵部署 Dify：零門檻構建 LLM 應用
+description: 告別繁瑣的後端開發。本文教你如何利用 Zeabur 快速部署 Dify，幾分鐘內搭建並擴展生產級 AI Agent 和 RAG 工作流。
+date: 2025-12-04
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

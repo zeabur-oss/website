@@ -1,6 +1,9 @@
-# MarTech AI 革命：行銷人 Vibe Code 自製短網址生成器
-
-> 感謝 Claude + MongoDB + Zeabur 讓我從科技麻瓜身份畢業了！
+---
+title: MarTech AI 革命：行銷人 Vibe Code 自製短網址生成器
+description: 感謝 Claude + MongoDB + Zeabur 讓我從科技麻瓜身份畢業了！
+date: 2025-04-01
+author: Ling Wu
+---
 
 ## 文章架構
 

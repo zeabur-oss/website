@@ -1,6 +1,9 @@
-# OpenAI 的多雲未來：擁抱 AWS 與 Google Cloud
-
-> 深入解析 OpenAI 為降低風險、獲取競爭優勢而進行的多雲基礎設施戰略轉型。
+---
+title: OpenAI 的多雲未來：擁抱 AWS 與 Google Cloud
+description: 深入解析 OpenAI 為降低風險、獲取競爭優勢而進行的多雲基礎設施戰略轉型。
+date: 2025-11-05
+author: Kyle Chung
+---
 
 ## 為何 OpenAI 要在多雲領域分散投資，以及為何你也應該這麼做
 
