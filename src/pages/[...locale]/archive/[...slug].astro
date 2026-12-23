@@ -5,8 +5,8 @@ import "../../../landing/home.css"
 import "../../../blog/prose.css"
 import "../../../archive/memorial.css"
 import { archivePaths } from "../../../archive/build-archive.ts"
-import { stories, photos } from "../../../archive/stories.ts"
-import { locales, localePrefix } from "../../../lib/urls.ts"
+import { stories, timeline } from "../../../archive/stories.ts"
+import { locales, localePrefix, siteLocale } from "../../../lib/urls.ts"
 
 export const getStaticPaths = archivePaths
 const { lang, copy, groups, removed, article, base } = Astro.props
@@ -49,6 +49,7 @@ function years<T extends { date: string }>(entries: readonly T[]) {
   }
   return [...groups].sort(([a], [b]) => b.localeCompare(a))
 }
+const locale = siteLocale(lang)
 const blog = localePrefix(lang) + "/blog"
 ---
 
@@ -64,6 +65,12 @@ const blog = localePrefix(lang) + "/blog"
           "@type": article.section === "blog" ? "BlogPosting" : "Article",
           headline: article.title,
           datePublished: article.date,
+          author: article.author
+            ? {
+                "@type": article.author === "Zeabur Team" ? "Organization" : "Person",
+                name: article.author,
+              }
+            : undefined,
         }
       : undefined
   }
@@ -93,6 +100,7 @@ const blog = localePrefix(lang) + "/blog"
         <a class="more" href={base + "#" + article.section + "-" + article.slug}>
           ← Archive
         </a>
+        {article.author && <span class="ml-4 font-bold">{article.author}</span>}
         <time class="ml-4 font-mono text-sm text-site-muted" datetime={article.date}>
           {article.date}
         </time>
@@ -110,24 +118,44 @@ const blog = localePrefix(lang) + "/blog"
       </section>
       <section class="home-section">
         <h2 class="heavy">Timeline</h2>
-        <div class="years">
-          {copy.years.map((story: string, i: number) => (
-            <>
-              <input class="sr-only" type="radio" name="year" id={"y" + i} checked={i === 0} />
-              <label for={"y" + i}>{2022 + i}</label>
-              <figure>
-                <figcaption class="lead">{story}</figcaption>
-                <a href={"/archive/photos/" + photos[i] + ".avif"}>
-                  <img
-                    src={"/archive/photos/" + photos[i] + ".avif"}
-                    alt={"Zeabur " + (2022 + i)}
-                    width="1440"
-                    height="900"
-                  />
-                </a>
-              </figure>
-            </>
-          ))}
+        <div class="timeline">
+          {timeline.map(({ photo, taken, caption, events }) => {
+            const src = "/archive/photos/" + photo + ".avif"
+            return (
+              <div class="chapter">
+                <ol>
+                  {events.map(({ date, source, text }) => (
+                    <li>
+                      <time class="font-mono" datetime={date}>
+                        {date.replace("-", ".")}
+                      </time>
+                      {source ? (
+                        <a href={base + "/" + source}>
+                          {text[locale]} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <span>{text[locale]}</span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <figure>
+                  <a href={src} data-astro-reload>
+                    <img
+                      src={src}
+                      alt={caption[locale]}
+                      width="1680"
+                      height="1050"
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption class="text-sm text-site-muted">
+                    <time datetime={taken}>{taken.replace("-", ".")}</time> · {caption[locale]}
+                  </figcaption>
+                </figure>
+              </div>
+            )
+          })}
         </div>
       </section>
       <section class="home-section border-t border-site-line">
@@ -140,7 +168,7 @@ const blog = localePrefix(lang) + "/blog"
             </a>
           ))}
         </nav>
-        <div class="grid md:grid-cols-2 gap-10">
+        <div class="grid lg:grid-cols-3 gap-10">
           {groups.map((group) => (
             <section id={group.id}>
               <h3 class="text-2xl font-bold mb-4">
@@ -161,7 +189,12 @@ const blog = localePrefix(lang) + "/blog"
                           <time class="font-mono text-sm text-site-muted">
                             {entry.date.slice(5)}
                           </time>
-                          {entry.title}
+                          <span>
+                            {entry.title}
+                            {entry.author && (
+                              <small class="block text-site-muted">{entry.author}</small>
+                            )}
+                          </span>
                         </a>
                       </li>
                     ))}

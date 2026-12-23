@@ -2,13 +2,21 @@ import { Marked } from "marked"
 import { gfmHeadingId } from "marked-gfm-heading-id"
 import sanitize from "sanitize-html"
 import { siteOrigin } from "../lib/urls.ts"
+import posts from "../content/archive/posts.json"
 import { stories } from "./stories.ts"
 
 import { readFileSync } from "node:fs"
 const marked = new Marked(gfmHeadingId())
 const read = (p: string) => readFileSync(p, "utf8")
 const prefix = (lang: string) => (lang === "en" ? "" : "/" + lang)
-type Entry = { date: string; slug: string; title: string; html?: string; md?: string }
+type Entry = {
+  date: string
+  slug: string
+  title: string
+  author?: string
+  html?: string
+  md?: string
+}
 
 function articleBody(entry: Entry) {
   const raw =
@@ -32,17 +40,21 @@ function articleBody(entry: Entry) {
 }
 
 export function archivePaths() {
-  const posts: Record<string, string> = JSON.parse(read("src/content/archive/post-dates.json"))
   return Object.entries(stories).flatMap(([lang, copy]) => {
     const base = prefix(lang) + "/archive"
-    const blog = Object.entries(posts).map(([slug, date]) => {
+    const blog: Entry[] = Object.keys(posts).map((slug) => {
       const md = postMarkdown(lang, slug)
-      return { slug, date, md, title: md.match(/^# (.+)$/m)?.[1] ?? slug }
+      return { slug, ...postMetadata(lang, slug), md, title: md.match(/^# (.+)$/m)?.[1] ?? slug }
     })
+    blog.sort((a, b) => b.date.localeCompare(a.date))
+    const newsletters: Entry[] = JSON.parse(
+      read("src/content/archive/newsletters/" + lang + ".json"),
+    )
     const changes: Entry[] = JSON.parse(read("src/content/archive/changelogs/" + lang + ".json"))
 
     const groups = [
       { name: "Blog", id: "blog", entries: blog },
+      { name: "Newsletter", id: "newsletter", entries: newsletters },
       { name: "Changelog", id: "changelog", entries: changes },
     ]
     const paths = groups.flatMap((group) =>
@@ -74,4 +86,12 @@ function archiveLinks(text: string, base: string) {
 export function postMarkdown(lang: string, slug: string) {
   const md = read("src/content/archive/blog/" + lang + "/" + slug + ".md")
   return archiveLinks(md, prefix(lang) + "/archive")
+}
+
+type Post = { date: string; author?: string; localizedDates?: Record<string, string> }
+export function postMetadata(lang: string, slug: string) {
+  const entries: Record<string, Post> = posts
+  const post = entries[slug]
+  if (!post) throw Error("Unknown archived post " + slug)
+  return { date: post.localizedDates?.[lang] ?? post.date, author: post.author || "Zeabur Team" }
 }

@@ -37,3 +37,9 @@ The December 23 snapshot contains the old public sitemaps and blog Markdown, plu
 ## Retire the hosted origin
 
 Old sitemaps expire on January 15 UTC. Keep DASHBOARD open until [#277](https://github.com/zeabur-oss/website/issues/277) confirms the export and refund deadline. Then set it to closed in src/worker/cloudflare.config.ts and add the proxied dash.zeabur.com route. Keep the OSS route and DNS for at least one year.
+
+## Archive sources
+
+- The timeline links to original announcements. Reconstructed dashboard screenshots use sample data. Their dates refer to the dashboard snapshots, not inferred feature launch dates. In order, the dashboard revisions are `c7957f9e1`, `2599622c7`, `eacfd4200`, `84ccf019a`, `0668eb1ca` and `16c3aa878`. Early milestones also use the initial Razzo commit `9e9eb0a74`, the rename `b287d3b19` and template progress `df41d2ad3`.
+- Blog bylines and dates come from the hosted site's localized MDX metadata. These are calendar dates. Use Zeabur Team for missing bylines.
+- The ten newsletter editions use the public copy from zeabur/newsletter at `5cd3d6a1f4`, the October edition at `43d5b751db` and the November 30 reminder at `3c56096aea`. Dates reflect observed message dates in UTC, which can differ from the editorial month. Keep the text and local illustrations. Exclude tracking, subscriber links and recipient data. Newsletter pages are noindex.

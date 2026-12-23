@@ -2,7 +2,8 @@ import { expect, test } from "bun:test"
 import { noindexArchive } from "../src/archive/indexing.ts"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { locales, localePrefix, siteOrigin } from "../src/lib/urls.ts"
-import { stories } from "../src/archive/stories.ts"
+import { postMetadata } from "../src/archive/build-archive.ts"
+import { stories, timeline } from "../src/archive/stories.ts"
 
 test("only archived blog HTML is eligible for indexing within the archive", () => {
   for (const prefix of ["", "/zh-TW", "/zh-CN"]) {
@@ -12,6 +13,7 @@ test("only archived blog HTML is eligible for indexing within the archive", () =
       "",
       "/",
       "/changelog/aihub-shutdown",
+      "/newsletter/2606",
       "/blog/migrate-from-zeabur.md",
       "/removed",
     ])
@@ -49,4 +51,35 @@ test("the ordinary OSS build serves localized archive posts with local AVIF imag
   )
   expect(images).toEqual(new Set(files.map((f) => "/archive/" + f)))
   for (const src of images) expect(existsSync("dist" + src)).toBe(true)
+})
+
+test("timeline references and archived mail are available in every site language", () => {
+  for (const locale of locales) {
+    const base = localePrefix(locale) + "/archive"
+    const home = readFileSync("dist" + base + "/index.html", "utf8")
+    for (const { events } of timeline) {
+      for (const event of events) {
+        if (!event.source) continue
+        expect(home).toContain('href="' + base + "/" + event.source + '"')
+        expect(existsSync("dist" + base + "/" + event.source + "/index.html")).toBe(true)
+      }
+    }
+    const editions = readdirSync("dist" + base + "/newsletter")
+    expect(editions.length).toBeGreaterThan(0)
+    for (const slug of editions) {
+      const html = readFileSync("dist" + base + "/newsletter/" + slug + "/index.html", "utf8")
+      expect(html).toContain('name="robots" content="noindex"')
+      expect(html).not.toMatch(/UNSUBSCRIBE_URL|utm_campaign=|Sent by Zeabur/i)
+    }
+    for (const name of readdirSync("src/content/archive/blog/" + locale)) {
+      const slug = name.slice(0, -3)
+      const { author, date } = postMetadata(locale, slug)
+      const html = readFileSync("dist" + base + "/blog/" + slug + "/index.html", "utf8")
+      expect(html).toContain('datetime="' + date + '"')
+      expect(html).toContain(">" + author + "</span>")
+      expect(readFileSync("dist" + base + "/blog/" + name, "utf8")).toContain(author + " · " + date)
+    }
+  }
+  expect(postMetadata("zh-TW", "n8n-intro").date).toBe("2025-10-18")
+  expect(postMetadata("en", "n8n-intro").date).toBe("2025-10-14")
 })

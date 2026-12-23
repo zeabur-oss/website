@@ -1,4 +1,4 @@
-import posts from "../content/archive/post-dates.json"
+import posts from "../content/archive/posts.json"
 import templates from "./templates.json"
 
 export type Manifest = { aliases: Record<string, string>; docs: string[]; changelogs: string[] }

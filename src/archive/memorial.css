@@ -1,63 +1,57 @@
-.memorial .years {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+.memorial .timeline {
   margin-top: 2rem;
 }
-.memorial label {
-  position: relative;
-  cursor: pointer;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--site-line-strong);
-  color: var(--site-muted);
-  font-weight: 700;
-  font-size: clamp(1rem, 2vw, 1.5rem);
+.memorial .chapter {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  border-top: 1px solid var(--site-line);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
 }
-.memorial label::after {
-  content: "";
-  position: absolute;
-  bottom: -0.32rem;
-  left: 0;
-  width: 0.64rem;
-  height: 0.64rem;
-  border-radius: 100%;
-  background: var(--site-line-strong);
+.memorial .chapter li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  line-height: 1.65;
 }
-.memorial input:checked + label,
-.memorial label:hover {
+.memorial .chapter li time {
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--site-accent);
 }
-.memorial input:checked + label::after {
-  background: var(--site-accent);
+.memorial .chapter li a span {
+  font-size: 0.85em;
+  color: var(--site-muted);
 }
-.memorial input:focus-visible + label {
-  outline: 2px solid var(--site-accent);
+.memorial .chapter li a:hover,
+.memorial .chapter li a:focus-visible {
+  color: var(--site-accent);
 }
-.memorial figure {
-  display: none;
-  grid-area: 2/1/3/-1;
-  align-items: center;
-  grid-template-columns: 5fr 7fr;
-  gap: 3.5rem;
-  margin-top: 3rem;
-}
-.memorial input:checked + label + figure {
-  display: grid;
-}
-.memorial img {
+.memorial .chapter img {
   width: 100%;
   height: auto;
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   border: 1px solid var(--site-line);
+}
+.memorial .chapter figcaption {
+  margin-top: 0.7rem;
 }
 .memorial li:target {
   outline: 2px solid var(--site-accent);
   scroll-margin-top: 10rem;
 }
 @media (max-width: 767px) {
-  .memorial figure {
+  .memorial .chapter {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-top: 2rem;
+    gap: 1rem;
+  }
+  .memorial .chapter li {
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.65rem;
   }
   .memorial .home-hero h1 span {
     display: block;
