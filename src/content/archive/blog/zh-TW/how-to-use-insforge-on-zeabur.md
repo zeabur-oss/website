@@ -207,4 +207,4 @@ Zeabur 使用 **按量付費模型**。對於執行 Insforge 和 PostgreSQL 的�
 現在你可以完全專注於構建出色的產品。
 
 **立即在 Zeabur 上部署 Insforge**
-<video src="https://cdn-console.zeabur.com/f/brrUV/insforge%20demo.mov" controls />
+[InsForge 操作示範 (MOV)](https://cdn.zeabur.com/insforge%20partnerships/insforge%20demo.mov)

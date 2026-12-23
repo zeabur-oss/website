@@ -43,16 +43,7 @@ Zeabur 解决了*基础设施*问题——自动处理 serverless 部署、网�
 2. **通过 MCP 连接：** 使用 Model Context Protocol 将你的 AI Agent（例如 **Cursor**）连接到 InsForge。
 3. **由 Agent 接管：** 由于 InsForge 是 **Agent-Native**，你的 AI 可以阅读文档、理解 API 模式，并自主执行后端任务。
 
-<figure className="markdown-image">
-  <video
-    src="https://cdn.zeabur.com/zeabur%20insforge.mp4"
-    controls
-    playsInline
-    preload="metadata"
-    className="mt-8 w-full rounded-xl shadow-lg transition-all duration-200 hover:shadow-2xl sm:mt-12 lg:mt-16 lg:hover:scale-105"
-  />
-  <figcaption>zeabur insforge.mp4</figcaption>
-</figure>
+[Zeabur × InsForge 演示视频 (MP4)](https://cdn.zeabur.com/zeabur%20insforge.mp4)
 
 ## 在 Zeabur 上使用 InsForge：关键特性
 

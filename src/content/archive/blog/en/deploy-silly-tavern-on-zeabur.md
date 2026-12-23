@@ -171,16 +171,7 @@ That's it! Your personal SillyTavern is now live. You can start interacting with
 
 ![Step 7](/archive/images/198bb61e76a51ecd.avif)
 
-<figure className="markdown-image">
-  <video
-    src="https://cdn.zeabur.com/Silly%20Tavern%20Basic%20Usage%20without%20zoom%20in%20zoom%20out.mp4"
-    controls
-    playsInline
-    preload="metadata"
-    className="mt-8 w-full rounded-xl shadow-lg transition-all duration-200 hover:shadow-2xl sm:mt-12 lg:mt-16 lg:hover:scale-105"
-  />
-  <figcaption>Silly Tavern Basic Usage demo</figcaption>
-</figure>
+[SillyTavern walkthrough (MP4)](https://cdn.zeabur.com/Silly%20Tavern%20Basic%20Usage%20without%20zoom%20in%20zoom%20out.mp4)
 
 ### Unleash More Power with Extensions
 

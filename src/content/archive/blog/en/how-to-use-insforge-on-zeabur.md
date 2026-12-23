@@ -228,4 +228,4 @@ You are now free to focus entirely on building a great product.
 
 **Deploy Insforge on Zeabur Now**
 
-<video src="https://cdn-console.zeabur.com/f/brrUV/insforge%20demo.mov" controls />
+[InsForge walkthrough (MOV)](https://cdn.zeabur.com/insforge%20partnerships/insforge%20demo.mov)

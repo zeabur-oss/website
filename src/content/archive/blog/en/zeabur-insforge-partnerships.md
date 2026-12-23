@@ -42,16 +42,7 @@ The result? A backend your agent can actually 'understand,' manipulate, and scal
 2. **Connect via MCP:** Connect your AI Agent (e.g., **Cursor**) to InsForge using the Model Context Protocol.
 3. **The Agent Takes Over:** Because InsForge is **Agent-Native**, your AI reads the documentation, understands API patterns, and executes backend tasks autonomously.
 
-<figure className="markdown-image">
-  <video
-    src="https://cdn.zeabur.com/zeabur%20insforge.mp4"
-    controls
-    playsInline
-    preload="metadata"
-    className="mt-8 w-full rounded-xl shadow-lg transition-all duration-200 hover:shadow-2xl sm:mt-12 lg:mt-16 lg:hover:scale-105"
-  />
-  <figcaption>zeabur insforge.mp4</figcaption>
-</figure>
+[Zeabur × InsForge demo (MP4)](https://cdn.zeabur.com/zeabur%20insforge.mp4)
 
 ## Key Features of the InsForge Backend on Zeabur
 

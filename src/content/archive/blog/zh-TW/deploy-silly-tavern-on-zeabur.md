@@ -170,16 +170,7 @@ Zeabur 現在將接管並為您處理整個部署過程。您將看到一個狀�
 
 ![Step 7](/archive/images/198bb61e76a51ecd.avif)
 
-<figure className="markdown-image">
-  <video
-    src="https://cdn.zeabur.com/Silly%20Tavern%20Basic%20Usage%20without%20zoom%20in%20zoom%20out.mp4"
-    controls
-    playsInline
-    preload="metadata"
-    className="mt-8 w-full rounded-xl shadow-lg transition-all duration-200 hover:shadow-2xl sm:mt-12 lg:mt-16 lg:hover:scale-105"
-  />
-  <figcaption>Silly Tavern 基本使用示範</figcaption>
-</figure>
+[SillyTavern 操作示範 (MP4)](https://cdn.zeabur.com/Silly%20Tavern%20Basic%20Usage%20without%20zoom%20in%20zoom%20out.mp4)
 
 ### 通過擴充功能釋放更多力量
 
