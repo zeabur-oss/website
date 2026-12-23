@@ -129,3 +129,9 @@ test("every docs page links to its built Markdown copy", () => {
   }
   expect(missing).toEqual([])
 })
+
+test("robots.txt names the sitemap of this site", () => {
+  expect(readFileSync(join(dist, "robots.txt"), "utf8")).toContain(
+    `Sitemap: ${siteOrigin}/sitemap-index.xml`,
+  )
+})

@@ -3,10 +3,6 @@ title: Zeabur Server pricing update — with a transition credit
 date: 2026-05-29
 ---
 
-Pricing Update · Effective June 1, 2026
-
-## **Zeabur Server pricing update — with a transition credit**
-
 Hi Zeabur builder,
 
 Thanks for choosing Zeabur. We want to give you a heads-up on a pricing change for some of our Server plans.
@@ -19,7 +15,7 @@ Cloud infrastructure costs and our platform scale have shifted since the origina
 
 Full updated price list: zeabur.com/en-US/pricing/server-price-update
 
-Transition · We’ll cover one cycle of the difference
+## Transition · We’ll cover one cycle of the difference
 
 We know any price change takes time to adjust to. For each affected Server, we’ll credit you the full delta for one billing cycle, so you have room to plan your next move.
 

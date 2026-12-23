@@ -3,9 +3,7 @@ title: Can your AI agent run your servers yet? Zeabur's two April updates
 date: 2026-04-20
 ---
 
-From Vibe Coding to Vibe Deploy
-
-## **Your coding agent can now manage your servers**
+## Your coding agent can now manage your servers
 
 Dear Builder,
 
@@ -16,20 +14,22 @@ This note goes to the 14,000+ builders shipping on Zeabur this month. Two major 
 
 Today's email covers the first.
 
-Update 1 · Today
+## Update 1 · Today
 
 Agent Skills is the first concrete product in our Agentic DevOps direction — your agent can write an entire ticketing system but can't spin up a server, and Skills fills that gap; install it and Claude Code can rent servers, deploy, enable AI, manage databases, and register domains, all from the terminal.
 
-## One command, installed
+### One command, installed
 
 Open terminal, paste:
 
-`claude plugin marketplace add zeabur/agent-skills
-claude plugin install zeabur@zeabur`
+```bash
+claude plugin marketplace add zeabur/agent-skills
+claude plugin install zeabur@zeabur
+```
 
 Claude Code immediately gains **28 callable skills** — servers, deployment, AI Hub, domains, databases, debugging.
 
-## How big is the gap?
+### How big is the gap?
 
 | Task              | Traditional                     | Agent Skills                  |
 | ----------------- | ------------------------------- | ----------------------------- |
@@ -39,17 +39,17 @@ Claude Code immediately gains **28 callable skills** — servers, deployment, AI
 | Buy + bind domain | 4 interfaces, 20 min            | One sentence, 2 min           |
 | Debug             | SSH, read logs, edit config     | One sentence, auto-diagnose   |
 
-## Zero to production in one message
+### Zero to production in one message
 
 Paste this into Claude Code:
 
-`Rent me a 2 vCPU / 4 GB server on Hetzner Helsinki, then deploy my current project to it. After deployment, enable AI Hub, add email sending, buy myapp.dev and bind it, and finally deploy a PostgreSQL database linked to my app.`
+> Rent me a 2 vCPU / 4 GB server on Hetzner Helsinki, then deploy my current project to it. After deployment, enable AI Hub, add email sending, buy myapp.dev and bind it, and finally deploy a PostgreSQL database linked to my app.
 
 Runs in order: server → deploy → AI Hub → email → domain → database linked via `DATABASE_URL`; $9/month + $8.99/year, zero dashboards.
 
 Skills is iterating weekly — we invite you to [become a contributor](https://github.com/zeabur/agent-skills) and make your agent smarter. Want the full 28-skill capability map?
 
-Update 2 · This Wednesday
+## Update 2 · This Wednesday
 
 Agent Skills ships weekly — when your agent actually takes over deploy, ops, databases, and debugging, the shape of "a plan" has to change too.
 
@@ -68,6 +68,5 @@ Why redesign? The next phase of DevOps isn't one person grinding against a termi
 
 Dropping this Wednesday — the upgrade button isn't live yet, we wanted to tell you what we're thinking first; launch day will open a short window with the best upgrade path for long-time Zeabur users.
 
-Keep building,
-
+Keep building,\
 Yuanlin & Team Zeabur

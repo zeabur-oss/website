@@ -3,15 +3,13 @@ title: Build, like a Pro · new pricing $19
 date: 2026-04-22
 ---
 
-The Launch · Apr 22
-
 Dear Builder,
 
 Monday I told you Skills lets your agent push to prod with you. Today we're shipping two things — **Pro Plan at $19 / month is live**, and we've reorganized Dev and Team along with it.
 
 Here's what changed.
 
-New · Pro Plan · $19 / mo
+## Pro Plan · $19 / mo
 
 Before today, jumping from Dev to Team meant going from $5 straight to $79 — nothing in between. Pro fills that layer. It's for the builder pushing Agentic DevOps to the edge, solo, before seats become the thing that matters.
 
@@ -28,14 +26,14 @@ Who it's for: one person building a side project, SaaS, or AI agent product that
 
 ## What changed in Dev and Team
 
-Dev · $5 / mo
+### Dev · $5 / mo
 
 - Now includes a **14-day free trial**, same terms as Pro — one per account
 - Zeabur AI access moved down into Dev
 - Database backup import / export and domain purchase are in
 - Account security: IP allow-listing (WAF)
 
-Team · $79 / mo
+### Team · $79 / mo
 
 - **3 Pro-level seats included** — not "Dev, but bigger." Three Pro-tier seats plus real collaboration.
 - 90-day log retention · unlimited bound external servers
@@ -47,7 +45,7 @@ Full tier comparison on the pricing page.
 
 ## Launch window: up to $80 in vouchers
 
-A · Upgrade bonus · Apr 22 – May 22
+### A · Upgrade bonus · Apr 22 – May 22
 
 Upgrade to a tier your account hasn't hit before. Once the first monthly charge clears, a voucher drops into your balance:
 
@@ -55,12 +53,11 @@ Upgrade to a tier your account hasn't hit before. Once the first monthly charge 
 - Upgrade to Pro · **$14** voucher
 - Upgrade to Team · **$50** voucher
 
-B · Recharge × 1.5 · Apr 22 – 30
+### B · Recharge × 1.5 · Apr 22 – 30
 
 First cash top-up of $10 or more (Stripe / Alipay) gets a flat 1.5× multiplier. One-time per account; later top-ups don't re-qualify. Cap at $30 voucher (max out at $60 recharged).
 
 Example: top up $20, get a $10 voucher, land at $30 balance. Top up $45, get $22.50, land at $67.50.
 
-Keep building,
-
+Keep building,\
 Yuanlin & Team Zeabur

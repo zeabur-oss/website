@@ -3,17 +3,13 @@ title: Update to shared cluster free credit (effective June 1, 2026)
 date: 2026-05-29
 ---
 
-Billing Update · Effective June 1, 2026
-
-## **A change to shared cluster free credit**
-
 Hi Zeabur builder,
 
 Thanks for building with Zeabur. We want to give you a heads-up on a billing change for the shared cluster.
 
 Every shared cluster user got a $5 USD monthly credit, you might as well see it as Zeabur subsidizing the usage. If your resource usage stayed below $5, you paid nothing extra; only after that did metered billing kick in.
 
-What changes · June 1, 2026
+## What changes · June 1, 2026
 
 Shared cluster usage will be billed directly by actual consumption, same as the way dedicated cluster works today. The $5 USD monthly credit will soon be abolished.
 

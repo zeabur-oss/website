@@ -3,10 +3,6 @@ title: "Zeabur moving reminder | Finish today (Nov 30): move your services to yo
 date: 2026-11-30
 ---
 
-Moving guide
-
-## **Finish today (Nov 30): move your services to your own server with Zeabur OSS**
-
 Dear Builder,
 
 You currently have services running on Zeabur. Here is the schedule ahead:
@@ -29,6 +25,5 @@ Aim to finish the move today (November 30). The later you start, the less time y
 
 Shared cluster services will be paused on December 1, and dedicated servers may expire before December 31. Start the move as early as possible, and allow time to test on the new server before scheduling the switch.
 
-Keep building,
-
+Keep building,\
 Zeabur Team
