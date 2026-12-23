@@ -27,20 +27,22 @@ test("OSS and www use the final URL, including aliases", () => {
     check("oss.zeabur.com" + source, target)
   expect(route(new URL("https://oss.zeabur.com/robots.txt")).status).toBe(200)
   check("www.zeabur.com/en-US/templates/jp88un/", "/catalog/templates/n8n")
-  check("www.zeabur.com/ja-JP/blogs/test.md", "/ja-JP/blog/legacy/test.md")
+  check("www.zeabur.com/ja-JP/blogs/test.md", "/ja-JP/archive#blog-test")
 })
 test("docs coexist with old locale prefixes", () => {
-  check("docs.zeabur.com/", root)
-  check("docs.zeabur.com/zh-TW/get-started/?utm_source=a", "/zh-TW" + guide + "?utm_source=a")
-  check("zeabur.com/docs/es-ES/", root)
-  check("zeabur.com/docs/zh-CN/deploy/nodejs", "/zh-CN" + guide)
-  check("zeabur.com/docs/en-US/marketplace/JP88UN", "/catalog/templates/n8n")
+  check("zeabur.com/pricing", "/archive")
+  check(
+    "zeabur.com/zh-TW/changelogs/test?utm_source=a",
+    "/zh-TW/archive?utm_source=a#changelog-test",
+  )
   check("zeabur.com/zh-TW/docs/catalog/", "/zh-TW/docs/catalog")
   for (const path of [
     "docs.zeabur.com/zh-TW/legal/billing",
     "zeabur.com/docs/en-US/terms-of-service",
     "zeabur.com/zh-CN/docs/privacy-policy",
-    "zeabur.com/pricing",
+    "zeabur.com/docs",
+    "docs.zeabur.com/",
+    "zeabur.com/docs/en-US/deploy/nodejs",
     "zeabur.com/templates/8MPTQU",
   ])
     expect(route(new URL("https://" + path)).status).toBe(410)
@@ -60,7 +62,7 @@ test("origin routes take precedence until explicitly retired", () => {
     expect(route(new URL(apex + path)).status).toBe(0)
   expect(route(new URL(apex + "/projects?token=a"), "closed")).toEqual({
     status: 302,
-    location: apex + "/blog/legacy/zeabur-is-shutting-down",
+    location: apex + "/archive",
   })
   expect(route(new URL(apex + "/graphql"), "final").status).toBe(410)
   expect(route(new URL(apex + "/templates/JP88UN/deploy"), "closed").location).toBe(

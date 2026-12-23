@@ -1,0 +1,9 @@
+{
+  "name": "zeabur-apex",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "vite": "8.4.2"
+  }
+}

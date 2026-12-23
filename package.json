@@ -2,6 +2,9 @@
   "name": "zeabur-oss-website",
   "version": "0.0.0",
   "private": true,
+  "workspaces": [
+    "migration"
+  ],
   "type": "module",
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",
@@ -64,7 +67,6 @@
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vfile": "6.0.3",
-    "wrangler": "4.173.1"
+    "vfile": "6.0.3"
   }
 }

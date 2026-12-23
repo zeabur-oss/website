@@ -15,7 +15,7 @@ export default {
     if (result.location) return Response.redirect(result.location, result.status)
     if (result.status !== 200) return new Response(null, { status: result.status })
     const response = await env.ASSETS.fetch(request)
-    if (!url.pathname.includes("/blog/legacy")) return response
+    if (!url.pathname.includes("/archive")) return response
     const archived = new Response(response.body, response)
     archived.headers.set("X-Robots-Tag", "noindex")
     return archived

@@ -3,8 +3,7 @@ import templates from "./templates.json"
 export type Manifest = { aliases: Record<string, string>; docs: string[] }
 export type Phase = "open" | "closed" | "final"
 const origin = "https://zeabur.com"
-const guide = "/docs/zeabur/get-started/from-zeabur-com"
-const notice = "/blog/legacy/zeabur-is-shutting-down"
+const notice = "/archive"
 const language = /^\/(zh-TW|zh-CN|en-US|ja-JP|id-ID|es-ES)(?=\/|$)/i
 const languages = ["zh-TW", "zh-CN", "en-US", "ja-JP", "id-ID", "es-ES"]
 const dashboard =
@@ -56,36 +55,26 @@ export function router(manifest: Manifest) {
     if (!docsHost && (api.test(path) || dashboard.test(path))) {
       if (phase === "open") return hostname === "zeabur.com" ? { status: 0 } : redirect(pathname)
       if (api.test(path)) return gone
-      if (path === "/agent") return redirect(prefix + guide)
       if (!path.startsWith("/templates/"))
         return redirect(archive + notice, phase === "final" ? 301 : 302, "")
     }
     if (!docsHost && sitemap.test(key)) return keepMaps ? direct(key) : gone
-    if (!docsHost && /^\/blog\/legacy(?:\/|$)/.test(path)) return direct(archive + path)
+    if (!docsHost && /^\/archive(?:\/|$)/.test(path)) return direct(archive + path)
     const canonical = path === "/" ? prefix || "/" : prefix + path
-    if (!docsHost) {
-      const alias = aliases.get(canonical)
-      if (alias) return redirect(alias)
-      if (pages.has(canonical)) return direct(canonical)
+    // Only the OSS host owns /docs as an alias. The hosted docs have retired.
+    if (docsHost) return gone
+    if (pages.has(canonical)) return direct(canonical)
+    if (path === "/docs") return gone
+    const alias = aliases.get(canonical)
+    if (alias) return redirect(alias)
+    if (path.startsWith("/docs/")) return gone
+    const section = path.match(/^\/(blogs|changelogs)(?:\/([^/]+))?\/?$/)
+    if (section) {
+      const group = section[1] === "blogs" ? "blog" : "changelog"
+      const slug = section[2]?.replace(/\.md$/, "")
+      const anchor = slug && /^[\w-]+$/.test(slug) ? group + "-" + slug : group
+      return redirect(archive + "/archive", 301, search + "#" + anchor)
     }
-    if (docsHost || /^\/docs(?:\/|$)/.test(path)) {
-      const inner = split(path.replace(/^\/docs(?=\/|$)/, "") || "/")
-      const locale = inner.prefix || prefix
-      if (
-        /^\/(?:legal|terms-of-service|privacy-policy|billing-terms|terms-of-billing)(?:[/.]|$)/.test(
-          inner.path,
-        )
-      )
-        return gone
-      if (inner.path === "/") return redirect(locale + "/docs/zeabur")
-      if (/^\/marketplace(?:\/|$)/.test(inner.path)) {
-        const slug = codes.get(inner.path.split("/")[2]?.toUpperCase() ?? "")
-        return redirect(locale + (slug ? "/catalog/templates/" + slug : "/catalog/browse"))
-      }
-      return redirect(locale + guide)
-    }
-    if (path === "/blogs") return redirect(prefix + "/blog")
-    if (path.startsWith("/blogs/")) return redirect(archive + "/blog/legacy" + path.slice(6))
     if (path === "/templates/search") return redirect(prefix + "/catalog/browse", 301, "")
     if (path === "/templates") {
       const params = new URLSearchParams(search)
@@ -97,26 +86,13 @@ export function router(manifest: Manifest) {
       const slug = codes.get(template[1]?.toUpperCase() ?? "")
       return slug ? redirect(prefix + "/catalog/templates/" + slug) : gone
     }
+    if (/^\/(?:404|500)$/.test(path)) return { status: 404 }
     if (
-      /^\/(?:pricing|about|changelogs|careers|events|terms-of-service|privacy-policy|billing-terms|legal)(?:\/|$)/.test(
+      /^\/(?:pricing|about|changelogs|careers|events|terms-of-service|privacy-policy|billing-terms|legal|product|providers|forum|skills|claude-code|blogs)(?:\/|$)/.test(
         path,
       )
     )
-      return gone
-    if (/^\/(?:404|500)$/.test(path)) return { status: 404 }
-    if (path.startsWith("/forum")) return redirect(archive + notice)
-    if (path === "/skills" || path === "/claude-code")
-      return { status: 301, location: "https://github.com/zeabur-oss/skills" + search }
-    if (/^\/providers(?:\/|$)/.test(path))
-      return redirect(
-        prefix +
-          (/^\/providers(?:\/(?:aws|aws_eks|gcp))?$/.test(path)
-            ? "/use-cases/from-cloud"
-            : "/use-cases/hosts"),
-      )
-    if (/^\/product\/(?:vps|managed-clusters|dedicated-server)$/.test(path))
-      return redirect(prefix + "/use-cases/hosts")
-    if (path.startsWith("/product/")) return redirect(prefix + "/zeabur", 302)
+      return redirect(archive + "/archive")
     return direct(canonical)
   }
 }

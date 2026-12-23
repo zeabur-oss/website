@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" font-family="Inter, 'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5L9 5L1 8.5Z" fill="#8a8f98"/></marker></defs>
+<rect x="0.5" y="0.5" width="409" height="289" rx="10" fill="none" stroke="#8a8f98" stroke-opacity=".55"/>
+<text x="24" y="34" font-size="14" font-weight="600" fill="#7c7c88">一般的なプラットフォーム</text>
+<rect x="135.0" y="66" width="140" height="40" rx="20" fill="#1c1b24" stroke="#8a8f98"/>
+<text x="205.0" y="91" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">万能の鍵</text>
+<path d="M205.0 106V122H80.0V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M205.0 106V122H205.0V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M205.0 106V122H330.0V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="80.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">A のサービス</text>
+<rect x="149.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="205.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">B のサービス</text>
+<rect x="274.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="330.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">C のサービス</text>
+<foreignObject x="24" y="242" width="362" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.45 Inter, 'Noto Sans JP', 'Hiragino Sans', sans-serif;color:#7c7c88">鍵を盗まれると、すべてのサービスが危険に</div></foreignObject>
+<rect x="430.5" y="0.5" width="409" height="289" rx="10" fill="none" stroke="#8a8f98" stroke-opacity=".55"/>
+<text x="454" y="34" font-size="14" font-weight="600" fill="#7F00FF">Zeabur OSS</text>
+<rect x="470.0" y="66" width="80" height="40" rx="20" fill="#7F00FF"/>
+<text x="510.0" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">通行証</text>
+<path d="M510.0 106V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="595.0" y="66" width="80" height="40" rx="20" fill="#7F00FF"/>
+<text x="635.0" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">通行証</text>
+<path d="M635.0 106V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="720.0" y="66" width="80" height="40" rx="20" fill="#7F00FF"/>
+<text x="760.0" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">通行証</text>
+<path d="M760.0 106V174" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="454.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="510.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">A のサービス</text>
+<rect x="579.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="635.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">B のサービス</text>
+<rect x="704.0" y="176" width="112.0" height="56" rx="8" fill="#f4f3f8" stroke="#c9c8d2"/>
+<text x="760.0" y="209" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1b24">C のサービス</text>
+<foreignObject x="454" y="242" width="362" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.45 Inter, 'Noto Sans JP', 'Hiragino Sans', sans-serif;color:#7c7c88">通行証は自分のプロジェクトにしか使えず、すぐに期限切れ</div></foreignObject>
+</svg>

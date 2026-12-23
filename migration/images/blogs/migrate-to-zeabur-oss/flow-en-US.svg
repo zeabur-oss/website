@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 424" width="840" height="424" font-family="Inter, 'Noto Sans TC', 'PingFang TC', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5L9 5L1 8.5Z" fill="#8a8f98" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="431" height="168" rx="10" fill="none" stroke="#8a8f98" stroke-opacity=".55" stroke-width="1"/>
+<text x="28" y="28" text-anchor="start" font-size="13" font-weight="600" fill="#7c7c88">Zeabur</text>
+<rect x="1" y="213" width="838" height="210" rx="10" fill="none" stroke="#8a8f98" stroke-opacity=".55" stroke-width="1"/>
+<text x="812" y="240" text-anchor="end" font-size="13" font-weight="600" fill="#7c7c88">Zeabur OSS・your server</text>
+<rect x="28" y="45" width="172" height="104" rx="8" fill="#f4f3f8" stroke="#c9c8d2" stroke-width="1"/>
+<circle cx="58" cy="71" r="10" fill="none" stroke="#9a99a6" stroke-width="1"/>
+<text x="58" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1b24">1</text>
+<text x="48" y="107" font-size="14" font-weight="600" fill="#1c1b24">Your Zeabur</text>
+<text x="48" y="126" font-size="14" font-weight="600" fill="#1c1b24">project</text>
+<rect x="232" y="45" width="172" height="104" rx="8" fill="#f4f3f8" stroke="#c9c8d2" stroke-width="1"/>
+<circle cx="262" cy="71" r="10" fill="none" stroke="#9a99a6" stroke-width="1"/>
+<text x="262" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1b24">2</text>
+<text x="252" y="107" font-size="14" font-weight="600" fill="#1c1b24">Back up data and</text>
+<text x="252" y="126" font-size="14" font-weight="600" fill="#1c1b24">env variables</text>
+<rect x="28" y="257" width="172" height="146" rx="8" fill="#7F00FF" stroke="#7F00FF" stroke-width="1"/>
+<circle cx="58" cy="283" r="10" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="58" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">3</text>
+<text x="48" y="319" font-size="14" font-weight="600" fill="#ffffff">Install Zeabur OSS</text>
+<text x="48" y="338" font-size="14" font-weight="600" fill="#ffffff">on your server</text>
+<text x="48" y="363" font-size="12" fill="#eadcff">Paste one sentence into</text>
+<text x="48" y="379" font-size="12" fill="#eadcff">an AI assistant</text>
+<rect x="232" y="257" width="172" height="146" rx="8" fill="#f4f3f8" stroke="#c9c8d2" stroke-width="1"/>
+<circle cx="262" cy="283" r="10" fill="none" stroke="#9a99a6" stroke-width="1"/>
+<text x="262" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1b24">4</text>
+<text x="252" y="319" font-size="14" font-weight="600" fill="#1c1b24">Recreate services</text>
+<text x="252" y="338" font-size="14" font-weight="600" fill="#1c1b24">and templates</text>
+<rect x="436" y="257" width="172" height="146" rx="8" fill="#f4f3f8" stroke="#c9c8d2" stroke-width="1"/>
+<circle cx="466" cy="283" r="10" fill="none" stroke="#9a99a6" stroke-width="1"/>
+<text x="466" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1b24">5</text>
+<text x="456" y="319" font-size="14" font-weight="600" fill="#1c1b24">Restore data</text>
+<text x="456" y="338" font-size="14" font-weight="600" fill="#1c1b24">and test</text>
+<rect x="640" y="257" width="172" height="146" rx="8" fill="#f4f3f8" stroke="#c9c8d2" stroke-width="1"/>
+<circle cx="670" cy="283" r="10" fill="none" stroke="#9a99a6" stroke-width="1"/>
+<text x="670" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#1c1b24">6</text>
+<text x="660" y="319" font-size="14" font-weight="600" fill="#1c1b24">Switch your</text>
+<text x="660" y="338" font-size="14" font-weight="600" fill="#1c1b24">domains</text>
+<path d="M210 97H222" stroke="#8a8f98" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M210 330H222" stroke="#8a8f98" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M414 330H426" stroke="#8a8f98" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M618 330H630" stroke="#8a8f98" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M318 157V183Q318 191 310 191H122Q114 191 114 199V249" stroke="#8a8f98" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+</svg>
