@@ -88,9 +88,9 @@ const blog = localePrefix(lang) + "/blog"
   </Fragment>
   {removed ? (
     <section class="wrap removed-page">
-      <p class="font-mono text-site-accent mb-5">410 Gone</p>
+      <p class="eyebrow">410 Gone</p>
       <h1 class="heavy text-balance">{title}</h1>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="removed-actions">
         <a href={origin + homeUrl(locale)} class="button primary large" data-astro-reload>
           {home}
           <Icon name="arrow_right" class="go" />
@@ -135,20 +135,25 @@ const blog = localePrefix(lang) + "/blog"
         <h1 class="heavy mega">
           Zeabur <span class="text-site-accent whitespace-nowrap">2022 — 2026</span>
         </h1>
-        <p class="lead mt-6">{copy.thanks}</p>
+        <p class="memorial-thanks">{copy.thanks}</p>
       </section>
       <section class="home-section">
         <h2 class="heavy">Timeline</h2>
         <div class="timeline">
-          {timeline.map(({ photo, taken, caption, events }) => {
+          {timeline.map(({ photo, taken, caption, events }, i) => {
             const src = "/archive/photos/" + photo + ".avif"
+            const year = taken.slice(0, 4)
+            // Two chapters cover 2026; the second continues under the same numeral.
+            const continued = timeline[i - 1]?.taken.startsWith(year)
             return (
-              <div class="chapter">
+              <div class:list={["chapter", continued && "continued"]}>
+                {!continued && <h3 class="heavy">{year}</h3>}
                 <ol>
                   {events.map(({ date, source, text }) => (
                     <li>
                       <time class="font-mono" datetime={date}>
-                        {date.replace("-", ".")}
+                        <span>{date.slice(0, 4)}.</span>
+                        {date.slice(5)}
                       </time>
                       {source ? (
                         <a href={localePrefix(locale) + source}>
@@ -221,7 +226,7 @@ const blog = localePrefix(lang) + "/blog"
         </archive-index>
       </section>
       <section id="contact" class="archive-contact border-t border-site-line">
-        <h2 class="text-site-muted text-balance">{contact}</h2>
+        <h2 class="text-balance">{contact}</h2>
         <a href="mailto:contact@zeabur.com">
           contact@zeabur.com
           <Icon name="arrow_right_up" />
