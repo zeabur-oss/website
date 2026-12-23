@@ -45,6 +45,7 @@ const date = dateFormat(locale, "long")
       </span>
       <slot name="extra" />
     </p>
+    <slot name="notice" />
     <PostToc headings={headings} label={t.toc} variant="inline" />
   </header>
   {Astro.slots.has("cover") && (

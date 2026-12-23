@@ -35,7 +35,9 @@ test("the ordinary OSS build serves localized archive posts with local AVIF imag
     expect(removed).toContain('href="https://zeabur.com' + home + '" class="button primary large"')
     expect(removed).toContain('href="https://zeabur.com' + base + '" class="button large"')
     const index = readFileSync("dist" + localePrefix(lang) + "/blog/index.html", "utf8")
-    expect(index).toContain('href="' + base + '"')
+    const archiveLink = index.indexOf('href="' + base + '"')
+    expect(archiveLink).toBeGreaterThan(index.indexOf('class="blog-cards"'))
+    expect(archiveLink).toBeGreaterThan(index.indexOf('/rss.xml"'))
     for (const file of readdirSync("dist" + base, { recursive: true, encoding: "utf8" })) {
       if (!file.endsWith("index.html")) continue
       const html = readFileSync("dist" + base + "/" + file, "utf8")

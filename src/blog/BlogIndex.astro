@@ -33,9 +33,6 @@ const date = dateFormat(locale, "medium")
       <Icon name="rss" />
       {t.rss}
     </a>
-    <a class="more" href={localePrefix(locale) + "/archive"}>
-      Zeabur 2022 — 2026 ↗
-    </a>
   </section>
 
   <section class="wrap grid gap-4 pb-(--section-space)" aria-label={t.title}>
@@ -86,5 +83,11 @@ const date = dateFormat(locale, "medium")
         ))}
       </ul>
     )}
+    <a class="blog-archive" href={localePrefix(locale) + "/archive"}>
+      <Icon name="archive" />
+      <span>{t.archive}</span>
+      <span class="font-mono text-site-muted">2022–2026</span>
+      <Icon name="arrow_right" />
+    </a>
   </section>
 </Site>

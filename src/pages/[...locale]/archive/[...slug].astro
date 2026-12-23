@@ -16,9 +16,10 @@ const messages: Record<string, string[]> = {
     "Go to homepage",
     "Looking for the original Zeabur?",
     "Questions about the original Zeabur?",
-    "Current blog",
-    "Zeabur hosted edition archive",
-    "This article is no longer updated. Instructions may differ in Zeabur OSS.",
+    "Read the current blog",
+    "From Zeabur’s hosted edition",
+    "No longer updated. Some details may not apply to the open-source edition.",
+    "archive",
   ],
   "zh-TW": [
     "這個頁面已經被刪除了。",
@@ -26,8 +27,9 @@ const messages: Record<string, string[]> = {
     "在找原本的 Zeabur 嗎？",
     "對於原本的 Zeabur，有任何聯絡事項嗎？",
     "閱讀開源版部落格",
-    "Zeabur 託管版封存文章",
-    "本文已停止更新，操作步驟可能不適用於開源版。",
+    "Zeabur 託管版時期的文章",
+    "內容已停止更新，部分資訊可能不適用於開源版。",
+    "封存",
   ],
   "zh-CN": [
     "这个页面已被删除。",
@@ -35,11 +37,13 @@ const messages: Record<string, string[]> = {
     "在找原来的 Zeabur 吗？",
     "有关原来的 Zeabur，需要联系我们吗？",
     "阅读开源版博客",
-    "Zeabur 托管版历史文章",
-    "本文已停止更新，操作步骤可能不适用于开源版。",
+    "Zeabur 托管版时期的文章",
+    "内容已停止更新，部分信息可能不适用于开源版。",
+    "归档",
   ],
 }
-const [title = "", home, action, contact, current, label, hint] = messages[lang] ?? []
+const [title = "", home, action, contact, current, label, hint, archive] = messages[lang] ?? []
+const collection = groups.find((group) => group.id === article?.section)?.name
 const to = (id: string) =>
   (id === "en" ? "" : "/" + id) +
   "/archive" +
@@ -110,21 +114,21 @@ const blog = localePrefix(lang) + "/blog"
       published={article.date}
       headings={article.headings}
       backHref={base + "#" + article.section + "-" + article.slug}
-      backLabel="Archive"
+      backLabel={collection + " " + archive}
     >
       {article.author && (
         <span slot="author" class="font-semibold text-site-text">
           {article.author}
         </span>
       )}
-      <aside class="archive-notice">
-        <Icon name="archive" />
+      <aside slot="notice" class="archive-notice">
         <div>
           <strong>{label}</strong>
           <p>{hint}</p>
         </div>
         <a href={blog}>
-          {current} <Icon name="arrow_right" />
+          {current}
+          <Icon name="arrow_right" />
         </a>
       </aside>
       <Fragment set:html={article.body} />
