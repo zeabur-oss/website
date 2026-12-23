@@ -16,6 +16,6 @@ node_modules
 /.cloudflare
 /.wrangler
 
-/migration/dist
-/migration/.cloudflare
-/migration/.wrangler
+/src/worker/dist
+/src/worker/.cloudflare
+/src/worker/.wrangler

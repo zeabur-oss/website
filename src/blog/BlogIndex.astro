@@ -3,7 +3,7 @@ import "./blog.css"
 import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
-import { blogUrl, siteLocale } from "../lib/urls.ts"
+import { blogUrl, siteLocale, localePrefix } from "../lib/urls.ts"
 import { authors } from "./authors.ts"
 import { dateFormat, postSlug, postsFor, postUrl } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
@@ -32,6 +32,9 @@ const date = dateFormat(locale, "medium")
     <a class="more" href={`${blogUrl(locale)}/rss.xml`}>
       <Icon name="rss" />
       {t.rss}
+    </a>
+    <a class="more" href={localePrefix(locale) + "/archive"}>
+      Zeabur 2022 — 2026 ↗
     </a>
   </section>
 

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "workspaces": [
-    "migration"
+    "src/worker"
   ],
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "docs-check": "bun scripts/docs-check.ts",
     "typecheck": "tsc --noEmit --runExternalCode",
-    "test": "bun test scripts/ migration/",
+    "test": "bun test scripts/",
     "lint": "oxlint --deny-warnings",
     "fallow": "bunx fallow@3.33.1",
     "fmt": "oxfmt",

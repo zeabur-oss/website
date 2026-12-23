@@ -3,9 +3,9 @@ import Site from "../../../layouts/Site.astro"
 import Icon from "../../../components/Icon.astro"
 import "../../../landing/home.css"
 import "../../../blog/prose.css"
-import "../../../../migration/memorial.css"
-import { archivePaths } from "../../../../migration/build-archive.ts"
-import { stories, photos } from "../../../../migration/stories.ts"
+import "../../../archive/memorial.css"
+import { archivePaths } from "../../../archive/build-archive.ts"
+import { stories, photos } from "../../../archive/stories.ts"
 import { locales, localePrefix } from "../../../lib/urls.ts"
 
 export const getStaticPaths = archivePaths
@@ -32,27 +32,6 @@ const messages: Record<string, string[]> = {
     "这是 Zeabur 托管版的历史文章，已停止更新。文中的操作方式可能不适用于开源版。",
     "阅读开源版博客",
   ],
-  "ja-JP": [
-    "このページは公開を終了しました。",
-    "Zeabur のホスティングは終了しました。過去の記事と更新履歴はアーカイブでご覧いただけます。",
-    "アーカイブを見る",
-    "旧ホスティング版の記事です。更新は終了しており、オープンソース版とは異なる場合があります。",
-    "最新のブログ",
-  ],
-  "es-ES": [
-    "Esta página se ha retirado.",
-    "El servicio de alojamiento de Zeabur ha cerrado. El blog y las novedades siguen en el archivo.",
-    "Ver el archivo",
-    "Artículo archivado del servicio de alojamiento. Las instrucciones pueden no ser válidas para Zeabur OSS.",
-    "Blog actual",
-  ],
-  "id-ID": [
-    "Halaman ini sudah tidak tersedia.",
-    "Layanan hosting Zeabur telah ditutup. Blog dan catatan perubahan masih tersedia di arsip.",
-    "Buka arsip",
-    "Artikel lama tentang layanan hosting ini tidak lagi diperbarui dan mungkin tidak berlaku untuk Zeabur OSS.",
-    "Blog terbaru",
-  ],
 }
 const [title = "", description = "", action, notice, current] = messages[lang] ?? []
 const to = (id: string) =>
@@ -70,7 +49,7 @@ function years<T extends { date: string }>(entries: readonly T[]) {
   }
   return [...groups].sort(([a], [b]) => b.localeCompare(a))
 }
-const blog = (lang.startsWith("zh-") ? localePrefix(lang) : "") + "/blog"
+const blog = localePrefix(lang) + "/blog"
 ---
 
 <Site
@@ -138,9 +117,9 @@ const blog = (lang.startsWith("zh-") ? localePrefix(lang) : "") + "/blog"
               <label for={"y" + i}>{2022 + i}</label>
               <figure>
                 <figcaption class="lead">{story}</figcaption>
-                <a href={"/archive/photos/" + photos[i] + ".webp"}>
+                <a href={"/archive/photos/" + photos[i] + ".avif"}>
                   <img
-                    src={"/archive/photos/" + photos[i] + ".webp"}
+                    src={"/archive/photos/" + photos[i] + ".avif"}
                     alt={"Zeabur " + (2022 + i)}
                     width="1440"
                     height="900"

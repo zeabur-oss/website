@@ -1,4 +1,4 @@
-import { noindexArchive } from "./migration/indexing.ts"
+import { noindexArchive } from "./src/archive/indexing.ts"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
