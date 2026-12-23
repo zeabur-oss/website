@@ -14,11 +14,11 @@ After rigorous, multi-dimensional review by the judging panel, the final list of
 
 Here is an overview of the winners:
 
-| Rank | Project Name | Project Link | Prize |
-| --- | --- | --- | --- |
-| Winner | Earth Online | [Try it out](https://earth-online-system-log.zeabur.app/) | $300 |
-| Runner-up | Reaxo | [Try it out](https://reaxoappdemo.zeabur.app/) | $200 |
-| 3rd Place | HireReady | — | $100 |
+| Rank | Project Name | Prize |
+| --- | --- | --- |
+| Winner | Earth Online | $300 |
+| Runner-up | Reaxo | $200 |
+| 3rd Place | HireReady | $100 |
 
 Next, let's take a detailed look at what makes each winning project stand out.
 
@@ -49,8 +49,6 @@ The jury unanimously agreed that this project demonstrated championship levels i
 
 ### Try the Project Now
 
-Explore this fascinating gamified life via the link: https://earth-online-system-log.zeabur.app/
-
 ## Runner-up: Reaxo - Scalable Integrated Web Platform, All-in-One AI Experience
 
 The Reaxo project successfully took the runner-up spot in this Zeabur Hackathon.
@@ -75,8 +73,6 @@ The judges believe Reaxo demonstrated a high degree of maturity in architectural
 
 ### Try the Project Now
 
-You can experience the full features of Reaxo at this link: https://reaxoappdemo.zeabur.app/
-
 ## 3rd Place: HireReady - AI-Driven Voice Interview Simulation Platform
 
 The HireReady project won third place due to its high practicality and precise grasp of user needs.
@@ -86,7 +82,7 @@ The HireReady project won third place due to its high practicality and precise g
 This is an immersive interview training tool built specifically for job seekers. Unlike traditional text-based chatbots, this project utilizes **Next.js 16** and the **Google Gemini Live API (WebSocket)** to achieve millisecond-level latency "Full Voice Real-time Conversation."
 Users can converse naturally with the AI interviewer without pressing keys. The system can simulate real follow-up questions based on a custom Job Description (JD) and provide multi-dimensional communication skill scoring afterward. Leveraging Zeabur's full-stack deployment capabilities, the team successfully integrated PostgreSQL, Redis, and Better Auth to build a secure, responsive, and highly practical career assistance platform.
 
-GitHub Repository: https://github.com/Mapleeeeeeeeeee/hireready
+GitHub Repository: `https://github.com/Mapleeeeeeeeeee/hireready`
 
 ### Judges' Comments: Why did it stand out?
 

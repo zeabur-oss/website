@@ -14,11 +14,11 @@ Zeabur、MemU、Sealos、TEN Framework、OpenAgents 合办的黑客松已圆满�
 
 为了让大家快速总览，我们整理了得奖名单：
 
-| 名次 | 项目名称 | 项目链接 | 奖金 |
-| --- | --- | --- | --- |
-| 冠军 | Earth Online | [点此体验](https://earth-online-system-log.zeabur.app/) | $300 |
-| 亚军 | Reaxo | [点此体验](https://reaxoappdemo.zeabur.app/) | $200 |
-| 季军 | HireReady | — | $100 |
+| 名次 | 项目名称 | 奖金 |
+| --- | --- | --- |
+| 冠军 | Earth Online | $300 |
+| 亚军 | Reaxo | $200 |
+| 季军 | HireReady | $100 |
 
 接下来，让我们详细看看每个得奖项目的过人之处。
 
@@ -49,8 +49,6 @@ GitHub 项目描述：`https://github.com/eru-Ryuuzaki/Earth-Online-SYSTEM-LOG`
 
 ### 立即体验项目
 
-立即透过链接探索这个迷人的游戏化人生：https://earth-online-system-log.zeabur.app/
-
 ## 亚军：Reaxo - 可扩展的整合型 Web 平台，一站式 AI 体验
 
 Reaxo 项目成功夺下本次 Zeabur 黑客松的亚军宝座。
@@ -75,8 +73,6 @@ GitHub 项目描述：https://github.com/mdabdulmazidkhan/Reaxo-The-All-in-One-A
 
 ### 立即体验项目
 
-你可以在此链接体验 Reaxo 的完整功能：https://reaxoappdemo.zeabur.app/
-
 ## 季军：HireReady - AI 驱动的语音面试模拟平台
 
 HireReady 项目因其高度实用性与对使用者需求的精准掌握，获得了季军。
@@ -86,7 +82,7 @@ HireReady 项目因其高度实用性与对使用者需求的精准掌握，获�
 这是一款专为求职者打造的沉浸式面试训练工具，不同于传统的文字对话机器人，本项目利用 **Next.js 16** 与 **Google Gemini Live API (WebSocket)**，实现了毫秒级延迟的“全语音即时对话”。
 使用者无需按键即可与 AI 面试官自然交谈，系统能根据自订职缺（JD）模拟真实追问，并在结束后提供多维度的沟通技巧评分。透过 Zeabur 的全栈部署能力，团队成功整合了 PostgreSQL、Redis 与 Better Auth，打造出一个安全、响应迅速且具备高度实用价值的职涯辅助平台。
 
-GitHub 项目描述：https://github.com/Mapleeeeeeeeeee/hireready
+GitHub 项目描述：`https://github.com/Mapleeeeeeeeeee/hireready`
 
 ### **评审点评：为什么它能脱颖而出？**
 
