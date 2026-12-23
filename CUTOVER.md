@@ -6,7 +6,7 @@ and the ones that are gone (410). To try them locally:
 
 ```sh
 bun run build
-cd src/worker && ../../node_modules/.bin/cf dev   # http://localhost:8792
+cd src/worker && bun cf dev   # http://localhost:8792
 ```
 
 ## Switch
