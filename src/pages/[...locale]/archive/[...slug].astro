@@ -2,10 +2,10 @@
 import Site from "../../../layouts/Site.astro"
 import Icon from "../../../components/Icon.astro"
 import "../../../landing/home.css"
-import "../../../blog/prose.css"
+import BlogLayout from "../../../blog/BlogLayout.astro"
 import "../../../archive/memorial.css"
 import { archivePaths } from "../../../archive/build-archive.ts"
-import { stories, timeline } from "../../../archive/stories.ts"
+import { timeline } from "../../../archive/stories.ts"
 import { locales, localePrefix, siteLocale } from "../../../lib/urls.ts"
 
 export const getStaticPaths = archivePaths
@@ -15,25 +15,22 @@ const messages: Record<string, string[]> = {
     "This page has been retired.",
     "Zeabur’s hosted service has closed. You can still read the original blog and changelog in our archive.",
     "Visit the archive",
-    "Archived from the hosted version of Zeabur. This article is no longer maintained and may not apply to Zeabur OSS.",
     "Current blog",
   ],
   "zh-TW": [
     "頁面已下架",
     "Zeabur 託管服務已結束。你仍然可以在紀念頁閱讀過去的部落格文章與更新紀錄。",
     "前往紀念頁",
-    "這是 Zeabur 託管版的封存文章，已停止更新。文中的操作方式可能不適用於開源版。",
     "閱讀開源版部落格",
   ],
   "zh-CN": [
     "页面已下架",
     "Zeabur 托管服务已结束。你仍然可以在纪念页阅读过去的博客文章和更新日志。",
     "前往纪念页",
-    "这是 Zeabur 托管版的历史文章，已停止更新。文中的操作方式可能不适用于开源版。",
     "阅读开源版博客",
   ],
 }
-const [title = "", description = "", action, notice, current] = messages[lang] ?? []
+const [title = "", description = "", action, current] = messages[lang] ?? []
 const to = (id: string) =>
   (id === "en" ? "" : "/" + id) +
   "/archive" +
@@ -55,10 +52,11 @@ const blog = localePrefix(lang) + "/blog"
 
 <Site
   title={(removed ? title : (article?.title ?? "Zeabur 2022 — 2026")) + " · Zeabur"}
-  description={removed ? description : article ? (notice ?? copy.thanks) : copy.thanks}
+  description={removed ? description : article ? (article.description ?? copy.note) : copy.thanks}
   documentLang={lang}
   alternates={alternates}
   section="blog"
+  type={article ? "article" : "website"}
   schema={
     article
       ? {
@@ -83,31 +81,35 @@ const blog = localePrefix(lang) + "/blog"
       <p class="font-mono text-site-accent mb-5">410 Gone</p>
       <h1 class="heavy mega text-balance">{title}</h1>
       <p class="lead mt-7 max-w-2xl">{description}</p>
-      <a href={"https://zeabur.com" + base} class="button primary large mt-8" data-astro-reload>
+      <a
+        href={import.meta.env.DEV ? base : "https://zeabur.com" + base}
+        class="button primary large mt-8"
+        data-astro-reload
+      >
         {action}
         <Icon name="arrow_right" class="go" />
       </a>
     </section>
   ) : article ? (
-    <article class="wrap py-16">
-      <div class="mx-auto max-w-3xl">
-        <aside class="rounded-2xl border border-site-line bg-site-card p-6 mb-10">
-          <p class="body">{notice}</p>
-          <a class="more mt-3" href={blog}>
-            {current} ↗
-          </a>
-        </aside>
-        <a class="more" href={base + "#" + article.section + "-" + article.slug}>
-          ← Archive
-        </a>
-        {article.author && <span class="ml-4 font-bold">{article.author}</span>}
-        <time class="ml-4 font-mono text-sm text-site-muted" datetime={article.date}>
-          {article.date}
-        </time>
-        <h1 class="heavy my-8 text-balance text-4xl md:text-6xl">{article.title}</h1>
-        <div class="prose" set:html={article.body} />
-      </div>
-    </article>
+    <BlogLayout
+      locale={locale}
+      title={article.title}
+      description={article.description}
+      published={article.date}
+      headings={article.headings}
+      backHref={base + "#" + article.section + "-" + article.slug}
+      backLabel="Archive"
+    >
+      {article.author && (
+        <span slot="author" class="font-semibold text-site-text">
+          {article.author}
+        </span>
+      )}
+      <aside class="archive-notice">
+        {copy.note} <a href={blog}>{current} ↗</a>
+      </aside>
+      <Fragment set:html={article.body} />
+    </BlogLayout>
   ) : (
     <div class="wrap memorial">
       <section class="home-hero">
@@ -130,7 +132,7 @@ const blog = localePrefix(lang) + "/blog"
                         {date.replace("-", ".")}
                       </time>
                       {source ? (
-                        <a href={base + "/" + source}>
+                        <a href={localePrefix(locale) + source}>
                           {text[locale]} <span aria-hidden="true">↗</span>
                         </a>
                       ) : (
@@ -160,51 +162,88 @@ const blog = localePrefix(lang) + "/blog"
       </section>
       <section class="home-section border-t border-site-line">
         <h2 class="heavy">Archive</h2>
-        <p class="body mt-3">{copy.note}</p>
-        <nav class="flex flex-wrap gap-4 my-6 text-sm">
-          {Object.entries(stories).map(([l, t]) => (
-            <a class="more" href={to(l)} lang={l}>
-              {t.language}
-            </a>
-          ))}
-        </nav>
-        <div class="grid lg:grid-cols-3 gap-10">
+        <archive-index>
+          <nav class="archive-switch" aria-label="Archive">
+            {groups.map((group) => (
+              <a href={"#" + group.id}>
+                {group.name} <small>{group.entries.length}</small>
+              </a>
+            ))}
+          </nav>
           {groups.map((group) => (
-            <section id={group.id}>
-              <h3 class="text-2xl font-bold mb-4">
-                {group.name} <small class="font-mono text-site-muted">{group.entries.length}</small>
-              </h3>
+            <section id={group.id} class="archive-group" aria-label={group.name}>
+              <div class="archive-years">
+                {years(group.entries).map(([year]) => (
+                  <a href={"#" + group.id + "-" + year}>{year}</a>
+                ))}
+              </div>
               {years(group.entries).map(([year, rows]) => (
-                <details class="border-t border-site-line">
-                  <summary class="cursor-pointer py-4 font-bold">
-                    {year} <small class="text-site-muted ml-2">{rows.length}</small>
-                  </summary>
-                  <ul>
-                    {rows.map((entry) => (
-                      <li id={group.id + "-" + entry.slug}>
-                        <a
-                          class="flex gap-4 items-baseline py-2 hover:text-site-accent"
-                          href={base + "/" + group.id + "/" + entry.slug}
-                        >
-                          <time class="font-mono text-sm text-site-muted">
-                            {entry.date.slice(5)}
-                          </time>
-                          <span>
-                            {entry.title}
-                            {entry.author && (
-                              <small class="block text-site-muted">{entry.author}</small>
-                            )}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <ul id={group.id + "-" + year} aria-label={year}>
+                  {rows.map((entry) => (
+                    <li id={group.id + "-" + entry.slug}>
+                      <a class="archive-entry" href={base + "/" + group.id + "/" + entry.slug}>
+                        <time class="font-mono" datetime={entry.date}>
+                          {entry.date.replaceAll("-", ".")}
+                        </time>
+                        <span class="entry-title">{entry.title}</span>
+                        {entry.author && <span class="entry-author">{entry.author}</span>}
+                        <Icon name="arrow_right" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               ))}
             </section>
           ))}
-        </div>
+        </archive-index>
       </section>
     </div>
   )}
 </Site>
+
+<script>
+  class ArchiveIndex extends HTMLElement {
+    connectedCallback() {
+      this.select(location.hash)
+      this.addEventListener("click", this.choose)
+      window.addEventListener("hashchange", this.sync)
+      document.addEventListener("astro:page-load", this.sync)
+    }
+    disconnectedCallback() {
+      this.removeEventListener("click", this.choose)
+      window.removeEventListener("hashchange", this.sync)
+      document.removeEventListener("astro:page-load", this.sync)
+    }
+    sync = () => {
+      // Astro may connect the archive before it updates the URL on client navigation.
+      this.select(location.hash)
+      const target = document.getElementById(location.hash.slice(1))
+      if (target && this.contains(target)) target.scrollIntoView({ block: "start" })
+    }
+    choose = (event: MouseEvent) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      const link =
+        event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]')
+      if (!link) return
+      event.preventDefault()
+      this.select(link.hash)
+      history.replaceState(history.state, "", link.hash)
+    }
+    select(hash: string) {
+      const target = document.getElementById(hash.slice(1))
+      const groups = [...this.querySelectorAll<HTMLElement>(".archive-group")]
+      const active = groups.find((group) => group.contains(target)) ?? groups[0]
+      for (const group of groups) group.hidden = group !== active
+      const years = [...(active?.querySelectorAll("ul") ?? [])]
+      const year = years.find((list) => list.contains(target)) ?? years[0]
+      for (const list of years) list.hidden = list !== year
+      for (const link of this.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+        link.setAttribute(
+          "aria-current",
+          String(link.hash === "#" + active?.id || link.hash === "#" + year?.id),
+        )
+      }
+    }
+  }
+  if (!customElements.get("archive-index")) customElements.define("archive-index", ArchiveIndex)
+</script>

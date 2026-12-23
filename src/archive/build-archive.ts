@@ -1,5 +1,5 @@
 import { Marked } from "marked"
-import { gfmHeadingId } from "marked-gfm-heading-id"
+import { gfmHeadingId, getHeadingList } from "marked-gfm-heading-id"
 import sanitize from "sanitize-html"
 import { siteOrigin } from "../lib/urls.ts"
 import posts from "../content/archive/posts.json"
@@ -15,6 +15,7 @@ type Entry = {
   title: string
   author?: string
   html?: string
+  description?: string
   md?: string
 }
 
@@ -44,7 +45,15 @@ export function archivePaths() {
     const base = prefix(lang) + "/archive"
     const blog: Entry[] = Object.keys(posts).map((slug) => {
       const md = postMarkdown(lang, slug)
-      return { slug, ...postMetadata(lang, slug), md, title: md.match(/^# (.+)$/m)?.[1] ?? slug }
+      const lead = md.match(/^(# .+)\r?\n\s*> ([^\n]+)(?=\r?\n\s*\r?\n)/m)
+      const description = lead?.[2]?.trim()
+      return {
+        slug,
+        ...postMetadata(lang, slug),
+        description,
+        md: lead ? md.replace(lead[0], () => lead[1] ?? "") : md,
+        title: md.match(/^# (.+)$/m)?.[1] ?? slug,
+      }
     })
     blog.sort((a, b) => b.date.localeCompare(a.date))
     const newsletters: Entry[] = JSON.parse(
@@ -60,7 +69,16 @@ export function archivePaths() {
     const paths = groups.flatMap((group) =>
       group.entries.map((entry) => ({
         slug: group.id + "/" + entry.slug,
-        article: { ...entry, body: archiveLinks(articleBody(entry), base), section: group.id },
+        article: {
+          ...entry,
+          body: archiveLinks(articleBody(entry), base),
+          headings: entry.md
+            ? getHeadingList()
+                .filter((h) => h.id)
+                .map(({ id, level, raw }) => ({ slug: id, depth: level, text: raw }))
+            : [],
+          section: group.id,
+        },
       })),
     )
     return [{ slug: undefined, article: null }, { slug: "removed", article: null }, ...paths].map(

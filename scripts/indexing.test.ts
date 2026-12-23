@@ -57,11 +57,13 @@ test("timeline references and archived mail are available in every site language
   for (const locale of locales) {
     const base = localePrefix(locale) + "/archive"
     const home = readFileSync("dist" + base + "/index.html", "utf8")
+    expect(home).not.toContain("歷史畫面重建")
+    expect(home).toContain('href="' + localePrefix(locale) + '/blog/rebuilding-zeabur"')
     for (const { events } of timeline) {
       for (const event of events) {
         if (!event.source) continue
-        expect(home).toContain('href="' + base + "/" + event.source + '"')
-        expect(existsSync("dist" + base + "/" + event.source + "/index.html")).toBe(true)
+        expect(home).toContain('href="' + localePrefix(locale) + event.source + '"')
+        expect(existsSync("dist" + localePrefix(locale) + event.source + "/index.html")).toBe(true)
       }
     }
     const editions = readdirSync("dist" + base + "/newsletter")
@@ -75,6 +77,9 @@ test("timeline references and archived mail are available in every site language
       const slug = name.slice(0, -3)
       const { author, date } = postMetadata(locale, slug)
       const html = readFileSync("dist" + base + "/blog/" + slug + "/index.html", "utf8")
+      expect(html).toContain('class="post-head"')
+      expect(html).toContain('class="post-byline"')
+      expect(html).toContain('class="archive-notice"')
       expect(html).toContain('datetime="' + date + '"')
       expect(html).toContain(">" + author + "</span>")
       expect(readFileSync("dist" + base + "/blog/" + name, "utf8")).toContain(author + " · " + date)

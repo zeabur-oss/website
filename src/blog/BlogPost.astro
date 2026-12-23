@@ -1,20 +1,16 @@
 ---
 import { getCollection, render } from "astro:content"
-import "./blog.css"
-import "./prose.css"
-import Icon from "../components/Icon.astro"
+import BlogLayout from "./BlogLayout.astro"
 import Site from "../layouts/Site.astro"
 import { dateFormat, postLocale, postSlug, postsFor, type Post } from "./blog.ts"
 import { authors } from "./authors.ts"
 import { blogCopy } from "./copy.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, locales, siteOrigin } from "../lib/urls.ts"
-import HeadingText from "../components/HeadingText.astro"
 import MorePosts from "./MorePosts.astro"
 import OpenSource from "./covers/OpenSource.astro"
 import Release020 from "./covers/Release020.astro"
 import Release030 from "./covers/Release030.astro"
-import PostToc from "./PostToc.astro"
 import TermNote from "./TermNote.astro"
 
 // Back link, title, byline, cover, then the text in a 44rem column with its contents beside it.
@@ -61,54 +57,29 @@ const image = `/og/blog/${locale}/${slug}.png`
     publisher: organization,
   }}
 >
-  <article class="wrap post">
-    <a class="post-back" href={blogUrl(locale)}>
-      <Icon name="arrow_left" />
-      {t.back}
+  <BlogLayout
+    locale={locale}
+    title={title}
+    description={description}
+    published={pubDate.toISOString()}
+    headings={headings}
+    backHref={blogUrl(locale)}
+    backLabel={t.back}
+  >
+    <a slot="author" href={author.url} rel="author">
+      <img src={author.avatar} alt="" width="28" height="28" />
+      {author.name}
     </a>
-    <header class="post-head">
-      <h1 class="heavy">
-        <HeadingText text={title} />
-      </h1>
-      <p class="lead">
-        <HeadingText text={description} />
-      </p>
-      <p class="post-byline">
-        <a href={author.url} rel="author">
-          <img src={author.avatar} alt="" width="28" height="28" />
-          {author.name}
-        </a>
+    <Fragment slot="extra">
+      {updatedDate && (
         <span>
-          {t.published} <time datetime={pubDate.toISOString()}>{date.format(pubDate)}</time>
+          {t.updated} <time datetime={updatedDate.toISOString()}>{date.format(updatedDate)}</time>
         </span>
-        {updatedDate && (
-          <span>
-            {t.updated} <time datetime={updatedDate.toISOString()}>{date.format(updatedDate)}</time>
-          </span>
-        )}
-        {draft && <span class="pill">{t.draft}</span>}
-      </p>
-      <PostToc headings={headings} label={t.toc} variant="inline" />
-    </header>
-    {Cover && (
-      <div class="post-cover">
-        <Cover />
-      </div>
-    )}
-    <div class="prose post-body">
-      <Content components={{ TermNote }} />
-    </div>
-    <PostToc headings={headings} label={t.toc} variant="side" />
-  </article>
-
+      )}
+      {draft && <span class="pill">{t.draft}</span>}
+    </Fragment>
+    {Cover && <Cover slot="cover" />}
+    <Content components={{ TermNote }} />
+  </BlogLayout>
   <MorePosts posts={others} />
 </Site>
-
-<script>
-  // Lazy screenshots below the fold would otherwise print as empty frames.
-  addEventListener("beforeprint", () => {
-    document.querySelectorAll<HTMLImageElement>('.prose img[loading="lazy"]').forEach((img) => {
-      img.loading = "eager"
-    })
-  })
-</script>
