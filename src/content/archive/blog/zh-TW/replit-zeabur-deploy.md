@@ -1,6 +1,9 @@
-# Replit 到 Zeabur：輕鬆部署
-
-> 將你的專案從 Replit 遷移並部署到正式環境。
+---
+title: Replit 到 Zeabur：輕鬆部署
+description: 將你的專案從 Replit 遷移並部署到正式環境。
+date: 2025-10-27
+author: Kyle Chung
+---
 
 ## **是時候進階了：為什麼您的下一個應用程式應該部署在 Zeabur，而不是 Replit**
 

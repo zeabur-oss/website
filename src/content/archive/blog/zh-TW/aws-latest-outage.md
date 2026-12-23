@@ -1,6 +1,9 @@
-# AWS 當機啟示錄
-
-> Deep Insight：Cloud-Native vs VPS，與 AI DevOps 帶來的第三種選擇
+---
+title: AWS 當機啟示錄
+description: Deep Insight：Cloud-Native vs VPS，與 AI DevOps 帶來的第三種選擇
+date: 2025-10-23
+author: Kyle Chung
+---
 
 ## **AWS大當機，你的服務也跟著停擺了嗎？雲端原生之外的另一條路**
 

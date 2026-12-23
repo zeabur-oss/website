@@ -1,6 +1,9 @@
-# 如何使用自己的 API Key 執行 OpenAI Codex CLI
-
-> 透過 Zeabur AI Hub 解鎖 Codex CLI 的潛力
+---
+title: 如何使用自己的 API Key 執行 OpenAI Codex CLI
+description: 透過 Zeabur AI Hub 解鎖 Codex CLI 的潛力
+date: 2026-01-05
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

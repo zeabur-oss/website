@@ -1,6 +1,9 @@
-# How to Use OpenAI Codex CLI your own AI API Key?
-
-> Unlock the potential of Codex CLI with Zeabur AI Hub
+---
+title: How to Use OpenAI Codex CLI your own AI API Key?
+description: Unlock the potential of Codex CLI with Zeabur AI Hub
+date: 2026-01-05
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

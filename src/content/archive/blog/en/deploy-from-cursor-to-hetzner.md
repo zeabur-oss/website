@@ -1,6 +1,9 @@
-# One-Click Deploy from Cursor to Hetzner
-
-> Use Zeabur’s Cursor Plugin to Deploy Vibe Coding Projects to Europe’s Most Popular Cloud Provider – Hetzner!
+---
+title: One-Click Deploy from Cursor to Hetzner
+description: Use Zeabur’s Cursor Plugin to Deploy Vibe Coding Projects to Europe’s Most Popular Cloud Provider – Hetzner!
+date: 2025-04-12
+author: Yuanlin Lin
+---
 
 If you’ve recently been hooked on writing code with AI, chances are you’ve already heard of Cursor — a VS Code alternative built specifically for developers. It’s lightning-fast, cleanly designed, and most importantly, it deeply integrates Copilot and GPT models into every part of the editing workflow so you don’t have to constantly switch contexts while coding. Cursor is quickly becoming the default IDE of the AI era — especially for engineers building servers, workers, or experimenting with model deployment.
 

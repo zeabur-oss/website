@@ -1,6 +1,9 @@
-# Why you should move your product to Zeabur?
-
-> Escape sandbox limits. Save costs and unlock full-stack power with Zeabur.
+---
+title: Why you should move your product to Zeabur?
+description: Escape sandbox limits. Save costs and unlock full-stack power with Zeabur.
+date: 2025-12-24
+author: Kyle Chung
+---
 
 Tools like **Lovable**, **Bolt.new**, and **Replit** are incredible for sparking ideas. They let you "vibe code" a prototype into existence in minutes.
 

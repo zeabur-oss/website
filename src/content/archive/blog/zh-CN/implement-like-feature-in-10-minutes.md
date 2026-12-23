@@ -1,4 +1,8 @@
-# How to Implement a Like Feature in Just 10 Minutes
+---
+title: How to Implement a Like Feature in Just 10 Minutes
+date: 2023-12-14
+author: CorrectRoad
+---
 
 ## Introduction
 

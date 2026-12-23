@@ -1,6 +1,9 @@
-# Zeabur August 2026 security incident
-
-> Investigation progress, confirmed impact, response measures, and security improvements.
+---
+title: Zeabur August 2026 security incident
+description: Investigation progress, confirmed impact, response measures, and security improvements.
+date: 2026-09-07
+author: Yuanlin Lin
+---
 
 **All event dates and times in this article are in Coordinated Universal Time (UTC).**
 

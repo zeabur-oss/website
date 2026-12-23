@@ -1,4 +1,8 @@
-# Run Your RSS3 Node with One Click
+---
+title: Run Your RSS3 Node with One Click
+date: 2024-03-29
+author: Yuhang
+---
 
 ![](/archive/images/6852f97cfcc86d80.avif)
 

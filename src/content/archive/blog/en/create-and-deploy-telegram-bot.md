@@ -1,4 +1,8 @@
-# Create and Deploy a Telegram Bot with JavaScript
+---
+title: Create and Deploy a Telegram Bot with JavaScript
+date: 2024-03-08
+author: Yuhang
+---
 
 This tutorial will guide you through developing a simple Telegram bot from scratch, utilizing the GrammY framework with JavaScript, and deploying it on Zeabur.
 

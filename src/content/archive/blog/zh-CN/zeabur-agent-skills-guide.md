@@ -1,6 +1,9 @@
-# 你的 Coding Agent 现在能帮你管服务器了——Zeabur Agent Skills 完整指南
-
-> 从 Vibe Coding 到 Vibe Deploying——装一组 Claude Code skills，Claude Code 就能租机、部署、管数据库、绑域名，用自然语言搞定所有 AI DevOps 操作。
+---
+title: 你的 Coding Agent 现在能帮你管服务器了——Zeabur Agent Skills 完整指南
+description: 从 Vibe Coding 到 Vibe Deploying——装一组 Claude Code skills，Claude Code 就能租机、部署、管数据库、绑域名，用自然语言搞定所有 AI DevOps 操作。
+date: 2026-04-24
+author: Ling Wu
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

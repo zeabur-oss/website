@@ -1,6 +1,9 @@
-# 从 Cursor 一键部署项目到 Hetzner 云主机
-
-> 用 Zeabur 的 Cursor 插件，一键部署 Vibe Coding 项目到欧洲最热门的 Hetzner 云主机！
+---
+title: 从 Cursor 一键部署项目到 Hetzner 云主机
+description: 用 Zeabur 的 Cursor 插件，一键部署 Vibe Coding 项目到欧洲最热门的 Hetzner 云主机！
+date: 2025-04-12
+author: Yuanlin Lin
+---
 
 如果你最近也沉迷用 AI 写程序，很可能已经听过 Cursor —— 这款针对开发者打造的 VS Code 替代品，不仅速度快、界面干净，更重要的是，它把 Copilot 和 GPT 模型深度整合到每一个编辑动作里，让你写程序时不再需要一直切来切去。Cursor 几乎成了 AI 时代的预设开发环境，尤其对于那些需要快速实验、部署模型、写 Server、写 Worker 的工程师来说，简直是神器。
 

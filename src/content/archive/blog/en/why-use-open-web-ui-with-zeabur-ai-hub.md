@@ -1,6 +1,9 @@
-# Why you should use Open Web UI with Zeabur AI Hub
-
-> A self-hosted, ChatGPT-style UI to chat with multiple AI models (local or API) while keeping control of your data and costs.
+---
+title: Why you should use Open Web UI with Zeabur AI Hub
+description: A self-hosted, ChatGPT-style UI to chat with multiple AI models (local or API) while keeping control of your data and costs.
+date: 2025-12-26
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

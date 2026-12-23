@@ -1,6 +1,9 @@
-# 隆重介紹：Template Bounty Hunter
-
-> 請求範本，建立範本，獲得報酬——就是這麼簡單。
+---
+title: 隆重介紹：Template Bounty Hunter
+description: 請求範本，建立範本，獲得報酬——就是這麼簡單。
+date: 2025-10-30
+author: Kyle Chung
+---
 
 ## Zeabur 模板賞金獵人：打造模板、賺取賞金、壯大社群！
 

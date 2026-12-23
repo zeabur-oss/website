@@ -1,6 +1,9 @@
-# n8n v2 迁移指南
-
-> n8n v2 来了：Zeabur 用户完整迁移指南
+---
+title: n8n v2 迁移指南
+description: n8n v2 来了：Zeabur 用户完整迁移指南
+date: 2025-12-30
+author: Kyle Chung
+---
 
 等待终于结束了。**n8n v2.0** 已经正式落地，带来了备受期待的 **自动保存 (Autosave)** 功能、巨大的性能提升，以及彻底改变我们构建自动化方式的“草稿与发布 (Draft vs. Publish)”工作流。
 

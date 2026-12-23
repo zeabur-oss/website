@@ -1,6 +1,9 @@
-# The 5 Best Websites to Find and Create Living Characters in Silly Tavern
-
-> Discover Top Sites for Unique Characters in Silly Tavern
+---
+title: The 5 Best Websites to Find and Create Living Characters in Silly Tavern
+description: Discover Top Sites for Unique Characters in Silly Tavern
+date: 2026-01-13
+author: Kyle Chung
+---
 
 ## Introduction: The "Console" Needs Games
 

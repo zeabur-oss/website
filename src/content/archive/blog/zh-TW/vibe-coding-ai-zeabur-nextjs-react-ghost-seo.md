@@ -1,6 +1,9 @@
-# Vibe Coding AI 實作：用 Zeabur + Next.js + React + Ghost 快速打造 SEO 優化的個人網站實戰
-
-> 本文完整記錄如何用 AI Vibe Coding 的方法，結合 Zeabur、Next.js、React、Ghost CMS，打造 SEO 友善、可追蹤的個人網站。深入解析 SSR/CSR 混合渲染、技術 SEO、GA4 追蹤與 Rybbit 流量分析，適合進階實作者參考。
+---
+title: Vibe Coding AI 實作：用 Zeabur + Next.js + React + Ghost 快速打造 SEO 優化的個人網站實戰
+description: 本文完整記錄如何用 AI Vibe Coding 的方法，結合 Zeabur、Next.js、React、Ghost CMS，打造 SEO 友善、可追蹤的個人網站。深入解析 SSR/CSR 混合渲染、技術 SEO、GA4 追蹤與 Rybbit 流量分析，適合進階實作者參考。
+date: 2025-06-26
+author: Ling Wu
+---
 
 ## 從 Vibe Coding 新手到 Builder 的心態轉折點
 > 本篇適合已經動手做、想解決實作細節的讀者！AI 初心者可以先從這篇[需求拆解介紹文](https://thelingwu.com/writing/vibe-coding-for-beginners-how-i-built-my-website-from-scratch-with-ai)開始

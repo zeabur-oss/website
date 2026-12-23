@@ -1,4 +1,8 @@
-# Zeabur follow-up on the October 2026 security incident
+---
+title: Zeabur follow-up on the October 2026 security incident
+date: 2026-10-28
+author: Zeabur Team
+---
 
 In October 2026, Zeabur's systems were breached and credentials stored on the platform, such as API keys, were exposed. Protecting those credentials was our responsibility, and we failed to do so. We are deeply sorry to everyone affected.
 

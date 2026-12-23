@@ -1,6 +1,9 @@
-# 你应该将 Open Web UI 与 Zeabur AI Hub 搭配使用
-
-> 通过一键部署轻松管理本地 LLM 模型和聊天界面。
+---
+title: 你应该将 Open Web UI 与 Zeabur AI Hub 搭配使用
+description: 通过一键部署轻松管理本地 LLM 模型和聊天界面。
+date: 2025-12-26
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

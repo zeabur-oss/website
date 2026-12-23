@@ -1,6 +1,9 @@
-# Cloudflare 是什么？为什么它会大宕机？
-
-> 简单介绍 Cloudflare 的功能、与其他服务的比较，以及最近大宕机的原因。
+---
+title: Cloudflare 是什么？为什么它会大宕机？
+description: 简单介绍 Cloudflare 的功能、与其他服务的比较，以及最近大宕机的原因。
+date: 2025-12-02
+author: Kyle Chung
+---
 
 ## **什么是 Cloudflare？**
 

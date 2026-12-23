@@ -1,6 +1,9 @@
-# OpenClaw Review: The Ultimate Open Source AI Assistant Guide
-
-> How to turn your computer into a proactive, self-hosted agent that manages your life.
+---
+title: "OpenClaw Review: The Ultimate Open Source AI Assistant Guide"
+description: How to turn your computer into a proactive, self-hosted agent that manages your life.
+date: 2026-01-26
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

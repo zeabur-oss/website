@@ -1,10 +1,8 @@
 ---
-title: Migrating off Zeabur — reference for coding agents
-audience: coding agents (Claude Code, Codex, Cursor, …) helping a Zeabur user move their services
-source: /archive/blog/migrate-from-zeabur.md
+title: Migrating off Zeabur
+date: 2026-10-20
+author: Zeabur Team
 ---
-
-# Migrating off Zeabur
 
 Zeabur is shutting down. Your user has services on Zeabur and asked you to help move them. This document describes how Zeabur runs those services and what Zeabur did on the user's behalf, so that you can inspect their actual setup, recommend a destination that fits them, and carry out the move.
 

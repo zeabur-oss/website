@@ -1,6 +1,9 @@
-# OpenAI's Multi-Cloud Future with AWS & Google Cloud
-
-> An inside look at the strategic shift to a multi-cloud infrastructure for risk mitigation and competitive advantage.
+---
+title: OpenAI's Multi-Cloud Future with AWS & Google Cloud
+description: An inside look at the strategic shift to a multi-cloud infrastructure for risk mitigation and competitive advantage.
+date: 2025-11-05
+author: Kyle Chung
+---
 
 ## Why OpenAI is Spreading its Bets Across Multi-Cloud, and Why You Should Also Do This
 

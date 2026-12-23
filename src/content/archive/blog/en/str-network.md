@@ -1,6 +1,9 @@
-# Implementing AI at STR Network: From Technology to Management
-
-> How a Taiwanese comedy studio runs internal AI tools with a two-person model — Sunny defines what to manage before Feng writes a line of code.
+---
+title: "Implementing AI at STR Network: From Technology to Management"
+description: How a Taiwanese comedy studio runs internal AI tools with a two-person model — Sunny defines what to manage before Feng writes a line of code.
+date: 2026-05-15
+author: Ling Wu
+---
 
 ![STR Network co-founder Sunny and engineer Feng in front of the office logo](/archive/images/92f4cd7ce6462cd1.avif "STR Network co-founder Sunny and engineer Feng")
 

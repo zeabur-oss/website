@@ -1,6 +1,9 @@
-# The Vibe Coding Bubble Isn't Bursting—It's Evolving
-
-> Why AI-assisted development isn't a fading trend but a fundamental shift in how we build software. Explore the evolution from hype to practical innovation, real-world adoption, and what comes next for developers embracing the vibe.
+---
+title: The Vibe Coding Bubble Isn't Bursting—It's Evolving
+description: Why AI-assisted development isn't a fading trend but a fundamental shift in how we build software. Explore the evolution from hype to practical innovation, real-world adoption, and what comes next for developers embracing the vibe.
+date: 2025-12-08
+author: Kyle Chung
+---
 
 ## Why A lot of people Got It Wrong About Lovable, V0, and Replit
 

@@ -24,6 +24,22 @@ const blog = defineCollection({
   }),
 })
 
+// The hosted edition's posts, newsletters and changelog: <section>/<locale>/<slug>.md. The bodies
+// are kept as they were published.
+const archive = defineCollection({
+  loader: glob({
+    base: "./src/content/archive",
+    pattern: "**/*.md",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    date: z.coerce.date(),
+    author: z.string().optional(),
+  }),
+})
+
 const text = z.string()
 /** A list item of a product page. With `main` or `prompt` it shows as a case beside its picture. */
 const item = {
@@ -123,4 +139,4 @@ const docs = defineCollection({
   }),
 })
 
-export const collections = { blog, pages, docs }
+export const collections = { blog, archive, pages, docs }

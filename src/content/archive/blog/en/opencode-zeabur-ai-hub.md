@@ -1,6 +1,9 @@
-# Zeabur AI Hub + OpenCode: Pay-As-You-Go AI Coding
-
-> Stop paying monthly subscriptions. Connect OpenCode to Zeabur AI Hub to access GPT-5 and Claude 4.5 in your terminal with a unified pay-as-you-go API.
+---
+title: "Zeabur AI Hub + OpenCode: Pay-As-You-Go AI Coding"
+description: Stop paying monthly subscriptions. Connect OpenCode to Zeabur AI Hub to access GPT-5 and Claude 4.5 in your terminal with a unified pay-as-you-go API.
+date: 2026-01-07
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

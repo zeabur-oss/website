@@ -1,6 +1,9 @@
-# The AWS Outage: A Wake-Up Call
-
-> Deep Insight: Cloud-Native vs. VPS, and the Third Way with AI DevOps
+---
+title: "The AWS Outage: A Wake-Up Call"
+description: "Deep Insight: Cloud-Native vs. VPS, and the Third Way with AI DevOps"
+date: 2025-10-23
+author: Kyle Chung
+---
 
 ## **Major AWS Outage: Did Your Service Go Down Too? An Alternative to Cloud-Native**
 

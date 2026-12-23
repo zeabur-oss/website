@@ -1,6 +1,9 @@
-# Fireplexity：AI 驱动搜索的开源解答
-
-> 使用 Fireplexity 和 Zeabur 部署并自定义您的 AI 驱动答案引擎。
+---
+title: Fireplexity：AI 驱动搜索的开源解答
+description: 使用 Fireplexity 和 Zeabur 部署并自定义您的 AI 驱动答案引擎。
+date: 2025-09-11
+author: Kyle Chung
+---
 
 厌倦了在无尽的链接中筛选，只为寻找一个简单的答案吗？Fireplexity 将改变这一切。作为一个开源的“答案引擎”，它能直接为您的问题提供附有来源引用的摘要式答案。它是 Perplexity AI 等工具的强大替代品，但有一个关键区别：您可以自行托管，让您完全掌控自己的数据及其运作方式。
 

@@ -1,6 +1,9 @@
-# Zeabur OSS: keep using Zeabur on your own server
-
-> Free, works like Zeabur, and adds zero trust and encryption by default. Give one sentence to an AI assistant and it moves your services over.
+---
+title: "Zeabur OSS: keep using Zeabur on your own server"
+description: Free, works like Zeabur, and adds zero trust and encryption by default. Give one sentence to an AI assistant and it moves your services over.
+date: 2026-11-25
+author: Zeabur Team
+---
 
 **TL;DR:** Open an AI assistant such as Claude Code or Codex that can act on your computer and paste this sentence:
 

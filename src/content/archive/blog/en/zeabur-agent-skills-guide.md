@@ -1,6 +1,9 @@
-# Zeabur Agent Skills: Your Coding Agent Can Now Manage Your Servers
-
-> From Vibe Coding to Vibe Deploying — install one Claude Code plugin and Claude Code can rent servers, deploy apps, manage databases, and bind domains from your terminal.
+---
+title: "Zeabur Agent Skills: Your Coding Agent Can Now Manage Your Servers"
+description: From Vibe Coding to Vibe Deploying — install one Claude Code plugin and Claude Code can rent servers, deploy apps, manage databases, and bind domains from your terminal.
+date: 2026-04-24
+author: Ling Wu
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

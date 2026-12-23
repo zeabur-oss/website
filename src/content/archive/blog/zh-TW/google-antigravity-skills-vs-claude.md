@@ -1,6 +1,9 @@
-# Google Antigravity Skills：別再向AI解釋你的程式碼庫
-
-> 通用型AI對新創公司來說太慢。了解為何在自動化專有編碼工作流程方面，Google Antigravity Skills 勝過 Claude MCP。
+---
+title: Google Antigravity Skills：別再向AI解釋你的程式碼庫
+description: 通用型AI對新創公司來說太慢。了解為何在自動化專有編碼工作流程方面，Google Antigravity Skills 勝過 Claude MCP。
+date: 2026-01-23
+author: Kyle Chung
+---
 
 **每天，你的團隊都在浪費數小時向機器人解釋自己的公司。**
 

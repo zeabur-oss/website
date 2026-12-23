@@ -1,6 +1,9 @@
-# 2025 Vibe Coding 工具对比：Lovable vs. Replit（为构建者与 AI 工作流程而生）
-
-> 探索 Lovable 和 Replit 的关键差异—为创始人、开发者和工作流程自动化爱好者打造的 AI 驱动编码工具。比较功能、用户群体、自动化和实际成果，选择你的 2025 vibe coding 平台。
+---
+title: 2025 Vibe Coding 工具对比：Lovable vs. Replit（为构建者与 AI 工作流程而生）
+description: 探索 Lovable 和 Replit 的关键差异—为创始人、开发者和工作流程自动化爱好者打造的 AI 驱动编码工具。比较功能、用户群体、自动化和实际成果，选择你的 2025 vibe coding 平台。
+date: 2025-09-12
+author: Ling Wu
+---
 
 ## 引言：为 Builder 而设的 Vibe Coding
 

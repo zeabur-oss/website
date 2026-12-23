@@ -1,6 +1,9 @@
-# Redeploying Your Lovable Project with Supabase on Zeabur: A Step-by-Step Guide
-
-> A comprehensive walkthrough on deploying and continuously updating your AI Co-Create application with a Supabase backend on Zeabur - Your AI Agent Engineer.
+---
+title: "Redeploying Your Lovable Project with Supabase on Zeabur: A Step-by-Step Guide"
+description: A comprehensive walkthrough on deploying and continuously updating your AI Co-Create application with a Supabase backend on Zeabur - Your AI Agent Engineer.
+date: 2025-11-06
+author: Kyle Chung
+---
 
 ## From AI-Generated Idea to Live in Minutes: Redeploying Your Lovable Project with Supabase on Zeabur
 

@@ -1,6 +1,9 @@
-# Raycast AI 指南：提升 Mac 生产力
-
-> 在 Mac 上玩转 Raycast AI：快速解答、语境化写作、预设与 Zeabur AI Hub 自定义模型
+---
+title: Raycast AI 指南：提升 Mac 生产力
+description: 在 Mac 上玩转 Raycast AI：快速解答、语境化写作、预设与 Zeabur AI Hub 自定义模型
+date: 2026-01-12
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

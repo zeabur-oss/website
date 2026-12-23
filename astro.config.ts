@@ -1,5 +1,3 @@
-import { previewLegacy } from "./scripts/preview-legacy.ts"
-import { noindexArchive } from "./src/archive/indexing.ts"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
@@ -20,6 +18,9 @@ const site = readContent<SiteData>("site.json")
 // meta-refresh pages are for `astro preview`.
 const redirects = Object.fromEntries(site.redirects.map(({ from, to }) => [from, to]))
 
+/** Of the hosted edition's archive only the blog posts belong in search. */
+const noindex = /\/(?:410|archive|archive\/(?:changelog|newsletter)\/[^/]+)$/
+
 export default defineConfig({
   site: siteOrigin,
   trailingSlash: "never",
@@ -36,7 +37,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (url) => !noindexArchive(new URL(url).pathname),
+      filter: (url) => !noindex.test(url),
     }),
     expressiveCode({
       themes: ["github-dark", "github-light"],
@@ -58,7 +59,6 @@ export default defineConfig({
       },
     }),
     mdx(),
-    previewLegacy(redirects),
   ],
   vite: {
     plugins: [tailwindcss()],

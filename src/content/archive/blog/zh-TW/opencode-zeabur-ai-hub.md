@@ -1,6 +1,9 @@
-# Zeabur AI Hub + OpenCode：無需訂閱的 AI 寫程式體驗
-
-> 不再需要月費訂閱。將 OpenCode 連接至 Zeabur AI Hub，在終端機透過統一 API 按量付費使用 GPT-5 和 Claude 4.5。
+---
+title: Zeabur AI Hub + OpenCode：無需訂閱的 AI 寫程式體驗
+description: 不再需要月費訂閱。將 OpenCode 連接至 Zeabur AI Hub，在終端機透過統一 API 按量付費使用 GPT-5 和 Claude 4.5。
+date: 2026-01-07
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

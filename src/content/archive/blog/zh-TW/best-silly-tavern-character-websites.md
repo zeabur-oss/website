@@ -1,6 +1,9 @@
-# 在 Silly Tavern 中尋找與創建栩栩如生角色的五大網站
-
-> 探索 Silly Tavern 中獨特角色的頂級網站
+---
+title: 在 Silly Tavern 中尋找與創建栩栩如生角色的五大網站
+description: 探索 Silly Tavern 中獨特角色的頂級網站
+date: 2026-01-13
+author: Kyle Chung
+---
 
 ## 前言：這台「主機」需要遊戲
 

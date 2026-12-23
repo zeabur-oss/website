@@ -1,0 +1,32 @@
+/* The page for addresses that answer 410. */
+
+.removed-page {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--section-space);
+}
+.removed-page h1 {
+  font-size: var(--fs-display);
+  line-height: 1.15;
+  font-weight: 900;
+}
+:lang(zh) .removed-page h1 {
+  font-size: min(var(--fs-display), max(1.625rem, 8.1vw));
+  line-height: 1.25;
+}
+.removed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--site-line);
+}
+@media (max-width: 32rem) {
+  .removed-page .button {
+    width: 100%;
+    white-space: normal;
+  }
+}

@@ -1,6 +1,9 @@
-# 在 Zeabur 上使用 Insforge 的教學指南
-
-> 為您的 AI Agent 提供生產就緒後端的最簡單教學指南。
+---
+title: 在 Zeabur 上使用 Insforge 的教學指南
+description: 為您的 AI Agent 提供生產就緒後端的最簡單教學指南。
+date: 2026-01-14
+author: Kyle Chung
+---
 
 我們最近宣佈與 **InsForge** 建立[策略合作夥伴關係](/zh-TW/archive/blog/zeabur-insforge-partnerships)。InsForge 是專為 AI 寫程式 Agent 設計的領先 **Backend-as-a-Service (BaaS)** 平台。
 

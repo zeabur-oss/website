@@ -1,6 +1,9 @@
-# postgresql 18 fresh out of oven
-
-> Breakthrough Speed. Major New Features.
+---
+title: postgresql 18 fresh out of oven
+description: Breakthrough Speed. Major New Features.
+date: 2025-10-01
+author: Kyle Chung
+---
 
 ## Breakthrough Speed. Major New Features.
 ![PostgreSQL 18](/archive/images/f4346213709cd73b.avif)

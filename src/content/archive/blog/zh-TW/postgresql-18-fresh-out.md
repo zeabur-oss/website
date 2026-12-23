@@ -1,6 +1,9 @@
-# 新鮮出爐的PostgreSQL 18
-
-> 突破性的速度。重大的新功能。
+---
+title: 新鮮出爐的PostgreSQL 18
+description: 突破性的速度。重大的新功能。
+date: 2025-10-01
+author: Kyle Chung
+---
 
 ## 速度突破，功能革新。
 ![PostgreSQL 18](/archive/images/f4346213709cd73b.avif)

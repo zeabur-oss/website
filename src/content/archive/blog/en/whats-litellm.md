@@ -1,6 +1,9 @@
-# What's LiteLLM? The Universal AI Gateway
-
-> Stop vendor lock-in. Orchestrate OpenAI, Anthropic, and local models with a single, production-ready API.
+---
+title: What's LiteLLM? The Universal AI Gateway
+description: Stop vendor lock-in. Orchestrate OpenAI, Anthropic, and local models with a single, production-ready API.
+date: 2025-12-31
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

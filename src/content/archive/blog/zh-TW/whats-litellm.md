@@ -1,6 +1,9 @@
-# LiteLLM 是什麼？ 大型多模型代理
-
-> 擺脫大廠鎖定。透過單一且支援多 AI 的 API，整合編排 OpenAI、Anthropic 與本地模型。
+---
+title: LiteLLM 是什麼？ 大型多模型代理
+description: 擺脫大廠鎖定。透過單一且支援多 AI 的 API，整合編排 OpenAI、Anthropic 與本地模型。
+date: 2025-12-31
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 

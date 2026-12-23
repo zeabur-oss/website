@@ -1,6 +1,9 @@
-# How to Use Claude Code CLI Without the $20 Monthly Subscription
-
-> Run Claude Code on a pay-as-you-go basis via Zeabur AI Hub. No monthly fees.
+---
+title: How to Use Claude Code CLI Without the $20 Monthly Subscription
+description: Run Claude Code on a pay-as-you-go basis via Zeabur AI Hub. No monthly fees.
+date: 2026-1-1
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

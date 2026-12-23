@@ -1,6 +1,9 @@
-# Replit 到 Zeabur: 轻松部署
-
-> 将你的项目从 Replit 迁移并部署到生产环境。
+---
+title: "Replit 到 Zeabur: 轻松部署"
+description: 将你的项目从 Replit 迁移并部署到生产环境。
+date: 2025-10-27
+author: Kyle Chung
+---
 
 ## **是时候进阶了：为什么你的下一个应用应该部署在 Zeabur，而不是 Replit**
 

@@ -1,4 +1,8 @@
-# How to Use Notion as Blog Database - Deploy a Notion Based Blog in 3 Minutes
+---
+title: How to Use Notion as Blog Database - Deploy a Notion Based Blog in 3 Minutes
+date: 2024-01-15
+author: Yuhang
+---
 
 ![](/archive/images/fc5ffe96c6ff54a4.avif)
 

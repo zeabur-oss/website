@@ -1,6 +1,9 @@
-# Silly Tavern中找到并创建活跃角色的五大网站
-
-> 探索Silly Tavern中独特角色的最佳网站
+---
+title: Silly Tavern中找到并创建活跃角色的五大网站
+description: 探索Silly Tavern中独特角色的最佳网站
+date: 2026-01-13
+author: Kyle Chung
+---
 
 ## 引言：「主机」需要游戏
 

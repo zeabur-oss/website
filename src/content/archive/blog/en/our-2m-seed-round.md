@@ -1,6 +1,9 @@
-# Our $2M Seed Round
-
-> We raised $2M to build your AI DevOps engineer
+---
+title: Our $2M Seed Round
+description: We raised $2M to build your AI DevOps engineer
+date: 2025-11-11
+author: Yuanlin Lin
+---
 
 We are excited to announce that **Zeabur has closed a $2M Seed Round** to build the world’s first **AI DevOps Engineer**—a platform that helps developers automate deployment, scaling, and infrastructure management.
 

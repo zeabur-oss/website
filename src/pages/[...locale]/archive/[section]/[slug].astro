@@ -1,0 +1,82 @@
+---
+import { render } from "astro:content"
+import Site from "../../../../layouts/Site.astro"
+import Icon from "../../../../components/Icon.astro"
+import BlogLayout from "../../../../blog/BlogLayout.astro"
+import "../../../../archive/memorial.css"
+import {
+  archiveUrl,
+  entriesOf,
+  entryDate,
+  entrySlug,
+  sectionIds,
+  sections,
+} from "../../../../archive/archive.ts"
+import { archiveCopy } from "../../../../archive/copy.ts"
+import { blogUrl, localePaths } from "../../../../lib/urls.ts"
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    localePaths().flatMap(({ params, props }) =>
+      sectionIds.map(async (section) =>
+        (await entriesOf(section, props.locale)).map((entry) => ({
+          params: { ...params, section, slug: entrySlug(entry) },
+          props: { ...props, section, entry },
+        })),
+      ),
+    ),
+  )
+  return paths.flat()
+}
+const { locale, section, entry } = Astro.props
+const t = archiveCopy[locale]
+const { title, description, author } = entry.data
+const published = entryDate(entry)
+const { Content, headings } = await render(entry)
+---
+
+<Site
+  title={`${title} · Zeabur`}
+  description={description ?? t.markdownNote}
+  documentLang={locale}
+  section="blog"
+  type="article"
+  schema={{
+    "@type": section === "blog" ? "BlogPosting" : "Article",
+    headline: title,
+    datePublished: published,
+    author: author && {
+      "@type": author === "Zeabur Team" ? "Organization" : "Person",
+      name: author,
+    },
+  }}
+>
+  <Fragment slot="head">{section !== "blog" && <meta name="robots" content="noindex" />}</Fragment>
+  <BlogLayout
+    archived
+    locale={locale}
+    title={title}
+    description={description}
+    published={published}
+    headings={section === "blog" ? headings : []}
+    backHref={`${archiveUrl(locale)}#${section}-${entrySlug(entry)}`}
+    backLabel={`${sections[section]} ${t.archive}`}
+  >
+    {author && (
+      <span slot="author" class="font-semibold text-site-text">
+        {author}
+      </span>
+    )}
+    <aside slot="notice" class="archive-notice">
+      <div>
+        <strong>{t.notice.title}</strong>
+        <p>{t.notice.body}</p>
+      </div>
+      <a href={blogUrl(locale)}>
+        {t.notice.blog}
+        <Icon name="arrow_right" />
+      </a>
+    </aside>
+    <Content />
+  </BlogLayout>
+</Site>

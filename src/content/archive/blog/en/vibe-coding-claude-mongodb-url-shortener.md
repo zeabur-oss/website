@@ -1,6 +1,9 @@
-# AI Empowered MarTech: Vibe Code Your Custom URL Shortener
-
-> Thanks to Claude + MongoDB + Zeabur, I graduated from my tech muggle era!
+---
+title: "AI Empowered MarTech: Vibe Code Your Custom URL Shortener"
+description: Thanks to Claude + MongoDB + Zeabur, I graduated from my tech muggle era!
+date: 2025-04-01
+author: Ling Wu
+---
 
 ## Article Structure
 

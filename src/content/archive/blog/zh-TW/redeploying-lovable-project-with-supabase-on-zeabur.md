@@ -1,6 +1,9 @@
-# 在 Zeabur 上使用 Supabase 重新部署您的 Lovable 專案：完整教學
-
-> 在 Zeabur（您的 AI 代理工程師）上，使用 Supabase 後端部署並持續更新您的 AI 協作應用程式的全面演練。
+---
+title: 在 Zeabur 上使用 Supabase 重新部署您的 Lovable 專案：完整教學
+description: 在 Zeabur（您的 AI 代理工程師）上，使用 Supabase 後端部署並持續更新您的 AI 協作應用程式的全面演練。
+date: 2025-11-06
+author: Kyle Chung
+---
 
 ## 從 AI 生成的想法到幾分鐘內上線：在 Zeabur 上使用 Supabase 重新部署您的 Lovable 專案
 
@@ -46,7 +49,7 @@
 
    ![kong.png](/archive/images/c6690a55e4025da0.avif)
 
-3.**找到您的 Supabase API 金鑰：** 在您的 Supabase 專案儀表板中，導航至 Settings → API，找到您的專案 URL 和 `anon` 公開金鑰（也稱為 `SUPABASE_PUBLISHABLE_KEY`）。確保您的 `.env` 檔案中的環境變數名稱與您程式碼庫中使用的變數名稱完全匹配。
+3. **找到您的 Supabase API 金鑰：** 在您的 Supabase 專案儀表板中，導航至 Settings → API，找到您的專案 URL 和 `anon` 公開金鑰（也稱為 `SUPABASE_PUBLISHABLE_KEY`）。確保您的 `.env` 檔案中的環境變數名稱與您程式碼庫中使用的變數名稱完全匹配。
 
     1. **點擊 `connect` 按鈕**
 
@@ -58,7 +61,7 @@
 
 ### 步驟 3：將您的 Lovable 專案克隆到您的本地 IDE
 
-1.將儲存庫克隆到您的本地機器，以便使用您偏好的 IDE 進行持續開發、存取進階除錯工具以及離線工作：
+1. 將儲存庫克隆到您的本地機器，以便使用您偏好的 IDE 進行持續開發、存取進階除錯工具以及離線工作：
 
     ```bash
     git clone [your-repository-url]
@@ -97,11 +100,11 @@
 
     ![PostgreSQL 連接字串](/archive/images/8bd747eb2ffa31d1.avif)
 
-    1.您可以從專案儀表板中的 Zeabur PostgreSQL 服務面板獲取 PostgreSQL 連接字串。
+    1. 您可以從專案儀表板中的 Zeabur PostgreSQL 服務面板獲取 PostgreSQL 連接字串。
 
         ![Zeabur PostgreSQL 面板](/archive/images/3141fe2f3319700f.avif)
 
-    2.然後插入連接字串到上面的命令中。
+    2. 然後插入連接字串到上面的命令中。
 
 > **Hint:** Please make sure the credentials file such as `.env` is listed in your `.gitignore` file.
 

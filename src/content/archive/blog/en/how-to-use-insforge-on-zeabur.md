@@ -1,6 +1,9 @@
-# How to Use Insforge on Zeabur
-
-> The easiest way to give your AI Agent a production-ready backend.
+---
+title: How to Use Insforge on Zeabur
+description: The easiest way to give your AI Agent a production-ready backend.
+date: 2026-01-14
+author: Kyle Chung
+---
 
 We recently announce that a strategic [partnership](/archive/blog/zeabur-insforge-partnerships) with InsForge, the leading Backend-as-a-Service (BaaS) designed specifically for AI coding agents.
 

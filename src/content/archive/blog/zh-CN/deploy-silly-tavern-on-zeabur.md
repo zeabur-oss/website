@@ -1,6 +1,9 @@
-# 在 Zeabur 上部署 Silly Tavern
-
-> 使用 Silly Tavern 和 Zeabur，在几分钟内即可部署您的个人故事生成引擎。
+---
+title: 在 Zeabur 上部署 Silly Tavern
+description: 使用 Silly Tavern 和 Zeabur，在几分钟内即可部署您的个人故事生成引擎。
+date: 2025-10-13
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

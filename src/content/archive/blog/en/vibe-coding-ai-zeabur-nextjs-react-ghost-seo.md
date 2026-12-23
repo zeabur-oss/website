@@ -1,6 +1,9 @@
-# Vibe Coding for AI Beginners: Customize your Personal SEO Website with Zeabur, Next.js, React, and Ghost CMS
-
-> This article details how to build a custom, SEO-optimized personal website using AI to vibe code with Zeabur, Next.js, React, and Ghost CMS. It covers SSR/CSR hybrid rendering, technical SEO, GA4 tracking, and Rybbit analytics—insider tips for advanced builders seeking practical insights.
+---
+title: "Vibe Coding for AI Beginners: Customize your Personal SEO Website with Zeabur, Next.js, React, and Ghost CMS"
+description: This article details how to build a custom, SEO-optimized personal website using AI to vibe code with Zeabur, Next.js, React, and Ghost CMS. It covers SSR/CSR hybrid rendering, technical SEO, GA4 tracking, and Rybbit analytics—insider tips for advanced builders seeking practical insights.
+date: 2025-06-26
+author: Ling Wu
+---
 
 ## From Vibe Coding Newbie to Builder: A Mindset Shift
 > This article is for those who have already started building and want to solve practical implementation problems!AI If you are an AI beginner, my previous blog post on [how to breakdown needs](https://thelingwu.com/writing/vibe-coding-for-beginners-how-i-built-my-website-from-scratch-with-ai) will be a smoother start

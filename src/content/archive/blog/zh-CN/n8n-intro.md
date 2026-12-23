@@ -1,6 +1,9 @@
-# n8n 在 Zeabur 的部署数突破 13,000 次
-
-> 5 个改变生活的自动化捷径
+---
+title: n8n 在 Zeabur 的部署数突破 13,000 次
+description: 5 个改变生活的自动化捷径
+date: 2025-10-18
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

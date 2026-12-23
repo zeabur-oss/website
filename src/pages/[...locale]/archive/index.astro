@@ -1,0 +1,83 @@
+---
+import Site from "../../../layouts/Site.astro"
+import Icon from "../../../components/Icon.astro"
+import "../../../landing/home.css"
+import "../../../archive/memorial.css"
+import ArchiveIndex from "../../../archive/ArchiveIndex.astro"
+import { archiveCopy } from "../../../archive/copy.ts"
+import { timeline } from "../../../archive/timeline.ts"
+import { localePaths, localePrefix } from "../../../lib/urls.ts"
+
+export const getStaticPaths = localePaths
+const { locale } = Astro.props
+const t = archiveCopy[locale]
+---
+
+<Site
+  title="Zeabur 2022 — 2026 · Zeabur"
+  description={t.thanks}
+  documentLang={locale}
+  section="blog"
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="wrap memorial">
+    <section class="home-hero">
+      <h1 class="heavy mega">
+        Zeabur <span class="text-site-accent whitespace-nowrap">2022 — 2026</span>
+      </h1>
+      <p class="memorial-thanks">{t.thanks}</p>
+    </section>
+    <section class="home-section">
+      <h2 class="heavy">Timeline</h2>
+      <div class="timeline">
+        {timeline.map(({ photo, taken, caption, events }, i) => {
+          const src = "/archive/photos/" + photo + ".avif"
+          const year = taken.slice(0, 4)
+          // Two chapters cover 2026; the second continues under the same numeral.
+          const continued = timeline[i - 1]?.taken.startsWith(year)
+          return (
+            <div class:list={["chapter", continued && "continued"]}>
+              {!continued && <h3 class="heavy">{year}</h3>}
+              <ol>
+                {events.map(({ date, source, text }) => (
+                  <li>
+                    <time class="font-mono" datetime={date}>
+                      <span>{date.slice(0, 4)}.</span>
+                      {date.slice(5)}
+                    </time>
+                    {source ? (
+                      <a href={localePrefix(locale) + source}>
+                        {text[locale]} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span>{text[locale]}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <figure>
+                <a href={src} data-astro-reload>
+                  <img src={src} alt={caption[locale]} width="1680" height="1050" loading="lazy" />
+                </a>
+                <figcaption class="text-sm text-site-muted">
+                  <time datetime={taken}>{taken.replace("-", ".")}</time> · {caption[locale]}
+                </figcaption>
+              </figure>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+    <section class="home-section border-t border-site-line">
+      <h2 class="heavy">Archive</h2>
+      <ArchiveIndex locale={locale} />
+    </section>
+    <section id="contact" class="archive-contact border-t border-site-line">
+      <h2 class="text-balance">{t.contact}</h2>
+      <a href="mailto:contact@zeabur.com">
+        contact@zeabur.com
+        <Icon name="arrow_right_up" />
+      </a>
+    </section>
+  </div>
+</Site>

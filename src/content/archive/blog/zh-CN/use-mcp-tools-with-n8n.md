@@ -1,6 +1,9 @@
-# n8n + MCP 入门设置教程
-
-> 让你的 n8n 自动化工作流使用当前最热门的 MCP 工具！
+---
+title: n8n + MCP 入门设置教程
+description: 让你的 n8n 自动化工作流使用当前最热门的 MCP 工具！
+date: 2025-03-24
+author: Yuanlin Lin
+---
 
 想把 AI 工具整合到你的工作流程中，但又不想写一堆代码？本文将带你一步步上手：使用 n8n 搭配 Claude 的 MCP（Model Context Protocol）工具，打造更智能的自动化流程。而且我们会使用 Zeabur 进行一键部署——整个过程非常简单，几分钟就能上手！
 

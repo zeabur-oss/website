@@ -1,4 +1,8 @@
-# How to Deploy Next.JS 14 Application in 3 Minutes
+---
+title: How to Deploy Next.JS 14 Application in 3 Minutes
+date: 2023-10-27
+author: Yuhang
+---
 
 This guide will help you deploy your [Next.JS](https://nextjs.org/learn-pages-router/foundations/about-nextjs) app on Zeabur in just a few clicks.
 

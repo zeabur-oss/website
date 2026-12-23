@@ -1,6 +1,9 @@
-# Google Antigravity 详解：定义下一代 AI 智能体 IDE 的 5 大特性
-
-> 深入了解 Google Antigravity 如何通过 Gemini 3 和自主智能体（Agents）重塑编程体验。
+---
+title: Google Antigravity 详解：定义下一代 AI 智能体 IDE 的 5 大特性
+description: 深入了解 Google Antigravity 如何通过 Gemini 3 和自主智能体（Agents）重塑编程体验。
+date: 2025-12-19
+author: Kyle Chung
+---
 
 ## TL;DR
 

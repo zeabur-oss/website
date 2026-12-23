@@ -1,6 +1,9 @@
-# Deploy Dify on Zeabur: The Ultimate LLM App Development Platform
-
-> How to build secure, production-grade AI Agents without the backend headache.
+---
+title: "Deploy Dify on Zeabur: The Ultimate LLM App Development Platform"
+description: How to build secure, production-grade AI Agents without the backend headache.
+date: 2025-12-04
+author: Kyle Chung
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

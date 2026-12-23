@@ -1,6 +1,9 @@
-# 2025 Vibe Coding Tool Comparison: Lovable vs. Replit for Builders & AI Workflows
-
-> Discover the key differences between Lovable and Replit—AI-powered coding tools for founders, developers, and workflow automation lovers. Compare features, user groups, automation, and real-world outcomes to choose your 2025 vibe coding platform.
+---
+title: "2025 Vibe Coding Tool Comparison: Lovable vs. Replit for Builders & AI Workflows"
+description: Discover the key differences between Lovable and Replit—AI-powered coding tools for founders, developers, and workflow automation lovers. Compare features, user groups, automation, and real-world outcomes to choose your 2025 vibe coding platform.
+date: 2025-09-12
+author: Ling Wu
+---
 
 ## Introduction: Vibe Coding for Builders
 

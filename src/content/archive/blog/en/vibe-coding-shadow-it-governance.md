@@ -1,6 +1,9 @@
-# AI Governance in the Vibe Coding Era: When Shadow IT Becomes Shadow AI
-
-> When AI lets marketing, HR, and sales each run their own backend, Shadow IT becomes Shadow AI. From the phenomenon and its causes to a governance framework you can actually use: the new challenge for AI governance in the vibe coding era.
+---
+title: "AI Governance in the Vibe Coding Era: When Shadow IT Becomes Shadow AI"
+description: "When AI lets marketing, HR, and sales each run their own backend, Shadow IT becomes Shadow AI. From the phenomenon and its causes to a governance framework you can actually use: the new challenge for AI governance in the vibe coding era."
+date: 2026-05-14
+author: Ling Wu
+---
 
 In May 2026, the Israeli security firm RedAccess scanned 380,000 vibe-coded apps sitting publicly on the internet, around 5,000 of which were holding real corporate secrets: a Brazilian bank's financial data, a UK clinical trial's patient records, a hospital's doctor-patient conversations and staff schedules, a school's lesson recordings and student data. These apps run on platforms like Lovable, Replit, Base44, and Netlify. [According to Axios](https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy), most of them weren't hacked. The platforms default to public, nobody flipped them to private, and search engines indexed them straight away.
 

@@ -1,6 +1,9 @@
-# 我们的 200 万美元天使轮融资
-
-> 我们募得 200 万美元来打造你的 AI DevOps 工程师
+---
+title: 我们的 200 万美元天使轮融资
+description: 我们募得 200 万美元来打造你的 AI DevOps 工程师
+date: 2025-11-11
+author: Yuanlin Lin
+---
 
 我们非常高兴地宣布：**Zeabur 完成了 200 万美元天使轮融资（Seed Round）**，这笔资金将用于打造全球首个 **AI DevOps Engineer** —— 一个可以帮助开发者自动化部署、扩展与管理基础设施的平台。
 

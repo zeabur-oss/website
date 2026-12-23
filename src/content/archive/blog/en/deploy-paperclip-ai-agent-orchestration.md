@@ -1,6 +1,9 @@
-# Paperclip: Run a Zero-Human Company with AI Agent Teams
-
-> How to deploy Paperclip on Zeabur and orchestrate autonomous AI agents that operate your business 24/7.
+---
+title: "Paperclip: Run a Zero-Human Company with AI Agent Teams"
+description: How to deploy Paperclip on Zeabur and orchestrate autonomous AI agents that operate your business 24/7.
+date: 2026-03-22
+author: Bohan
+---
 
 > [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 

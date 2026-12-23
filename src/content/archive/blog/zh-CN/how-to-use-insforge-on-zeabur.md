@@ -1,6 +1,9 @@
-# 如何在 Zeabur 上使用 Insforge
-
-> 为你的 AI 智能体提供生产就绪后端的最简单方式。
+---
+title: 如何在 Zeabur 上使用 Insforge
+description: 为你的 AI 智能体提供生产就绪后端的最简单方式。
+date: 2026-01-14
+author: Kyle Chung
+---
 
 我们最近宣布与 **InsForge** 建立[战略合作伙伴关系](/zh-CN/archive/blog/zeabur-insforge-partnerships)。InsForge 是专为 AI 编程 Agent 设计的领先 **Backend-as-a-Service (BaaS)** 平台。
 

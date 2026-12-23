@@ -1,6 +1,9 @@
-# 從 Supabase 遷移到 Insforge：教學指南
-
-> 一個開源工具包，助您無損遷移整個 Supabase 專案——包含使用者、資料庫及檔案。
+---
+title: 從 Supabase 遷移到 Insforge：教學指南
+description: 一個開源工具包，助您無損遷移整個 Supabase 專案——包含使用者、資料庫及檔案。
+date: 2025-11-13
+author: Kyle Chung
+---
 
 ## 在幾分鐘內從 Supabase 遷移到 Insforge：一份經過生產環境測試的完整指南
 

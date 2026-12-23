@@ -1,5 +1,5 @@
 {
-  "name": "zeabur-apex",
+  "name": "zeabur-oss-website-worker",
   "private": true,
   "type": "module",
   "devDependencies": {

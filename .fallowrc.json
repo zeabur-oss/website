@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/v3.33.1/schema.json",
   // remark-docs.ts imports src/docs-components/index.ts into each docs page by path.
-  "entry": ["src/worker/worker.js", "scripts/*.ts", "src/docs-components/index.ts"],
+  "entry": ["src/worker/worker.ts", "scripts/*.ts", "src/docs-components/index.ts"],
   "ignoreDependencies": [
     // scripts/line_seed.py reads its CSS by path.
     "@fontsource/noto-sans-tc",

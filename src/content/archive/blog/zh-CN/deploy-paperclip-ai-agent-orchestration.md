@@ -1,6 +1,9 @@
-# Paperclip：用 AI 智能体团队运营一家零人工公司
-
-> 如何在 Zeabur 上部署 Paperclip，并编排自主 AI 智能体，让它们全天候运营你的业务。
+---
+title: Paperclip：用 AI 智能体团队运营一家零人工公司
+description: 如何在 Zeabur 上部署 Paperclip，并编排自主 AI 智能体，让它们全天候运营你的业务。
+date: 2026-03-22
+author: Bohan
+---
 
 > [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 

@@ -1,6 +1,9 @@
-# Zeabur is shutting down: what happens next
-
-> Some services will begin shutting down on December 1, 2026, and all dedicated servers and shared clusters will be shut down by December 31.
+---
+title: "Zeabur is shutting down: what happens next"
+description: Some services will begin shutting down on December 1, 2026, and all dedicated servers and shared clusters will be shut down by December 31.
+date: 2026-10-17
+author: Yuanlin Lin
+---
 
 > **Key points**
 >

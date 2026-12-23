@@ -1,6 +1,9 @@
-# 从 Supabase 迁移到 Insforge：分步式指南
-
-> 一款开源工具包，助您无损迁移整个 Supabase 项目——包含用户、数据库及文件。
+---
+title: 从 Supabase 迁移到 Insforge：分步式指南
+description: 一款开源工具包，助您无损迁移整个 Supabase 项目——包含用户、数据库及文件。
+date: 2025-11-13
+author: Kyle Chung
+---
 
 ## 分分钟从 Supabase 迁移到 Insforge：一份经过生产环境检验的完整指南
 

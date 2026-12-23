@@ -1,6 +1,9 @@
-# Migrate from Supabase to Insforge: A Step-by-Step Guide
-
-> An open-source toolkit to migrate your entire Supabase project—users, database, and files—without data loss.
+---
+title: "Migrate from Supabase to Insforge: A Step-by-Step Guide"
+description: An open-source toolkit to migrate your entire Supabase project—users, database, and files—without data loss.
+date: 2025-11-13
+author: Kyle Chung
+---
 
 ## Migrate from Supabase to Insforge in Minutes: A Complete, Production-Tested Guide
 

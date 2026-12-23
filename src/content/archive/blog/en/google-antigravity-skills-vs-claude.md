@@ -1,6 +1,9 @@
-# Google Antigravity Skills: Stop Explaining Your Codebase to AI
-
-> Generic AI is too slow for startups. See why Google Antigravity Skills beat Claude MCP for automating proprietary coding workflows.
+---
+title: "Google Antigravity Skills: Stop Explaining Your Codebase to AI"
+description: Generic AI is too slow for startups. See why Google Antigravity Skills beat Claude MCP for automating proprietary coding workflows.
+date: 2026-01-23
+author: Kyle Chung
+---
 
 **Every day, your team wastes hours explaining your own company to a robot.**
 
