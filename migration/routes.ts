@@ -1,9 +1,9 @@
+import posts from "./post-dates.json"
 import templates from "./templates.json"
 
 export type Manifest = { aliases: Record<string, string>; docs: string[] }
-export type Phase = "open" | "closed" | "final"
+export type Phase = "open" | "closed"
 const origin = "https://zeabur.com"
-const notice = "/archive"
 const language = /^\/(zh-TW|zh-CN|en-US|ja-JP|id-ID|es-ES)(?=\/|$)/i
 const languages = ["zh-TW", "zh-CN", "en-US", "ja-JP", "id-ID", "es-ES"]
 const dashboard =
@@ -31,34 +31,39 @@ export function router(manifest: Manifest) {
     url: URL,
     phase: Phase = "open",
     keepMaps = true,
-  ): { status: number; location?: string } {
+  ): { status: number; location?: string; page?: string } {
     const { hostname, pathname, search } = url
     const redirect = (path: string, status = 301, query = search) => ({
       status,
       location: origin + path + query,
     })
-    const gone = { status: 410 }
     const asset = { status: 200 }
     const key = pathname.replace(/\/+$/, "") || "/"
     const { prefix, path, archive } = split(key)
+    const legacyLocale = path.startsWith("/docs/") ? split(path.slice(5)).archive : ""
+    const gone = { status: 410, page: (legacyLocale || archive) + "/archive/removed" }
     const direct = (target: string) =>
       target === pathname && hostname === "zeabur.com" ? asset : redirect(target)
     if (hostname === "oss.zeabur.com") {
       if (pathname === "/robots.txt") return asset
       return redirect(aliases.get(key) ?? key)
     }
-    if (hostname === "dash.zeabur.com")
-      return phase === "open" ? { status: 0 } : redirect(notice, phase === "final" ? 301 : 302, "")
+    // The 410 page shares the site's stylesheet, fonts and scripts on retired hosts.
+    if (
+      (hostname === "docs.zeabur.com" || hostname === "dash.zeabur.com") &&
+      (key.startsWith("/_astro/") || key === "/favicon.svg")
+    )
+      return asset
+    if (hostname === "dash.zeabur.com") return phase === "open" ? { status: 0 } : gone
     const docsHost = hostname === "docs.zeabur.com"
     if (!docsHost && hostname !== "zeabur.com" && hostname !== "www.zeabur.com")
       return { status: 404 }
     if (!docsHost && (api.test(path) || dashboard.test(path))) {
       if (phase === "open") return hostname === "zeabur.com" ? { status: 0 } : redirect(pathname)
-      if (api.test(path)) return gone
-      if (!path.startsWith("/templates/"))
-        return redirect(archive + notice, phase === "final" ? 301 : 302, "")
+      if (api.test(path)) return { status: 410 }
+      if (!path.startsWith("/templates/")) return gone
     }
-    if (!docsHost && sitemap.test(key)) return keepMaps ? direct(key) : gone
+    if (!docsHost && sitemap.test(key)) return keepMaps ? direct(key) : { status: 410 }
     if (!docsHost && /^\/archive(?:\/|$)/.test(path)) return direct(archive + path)
     const canonical = path === "/" ? prefix || "/" : prefix + path
     // Only the OSS host owns /docs as an alias. The hosted docs have retired.
@@ -68,12 +73,11 @@ export function router(manifest: Manifest) {
     const alias = aliases.get(canonical)
     if (alias) return redirect(alias)
     if (path.startsWith("/docs/")) return gone
-    const section = path.match(/^\/(blogs|changelogs)(?:\/([^/]+))?\/?$/)
-    if (section) {
-      const group = section[1] === "blogs" ? "blog" : "changelog"
-      const slug = section[2]?.replace(/\.md$/, "")
-      const anchor = slug && /^[\w-]+$/.test(slug) ? group + "-" + slug : group
-      return redirect(archive + "/archive", 301, search + "#" + anchor)
+    if (path.startsWith("/blogs/")) {
+      const name = path.slice(7)
+      return Object.hasOwn(posts, name.replace(/\.md$/, ""))
+        ? redirect(archive + "/archive/blog/" + name)
+        : gone
     }
     if (path === "/templates/search") return redirect(prefix + "/catalog/browse", 301, "")
     if (path === "/templates") {
@@ -92,7 +96,7 @@ export function router(manifest: Manifest) {
         path,
       )
     )
-      return redirect(archive + "/archive")
+      return gone
     return direct(canonical)
   }
 }

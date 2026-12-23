@@ -33,7 +33,9 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (url) => !/^\/(?:[a-z]{2}-[A-Z]{2}\/)?archive(?:\/|$)/.test(new URL(url).pathname),
+    }),
     expressiveCode({
       themes: ["github-dark", "github-light"],
       themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,

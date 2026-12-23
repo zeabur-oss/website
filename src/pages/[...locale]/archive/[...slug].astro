@@ -1,0 +1,196 @@
+---
+import Site from "../../../layouts/Site.astro"
+import Icon from "../../../components/Icon.astro"
+import "../../../landing/home.css"
+import "../../../blog/prose.css"
+import "../../../../migration/memorial.css"
+import { archivePaths } from "../../../../migration/build-archive.ts"
+import { stories, photos } from "../../../../migration/stories.ts"
+import { locales, localePrefix } from "../../../lib/urls.ts"
+
+export const getStaticPaths = archivePaths
+const { lang, copy, groups, removed, article, base } = Astro.props
+const messages: Record<string, string[]> = {
+  en: [
+    "This page has been retired.",
+    "Zeabur’s hosted service has closed. You can still read the original blog and changelog in our archive.",
+    "Visit the archive",
+    "Archived from the hosted version of Zeabur. This article is no longer maintained and may not apply to Zeabur OSS.",
+    "Current blog",
+  ],
+  "zh-TW": [
+    "頁面已下架",
+    "Zeabur 託管服務已結束。你仍然可以在紀念頁閱讀過去的部落格文章與更新紀錄。",
+    "前往紀念頁",
+    "這是 Zeabur 託管版的封存文章，已停止更新。文中的操作方式可能不適用於開源版。",
+    "閱讀開源版部落格",
+  ],
+  "zh-CN": [
+    "页面已下架",
+    "Zeabur 托管服务已结束。你仍然可以在纪念页阅读过去的博客文章和更新日志。",
+    "前往纪念页",
+    "这是 Zeabur 托管版的历史文章，已停止更新。文中的操作方式可能不适用于开源版。",
+    "阅读开源版博客",
+  ],
+  "ja-JP": [
+    "このページは公開を終了しました。",
+    "Zeabur のホスティングは終了しました。過去の記事と更新履歴はアーカイブでご覧いただけます。",
+    "アーカイブを見る",
+    "旧ホスティング版の記事です。更新は終了しており、オープンソース版とは異なる場合があります。",
+    "最新のブログ",
+  ],
+  "es-ES": [
+    "Esta página se ha retirado.",
+    "El servicio de alojamiento de Zeabur ha cerrado. El blog y las novedades siguen en el archivo.",
+    "Ver el archivo",
+    "Artículo archivado del servicio de alojamiento. Las instrucciones pueden no ser válidas para Zeabur OSS.",
+    "Blog actual",
+  ],
+  "id-ID": [
+    "Halaman ini sudah tidak tersedia.",
+    "Layanan hosting Zeabur telah ditutup. Blog dan catatan perubahan masih tersedia di arsip.",
+    "Buka arsip",
+    "Artikel lama tentang layanan hosting ini tidak lagi diperbarui dan mungkin tidak berlaku untuk Zeabur OSS.",
+    "Blog terbaru",
+  ],
+}
+const [title = "", description = "", action, notice, current] = messages[lang] ?? []
+const to = (id: string) =>
+  (id === "en" ? "" : "/" + id) +
+  "/archive" +
+  (article ? "/" + article.section + "/" + article.slug : "")
+const alternates = Object.fromEntries(locales.map((l) => [l, to(l)]))
+function years<T extends { date: string }>(entries: readonly T[]) {
+  const groups = new Map<string, T[]>()
+  for (const e of entries) {
+    const key = e.date.slice(0, 4)
+    const group = groups.get(key) ?? []
+    group.push(e)
+    groups.set(key, group)
+  }
+  return [...groups].sort(([a], [b]) => b.localeCompare(a))
+}
+const blog = (lang.startsWith("zh-") ? localePrefix(lang) : "") + "/blog"
+---
+
+<Site
+  title={(removed ? title : (article?.title ?? "Zeabur 2022 — 2026")) + " · Zeabur"}
+  description={removed ? description : copy.thanks}
+  documentLang={lang}
+  alternates={alternates}
+  section="blog"
+  schema={
+    article
+      ? {
+          "@type": article.section === "blog" ? "BlogPosting" : "Article",
+          headline: article.title,
+          datePublished: article.date,
+        }
+      : undefined
+  }
+>
+  <meta slot="head" name="robots" content="noindex" />
+  {removed ? (
+    <section class="wrap home-hero min-h-[60vh] pb-24">
+      <p class="font-mono text-site-accent mb-5">410 Gone</p>
+      <h1 class="heavy mega text-balance">{title}</h1>
+      <p class="lead mt-7 max-w-2xl">{description}</p>
+      <a href={"https://zeabur.com" + base} class="button primary large mt-8" data-astro-reload>
+        {action}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    </section>
+  ) : article ? (
+    <article class="wrap py-16">
+      <div class="mx-auto max-w-3xl">
+        <aside class="rounded-2xl border border-site-line bg-site-card p-6 mb-10">
+          <p class="body">{notice}</p>
+          <a class="more mt-3" href={blog}>
+            {current} ↗
+          </a>
+        </aside>
+        <a class="more" href={base + "#" + article.section + "-" + article.slug}>
+          ← Archive
+        </a>
+        <time class="ml-4 font-mono text-sm text-site-muted" datetime={article.date}>
+          {article.date}
+        </time>
+        <h1 class="heavy my-8 text-balance text-4xl md:text-6xl">{article.title}</h1>
+        <div class="prose" set:html={article.body} />
+      </div>
+    </article>
+  ) : (
+    <div class="wrap memorial">
+      <section class="home-hero">
+        <h1 class="heavy mega">
+          Zeabur <span class="text-site-accent whitespace-nowrap">2022 — 2026</span>
+        </h1>
+        <p class="lead mt-6">{copy.thanks}</p>
+      </section>
+      <section class="home-section">
+        <h2 class="heavy">Timeline</h2>
+        <div class="years">
+          {copy.years.map((story: string, i: number) => (
+            <>
+              <input class="sr-only" type="radio" name="year" id={"y" + i} checked={i === 0} />
+              <label for={"y" + i}>{2022 + i}</label>
+              <figure>
+                <figcaption class="lead">{story}</figcaption>
+                <a href={"/archive/photos/" + photos[i] + ".webp"}>
+                  <img
+                    src={"/archive/photos/" + photos[i] + ".webp"}
+                    alt={"Zeabur " + (2022 + i)}
+                    width="1440"
+                    height="900"
+                  />
+                </a>
+              </figure>
+            </>
+          ))}
+        </div>
+      </section>
+      <section class="home-section border-t border-site-line">
+        <h2 class="heavy">Archive</h2>
+        <p class="body mt-3">{copy.note}</p>
+        <nav class="flex flex-wrap gap-4 my-6 text-sm">
+          {Object.entries(stories).map(([l, t]) => (
+            <a class="more" href={to(l)} lang={l}>
+              {t.language}
+            </a>
+          ))}
+        </nav>
+        <div class="grid md:grid-cols-2 gap-10">
+          {groups.map((group) => (
+            <section id={group.id}>
+              <h3 class="text-2xl font-bold mb-4">
+                {group.name} <small class="font-mono text-site-muted">{group.entries.length}</small>
+              </h3>
+              {years(group.entries).map(([year, rows]) => (
+                <details class="border-t border-site-line">
+                  <summary class="cursor-pointer py-4 font-bold">
+                    {year} <small class="text-site-muted ml-2">{rows.length}</small>
+                  </summary>
+                  <ul>
+                    {rows.map((entry) => (
+                      <li id={group.id + "-" + entry.slug}>
+                        <a
+                          class="flex gap-4 items-baseline py-2 hover:text-site-accent"
+                          href={base + "/" + group.id + "/" + entry.slug}
+                        >
+                          <time class="font-mono text-sm text-site-muted">
+                            {entry.date.slice(5)}
+                          </time>
+                          {entry.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
+  )}
+</Site>

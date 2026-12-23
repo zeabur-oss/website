@@ -27,20 +27,31 @@ test("OSS and www use the final URL, including aliases", () => {
     check("oss.zeabur.com" + source, target)
   expect(route(new URL("https://oss.zeabur.com/robots.txt")).status).toBe(200)
   check("www.zeabur.com/en-US/templates/jp88un/", "/catalog/templates/n8n")
-  check("www.zeabur.com/ja-JP/blogs/test.md", "/ja-JP/archive#blog-test")
+  check(
+    "www.zeabur.com/ja-JP/blogs/zeabur-is-shutting-down.md",
+    "/ja-JP/archive/blog/zeabur-is-shutting-down.md",
+  )
 })
 test("docs coexist with old locale prefixes", () => {
-  check("zeabur.com/pricing", "/archive")
   check(
-    "zeabur.com/zh-TW/changelogs/test?utm_source=a",
-    "/zh-TW/archive?utm_source=a#changelog-test",
+    "zeabur.com/zh-TW/blogs/zeabur-is-shutting-down/?utm_source=a",
+    "/zh-TW/archive/blog/zeabur-is-shutting-down?utm_source=a",
   )
+  expect(route(new URL(apex + "/docs/zh-TW/getting-started"))).toEqual({
+    status: 410,
+    page: "/zh-TW/archive/removed",
+  })
   check("zeabur.com/zh-TW/docs/catalog/", "/zh-TW/docs/catalog")
   for (const path of [
     "docs.zeabur.com/zh-TW/legal/billing",
     "zeabur.com/docs/en-US/terms-of-service",
     "zeabur.com/zh-CN/docs/privacy-policy",
     "zeabur.com/docs",
+    "zeabur.com/pricing",
+    "zeabur.com/zh-TW/changelogs/test",
+    "zeabur.com/blogs/missing",
+    "zeabur.com/blogs",
+    "zeabur.com/about",
     "docs.zeabur.com/",
     "zeabur.com/docs/en-US/deploy/nodejs",
     "zeabur.com/templates/8MPTQU",
@@ -61,10 +72,10 @@ test("origin routes take precedence until explicitly retired", () => {
   ])
     expect(route(new URL(apex + path)).status).toBe(0)
   expect(route(new URL(apex + "/projects?token=a"), "closed")).toEqual({
-    status: 302,
-    location: apex + "/archive",
+    status: 410,
+    page: "/archive/removed",
   })
-  expect(route(new URL(apex + "/graphql"), "final").status).toBe(410)
+  expect(route(new URL(apex + "/graphql"), "closed").status).toBe(410)
   expect(route(new URL(apex + "/templates/JP88UN/deploy"), "closed").location).toBe(
     apex + "/catalog/templates/n8n",
   )

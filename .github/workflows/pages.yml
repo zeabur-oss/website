@@ -59,12 +59,14 @@ jobs:
             run: bun run typecheck
       - name: Build Astro site
         env:
+          BUILD_APEX: ${{ github.event_name == 'pull_request' || vars.APEX_LIVE == 'true' }}
           # Only deployed builds send analytics.
           PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
         run: bun run astro build
       - name: Test
         run: bun run test
       - name: Verify the apex site and historical sitemaps
+        if: github.event_name == 'pull_request' || vars.APEX_LIVE == 'true'
         run: |
           bun migration/prepare.ts
           cd migration

@@ -1,5 +1,6 @@
 // Run after the ordinary build. Keep dist/ deployable on the current OSS host.
 import {
+  existsSync,
   rmSync,
   cpSync,
   readFileSync,
@@ -9,7 +10,8 @@ import {
   unlinkSync,
 } from "node:fs"
 import { join } from "node:path"
-import { buildArchive } from "./build-archive.ts"
+import { postMarkdown } from "./build-archive.ts"
+import { stories } from "./stories.ts"
 import { router, type Manifest } from "./routes.ts"
 
 const out = ".local/apex"
@@ -33,7 +35,10 @@ for (const file of readdirSync(out, { recursive: true, encoding: "utf8" })) {
   if (!/\.(?:html|md|xml|txt|json)$/.test(file)) continue
   const path = "/" + file.replace(/\/index.html$/, "")
   if (/^\/(?:zh-(?:CN|TW)\/)?docs\//.test(path) && !manifest.aliases[path]) manifest.docs.push(path)
-  write(file, move(read(join(out, file))))
+  let text = move(read(join(out, file)))
+  if (path.endsWith("/archive/removed"))
+    text = text.replaceAll('<a href="/', '<a href="https://zeabur.com/')
+  write(file, text)
 }
 writeFileSync(".local/routes.json", JSON.stringify(manifest))
 for (const name of readdirSync("migration/sitemaps")) {
@@ -43,7 +48,28 @@ for (const name of readdirSync("migration/sitemaps")) {
   mkdirSync(join(out, path, ".."), { recursive: true })
   write(path, read("migration/sitemaps/" + name))
 }
-buildArchive(out)
+for (const lang of Object.keys(stories)) {
+  const base = lang === "en" ? "" : "/" + lang
+  const path = base + "/archive"
+  if (!existsSync(join(out, path, "index.html"))) throw Error("Build Astro with BUILD_APEX=true")
+  for (const name of readdirSync("migration/archive/" + lang)) {
+    const file = postMarkdown(lang, name.slice(0, -3))
+    write(
+      path + "/blog/" + name,
+      file.replace(/^# .+$/m, (heading) => heading + "\n\n> " + stories[lang]?.note + "\n"),
+    )
+  }
+  if (lang === "en" || lang.startsWith("zh-")) {
+    const index = base + "/blog/index.html"
+    write(
+      index,
+      read(join(out, index)).replace(
+        "</h1>",
+        `</h1><a class="more" href="${path}">Zeabur 2022 — 2026 ↗</a>`,
+      ),
+    )
+  }
+}
 
 // Verify against the files that Cloudflare will serve, including all localized legacy URLs.
 const route = router(manifest)
@@ -63,17 +89,13 @@ for (const file of [
     counts.set(result.status, (counts.get(result.status) ?? 0) + 1)
     if (file.startsWith(out) && (url.hostname !== "zeabur.com" || result.status !== 200))
       throw Error("Noncanonical " + href)
-    if (result.status === 410) continue
+    if (result.status === 410) {
+      if (!result.page || !files.has(join(result.page.slice(1), "index.html")))
+        throw Error("Missing 410 page for " + href)
+      continue
+    }
     const target = new URL(result.location ?? href)
     const path = target.pathname.slice(1)
-    if (target.hash) {
-      const archive = read(join(out, path, "index.html"))
-      if (
-        !archive.includes('id="' + target.hash.slice(1) + '"') ||
-        !archive.includes('name="robots" content="noindex"')
-      )
-        throw Error("Invalid archive destination for " + href)
-    }
     if (
       ![200, 301].includes(result.status) ||
       route(target).status !== 200 ||
@@ -87,7 +109,9 @@ console.log("Sitemap status counts", Object.fromEntries(counts))
 // Check links inside archived articles as well as the old URLs that lead to the index.
 for (const file of files) {
   if (!/^(?:[^/]+\/)?archive\/(?:blog|changelog)\/[^/]+\/index\.html$/.test(file)) continue
-  for (const [, href] of read(join(out, file)).matchAll(
+  const html = read(join(out, file))
+  if (!html.includes('name="robots" content="noindex"')) throw Error("Missing noindex on " + file)
+  for (const [, href] of html.matchAll(
     /href="(?:https:\/\/zeabur\.com)?(\/(?:[a-z]{2}-[A-Z]{2}\/)?archive\/[^"?#]+)"/g,
   )) {
     if (!href) continue

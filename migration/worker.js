@@ -13,9 +13,22 @@ export default {
     if (result.status === 0)
       return preview ? new Response("Origin pass-through", { status: 503 }) : fetch(request)
     if (result.location) return Response.redirect(result.location, result.status)
+    if (result.page) {
+      // Serve the explanation at the original URL, without forwarding cookies or validators.
+      const page = await env.ASSETS.fetch(new URL(result.page, request.url).href)
+      if (page.status !== 200) return new Response(null, { status: 410 })
+      return new Response(request.method === "HEAD" ? null : page.body, {
+        status: 410,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "X-Robots-Tag": "noindex",
+          "Cache-Control": "public, max-age=300",
+        },
+      })
+    }
     if (result.status !== 200) return new Response(null, { status: result.status })
     const response = await env.ASSETS.fetch(request)
-    if (!url.pathname.includes("/archive")) return response
+    if (!/^\/(?:[a-z]{2}-[A-Z]{2}\/)?archive(?:\/|$)/.test(url.pathname)) return response
     const archived = new Response(response.body, response)
     archived.headers.set("X-Robots-Tag", "noindex")
     return archived

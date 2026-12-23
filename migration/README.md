@@ -8,7 +8,7 @@ In the Nix shell, run the following from the repository root.
 
 ```sh
 bun install --frozen-lockfile
-bun run build
+BUILD_APEX=true bun run build
 bun run test
 bun migration/prepare.ts
 cd migration
@@ -21,6 +21,12 @@ Run `bun migration/preview.ts` in another shell. The preview checks the absolute
 
 The December 23 snapshot contains the old public sitemaps and blog Markdown, plus rendered changelog bodies. The Spanish database operations post was recovered from the old site source after an HTTP 500. The two agent guides use their agent editions. The table combines the reviewed rows in [#273](https://github.com/zeabur-oss/website/issues/273) with normalized catalog names and service matches. Unmatched codes return 410. Recheck new posts, template codes and the shutdown notice just before launch. Local article images are included. External images remain on their original hosts.
 
+## Retired content
+
+- Each old blog permalink redirects once to that same post in the archive. Keep the original publication date and hosted-version warning. The blog index, old docs, changelog URLs, retired marketing pages and unmatched templates return 410 with a voluntary archive link. The changelog remains readable in the archive.
+- Keep archival pages crawlable but noindex and outside the live sitemap. Search traffic to those pages will drop. Publish still-useful guidance as current OSS articles only after checking it against the current product.
+- See the [React archive](https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html), [Kubernetes version warning](https://v1-32.docs.kubernetes.io/docs/reference/), and Google's guidance on [moves](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) and [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
 ## Switch
 
 1. Check that the deployment token can edit Workers scripts and zone routes. Verify proxied DNS and TLS for all four hosts. Keep the apex pointed at the existing hosted origin behind Cloudflare so Worker fetches for the dashboard can pass through. Check for conflicting redirect rules and retain the existing OSS custom domain under the new Worker route. Leave the API hosts alone.
@@ -30,4 +36,4 @@ The December 23 snapshot contains the old public sitemaps and blog Markdown, plu
 
 ## Retire the hosted origin
 
-Old sitemaps expire on January 15 UTC. Keep DASHBOARD open until [#277](https://github.com/zeabur-oss/website/issues/277) confirms the export and refund deadline. Then set it to closed in migration/cloudflare.config.ts and add the proxied dash.zeabur.com route. Once permanent, set it to final. Keep the OSS route and DNS for at least one year.
+Old sitemaps expire on January 15 UTC. Keep DASHBOARD open until [#277](https://github.com/zeabur-oss/website/issues/277) confirms the export and refund deadline. Then set it to closed in migration/cloudflare.config.ts and add the proxied dash.zeabur.com route. Keep the OSS route and DNS for at least one year.

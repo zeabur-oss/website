@@ -26,6 +26,19 @@ async function check(list: Set<string>, final: boolean) {
           redirect: "manual",
         })
         const body = await response.text()
+        if (
+          response.status === 410 &&
+          (!body.includes("410 Gone") ||
+            response.headers.has("location") ||
+            !body.includes('class="button primary large'))
+        )
+          throw Error("Missing retirement message at " + href)
+        if (
+          final &&
+          url.pathname.includes("/archive/blog/") &&
+          !body.includes('name="robots" content="noindex"')
+        )
+          throw Error("Missing archive warning at " + href)
         if (final && !response.headers.get("content-type")?.includes("text/html"))
           throw Error("Not HTML " + href)
         if (url.hash && !body.includes('id="' + url.hash.slice(1) + '"'))
