@@ -33,6 +33,8 @@ test("the ordinary OSS build serves localized archive posts with local AVIF imag
       const html = readFileSync("dist" + base + "/" + file, "utf8")
       const path = base + "/" + file.slice(0, -"index.html".length).replace(/\/$/, "")
       if (file.startsWith("blog/")) {
+        expect(existsSync("dist" + path + ".md")).toBe(true)
+        expect(sitemap).not.toContain("<loc>" + siteOrigin + path + ".md</loc>")
         expect(sitemap).toContain("<loc>" + siteOrigin + path + "</loc>")
         expect(html).toContain('href="' + siteOrigin + path + '"')
       }

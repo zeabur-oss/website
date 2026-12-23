@@ -1,6 +1,5 @@
 // Run after the ordinary build. Keep dist/ deployable on the current OSS host.
 import {
-  existsSync,
   rmSync,
   cpSync,
   readFileSync,
@@ -10,8 +9,6 @@ import {
   unlinkSync,
 } from "node:fs"
 import { join } from "node:path"
-import { postMarkdown } from "../src/archive/build-archive.ts"
-import { stories } from "../src/archive/stories.ts"
 import { router, type Manifest } from "../src/worker/routes.ts"
 
 const out = ".local/apex"
@@ -50,19 +47,6 @@ for (const name of readdirSync("scripts/sitemaps")) {
   mkdirSync(join(out, path, ".."), { recursive: true })
   write(path, read("scripts/sitemaps/" + name))
 }
-for (const lang of Object.keys(stories)) {
-  const base = lang === "en" ? "" : "/" + lang
-  const path = base + "/archive"
-  if (!existsSync(join(out, path, "index.html"))) throw Error("Build Astro first")
-  for (const name of readdirSync("src/content/archive/blog/" + lang)) {
-    const file = postMarkdown(lang, name.slice(0, -3))
-    write(
-      path + "/blog/" + name,
-      move(file).replace(/^# .+$/m, (heading) => heading + "\n\n> " + stories[lang]?.note + "\n"),
-    )
-  }
-}
-
 // Verify against the files that Cloudflare will serve, including all localized legacy URLs.
 const route = router(manifest)
 const files = new Set(readdirSync(out, { recursive: true, encoding: "utf8" }))

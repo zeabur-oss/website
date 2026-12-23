@@ -1,6 +1,7 @@
 import { Marked } from "marked"
 import { gfmHeadingId } from "marked-gfm-heading-id"
 import sanitize from "sanitize-html"
+import { siteOrigin } from "../lib/urls.ts"
 import { stories } from "./stories.ts"
 
 import { readFileSync } from "node:fs"
@@ -65,7 +66,7 @@ function archiveLinks(text: string, base: string) {
     (_, start: string, section: string, slug: string) => {
       // The Flask tutorial names the CLI release as a blog post, but it was a changelog.
       const folder = section === "changelogs" || slug === "zeabur-cli" ? "changelog" : "blog"
-      return (start.startsWith("https:") ? "" : start) + base + "/" + folder + "/" + slug
+      return (start.startsWith("https:") ? siteOrigin : start) + base + "/" + folder + "/" + slug
     },
   )
 }
