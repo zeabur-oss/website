@@ -25,7 +25,7 @@ function articleBody(entry: Entry) {
       async: false,
     })
   return sanitize(raw, {
-    allowedTags: [...sanitize.defaults.allowedTags, "img", "details", "summary"],
+    allowedTags: [...sanitize.defaults.allowedTags, "img"],
     allowedAttributes: { ...sanitize.defaults.allowedAttributes, "*": ["id"] },
     allowedSchemes: ["http", "https", "mailto"],
     transformTags: {

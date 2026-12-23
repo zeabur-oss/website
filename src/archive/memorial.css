@@ -234,19 +234,6 @@
   font-size: 0.9em;
   margin-top: 0.5rem;
 }
-.post[data-archive] .post-body details {
-  border-bottom: 1px solid var(--site-line);
-  padding-bottom: 1rem;
-}
-.post[data-archive] .post-body summary {
-  cursor: pointer;
-  color: var(--site-accent);
-  font-size: 0.9em;
-  font-weight: 600;
-}
-.post[data-archive] .post-body details[open] > * + * {
-  margin-top: 1rem;
-}
 .post[data-archive] .post-body :is(table, pre) {
   display: block;
   max-width: 100%;

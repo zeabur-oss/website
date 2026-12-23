@@ -36,17 +36,6 @@ Zeabur 已完成[平台内部凭证的处理](#internal-credential-response)，�
 
 *图 1：目前确认的事件路径，以及攻击者在每个阶段取得的权限*
 
-<details>
-<summary>图 1 · 文字版</summary>
-
-1. 公网上的攻击者 · 起点为一项对外开放的用户服务
-2. 边界一　应用程序 · NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授权检查不足 · 共享集群 user namespace · 容器内的代码执行权
-3. 边界二　共享集群的内网 · 共享集群支持跨项目内网连接，相关活动经由内网访问路由缓存 · Zeabur 平台 · 团队管理员的 Legacy API Key
-4. 边界三　平台账号与云端账号 · 内部管理服务的配置中包含长期使用的 AWS root 密钥 · AWS 账号 · AWS root 权限与东京共享集群的控制权
-5. 边界四　共享集群与核心生产环境 · 既有运维任务具备连接生产环境的私有网络和数据库凭证 · 核心生产环境 · 核心生产数据库的读取权
-
-</details>
-
 这条路径涉及两项在事故前便已进入下线阶段的旧产品机制：共享集群（Shared Cluster）及 Zeabur Legacy API Key。我们已在 2026 年 2 月[公告共享集群下线计划](/zh-CN/archive/changelog/phasing-out-shared-cluster)，并在 3 月停止创建新项目、4 月停止在已有项目中创建新服务。本次涉及的服务在下线公告发布前便已部署，事发时仍在运行。
 
 ### 第一阶段：通过公开服务进入共享集群内网
@@ -60,18 +49,6 @@ Zeabur 已完成[平台内部凭证的处理](#internal-credential-response)，�
 [![图 2 · 由用户服务连接至平台路由缓存](/archive/figures/august-zh-CN-2.svg)](/archive/figures/august-zh-CN-2.svg)
 
 *图 2：攻击者从 NextChat 进入共享集群后，经由内网取得路由缓存中的 Legacy API Key*
-
-<details>
-<summary>图 2 · 文字版</summary>
-
-东京共享集群（hnd1）
-
-1. user namespace · NextChat 服务 v2.16.1 · 遭 CVE-2026-7644 利用后，攻击者在容器内取得代码执行能力
-2. 经由共享集群内网连接 · 当时的访问控制未能阻止这次连接
-3. ingress namespace · 路由缓存 · 用于保存 ingress 路由信息，其中也存有 Zeabur Legacy API Key
-4. 以取得的管理员密钥调用 · 平台控制面 · Zeabur API · 请求记录显示该身份被用来查询账号、AI Hub、项目与服务配置
-
-</details>
 
 这份缓存原本用于保存域名与服务的对应关系，其中同时存有 Zeabur Legacy API Key。攻击者读取缓存后，访问范围便不再只限于 NextChat。
 
@@ -100,15 +77,6 @@ Zeabur 的核心系统部署在另一家云服务商，生产环境数据库没�
 [![图 3 · 共享集群连回生产环境的路径](/archive/figures/august-zh-CN-3.svg)](/archive/figures/august-zh-CN-3.svg)
 
 *图 3：共享集群中的运维任务同时持有私有网络连接与数据库凭证，攻击者因此能访问生产环境数据库*
-
-<details>
-<summary>图 3 · 文字版</summary>
-
-1. 公网 · 没有公开入口，连接被拦截
-2. AWS · 东京共享集群 · 共享集群服务清理定时任务 · 这项任务因业务需要，持有一组权限超出任务所需的核心数据库凭证，也能通过私有网络连回核心系统；攻击者控制集群后两者一并取得 · 私有网络 · 受信任流量
-3. 核心生产环境 · 另一家云服务商 · 生产环境数据库 · 攻击者以该服务身份读取项目环境变量：07:54 出现首次确认的入侵记录，11:52 起出现大量读取
-
-</details>
 
 数据库记录确认，攻击者使用这个服务身份读取了生产环境中的项目环境变量。我们比对查询记录后，没有发现其他数据遭到读取，并已[撤销这组凭证](#production-access-response)、移除共享集群连回核心系统的路径。
 

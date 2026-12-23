@@ -62,7 +62,7 @@ test("the ordinary OSS build serves localized archive posts with local images an
       }
       if (file.endsWith("-2026-security-incident/index.html")) {
         const count = file.includes("august-") ? 3 : 2
-        expect(body?.match(/<details>\s*<summary>/g)).toHaveLength(count)
+        expect(body).not.toContain("<details>")
         const diagrams = [
           ...(body ?? "").matchAll(
             /<a href="(\/archive\/figures\/[^"]+\.svg)"><img [^>]*src="\1"/g,

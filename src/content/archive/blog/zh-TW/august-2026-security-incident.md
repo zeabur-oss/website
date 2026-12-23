@@ -36,17 +36,6 @@ Zeabur 已完成[平台內部憑證的處理](#internal-credential-response)，�
 
 *圖 1：目前確認的事件路徑，以及攻擊者在每個階段取得的權限*
 
-<details>
-<summary>圖 1 · 文字版</summary>
-
-1. 公網上的攻擊者 · 起點為一項對外開放的使用者服務
-2. 邊界一　應用程式 · NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授權檢查不足 · 共享叢集 user namespace · 容器內的程式執行權
-3. 邊界二　共享叢集的內網 · 共享叢集支援跨專案內網連線，相關活動經由內網存取路由快取 · Zeabur 平台 · 團隊管理員的 Legacy API Key
-4. 邊界三　平台帳號與雲端帳號 · 內部管理服務的設定中包含長期使用的 AWS root 金鑰 · AWS 帳號 · AWS root 權限與東京共享叢集的控制權
-5. 邊界四　共享叢集與核心正式環境 · 既有維運任務具備連線至正式環境的私有網路和資料庫憑證 · 核心正式環境 · 核心正式資料庫的讀取權
-
-</details>
-
 這條路徑涉及兩項在事故前便已進入淘汰階段的舊產品機制：共享叢集（Shared Cluster）及 Zeabur Legacy API Key。我們已在 2026 年 2 月[公告共享叢集退場計畫](/zh-TW/archive/changelog/phasing-out-shared-cluster)，並在 3 月停止建立新專案、4 月停止在既有專案中建立新服務；本次涉及的服務在退場公告發布前便已部署，事發時仍在運作。
 
 ### 第一階段：透過公開服務進入共享叢集內網
@@ -60,18 +49,6 @@ Zeabur 已完成[平台內部憑證的處理](#internal-credential-response)，�
 [![圖 2 · 由使用者服務連線至平台路由快取](/archive/figures/august-zh-TW-2.svg)](/archive/figures/august-zh-TW-2.svg)
 
 *圖 2：攻擊者從 NextChat 進入共享叢集後，經由內網取得路由快取中的 Legacy API Key*
-
-<details>
-<summary>圖 2 · 文字版</summary>
-
-東京共享叢集（hnd1）
-
-1. user namespace · NextChat 服務 v2.16.1 · 遭 CVE-2026-7644 利用後，攻擊者在容器內取得程式執行能力
-2. 經由共享叢集內網連線 · 當時的存取控制未能阻止這次連線
-3. ingress namespace · 路由快取 · 用於保存 ingress 路由資訊，其中也存有 Zeabur Legacy API Key
-4. 以取得的管理員金鑰呼叫 · 平台控制面 · Zeabur API · 請求紀錄顯示該身分被用來查詢帳號、AI Hub、專案與服務設定
-
-</details>
 
 這份快取原用於保存網域與服務的對應關係，其中同時存有 Zeabur Legacy API Key；攻擊者讀取快取後，存取範圍便不再只限於 NextChat。
 
@@ -100,15 +77,6 @@ Zeabur 的核心系統部署於另一間雲端供應商，正式環境資料庫�
 [![圖 3 · 共享叢集連回正式環境的路徑](/archive/figures/august-zh-TW-3.svg)](/archive/figures/august-zh-TW-3.svg)
 
 *圖 3：共享叢集中的維運任務同時持有私有網路連線與資料庫憑證，攻擊者因此能存取正式環境資料庫*
-
-<details>
-<summary>圖 3 · 文字版</summary>
-
-1. 公網 · 沒有公開入口，連線被擋
-2. AWS · 東京共享叢集 · 共享叢集服務清理定時任務 · 這項任務因業務需要，持有一組權限超出任務所需的核心資料庫憑證，也能透過私有網路連回核心系統；攻擊者控制叢集後兩者一併取得 · 私有網路 · 受信任流量
-3. 核心正式環境 · 另一雲端供應商 · 正式環境資料庫 · 攻擊者以該服務身分讀取專案環境變數：07:54 出現首次確認的入侵紀錄，11:52 起出現大量讀取
-
-</details>
 
 資料庫紀錄確認，攻擊者使用這個服務身分讀取正式環境中的專案環境變數。我們比對查詢紀錄後，沒有發現其他資料遭到讀取，並已[撤銷這組憑證](#production-access-response)、移除共享叢集連回核心系統的路徑。
 

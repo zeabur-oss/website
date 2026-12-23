@@ -49,26 +49,6 @@ The two paths met in the internal network. Next to each arrow is the credential 
 
 *Figure 1: This time, the attacker added the node from a server compromised through Path B, using internal network credentials obtained through Path A. However, compromising a customer server was not required to join the internal network.*
 
-<details>
-<summary>Figure 1 · Text version</summary>
-
-**Path A  Shared cluster and AWS**
-
-1. Starting point · Already held AWS keys and cluster admin tokens · How they were obtained cannot be confirmed
-2. Admin tokens had no expiry, and the admin interface was open to the public internet · Shared cluster in 9 regions · Environment variables of all services, 865 database containers
-3. Assessed: an over-privileged key read an old cluster backup · AWS · Key to the secrets management service
-4. Confirmed: production secrets read · Zeabur secrets management service · About 53 production secrets · Including internal network admin credentials and a database account
-
-**Path B  GCP Dedicated Servers**
-
-1. Starting point · An old GCP service account key · The source of the leak cannot be confirmed
-2. Assessed: root passwords read from initialization settings · GCP Dedicated Servers · Root access to 101 servers
-
-1. Added a node from a compromised server using internal network admin credentials · Zeabur internal network · A node with production access
-2. Internal network rules allowed the connection, then signed in with an internal read-only account · Zeabur platform database · Environment variables, account, and project data stored on Zeabur
-
-</details>
-
 **Some credentials rotated during the incident were later used without authorization.** Zeabur's daily cluster backups store all secrets, and on October 15, 15:04, the attacker read the access key for these backups. The new key we put in place at 15:40 was captured by the 16:00 backup, and the attacker used it at 20:30. We deleted the backup access key at 18:51 and rotated the affected credentials again at 21:47. That the new key was captured by the backup and later used is confirmed; whether the attacker downloaded that backup is assessed. The attacker may have obtained the backup before 18:51, so the use at 20:30 does not mean downloads were still possible after 18:51.
 
 <div id="what-information"></div>
@@ -254,61 +234,6 @@ Attacker activity on each system and our actions from October 14 to 15, plotted 
 [![Figure 2 · Attacker activity and our response](/archive/figures/october-en-2.svg)](/archive/figures/october-en-2.svg)
 
 *Figure 2: For each system, attacker activity is shown above and our actions below. The attacker used valid credentials and Zeabur's legitimate access paths, so the roughly 36 hours between the first known credential use (10/14 01:36) and the start of the investigation triggered no alerts. About 4 hours after the investigation started, the attacker's internal network node had been removed.*
-
-<details>
-<summary>Figure 2 · Text version</summary>
-
-10-15 13:56 UTC · Investigation started
-
-**Shared cluster admin interface**
-
-- 10-14 01:40 – 10-14 01:52 UTC · Attacker activity
-- 10-14 12:39 – 10-14 13:34 UTC · Attacker activity
-- 10-15 14:17 – 10-15 14:48 UTC · Attacker activity
-- 10-15 14:43 – 10-15 15:56 UTC · Our response · Restricted connection sources for the admin interface
-- 10-15 21:46 – 10-15 21:48 UTC · Our response · Dedicated clusters limited to Zeabur systems; admin tokens rotated again
-
-**User database containers**
-
-- 10-14 13:40 – 10-14 17:04 UTC · Attacker activity
-
-**AWS keys and secrets**
-
-- 10-14 01:36 – 10-14 01:50 UTC · Attacker activity
-- 10-14 14:47 – 10-14 17:53 UTC · Attacker activity
-- 10-15 14:36 – 10-15 17:04 UTC · Attacker activity
-- 10-15 18:51 – 10-15 18:52 UTC · Our response · Deleted the cluster backup access key
-- 10-15 19:06 – 10-15 19:11 UTC · Attacker activity
-- 10-15 19:57 – 10-15 20:04 UTC · Attacker activity
-- 10-15 20:05 – 10-15 21:22 UTC · Our response · Disabled 24 AWS keys
-- 10-15 20:30 – 10-15 20:34 UTC · Attacker activity
-- 10-15 21:05 – 10-15 21:06 UTC · Attacker activity
-
-**GCP Dedicated Servers**
-
-- 10-14 13:40 – 10-14 13:50 UTC · Attacker activity
-- 10-14 13:50 – 10-15 14:05 UTC · Attacker had access, no continuous record
-- 10-15 14:05 – 10-15 17:42 UTC · Attacker activity
-- 10-15 17:17 – 10-15 17:18 UTC · Our response · Disabled the first GCP key
-- 10-15 17:31 – 10-15 17:32 UTC · Our response · Disabled the second GCP key
-- 10-15 18:55 – 10-15 18:56 UTC · Our response · Removed root passwords from initialization settings
-- 10-15 19:50 – 10-15 20:53 UTC · Attacker activity
-- 10-15 20:34 – 10-15 20:36 UTC · Our response · Removed default service account permissions; blocked public SSH
-
-**Internal network and platform database**
-
-- 10-15 15:30 – 10-15 17:58 UTC · Attacker had access, no continuous record
-- 10-15 16:10 – 10-15 16:47 UTC · Attacker activity
-- 10-15 17:58 – 10-15 17:59 UTC · Our response · Removed the attacker's internal network node
-
-**Accounts and third-party keys**
-
-- 10-15 16:12 – 10-15 17:19 UTC · Our response · Called the Zeabur API as impersonated accounts
-- 10-15 18:54 – 10-15 18:55 UTC · Our response · Rotated the GitHub App private key, payment service key, and GitHub OAuth secret
-- 10-15 20:25 – 10-15 20:26 UTC · Our response · Rotated the login signing key; all users signed out
-- 10-15 20:47 – 10-15 20:48 UTC · Our response · Revoked all zSend API keys
-
-</details>
 
 | Time (UTC)             | Event                                                                                                                             |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

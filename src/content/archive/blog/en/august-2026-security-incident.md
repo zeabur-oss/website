@@ -36,17 +36,6 @@ Dashed lines are the boundaries that existed between systems. Each arrow marks t
 
 *Figure 1: The incident path we have confirmed, and the access the attacker gained at each stage*
 
-<details>
-<summary>Figure 1 · Text version</summary>
-
-1. Attacker on the public internet · The starting point was a publicly accessible user service
-2. Boundary 1  Application · CVE-2026-7644 in NextChat v2.16.1: insufficient authorization checks in its MCP functionality · Shared cluster user namespace · Code execution inside the container
-3. Boundary 2  The shared cluster internal network · The shared cluster allowed cross-project internal connections, and the activity reached the routing cache over that network · Zeabur platform · A team administrator’s Legacy API Key
-4. Boundary 3  Platform account and cloud account · The internal management service settings contained a long-lived AWS root key · AWS account · AWS root access and control of the Tokyo shared cluster
-5. Boundary 4  Shared cluster and core production · An existing maintenance job had a private network connection to production and database credentials · Core production · Read access to the core production database
-
-</details>
-
 This path involved two legacy product mechanisms that were undergoing the retirement process prior to the incident: shared clusters and Zeabur Legacy API Keys. We [announced the shared cluster retirement plan](/archive/changelog/phasing-out-shared-cluster) in February 2026, disabled the creation of new projects in March, and disabled the creation of new services within existing projects in April. The service involved in this incident had been deployed before the service retirement announcement and was still running at the time.
 
 ### Stage one: entering the shared cluster's internal network through a public service
@@ -60,18 +49,6 @@ After entering the shared cluster, the attacker used the internal network to con
 [![Figure 2 · From a user service to the platform routing cache](/archive/figures/august-en-2.svg)](/archive/figures/august-en-2.svg)
 
 *Figure 2: After entering the shared cluster through NextChat, the attacker obtained Legacy API Keys from the routing cache over the internal network*
-
-<details>
-<summary>Figure 2 · Text version</summary>
-
-Tokyo shared cluster (hnd1)
-
-1. user namespace · NextChat service v2.16.1 · After CVE-2026-7644 was exploited, the attacker gained code execution inside the container
-2. Connected over the shared cluster internal network · The access controls in place at the time did not stop this connection
-3. ingress namespace · Routing cache · Held ingress routing information, and also stored Zeabur Legacy API Keys
-4. Called with the administrator key that was obtained · Platform control plane · Zeabur API · Request logs show this identity being used to query accounts, AI Hub, and project and service settings
-
-</details>
 
 The cache was originally designed to hold the mapping between domains and services, and it also stored Zeabur Legacy API Keys. Once the attacker read the cache, their access was no longer limited to NextChat.
 
@@ -102,15 +79,6 @@ The production database had no public entry point. A maintenance job in the shar
 [![Figure 3 · The path from the shared cluster back to production](/archive/figures/august-en-3.svg)](/archive/figures/august-en-3.svg)
 
 *Figure 3: A maintenance job in the shared cluster held both a private network connection and database credentials, which is how the attacker was able to reach the production database*
-
-<details>
-<summary>Figure 3 · Text version</summary>
-
-1. Public internet · No public entry point, connections blocked
-2. AWS · Tokyo shared cluster · Shared cluster service cleanup job · For operational purpose, this job held a core database credential with more permissions than it required, and could connect back to the core systems over the private network. The attacker gained both after taking control of the cluster · Private network · trusted traffic
-3. Core production · a different cloud provider · Production database · The attacker used this service identity to read project environment variables: the first confirmed intrusion record appears at 07:54, with bulk reads from 11:52
-
-</details>
 
 Database records confirm that the attacker assumed this service identity to read project environment variables in production. After comparing the query logs, we found no evidence that any other data had been read, and we have [revoked this credential](#production-access-response) and removed the shared cluster's path back to the core systems.
 
