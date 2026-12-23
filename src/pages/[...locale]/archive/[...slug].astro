@@ -181,7 +181,11 @@ const blog = localePrefix(lang) + "/blog"
                 <ul id={group.id + "-" + year} aria-label={year}>
                   {rows.map((entry) => (
                     <li id={group.id + "-" + entry.slug}>
-                      <a class="archive-entry" href={base + "/" + group.id + "/" + entry.slug}>
+                      <a
+                        class="archive-entry"
+                        data-astro-reload
+                        href={base + "/" + group.id + "/" + entry.slug}
+                      >
                         <time class="font-mono" datetime={entry.date}>
                           {entry.date.replaceAll("-", ".")}
                         </time>
