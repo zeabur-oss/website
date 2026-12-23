@@ -2,3 +2,11 @@
 # Astro puts a content hash in every file name under /_astro/.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Keep only the HTML editions in search results.
+/archive/blog/*.md
+  X-Robots-Tag: noindex
+/zh-TW/archive/blog/*.md
+  X-Robots-Tag: noindex
+/zh-CN/archive/blog/*.md
+  X-Robots-Tag: noindex

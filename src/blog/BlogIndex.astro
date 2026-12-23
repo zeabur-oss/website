@@ -3,7 +3,7 @@ import "./blog.css"
 import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
-import { blogUrl, siteLocale } from "../lib/urls.ts"
+import { blogUrl, siteLocale, localePrefix } from "../lib/urls.ts"
 import { authors } from "./authors.ts"
 import { dateFormat, postSlug, postsFor, postUrl } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
@@ -83,5 +83,11 @@ const date = dateFormat(locale, "medium")
         ))}
       </ul>
     )}
+    <a class="blog-archive" href={localePrefix(locale) + "/archive"}>
+      <Icon name="archive" />
+      <span>{t.archive}</span>
+      <span class="font-mono text-site-muted">2022–2026</span>
+      <Icon name="arrow_right" />
+    </a>
   </section>
 </Site>

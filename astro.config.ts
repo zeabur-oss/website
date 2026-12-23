@@ -1,3 +1,5 @@
+import { previewLegacy } from "./scripts/preview-legacy.ts"
+import { noindexArchive } from "./src/archive/indexing.ts"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
@@ -33,7 +35,9 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (url) => !noindexArchive(new URL(url).pathname),
+    }),
     expressiveCode({
       themes: ["github-dark", "github-light"],
       themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
@@ -54,6 +58,7 @@ export default defineConfig({
       },
     }),
     mdx(),
+    previewLegacy(redirects),
   ],
   vite: {
     plugins: [tailwindcss()],

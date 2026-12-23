@@ -1,0 +1,68 @@
+---
+import type { MarkdownHeading } from "astro"
+import type { SiteLocale } from "../lib/urls.ts"
+import "./blog.css"
+import "./prose.css"
+import Icon from "../components/Icon.astro"
+import HeadingText from "../components/HeadingText.astro"
+import { dateFormat } from "./blog.ts"
+import { blogCopy } from "./copy.ts"
+import PostToc from "./PostToc.astro"
+
+interface Props {
+  locale: SiteLocale
+  title: string
+  description?: string
+  published: string
+  headings: MarkdownHeading[]
+  archived?: boolean
+  backHref: string
+  backLabel: string
+}
+const { locale, title, description, published, headings, backHref, backLabel } = Astro.props
+const t = blogCopy[locale]
+const date = dateFormat(locale, "long")
+---
+
+<article class="wrap post" data-archive={Astro.props.archived || undefined}>
+  <a class="post-back" href={backHref}>
+    <Icon name="arrow_left" />
+    {backLabel}
+  </a>
+  <header class="post-head">
+    <h1 class="heavy">
+      <HeadingText text={title} />
+    </h1>
+    {description && (
+      <p class="lead">
+        <HeadingText text={description} />
+      </p>
+    )}
+    <p class="post-byline">
+      <slot name="author" />
+      <span>
+        {t.published} <time datetime={published}>{date.format(new Date(published))}</time>
+      </span>
+      <slot name="extra" />
+    </p>
+    <slot name="notice" />
+    <PostToc headings={headings} label={t.toc} variant="inline" />
+  </header>
+  {Astro.slots.has("cover") && (
+    <div class="post-cover">
+      <slot name="cover" />
+    </div>
+  )}
+  <div class="prose post-body">
+    <slot />
+  </div>
+  <PostToc headings={headings} label={t.toc} variant="side" />
+</article>
+<script>
+  // Lazy screenshots below the fold would otherwise print as empty frames.
+  addEventListener("beforeprint", () => {
+    document.querySelectorAll<HTMLImageElement>('.prose img[loading="lazy"]').forEach((img) => {
+      img.loading = "eager"
+    })
+  })
+</script>

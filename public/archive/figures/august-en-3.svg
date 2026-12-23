@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="-16 -16 800 320" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">The path from the shared cluster back to production</title>
+<desc id="desc">The production database had no public entry point. A maintenance job in the shared cluster could connect over the private network</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="320"/>
+<path class="line" d="M0 5.3h304" stroke-dasharray="4 3"/>
+<path class="line" d="M303.5 4.8v48.39" stroke-dasharray="4 3"/>
+<path class="line" d="M0 52.69h304" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 4.8v48.39" stroke-dasharray="4 3"/>
+<text class="heading" x="17" y="33.56" font-size="14" font-weight="600" textLength="97.91" lengthAdjust="spacingAndGlyphs">Public internet</text>
+<g class="arrow" transform="translate(366 0)">
+<path d="M0 8h31" stroke-dasharray="3 3"/>
+<path d="M27 4l5 4-5 4"/>
+<path d="M13 3l10 10M23 3L13 13"/>
+</g>
+<text class="muted" x="325.39" y="35.08" font-size="12" font-weight="400" textLength="117.22" lengthAdjust="spacingAndGlyphs">No public entry point,</text>
+<text class="muted" x="327.33" y="53.08" font-size="12" font-weight="400" textLength="113.33" lengthAdjust="spacingAndGlyphs">connections blocked</text>
+<path class="line" d="M0 70.5h304"/>
+<path class="line" d="M303.5 70v217.17"/>
+<path class="line" d="M0 286.67h304"/>
+<path class="line" d="M0.5 70v217.17"/>
+<text class="muted" x="17" y="96.08" font-size="12" font-weight="400" textLength="146.75" lengthAdjust="spacingAndGlyphs">AWS · Tokyo shared cluster</text>
+<text class="heading" x="17" y="120.76" font-size="14" font-weight="600" textLength="232.25" lengthAdjust="spacingAndGlyphs">Shared cluster service cleanup job</text>
+<text x="17" y="147.15" font-size="14" font-weight="400" textLength="247.2" lengthAdjust="spacingAndGlyphs">For operational purpose, this job held a</text>
+<text x="17" y="170.95" font-size="14" font-weight="400" textLength="255.2" lengthAdjust="spacingAndGlyphs">core database credential with more perm</text>
+<text x="29.19" y="194.74" font-size="14" font-weight="400" textLength="246.87" lengthAdjust="spacingAndGlyphs">issions than it required, and could conn</text>
+<text x="24.95" y="218.54" font-size="14" font-weight="400" textLength="241.32" lengthAdjust="spacingAndGlyphs">ect back to the core systems over the</text>
+<text x="17" y="242.34" font-size="14" font-weight="400" textLength="264.64" lengthAdjust="spacingAndGlyphs">private network. The attacker gained both</text>
+<text x="17" y="266.14" font-size="14" font-weight="400" textLength="211.97" lengthAdjust="spacingAndGlyphs">after taking control of the cluster</text>
+<g class="arrow" transform="translate(366 149.58)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="320.84" y="184.66" font-size="12" font-weight="400" textLength="126.32" lengthAdjust="spacingAndGlyphs">Private network · truste</text>
+<text class="muted" x="366.05" y="202.66" font-size="12" font-weight="400" textLength="42.5" lengthAdjust="spacingAndGlyphs">d traffic</text>
+<path class="line" d="M464 59.3h304"/>
+<path class="line" d="M767.5 58.8v169.58"/>
+<path class="line" d="M464 227.88h304"/>
+<path class="line" d="M464.5 58.8v169.58"/>
+<text class="muted" x="481" y="84.88" font-size="12" font-weight="400" textLength="232.38" lengthAdjust="spacingAndGlyphs">Core production · a different cloud provider</text>
+<text class="heading" x="481" y="109.56" font-size="14" font-weight="600" textLength="138.95" lengthAdjust="spacingAndGlyphs">Production database</text>
+<text x="481" y="135.95" font-size="14" font-weight="400" textLength="258.22" lengthAdjust="spacingAndGlyphs">The attacker used this service identity to</text>
+<text x="481" y="159.74" font-size="14" font-weight="400" textLength="249.73" lengthAdjust="spacingAndGlyphs">read project environment variables: the</text>
+<text x="481" y="183.54" font-size="14" font-weight="400" textLength="268.55" lengthAdjust="spacingAndGlyphs">first confirmed intrusion record appears at</text>
+<text x="481" y="207.34" font-size="14" font-weight="400" textLength="210.75" lengthAdjust="spacingAndGlyphs">07:54, with bulk reads from 11:52</text>
+</svg>

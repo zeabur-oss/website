@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="379" viewBox="-16 -16 800 379" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">由用户服务连接至平台路由缓存</title>
+<desc id="desc">攻击者进入共享集群后，经由内网连接到保存路由信息的缓存</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="379"/>
+<path class="line" d="M0 0.5h768"/>
+<path class="line" d="M767.5 0v188"/>
+<path class="line" d="M0 187.5h768"/>
+<path class="line" d="M0.5 0v188"/>
+<text class="muted" x="17" y="30.08" font-size="12" font-weight="400" textLength="121.31" lengthAdjust="spacingAndGlyphs">东京共享集群（hnd1）</text>
+<path class="line" d="M17 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M311.5 47v124" stroke-dasharray="4 3"/>
+<path class="line" d="M17 170.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M17.5 47v124" stroke-dasharray="4 3"/>
+<text class="muted" x="34" y="73.08" font-size="12" font-weight="400" textLength="90.48" lengthAdjust="spacingAndGlyphs">user namespace</text>
+<text class="heading" x="34" y="97.76" font-size="14" font-weight="600" textLength="140.02" lengthAdjust="spacingAndGlyphs">NextChat 服务 v2.16.1</text>
+<text x="34" y="124.15" font-size="14" font-weight="400" textLength="252.98" lengthAdjust="spacingAndGlyphs">遭 CVE-2026-7644 利用后，攻击者在容</text>
+<text x="34" y="147.95" font-size="14" font-weight="400" textLength="140" lengthAdjust="spacingAndGlyphs">器内取得代码执行能力</text>
+<text class="muted" x="330" y="72.08" font-size="12" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs">经由共享集群内网连</text>
+<text class="muted" x="378" y="90.08" font-size="12" font-weight="400" textLength="12" lengthAdjust="spacingAndGlyphs">接</text>
+<g class="arrow" transform="translate(366 101)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="330" y="136.08" font-size="12" font-weight="400" textLength="108" lengthAdjust="spacingAndGlyphs">当时的访问控制未能</text>
+<text class="muted" x="348" y="154.08" font-size="12" font-weight="400" textLength="72" lengthAdjust="spacingAndGlyphs">阻止这次连接</text>
+<path class="line" d="M456 47.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M750.5 47v124" stroke-dasharray="4 3"/>
+<path class="line" d="M456 170.5h295" stroke-dasharray="4 3"/>
+<path class="line" d="M456.5 47v124" stroke-dasharray="4 3"/>
+<text class="muted" x="473" y="73.08" font-size="12" font-weight="400" textLength="106.42" lengthAdjust="spacingAndGlyphs">ingress namespace</text>
+<text class="heading" x="473" y="97.76" font-size="14" font-weight="600" textLength="56" lengthAdjust="spacingAndGlyphs">路由缓存</text>
+<text x="473" y="124.15" font-size="14" font-weight="400" textLength="249.67" lengthAdjust="spacingAndGlyphs">用于保存 ingress 路由信息，其中也存有</text>
+<text x="473" y="147.95" font-size="14" font-weight="400" textLength="145.8" lengthAdjust="spacingAndGlyphs">Zeabur Legacy API Key</text>
+<g class="arrow" transform="translate(16 200)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="222.08" font-size="12" font-weight="400" textLength="132" lengthAdjust="spacingAndGlyphs">以取得的管理员密钥调用</text>
+<path class="line" d="M0 248.5h768"/>
+<path class="line" d="M767.5 248v98.19"/>
+<path class="line" d="M0 345.69h768"/>
+<path class="line" d="M0.5 248v98.19"/>
+<text class="muted" x="17" y="274.08" font-size="12" font-weight="400" textLength="60" lengthAdjust="spacingAndGlyphs">平台控制面</text>
+<text class="heading" x="17" y="298.76" font-size="14" font-weight="600" textLength="72.47" lengthAdjust="spacingAndGlyphs">Zeabur API</text>
+<text x="17" y="325.15" font-size="14" font-weight="400" textLength="392.23" lengthAdjust="spacingAndGlyphs">请求记录显示该身份被用来查询账号、AI Hub、项目与服务配置</text>
+</svg>

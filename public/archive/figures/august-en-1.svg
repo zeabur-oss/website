@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" viewBox="-16 -16 800 750" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Incident path</title>
+<desc id="desc">Dashed lines are the boundaries that existed between systems. Each arrow marks the access the attacker gained at that stage</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="750"/>
+<path class="line" d="M0 0.5h768" stroke-dasharray="4 3"/>
+<path class="line" d="M767.5 0v76.19" stroke-dasharray="4 3"/>
+<path class="line" d="M0 75.69h768" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 0v76.19" stroke-dasharray="4 3"/>
+<text class="heading" x="17" y="28.76" font-size="14" font-weight="600" textLength="203.83" lengthAdjust="spacingAndGlyphs">Attacker on the public internet</text>
+<text x="17" y="55.15" font-size="14" font-weight="400" textLength="358.17" lengthAdjust="spacingAndGlyphs">The starting point was a publicly accessible user service</text>
+<path class="line" d="M0 97.19h309.52" stroke-dasharray="4 3"/>
+<text class="muted" x="321.52" y="101.27" font-size="12" font-weight="400" textLength="124.96" lengthAdjust="spacingAndGlyphs">Boundary 1 Application</text>
+<path class="line" d="M458.48 97.19h309.52" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 118.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="140.27" font-size="12" font-weight="400" textLength="508.5" lengthAdjust="spacingAndGlyphs">CVE-2026-7644 in NextChat v2.16.1: insufficient authorization checks in its MCP functionality</text>
+<path class="line" d="M0 166.69h768"/>
+<path class="line" d="M767.5 166.19v70.39"/>
+<path class="line" d="M0 236.08h768"/>
+<path class="line" d="M0.5 166.19v70.39"/>
+<text class="muted" x="17" y="192.27" font-size="12" font-weight="400" textLength="173.45" lengthAdjust="spacingAndGlyphs">Shared cluster user namespace</text>
+<text class="heading" x="17" y="216.95" font-size="14" font-weight="600" textLength="240.47" lengthAdjust="spacingAndGlyphs">Code execution inside the container</text>
+<path class="line" d="M0 257.58h242.02" stroke-dasharray="4 3"/>
+<text class="muted" x="254.02" y="261.66" font-size="12" font-weight="400" textLength="259.96" lengthAdjust="spacingAndGlyphs">Boundary 2 The shared cluster internal network</text>
+<path class="line" d="M525.98 257.58h242.02" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 278.58)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="300.66" font-size="12" font-weight="400" textLength="673.14" lengthAdjust="spacingAndGlyphs">The shared cluster allowed cross-project internal connections, and the activity reached the routing cache over that network</text>
+<path class="line" d="M0 327.08h768"/>
+<path class="line" d="M767.5 326.58v70.39"/>
+<path class="line" d="M0 396.47h768"/>
+<path class="line" d="M0.5 326.58v70.39"/>
+<text class="muted" x="17" y="352.66" font-size="12" font-weight="400" textLength="87.06" lengthAdjust="spacingAndGlyphs">Zeabur platform</text>
+<text class="heading" x="17" y="377.34" font-size="14" font-weight="600" textLength="258.45" lengthAdjust="spacingAndGlyphs">A team administrator’s Legacy API Key</text>
+<path class="line" d="M0 417.97h239.77" stroke-dasharray="4 3"/>
+<text class="muted" x="251.77" y="422.05" font-size="12" font-weight="400" textLength="264.46" lengthAdjust="spacingAndGlyphs">Boundary 3 Platform account and cloud account</text>
+<path class="line" d="M528.23 417.97h239.77" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 438.97)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="461.05" font-size="12" font-weight="400" textLength="428.63" lengthAdjust="spacingAndGlyphs">The internal management service settings contained a long-lived AWS root key</text>
+<path class="line" d="M0 487.47h768"/>
+<path class="line" d="M767.5 486.97v70.39"/>
+<path class="line" d="M0 556.86h768"/>
+<path class="line" d="M0.5 486.97v70.39"/>
+<text class="muted" x="17" y="513.05" font-size="12" font-weight="400" textLength="72.67" lengthAdjust="spacingAndGlyphs">AWS account</text>
+<text class="heading" x="17" y="537.73" font-size="14" font-weight="600" textLength="377.41" lengthAdjust="spacingAndGlyphs">AWS root access and control of the Tokyo shared cluster</text>
+<path class="line" d="M0 578.36h242.73" stroke-dasharray="4 3"/>
+<text class="muted" x="254.73" y="582.44" font-size="12" font-weight="400" textLength="258.54" lengthAdjust="spacingAndGlyphs">Boundary 4 Shared cluster and core production</text>
+<path class="line" d="M525.27 578.36h242.73" stroke-dasharray="4 3"/>
+<g class="arrow" transform="translate(16 599.36)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="621.44" font-size="12" font-weight="400" textLength="556.63" lengthAdjust="spacingAndGlyphs">An existing maintenance job had a private network connection to production and database credentials</text>
+<path class="line" d="M0 647.86h768"/>
+<path class="line" d="M767.5 647.36v70.39"/>
+<path class="line" d="M0 717.25h768"/>
+<path class="line" d="M0.5 647.36v70.39"/>
+<text class="muted" x="17" y="673.44" font-size="12" font-weight="400" textLength="87.67" lengthAdjust="spacingAndGlyphs">Core production</text>
+<text class="heading" x="17" y="698.12" font-size="14" font-weight="600" textLength="302.86" lengthAdjust="spacingAndGlyphs">Read access to the core production database</text>
+</svg>

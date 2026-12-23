@@ -24,6 +24,25 @@
   margin-top: 1.25rem;
 }
 
+.blog-archive {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.blog-archive .font-mono {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.blog-archive > .icon,
+.blog-archive:is(:hover, :focus-visible) {
+  color: var(--site-accent);
+}
+
 /* ---------- the newest post ---------- */
 
 .blog-feature {

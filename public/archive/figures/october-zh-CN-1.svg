@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="860" viewBox="-16 -16 800 860" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">事件路径</title>
+<desc id="desc">两条路径在内部网络会合。箭头旁是攻击者在每一步利用的凭证或漏洞。</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="860"/>
+<text class="muted" x="0" y="13.08" font-size="12" font-weight="400" textLength="135.42" lengthAdjust="spacingAndGlyphs">路径 A　共享集群与 AWS</text>
+<path class="line" d="M0 26.5h376" stroke-dasharray="4 3"/>
+<path class="line" d="M375.5 26v98.19" stroke-dasharray="4 3"/>
+<path class="line" d="M0 123.69h376" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 26v98.19" stroke-dasharray="4 3"/>
+<text class="muted" x="17" y="52.08" font-size="12" font-weight="400" textLength="24" lengthAdjust="spacingAndGlyphs">起点</text>
+<text class="heading" x="17" y="76.76" font-size="14" font-weight="600" textLength="205.61" lengthAdjust="spacingAndGlyphs">已持有 AWS 密钥与集群管理令牌</text>
+<text x="17" y="103.15" font-size="14" font-weight="400" textLength="112" lengthAdjust="spacingAndGlyphs">获取方式无法确认</text>
+<g class="arrow" transform="translate(16 136.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="158.27" font-size="12" font-weight="400" textLength="228" lengthAdjust="spacingAndGlyphs">管理令牌没有有效期，管理接口对公网开放</text>
+<path class="line" d="M0 184.69h376"/>
+<path class="line" d="M375.5 184.19v70.39"/>
+<path class="line" d="M0 254.08h376"/>
+<path class="line" d="M0.5 184.19v70.39"/>
+<text class="muted" x="17" y="210.27" font-size="12" font-weight="400" textLength="106.13" lengthAdjust="spacingAndGlyphs">9 个区域的共享集群</text>
+<text class="heading" x="17" y="234.95" font-size="14" font-weight="600" textLength="254.13" lengthAdjust="spacingAndGlyphs">所有服务的环境变量、865 个数据库容器</text>
+<g class="arrow" transform="translate(16 266.58)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="288.66" font-size="12" font-weight="400" textLength="204" lengthAdjust="spacingAndGlyphs">研判：权限过大的密钥读取旧集群备份</text>
+<path class="line" d="M0 315.08h376"/>
+<path class="line" d="M375.5 314.58v70.39"/>
+<path class="line" d="M0 384.47h376"/>
+<path class="line" d="M0.5 314.58v70.39"/>
+<text class="muted" x="17" y="340.66" font-size="12" font-weight="400" textLength="25.41" lengthAdjust="spacingAndGlyphs">AWS</text>
+<text class="heading" x="17" y="365.34" font-size="14" font-weight="600" textLength="126" lengthAdjust="spacingAndGlyphs">机密管理服务的密钥</text>
+<g class="arrow" transform="translate(16 396.97)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="419.05" font-size="12" font-weight="400" textLength="144" lengthAdjust="spacingAndGlyphs">已确认：读取生产环境机密</text>
+<path class="line" d="M0 445.47h376"/>
+<path class="line" d="M375.5 444.97v98.19"/>
+<path class="line" d="M0 542.66h376"/>
+<path class="line" d="M0.5 444.97v98.19"/>
+<text class="muted" x="17" y="471.05" font-size="12" font-weight="400" textLength="112.92" lengthAdjust="spacingAndGlyphs">Zeabur 机密管理服务</text>
+<text class="heading" x="17" y="495.73" font-size="14" font-weight="600" textLength="136.72" lengthAdjust="spacingAndGlyphs">约 53 条生产环境机密</text>
+<text x="17" y="522.12" font-size="14" font-weight="400" textLength="196" lengthAdjust="spacingAndGlyphs">包括内网管理凭证与数据库账号</text>
+<path class="line" d="M188.0 543.16v16"/>
+<text class="muted" x="392" y="13.08" font-size="12" font-weight="400" textLength="134.83" lengthAdjust="spacingAndGlyphs">路径 B　GCP 专用服务器</text>
+<path class="line" d="M392 26.5h376" stroke-dasharray="4 3"/>
+<path class="line" d="M767.5 26v98.19" stroke-dasharray="4 3"/>
+<path class="line" d="M392 123.69h376" stroke-dasharray="4 3"/>
+<path class="line" d="M392.5 26v98.19" stroke-dasharray="4 3"/>
+<text class="muted" x="409" y="52.08" font-size="12" font-weight="400" textLength="24" lengthAdjust="spacingAndGlyphs">起点</text>
+<text class="heading" x="409" y="76.76" font-size="14" font-weight="600" textLength="176.11" lengthAdjust="spacingAndGlyphs">一把旧的 GCP 服务账号密钥</text>
+<text x="409" y="103.15" font-size="14" font-weight="400" textLength="112" lengthAdjust="spacingAndGlyphs">泄露来源无法确认</text>
+<g class="arrow" transform="translate(408 136.19)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="436" y="158.27" font-size="12" font-weight="400" textLength="196.05" lengthAdjust="spacingAndGlyphs">研判：读取初始化配置中的 root 密码</text>
+<path class="line" d="M392 184.69h376"/>
+<path class="line" d="M767.5 184.19v70.39"/>
+<path class="line" d="M392 254.08h376"/>
+<path class="line" d="M392.5 184.19v70.39"/>
+<text class="muted" x="409" y="210.27" font-size="12" font-weight="400" textLength="87.67" lengthAdjust="spacingAndGlyphs">GCP 专用服务器</text>
+<text class="heading" x="409" y="234.95" font-size="14" font-weight="600" textLength="156.59" lengthAdjust="spacingAndGlyphs">101 台服务器的 root 权限</text>
+<path class="line" d="M580.0 254.58v304.58"/>
+<path class="line" d="M579.5 559.16v20"/>
+<path class="line" d="M188 578.66h392"/>
+<path class="line" d="M188.5 559.16v20"/>
+<g class="arrow" transform="translate(244 579.16)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="272" y="601.24" font-size="12" font-weight="400" textLength="252" lengthAdjust="spacingAndGlyphs">在遭入侵的服务器上，用内网管理凭证加入节点</text>
+<path class="line" d="M0 627.66h768"/>
+<path class="line" d="M767.5 627.16v70.39"/>
+<path class="line" d="M0 697.05h768"/>
+<path class="line" d="M0.5 627.16v70.39"/>
+<text class="muted" x="17" y="653.24" font-size="12" font-weight="400" textLength="88.92" lengthAdjust="spacingAndGlyphs">Zeabur 内部网络</text>
+<text class="heading" x="17" y="677.92" font-size="14" font-weight="600" textLength="182" lengthAdjust="spacingAndGlyphs">一个带有生产环境权限的节点</text>
+<g class="arrow" transform="translate(16 709.55)">
+<path d="M8 0v31"/>
+<path d="M4 27l4 5 4-5"/>
+</g>
+<text class="muted" x="44" y="731.63" font-size="12" font-weight="400" textLength="228" lengthAdjust="spacingAndGlyphs">内网规则允许连接，再以内部只读账号登录</text>
+<path class="line" d="M0 758.05h768"/>
+<path class="line" d="M767.5 757.55v70.39"/>
+<path class="line" d="M0 827.44h768"/>
+<path class="line" d="M0.5 757.55v70.39"/>
+<text class="muted" x="17" y="783.63" font-size="12" font-weight="400" textLength="100.92" lengthAdjust="spacingAndGlyphs">Zeabur 平台数据库</text>
+<text class="heading" x="17" y="808.31" font-size="14" font-weight="600" textLength="277.09" lengthAdjust="spacingAndGlyphs">存放在 Zeabur 的环境变量、账号与项目数据</text>
+</svg>

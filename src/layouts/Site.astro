@@ -9,6 +9,7 @@ import { jsonLd, OG_HEIGHT, OG_WIDTH, ogLocale } from "../lib/seo.ts"
 import { locales, pathInLocale, siteLocale, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 
 interface Props {
+  documentLang?: string
   title: string
   description: string
   section?: "home" | "products" | "use-cases" | "templates" | "docs" | "blog"
@@ -36,10 +37,10 @@ const image = Astro.props.image ?? `/og/home/${locale}.png`
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const href = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const canonical = `${siteOrigin}${here}`
-const ld = jsonLd({ ...schema, url: canonical, inLanguage: locale })
+const ld = jsonLd({ ...schema, url: canonical, inLanguage: Astro.props.documentLang ?? locale })
 ---
 
-<html lang={locale} data-theme="light">
+<html lang={Astro.props.documentLang ?? locale} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

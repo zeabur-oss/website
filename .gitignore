@@ -15,3 +15,7 @@ node_modules
 /dist
 /.cloudflare
 /.wrangler
+
+/src/worker/dist
+/src/worker/.cloudflare
+/src/worker/.wrangler

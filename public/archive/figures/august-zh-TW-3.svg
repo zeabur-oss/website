@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="-16 -16 800 272" xml:lang="zh-TW" role="img" aria-labelledby="title desc">
+<title id="title">共享叢集連回正式環境的路徑</title>
+<desc id="desc">正式環境資料庫沒有公開入口；共享叢集中的維運任務可透過私有網路連線</desc>
+<style>
+text{font-family:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;fill:#535356}
+.heading{fill:#202024}
+.muted{fill:#67676d}
+.line{stroke:#b8b8bd;fill:none}
+.arrow{stroke:#76767c;stroke-width:1.25;fill:none}
+.paper{fill:#fff}
+@media (prefers-color-scheme:dark){
+.paper{fill:#19191c}
+text{fill:#dbdbe1}
+.heading{fill:#fafafa}
+.muted{fill:#bdbdc5}
+.line,.arrow{stroke:#83838c}
+}
+</style>
+<rect class="paper" x="-16" y="-16" width="800" height="272"/>
+<path class="line" d="M0 5.3h304" stroke-dasharray="4 3"/>
+<path class="line" d="M303.5 4.8v48.39" stroke-dasharray="4 3"/>
+<path class="line" d="M0 52.69h304" stroke-dasharray="4 3"/>
+<path class="line" d="M0.5 4.8v48.39" stroke-dasharray="4 3"/>
+<text class="heading" x="17" y="33.56" font-size="14" font-weight="600" textLength="28" lengthAdjust="spacingAndGlyphs">公網</text>
+<g class="arrow" transform="translate(366 0)">
+<path d="M0 8h31" stroke-dasharray="3 3"/>
+<path d="M27 4l5 4-5 4"/>
+<path d="M13 3l10 10M23 3L13 13"/>
+</g>
+<text class="muted" x="324" y="35.08" font-size="12" font-weight="400" textLength="120" lengthAdjust="spacingAndGlyphs">沒有公開入口，連線被</text>
+<text class="muted" x="378" y="53.08" font-size="12" font-weight="400" textLength="12" lengthAdjust="spacingAndGlyphs">擋</text>
+<path class="line" d="M0 70.5h304"/>
+<path class="line" d="M303.5 70v169.58"/>
+<path class="line" d="M0 239.08h304"/>
+<path class="line" d="M0.5 70v169.58"/>
+<text class="muted" x="17" y="96.08" font-size="12" font-weight="400" textLength="105.83" lengthAdjust="spacingAndGlyphs">AWS · 東京共享叢集</text>
+<text class="heading" x="17" y="120.76" font-size="14" font-weight="600" textLength="168" lengthAdjust="spacingAndGlyphs">共享叢集服務清理定時任務</text>
+<text x="17" y="147.15" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">這項任務因業務需要，持有一組權限超出任</text>
+<text x="17" y="170.95" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">務所需的核心資料庫憑證，也能透過私有網</text>
+<text x="17" y="194.74" font-size="14" font-weight="400" textLength="266" lengthAdjust="spacingAndGlyphs">路連回核心系統；攻擊者控制叢集後兩者一</text>
+<text x="17" y="218.54" font-size="14" font-weight="400" textLength="42" lengthAdjust="spacingAndGlyphs">併取得</text>
+<g class="arrow" transform="translate(366 134.78)">
+<path d="M0 8h31"/>
+<path d="M27 4l5 4-5 4"/>
+</g>
+<text class="muted" x="325.78" y="169.86" font-size="12" font-weight="400" textLength="116.42" lengthAdjust="spacingAndGlyphs">私有網路 · 受信任流量</text>
+<path class="line" d="M464 47.39h304"/>
+<path class="line" d="M767.5 46.89v145.78"/>
+<path class="line" d="M464 192.17h304"/>
+<path class="line" d="M464.5 46.89v145.78"/>
+<text class="muted" x="481" y="72.97" font-size="12" font-weight="400" textLength="164.42" lengthAdjust="spacingAndGlyphs">核心正式環境 · 另一雲端供應商</text>
+<text class="heading" x="481" y="97.65" font-size="14" font-weight="600" textLength="98" lengthAdjust="spacingAndGlyphs">正式環境資料庫</text>
+<text x="481" y="124.04" font-size="14" font-weight="400" textLength="252" lengthAdjust="spacingAndGlyphs">攻擊者以該服務身分讀取專案環境變數：</text>
+<text x="481" y="147.84" font-size="14" font-weight="400" textLength="257.95" lengthAdjust="spacingAndGlyphs">07:54 出現首次確認的入侵紀錄，11:52 起</text>
+<text x="481" y="171.64" font-size="14" font-weight="400" textLength="84" lengthAdjust="spacingAndGlyphs">出現大量讀取</text>
+</svg>

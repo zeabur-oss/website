@@ -7,6 +7,7 @@ export type BlogCopy = {
   description: string
   read: string
   rss: string
+  archive: string
   back: string
   published: string
   updated: string
@@ -21,6 +22,7 @@ export type BlogCopy = {
 export const blogCopy: Record<SiteLocale, BlogCopy> = {
   "zh-TW": {
     title: "部落格",
+    archive: "Zeabur 歷史回顧",
     heading: "版本更新和開發筆記",
     description: "Zeabur 開源專案的發版消息和開發筆記。",
     read: "閱讀全文",
@@ -37,6 +39,7 @@ export const blogCopy: Record<SiteLocale, BlogCopy> = {
   },
   "zh-CN": {
     title: "博客",
+    archive: "Zeabur 历史回顾",
     heading: "版本更新和开发笔记",
     description: "Zeabur 开源项目的发版消息和开发笔记。",
     read: "阅读全文",
@@ -53,6 +56,7 @@ export const blogCopy: Record<SiteLocale, BlogCopy> = {
   },
   en: {
     title: "Blog",
+    archive: "Zeabur archive",
     heading: "Releases and development notes",
     description: "Release news and development notes from Zeabur's open-source projects.",
     read: "Read the post",

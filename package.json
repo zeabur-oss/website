@@ -2,6 +2,9 @@
   "name": "zeabur-oss-website",
   "version": "0.0.0",
   "private": true,
+  "workspaces": [
+    "src/worker"
+  ],
   "type": "module",
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",
@@ -52,12 +55,16 @@
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.12",
+    "@types/sanitize-html": "2.16.2",
     "cf": "1.1.0",
+    "marked": "18.4.2",
+    "marked-gfm-heading-id": "4.1.5",
     "mdast-util-mdx-jsx": "3.2.2",
     "mdast-util-mdxjs-esm": "2.0.1",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "playwright-core": "1.65.0",
+    "sanitize-html": "2.18.2",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
