@@ -83,3 +83,16 @@ for (const file of [
   }
 }
 console.log("Sitemap status counts", Object.fromEntries(counts))
+
+// Check links inside archived articles as well as the old URLs that lead to the index.
+for (const file of files) {
+  if (!/^(?:[^/]+\/)?archive\/(?:blog|changelog)\/[^/]+\/index\.html$/.test(file)) continue
+  for (const [, href] of read(join(out, file)).matchAll(
+    /href="(?:https:\/\/zeabur\.com)?(\/(?:[a-z]{2}-[A-Z]{2}\/)?archive\/[^"?#]+)"/g,
+  )) {
+    if (!href) continue
+    const dest = href.slice(1)
+    if (!files.has(dest) && !files.has(join(dest, "index.html")))
+      throw Error(file + " links to " + href)
+  }
+}

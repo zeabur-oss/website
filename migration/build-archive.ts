@@ -91,6 +91,11 @@ ${
     }
     const blog = posts.map(([, slug = "", date = ""]) => {
       const md = read("migration/archive/" + lang + "/" + slug + ".md")
+        // The Flask tutorial names the CLI release as a blog post, but it was a changelog.
+        .replaceAll(
+          "https://zeabur.com/blogs/zeabur-cli",
+          "https://zeabur.com" + base + "/changelog/zeabur-cli",
+        )
         .replaceAll("https://oss.zeabur.com", "https://zeabur.com")
         .replaceAll("https://zeabur.com/blogs/", "https://zeabur.com/archive/blog/")
         .replaceAll("](/blogs/", "](" + base + "/blog/")
