@@ -1,3 +1,48 @@
+.removed-page {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: var(--section-space);
+}
+.removed-page h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.25;
+}
+@media (max-width: 32rem) {
+  .removed-page .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.archive-contact {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  text-align: center;
+  scroll-margin-top: var(--header-height);
+}
+.archive-contact h2 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+.archive-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  font-size: clamp(1.3rem, 6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.archive-contact a .icon {
+  color: var(--site-accent);
+  font-size: 0.8em;
+}
+.archive-contact a:hover,
+.archive-contact a:focus-visible {
+  color: var(--site-accent);
+}
 .memorial .timeline {
   margin-top: 2rem;
 }

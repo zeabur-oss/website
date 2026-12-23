@@ -42,6 +42,9 @@ const retired = [
 const moved: Record<string, string> = {
   templates: "catalog",
   "templates/search": "catalog/browse",
+  "templates/RRSPSD": "catalog/templates/lobechat",
+  "templates/N5LZEX": "catalog/templates/lobechat",
+  "templates/C0HVBU": "catalog/templates/lobechat",
   "templates/W2H4RW": "catalog/templates/n8n",
   "docs/marketplace": "catalog",
   "docs/marketplace/n8n": "catalog/templates/n8n",

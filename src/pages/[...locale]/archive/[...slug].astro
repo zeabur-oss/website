@@ -6,37 +6,40 @@ import BlogLayout from "../../../blog/BlogLayout.astro"
 import "../../../archive/memorial.css"
 import { archivePaths } from "../../../archive/build-archive.ts"
 import { timeline } from "../../../archive/stories.ts"
-import { locales, localePrefix, siteLocale } from "../../../lib/urls.ts"
+import { homeUrl, locales, localePrefix, siteLocale } from "../../../lib/urls.ts"
 
 export const getStaticPaths = archivePaths
 const { lang, copy, groups, removed, article, base } = Astro.props
 const messages: Record<string, string[]> = {
   en: [
-    "This page has been retired.",
-    "Zeabur’s hosted service has closed. You can still read the original blog and changelog in our archive.",
-    "Visit the archive",
+    "This page has been deleted.",
+    "Go to homepage",
+    "Looking for the original Zeabur?",
+    "Questions about the original Zeabur?",
     "Current blog",
     "Zeabur hosted edition archive",
     "This article is no longer updated. Instructions may differ in Zeabur OSS.",
   ],
   "zh-TW": [
-    "頁面已下架",
-    "Zeabur 託管服務已結束。你仍然可以在紀念頁閱讀過去的部落格文章與更新紀錄。",
-    "前往紀念頁",
+    "這個頁面已經被刪除了。",
+    "前往首頁",
+    "在找原本的 Zeabur 嗎？",
+    "對於原本的 Zeabur，有任何聯絡事項嗎？",
     "閱讀開源版部落格",
     "Zeabur 託管版封存文章",
     "本文已停止更新，操作步驟可能不適用於開源版。",
   ],
   "zh-CN": [
-    "页面已下架",
-    "Zeabur 托管服务已结束。你仍然可以在纪念页阅读过去的博客文章和更新日志。",
-    "前往纪念页",
+    "这个页面已被删除。",
+    "前往首页",
+    "在找原来的 Zeabur 吗？",
+    "有关原来的 Zeabur，需要联系我们吗？",
     "阅读开源版博客",
     "Zeabur 托管版历史文章",
     "本文已停止更新，操作步骤可能不适用于开源版。",
   ],
 }
-const [title = "", description = "", action, current, label, hint] = messages[lang] ?? []
+const [title = "", home, action, contact, current, label, hint] = messages[lang] ?? []
 const to = (id: string) =>
   (id === "en" ? "" : "/" + id) +
   "/archive" +
@@ -53,15 +56,16 @@ function years<T extends { date: string }>(entries: readonly T[]) {
   return [...groups].sort(([a], [b]) => b.localeCompare(a))
 }
 const locale = siteLocale(lang)
+const origin = import.meta.env.DEV ? "" : "https://zeabur.com"
 const blog = localePrefix(lang) + "/blog"
 ---
 
 <Site
   title={(removed ? title : (article?.title ?? "Zeabur 2022 — 2026")) + " · Zeabur"}
-  description={removed ? description : article ? (article.description ?? copy.note) : copy.thanks}
+  description={removed ? title : article ? (article.description ?? copy.note) : copy.thanks}
   documentLang={lang}
   alternates={alternates}
-  section="blog"
+  section={removed ? undefined : "blog"}
   type={article ? "article" : "website"}
   schema={
     article
@@ -83,18 +87,19 @@ const blog = localePrefix(lang) + "/blog"
     {article?.section !== "blog" && <meta name="robots" content="noindex" />}
   </Fragment>
   {removed ? (
-    <section class="wrap home-hero min-h-[60vh] pb-24">
+    <section class="wrap removed-page">
       <p class="font-mono text-site-accent mb-5">410 Gone</p>
-      <h1 class="heavy mega text-balance">{title}</h1>
-      <p class="lead mt-7 max-w-2xl">{description}</p>
-      <a
-        href={import.meta.env.DEV ? base : "https://zeabur.com" + base}
-        class="button primary large mt-8"
-        data-astro-reload
-      >
-        {action}
-        <Icon name="arrow_right" class="go" />
-      </a>
+      <h1 class="heavy text-balance">{title}</h1>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={origin + homeUrl(locale)} class="button primary large" data-astro-reload>
+          {home}
+          <Icon name="arrow_right" class="go" />
+        </a>
+        <a href={origin + base} class="button large" data-astro-reload>
+          <Icon name="archive" />
+          {action}
+        </a>
+      </div>
     </section>
   ) : article ? (
     <BlogLayout
@@ -214,6 +219,13 @@ const blog = localePrefix(lang) + "/blog"
             </section>
           ))}
         </archive-index>
+      </section>
+      <section id="contact" class="archive-contact border-t border-site-line">
+        <h2 class="text-site-muted text-balance">{contact}</h2>
+        <a href="mailto:contact@zeabur.com">
+          contact@zeabur.com
+          <Icon name="arrow_right_up" />
+        </a>
       </section>
     </div>
   )}

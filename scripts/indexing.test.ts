@@ -28,6 +28,12 @@ test("the ordinary OSS build serves localized archive posts with local AVIF imag
   const images = new Set<string>()
   for (const lang of locales) {
     const base = localePrefix(lang) + "/archive"
+    const memorial = readFileSync("dist" + base + "/index.html", "utf8")
+    expect(memorial).toContain('href="mailto:contact@zeabur.com"')
+    const removed = readFileSync("dist" + base + "/removed/index.html", "utf8")
+    const home = localePrefix(lang) || "/"
+    expect(removed).toContain('href="https://zeabur.com' + home + '" class="button primary large"')
+    expect(removed).toContain('href="https://zeabur.com' + base + '" class="button large"')
     const index = readFileSync("dist" + localePrefix(lang) + "/blog/index.html", "utf8")
     expect(index).toContain('href="' + base + '"')
     for (const file of readdirSync("dist" + base, { recursive: true, encoding: "utf8" })) {

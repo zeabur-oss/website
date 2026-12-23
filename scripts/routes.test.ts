@@ -134,3 +134,28 @@ test("Astro preview serves retired pages while preserving live docs and archive 
   expect(preview("/blogs/whats-litellm")?.status).toBe(301)
   expect(preview("/changelogs/aihub-shutdown")?.status).toBe(301)
 })
+
+test("hosted variants go to the matching app, not a similarly named dependency", () => {
+  for (const [code, slug] of Object.entries({
+    RUGUA0: "n8n-sqlite",
+    "3H9GKC": "n8n-sqlite",
+    II1G0O: "n8n",
+    VRVX72: "n8n",
+    U0F21N: "postgresql-pgvector",
+    "8B6XSW": "postgresql",
+    XMIFJK: "supabase",
+    ICDI56: "new-api",
+    "5CXWSY": "miniflux",
+    FGYYQW: "lobechat",
+    JM0DSX: "dragonfly",
+    "27350M": "litellm",
+  })) {
+    check(
+      "zeabur.com/zh-TW/templates/" + code.toLowerCase() + "?ref=old",
+      "/zh-TW/catalog/templates/" + slug + "?ref=old",
+    )
+  }
+  for (const code of ["A2TNYB", "MY0JZG", "G3451V", "LP3YS9", "ZBVZNH"]) {
+    expect(route(new URL(apex + "/templates/" + code)).status).toBe(410)
+  }
+})
