@@ -32,8 +32,8 @@ test("the ordinary OSS build serves localized archive posts with local images an
     expect(memorial).toContain('href="mailto:contact@zeabur.com"')
     const removed = readFileSync("dist" + base + "/removed/index.html", "utf8")
     const home = localePrefix(lang) || "/"
-    expect(removed).toContain('href="https://zeabur.com' + home + '" class="button primary large"')
-    expect(removed).toContain('href="https://zeabur.com' + base + '" class="button large"')
+    expect(removed).toContain('href="' + home + '" class="button primary large"')
+    expect(removed).toContain('href="' + base + '" class="button large"')
     const index = readFileSync("dist" + localePrefix(lang) + "/blog/index.html", "utf8")
     const archiveLink = index.indexOf('href="' + base + '"')
     expect(archiveLink).toBeGreaterThan(index.indexOf('class="blog-cards"'))

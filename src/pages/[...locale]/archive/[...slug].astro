@@ -60,7 +60,6 @@ function years<T extends { date: string }>(entries: readonly T[]) {
   return [...groups].sort(([a], [b]) => b.localeCompare(a))
 }
 const locale = siteLocale(lang)
-const origin = import.meta.env.DEV ? "" : "https://zeabur.com"
 const blog = localePrefix(lang) + "/blog"
 ---
 
@@ -95,11 +94,11 @@ const blog = localePrefix(lang) + "/blog"
       <p class="eyebrow">410 Gone</p>
       <h1 class="heavy text-balance">{title}</h1>
       <div class="removed-actions">
-        <a href={origin + homeUrl(locale)} class="button primary large" data-astro-reload>
+        <a href={homeUrl(locale)} class="button primary large" data-astro-reload>
           {home}
           <Icon name="arrow_right" class="go" />
         </a>
-        <a href={origin + base} class="button large" data-astro-reload>
+        <a href={base} class="button large" data-astro-reload>
           <Icon name="archive" />
           {action}
         </a>
