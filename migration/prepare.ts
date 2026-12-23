@@ -74,6 +74,7 @@ for (const lang of Object.keys(stories)) {
 // Verify against the files that Cloudflare will serve, including all localized legacy URLs.
 const route = router(manifest)
 const files = new Set(readdirSync(out, { recursive: true, encoding: "utf8" }))
+const indexed = new Set<string>()
 const counts = new Map<number, number>()
 for (const file of [
   ...readdirSync("migration/sitemaps")
@@ -85,6 +86,7 @@ for (const file of [
     if (!href) continue
 
     const url = new URL(href)
+    if (file.startsWith(out)) indexed.add(url.pathname)
     const result = route(url)
     counts.set(result.status, (counts.get(result.status) ?? 0) + 1)
     if (file.startsWith(out) && (url.hostname !== "zeabur.com" || result.status !== 200))
@@ -108,15 +110,19 @@ console.log("Sitemap status counts", Object.fromEntries(counts))
 
 // Check links inside archived articles as well as the old URLs that lead to the index.
 for (const file of files) {
-  if (!/^(?:[^/]+\/)?archive\/(?:blog|changelog)\/[^/]+\/index\.html$/.test(file)) continue
+  if (!/^(?:[^/]+\/)?archive\/(?:.*\/)?index\.html$/.test(file)) continue
   const html = read(join(out, file))
-  if (file.includes("/archive/blog/") || file.startsWith("archive/blog/")) {
+  const path = "/" + file.slice(0, -"/index.html".length)
+  const blog = path.includes("/archive/blog/")
+  if (indexed.has(path) !== blog || html.includes('name="robots" content="noindex"') === blog)
+    throw Error("Incorrect archive indexing: " + path)
+  if (blog) {
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
       if (id && !html.includes('id="' + decodeURIComponent(id) + '"'))
         throw Error(file + " has broken anchor " + id)
     }
   }
-  if (!html.includes('name="robots" content="noindex"')) throw Error("Missing noindex on " + file)
+
   for (const [, href] of html.matchAll(
     /href="(?:https:\/\/zeabur\.com)?(\/(?:[a-z]{2}-[A-Z]{2}\/)?archive\/[^"?#]+)"/g,
   )) {

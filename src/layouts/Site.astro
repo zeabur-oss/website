@@ -37,7 +37,7 @@ const image = Astro.props.image ?? `/og/home/${locale}.png`
 const here = Astro.url.pathname.replace(/\/$/, "") || "/"
 const href = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const canonical = `${siteOrigin}${here}`
-const ld = jsonLd({ ...schema, url: canonical, inLanguage: locale })
+const ld = jsonLd({ ...schema, url: canonical, inLanguage: Astro.props.documentLang ?? locale })
 ---
 
 <html lang={Astro.props.documentLang ?? locale} data-theme="light">

@@ -1,3 +1,4 @@
+import { noindexArchive } from "./migration/indexing.ts"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
@@ -34,7 +35,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (url) => !/^\/(?:[a-z]{2}-[A-Z]{2}\/)?archive(?:\/|$)/.test(new URL(url).pathname),
+      filter: (url) => !noindexArchive(new URL(url).pathname),
     }),
     expressiveCode({
       themes: ["github-dark", "github-light"],

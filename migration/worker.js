@@ -1,3 +1,4 @@
+import { noindexArchive } from "./indexing.ts"
 import manifest from "../.local/routes.json"
 import { router } from "./routes.ts"
 
@@ -28,7 +29,7 @@ export default {
     }
     if (result.status !== 200) return new Response(null, { status: result.status })
     const response = await env.ASSETS.fetch(request)
-    if (!/^\/(?:[a-z]{2}-[A-Z]{2}\/)?archive(?:\/|$)/.test(url.pathname)) return response
+    if (!noindexArchive(url.pathname)) return response
     const archived = new Response(response.body, response)
     archived.headers.set("X-Robots-Tag", "noindex")
     return archived

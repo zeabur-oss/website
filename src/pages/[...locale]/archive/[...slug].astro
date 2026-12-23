@@ -75,7 +75,7 @@ const blog = (lang.startsWith("zh-") ? localePrefix(lang) : "") + "/blog"
 
 <Site
   title={(removed ? title : (article?.title ?? "Zeabur 2022 — 2026")) + " · Zeabur"}
-  description={removed ? description : copy.thanks}
+  description={removed ? description : article ? (notice ?? copy.thanks) : copy.thanks}
   documentLang={lang}
   alternates={alternates}
   section="blog"
@@ -89,7 +89,9 @@ const blog = (lang.startsWith("zh-") ? localePrefix(lang) : "") + "/blog"
       : undefined
   }
 >
-  <meta slot="head" name="robots" content="noindex" />
+  <Fragment slot="head">
+    {article?.section !== "blog" && <meta name="robots" content="noindex" />}
+  </Fragment>
   {removed ? (
     <section class="wrap home-hero min-h-[60vh] pb-24">
       <p class="font-mono text-site-accent mb-5">410 Gone</p>
