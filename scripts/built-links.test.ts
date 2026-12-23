@@ -9,6 +9,8 @@ import { group } from "../src/lib/capture.ts"
 import { siteOrigin } from "../src/lib/urls.ts"
 
 const dist = join(import.meta.dir, "..", "dist")
+/** The text with links to this site as paths. */
+const local = (text: string) => text.replaceAll(siteOrigin, "")
 
 function* pages(dir: string): Generator<string> {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -51,7 +53,7 @@ test("every page's social image is a PNG with the advertised dimensions", () => 
     const html = readFileSync(page, "utf8")
     // Redirects for moved pages have no head of their own.
     if (html.includes('http-equiv="refresh"')) continue
-    const image = html.match(new RegExp(`<meta property="og:image" content="${siteOrigin}([^"]+)"`))
+    const image = local(html).match(/<meta property="og:image" content="(\/[^"]+)"/)
     if (!image) missing.push(`${page.slice(dist.length)}: no og:image`)
     else {
       const path = join(dist, group(image))
@@ -99,9 +101,7 @@ test("language links and hreflang alternates go to built pages", () => {
     const html = readFileSync(page, "utf8")
     const links = [
       ...html.matchAll(/<a href="(\/[^"#]*)[^"]*" hreflang=/g),
-      ...html.matchAll(
-        new RegExp(`<link rel="alternate" hreflang="[^"]+" href="${siteOrigin}(/[^"#]*)`, "g"),
-      ),
+      ...local(html).matchAll(/<link rel="alternate" hreflang="[^"]+" href="(\/[^"#]*)/g),
     ]
     for (const link of links) {
       const path = group(link)
@@ -113,7 +113,7 @@ test("language links and hreflang alternates go to built pages", () => {
 
 test("every link in llms.txt is a built Markdown page", () => {
   const text = readFileSync(join(dist, "llms.txt"), "utf8")
-  const missing = [...text.matchAll(new RegExp(`\\]\\(${siteOrigin}(/[^)]*)\\)`, "g"))]
+  const missing = [...local(text).matchAll(/\]\((\/[^)]*)\)/g)]
     .map((match) => group(match))
     .filter((path) => !path.endsWith(".md") || !existsSync(join(dist, path)))
   expect(missing).toEqual([])
@@ -124,9 +124,7 @@ test("every docs page links to its built Markdown copy", () => {
   for (const page of pages(join(dist, "docs"))) {
     const html = readFileSync(page, "utf8")
     if (html.includes('http-equiv="refresh"')) continue
-    const link = new RegExp(
-      `<link rel="alternate" type="text/markdown" href="${siteOrigin}([^"]+)"`,
-    ).exec(html)
+    const link = /<link rel="alternate" type="text\/markdown" href="(\/[^"]+)"/.exec(local(html))
     if (!link || !existsSync(join(dist, group(link)))) missing.push(page.slice(dist.length))
   }
   expect(missing).toEqual([])
