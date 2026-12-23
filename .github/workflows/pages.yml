@@ -76,6 +76,7 @@ jobs:
         run: |
           cd src/worker
           ../../node_modules/.bin/cf build --mode oss
+          node check-navigation.mjs
           ../../node_modules/.bin/cf deploy --prebuilt --mode oss --dry-run
       - name: Upload build artifacts
         if: github.event_name != 'pull_request'

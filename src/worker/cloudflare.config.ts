@@ -17,6 +17,8 @@ export default defineConfig(({ mode }) => {
       },
       ...(oss
         ? {
+            // Navigation must reach the Worker on a miss, not the static 404 page.
+            compatibilityFlags: ["assets_navigation_has_no_effect"],
             domains: ["oss.zeabur.com"],
             env: { ASSETS: bindings.assets(), OSS: bindings.text("yes") },
           }
