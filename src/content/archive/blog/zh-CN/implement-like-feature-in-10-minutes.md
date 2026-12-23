@@ -1,8 +1,5 @@
 # How to Implement a Like Feature in Just 10 Minutes
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ## Introduction
 
 Like is a very common feature, but the implementation of the like function for QBS 1 and QBS 100000 is vastly different in difficulty. However, even the simplest like system might take about half an hour to develop from scratch. But there's an open-source and free Backend as a Service that can help you implement a like feature in your application in just 10 minutes.

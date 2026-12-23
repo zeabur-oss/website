@@ -1,8 +1,5 @@
 # Deploy Uptime Kuma in 3 Minutes
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ## ****Introduction****
 
 In today's fast-paced digital world, ensuring the uptime and reliability of web services is crucial. [Uptime Kuma, a self-hosted monitoring tool](https://github.com/louislam/uptime-kuma), has become a popular choice for many. When deployed on platforms like Zeabur, it offers enhanced convenience and efficiency. This guide provides a detailed walkthrough on how to deploy Uptime Kuma on Zeabur with just one click.

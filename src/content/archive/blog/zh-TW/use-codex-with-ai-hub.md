@@ -2,7 +2,7 @@
 
 > 透過 Zeabur AI Hub 解鎖 Codex CLI 的潛力
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 
 **Codex CLI** 是一個在 Terminal 與 AI 互動的強大介面。然而，你再也不需要被綁定在單一供應商身上。

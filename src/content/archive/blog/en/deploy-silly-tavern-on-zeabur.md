@@ -2,7 +2,7 @@
 
 > Deploy your personal storytelling engine in minutes with Silly Tavern and Zeabur
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 
 

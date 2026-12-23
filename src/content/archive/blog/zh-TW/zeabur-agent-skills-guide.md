@@ -2,7 +2,7 @@
 
 > 從 Vibe Coding 到 Vibe Deploying——裝一組 Claude Code skills，Claude Code 就能租機、部署、管資料庫、綁網域，用自然語言搞定所有 AI DevOps 操作。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 **TL;DR：** Zeabur Agent Skills 是一組 Claude Code skills（用 markdown 寫的指示檔），裝上去之後你的 Claude Code 就能租伺服器、部署專案、啟用 AI 模型、管資料庫、買網域——全部在終端機完成，不用開任何 Dashboard。
 
@@ -117,14 +117,6 @@ Claude Code 會自動拉執行日誌、定位錯誤（例如 `JWT_SECRET` 環境
 
 Claude Code 搜尋可用網域、完成註冊（$8.99/年）、設好 DNS record、綁到服務上、啟用 SSL，**一段對話，四步全部完成**。
 
-<BlogSignupCTA
-  title="想第一時間收到新 skill 更新？"
-  description="Agent Skills 每次推出新 skill、重要升級、或跟 Claude 的新整合時，留 email 的人第一批收到，除此之外不打擾你。"
-  buttonText="訂閱 skill 更新推送"
-  note="一封確認信，之後只在有新東西時才寄。"
-  surveyId="019da9c2-70d6-0000-a7aa-8afc367124a9"
-/>
-
 ---
 
 ## 出錯了怎麼辦？agent 的除錯能力有多強？
@@ -212,12 +204,3 @@ claude plugin marketplace add zeabur/agent-skills && claude plugin install zeabu
 ```
 
 裝完之後打開 Claude Code，開始跟你的基礎設施對話。完整功能展示跟範例集看 [zeabur.com/skills](https://zeabur.com/skills)。
-
-<BlogSignupCTA
-  title="Skills 都裝好了？準備上線服務"
-  description="一段對話就能租伺服器、部署、管資料庫——Free Plan 起步夠用，團隊規模上來再訂 Team Plan。"
-  buttonText="免費開始使用"
-  note="不需要信用卡。"
-  secondaryHref="/pricing"
-  secondaryText="想擴展到整個團隊？看方案"
-/>

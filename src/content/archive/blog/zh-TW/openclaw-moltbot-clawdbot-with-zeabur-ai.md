@@ -2,7 +2,7 @@
 
 > 如何將你的電腦變成一個主動、可自行託管的智慧代理人，來管理你的生活。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 想像一個 AI 助理：它知道你的行程、會讀你的郵件，還能真正把事情做完——不只是陪你聊天。這就是 **OpenClaw**：一個快速崛起的開源 AI 助理，正逐步變成「Siri 本來就該做到的樣子」。
 
@@ -33,13 +33,7 @@ OpenClaw 是一個 **開源 AI 助理**，定位是「聊天軟體與作業系�
 
 把 OpenClaw 跑在 Zeabur 上，它不只是助理；它是一個安全、可自主工作的雲端員工，但隨時能用你的手機叫得動。
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="準備好部署 OpenClaw 了嗎？"
-  description="在 Zeabur 上一鍵部署 OpenClaw。"
-  buttonText="一鍵部署"
-  note="提供永久免費方案。"
-/>
+> [範本 · openclaw](/zh-TW/catalog/templates/openclaw)
 
 ### 為什麼大家都在買 Mac mini？
 
@@ -111,13 +105,7 @@ OpenClaw 對模型供應商不設限，但通常代表你得同時管理 Anthrop
 
 跳過複雜的 CLI 安裝。直接使用我們的模板，即可快速部署 OpenClaw container。
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="準備好部署 OpenClaw 了嗎？"
-  description="在 Zeabur 上一鍵部署 OpenClaw。"
-  buttonText="一鍵部署"
-  note="提供永久免費方案。"
-/>
+> [範本 · openclaw](/zh-TW/catalog/templates/openclaw)
 
 ### 步驟 2：存取 Gateway
 
@@ -214,13 +202,7 @@ OpenClaw 最特別的地方之一，是 `soul.md`。這是一個 Markdown 檔案
 
 這個檔案讓 AI 更像你的個人延伸，而不是一個制式企業機器人。你也可以透過回饋讓它持續演進，更新自己的系統檔案來更好地服務你。
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="準備好部署 OpenClaw 了嗎？"
-  description="在 Zeabur 上一鍵部署 OpenClaw。"
-  buttonText="一鍵部署"
-  note="提供永久免費方案。"
-/>
+> [範本 · openclaw](/zh-TW/catalog/templates/openclaw)
 
 ## 安全性：為什麼「雲端沙箱」更安全
 
@@ -251,5 +233,3 @@ OpenClaw 代表個人自動化的一大躍進：它把 AI 助理從被動的聊�
 雖然它會帶來安全顧慮，也需要一點技術能力才能調到最佳狀態，但能在世界任何地方用文字指令操控你的電腦，無疑是一種超能力。無論你是想自動化寫程式的開發者，或是想管理混亂行程的忙碌專業人士，OpenClaw 都讓你看見一個未來：電腦替我們工作，而不是我們替電腦工作。
 
 如果你準備擁抱 **開源 AI 助理** 的未來，OpenClaw 是 2026 年最值得關注的專案之一。
-
-<BlogSignupCTA />

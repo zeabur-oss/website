@@ -8,7 +8,7 @@
 
 這次事件反映出 Zeabur 在內部憑證的保存與權限劃分、共享叢集的網路隔離，以及異常存取的監控與告警等面向上的不足；針對本次事件所造成的影響，Zeabur 團隊謹向所有受到影響的使用者致上最誠摯的歉意。
 
-<div id="confirmed-impact-scope" />
+<div id="confirmed-impact-scope"></div>
 
 ## 已確認的影響範圍
 
@@ -28,41 +28,17 @@ Zeabur 已完成[平台內部憑證的處理](#internal-credential-response)，�
 
 目前確認的事件路徑跨越四個系統邊界：攻擊者先透過公開服務的遠端程式碼執行漏洞（Remote Code Execution, RCE）進入共享叢集內網，接著取得快取中的高權限 Zeabur Legacy API Key，並以該金鑰讀取內部管理服務的環境變數。其中的 AWS root 金鑰讓攻擊者取得雲端基礎設施的最高權限；共享叢集原有的私有網路連線和資料庫憑證，則讓攻擊者得以存取正式環境資料庫。
 
-<EscalationLadder
-  title="事件路徑"
-  description="虛線代表系統間原有的邊界；各箭頭標示攻擊者在該階段取得的權限。"
-  entry={{
-    title: '公網上的攻擊者',
-    detail: '起點為一項對外開放的使用者服務',
-  }}
-  crossings={[
-    {
-      boundary: '邊界一　應用程式',
-      reason: 'NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授權檢查不足',
-      zone: '共享叢集 user namespace',
-      gained: '容器內的程式執行權',
-    },
-    {
-      boundary: '邊界二　共享叢集的內網',
-      reason: '共享叢集支援跨專案內網連線，相關活動經由內網存取路由快取',
-      zone: 'Zeabur 平台',
-      gained: '團隊管理員的 Legacy API Key',
-    },
-    {
-      boundary: '邊界三　平台帳號與雲端帳號',
-      reason: '內部管理服務的設定中包含長期使用的 AWS root 金鑰',
-      zone: 'AWS 帳號',
-      gained: 'AWS root 權限與東京共享叢集的控制權',
-    },
-    {
-      boundary: '邊界四　共享叢集與核心正式環境',
-      reason: '既有維運任務具備連線至正式環境的私有網路和資料庫憑證',
-      zone: '核心正式環境',
-      gained: '核心正式資料庫的讀取權',
-    },
-  ]}
-  caption="圖 1：目前確認的事件路徑，以及攻擊者在每個階段取得的權限"
-/>
+**事件路徑**
+
+虛線代表系統間原有的邊界；各箭頭標示攻擊者在該階段取得的權限。
+
+1. 公網上的攻擊者 · 起點為一項對外開放的使用者服務
+2. 邊界一　應用程式 · NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授權檢查不足 · 共享叢集 user namespace · 容器內的程式執行權
+3. 邊界二　共享叢集的內網 · 共享叢集支援跨專案內網連線，相關活動經由內網存取路由快取 · Zeabur 平台 · 團隊管理員的 Legacy API Key
+4. 邊界三　平台帳號與雲端帳號 · 內部管理服務的設定中包含長期使用的 AWS root 金鑰 · AWS 帳號 · AWS root 權限與東京共享叢集的控制權
+5. 邊界四　共享叢集與核心正式環境 · 既有維運任務具備連線至正式環境的私有網路和資料庫憑證 · 核心正式環境 · 核心正式資料庫的讀取權
+
+*圖 1：目前確認的事件路徑，以及攻擊者在每個階段取得的權限*
 
 這條路徑涉及兩項在事故前便已進入淘汰階段的舊產品機制：共享叢集（Shared Cluster）及 Zeabur Legacy API Key。我們已在 2026 年 2 月[公告共享叢集退場計畫](/changelogs/phasing-out-shared-cluster)，並在 3 月停止建立新專案、4 月停止在既有專案中建立新服務；本次涉及的服務在退場公告發布前便已部署，事發時仍在運作。
 
@@ -70,32 +46,18 @@ Zeabur 已完成[平台內部憑證的處理](#internal-credential-response)，�
 
 調查確認，攻擊者最先利用的是使用者先前部署於共享叢集、事發時仍在運作的 [NextChat](https://github.com/ChatGPTNextWeb/NextChat) v2.16.1 服務；該服務的執行紀錄（runtime log）留下了明確的漏洞利用痕跡，指向與 MCP 功能授權檢查有關的 [CVE-2026-7644](https://nvd.nist.gov/vuln/detail/CVE-2026-7644)。取得該服務的程式執行權後，相關活動亦可透過共享叢集內網連線至該服務原本可存取的內部端點。
 
-<NamespaceCrossing
-  title="由使用者服務連線至平台路由快取"
-  description="攻擊者進入共享叢集後，經由內網連線至保存路由資訊的快取"
-  clusterLabel="東京共享叢集（hnd1）"
-  left={{
-    zone: 'user namespace',
-    title: 'NextChat 服務 v2.16.1',
-    detail: '遭 CVE-2026-7644 利用後，攻擊者在容器內取得程式執行能力',
-  }}
-  right={{
-    zone: 'ingress namespace',
-    title: '路由快取',
-    detail: '用於保存 ingress 路由資訊，其中也存有 Zeabur Legacy API Key',
-  }}
-  crossing={{
-    label: '經由共享叢集內網連線',
-    note: '當時的存取控制未能阻止這次連線',
-  }}
-  outbound={{
-    label: '以取得的管理員金鑰呼叫',
-    zone: '平台控制面',
-    title: 'Zeabur API',
-    detail: '請求紀錄顯示該身分被用來查詢帳號、AI Hub、專案與服務設定',
-  }}
-  caption="圖 2：攻擊者從 NextChat 進入共享叢集後，經由內網取得路由快取中的 Legacy API Key"
-/>
+**由使用者服務連線至平台路由快取**
+
+攻擊者進入共享叢集後，經由內網連線至保存路由資訊的快取
+
+東京共享叢集（hnd1）
+
+1. user namespace · NextChat 服務 v2.16.1 · 遭 CVE-2026-7644 利用後，攻擊者在容器內取得程式執行能力
+2. 經由共享叢集內網連線 · 當時的存取控制未能阻止這次連線
+3. ingress namespace · 路由快取 · 用於保存 ingress 路由資訊，其中也存有 Zeabur Legacy API Key
+4. 以取得的管理員金鑰呼叫 · 平台控制面 · Zeabur API · 請求紀錄顯示該身分被用來查詢帳號、AI Hub、專案與服務設定
+
+*圖 2：攻擊者從 NextChat 進入共享叢集後，經由內網取得路由快取中的 Legacy API Key*
 
 這份快取原用於保存網域與服務的對應關係，其中同時存有 Zeabur Legacy API Key；攻擊者讀取快取後，存取範圍便不再只限於 NextChat。
 
@@ -117,28 +79,15 @@ Zeabur 的核心系統部署於另一間雲端供應商，正式環境資料庫�
 
 這項定時任務用於清理共享叢集中的服務，因此需要連線至核心系統；該任務持有的資料庫憑證可讀取超出實際需要的內容，並可透過私有網路連回核心系統。攻擊者在控制東京共享叢集後，同時取得這組網路連線和資料庫權限。
 
-<NetworkPivot
-  title="共享叢集連回正式環境的路徑"
-  description="正式環境資料庫沒有公開入口；共享叢集中的維運任務可透過私有網路連線"
-  blocked={{
-    title: '公網',
-    label: '沒有公開入口，連線被擋',
-  }}
-  pivot={{
-    zone: 'AWS · 東京共享叢集',
-    title: '共享叢集服務清理定時任務',
-    detail:
-      '這項任務因業務需要，持有一組權限超出任務所需的核心資料庫憑證，也能透過私有網路連回核心系統；攻擊者控制叢集後兩者一併取得',
-    label: '私有網路 · 受信任流量',
-  }}
-  target={{
-    zone: '核心正式環境 · 另一雲端供應商',
-    title: '正式環境資料庫',
-    detail:
-      '攻擊者以該服務身分讀取專案環境變數：07:54 出現首次確認的入侵紀錄，11:52 起出現大量讀取',
-  }}
-  caption="圖 3：共享叢集中的維運任務同時持有私有網路連線與資料庫憑證，攻擊者因此能存取正式環境資料庫"
-/>
+**共享叢集連回正式環境的路徑**
+
+正式環境資料庫沒有公開入口；共享叢集中的維運任務可透過私有網路連線
+
+1. 公網 · 沒有公開入口，連線被擋
+2. AWS · 東京共享叢集 · 共享叢集服務清理定時任務 · 這項任務因業務需要，持有一組權限超出任務所需的核心資料庫憑證，也能透過私有網路連回核心系統；攻擊者控制叢集後兩者一併取得 · 私有網路 · 受信任流量
+3. 核心正式環境 · 另一雲端供應商 · 正式環境資料庫 · 攻擊者以該服務身分讀取專案環境變數：07:54 出現首次確認的入侵紀錄，11:52 起出現大量讀取
+
+*圖 3：共享叢集中的維運任務同時持有私有網路連線與資料庫憑證，攻擊者因此能存取正式環境資料庫*
 
 資料庫紀錄確認，攻擊者使用這個服務身分讀取正式環境中的專案環境變數。我們比對查詢紀錄後，沒有發現其他資料遭到讀取，並已[撤銷這組憑證](#production-access-response)、移除共享叢集連回核心系統的路徑。
 
@@ -152,19 +101,19 @@ NextChat 的漏洞為本次事件的最初入口；作為允許使用者部署�
 
 ### 已完成
 
-- <span id="internal-credential-response" />
+- <span id="internal-credential-response"></span>
   **平台內部憑證處置：**
   已停用或輪替所有內部管理金鑰、資料庫密碼與快取密碼，並全面停用 Zeabur Legacy
   API Key 驗證方式；所有舊金鑰均無法再用於存取 Zeabur。
-- <span id="ai-hub-response" />
+- <span id="ai-hub-response"></span>
   **AI Hub 存取金鑰處置：** 經確認由攻擊者建立的 AI Hub 存取金鑰均已撤銷；AI Hub
   功能目前仍維持停用，後續處理方式將另行公告。
-- <span id="api-authorization-response" />
+- <span id="api-authorization-response"></span>
   **API 授權與存取紀錄：** 已補強既有 API 的授權檢查，並在現行 Access Token
   加入存取紀錄功能；使用者可前往 [Access Token
   管理頁面](https://zeabur.com/account/api-keys)，查看每一把 Token
   發起請求的時間、來源及執行操作，以辨識不明使用並追查異常存取。
-- <span id="production-access-response" />
+- <span id="production-access-response"></span>
   **正式環境存取路徑與資料庫憑證：**
   已切斷共享叢集原有的正式環境資料庫連線、撤銷對應的資料庫服務帳號，並移除已識別的異常叢集授權。
 - **舊有內部服務與共享叢集：** 已停用涉及本次事件的舊有內部服務、分離路由資訊與使用者憑證、清除舊快取中的憑證，並完成共享叢集主機汰換。
@@ -175,13 +124,13 @@ NextChat 的漏洞為本次事件的最初入口；作為允許使用者部署�
 
 - **跨系統紀錄比對：** 持續比對雲端、叢集、資料庫與應用程式紀錄，確認是否仍有其他與事件有關的操作。
 - **支援、補償與機關說明：** 持續處理受到影響的使用者提出的支援與補償申請，並向相關機關說明調查結果。
-- <span id="third-party-credential-response" />
+- <span id="third-party-credential-response"></span>
   **受影響使用者的第三方憑證更換：** 團隊已於 8 月 28 日 08:53
   寄出第一封緊急通知，並於同日 17:03
   補發第二封通知；尚未完成處置的使用者仍需撤銷信中列出的憑證、建立新的憑證、更新服務設定並重新部署相關服務，同時核對存取紀錄與費用。
 - **預防性憑證更換：** 為降低後續風險，建議使用者更換所有曾存放於 Zeabur 環境變數且目前仍然有效的憑證，包括通知中未列出的項目。
 
-<div id="product-and-security-improvements" />
+<div id="product-and-security-improvements"></div>
 
 ## 產品與安全改善
 

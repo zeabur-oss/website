@@ -2,7 +2,7 @@
 
 > Solutions distilled from real support tickets so you can fix it yourself in five minutes.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 OpenClaw runs perfectly on Zeabur -- until it suddenly doesn't.
 
@@ -37,7 +37,7 @@ This article compiles the most common issues along with solutions distilled from
 
 ---
 
-<div id="rescue" />
+<div id="rescue"></div>
 
 ## Learn this first: Rescue Mode
 
@@ -67,7 +67,7 @@ Older versions don't have the helper page, so you'll need to manually enter the 
 
 ---
 
-<div id="p1" />
+<div id="p1"></div>
 
 ## Issue 1: Service crashes and keeps restarting after config changes
 
@@ -112,7 +112,7 @@ This is the most common scenario. Use [**Rescue Mode**](#rescue) above to enter 
 
 ---
 
-<div id="p2" />
+<div id="p2"></div>
 
 ## Issue 2: Service stuck on "Starting", startup probe times out
 
@@ -133,7 +133,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p3" />
+<div id="p3"></div>
 
 ## Issue 3: Connected to AI Hub but bot doesn't respond
 
@@ -156,7 +156,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p4" />
+<div id="p4"></div>
 
 ## Issue 4: Want to switch models but don't know how to configure it
 
@@ -192,7 +192,7 @@ For more Providers, see the [OpenClaw official documentation](https://docs.openc
 
 ---
 
-<div id="p5" />
+<div id="p5"></div>
 
 ## Issue 5: 502 SERVICE_UNAVAILABLE
 
@@ -215,7 +215,7 @@ For more Providers, see the [OpenClaw official documentation](https://docs.openc
 
 ---
 
-<div id="p6" />
+<div id="p6"></div>
 
 ## Issue 6: Browser tool doesn't work
 
@@ -227,18 +227,13 @@ For more Providers, see the [OpenClaw official documentation](https://docs.openc
 
 Deploy the OpenClaw Sandbox Browser template, which automatically sets up headless Chrome. After deployment, you'll need to configure a `remote` Profile in the OpenClaw Config to point to the sandbox.
 
-<TemplateCTA
-  code="H8L4G1"
-  title="Deploy Sandbox Browser"
-  description="Add browser control capabilities to OpenClaw."
-  buttonText="Deploy Now"
-/>
+> [Template · openclaw-browser-sandbox](/catalog/templates/openclaw-browser-sandbox)
 
 For simply reading web page content (e.g., summarizing articles), Web Fetch is usually sufficient and you don't necessarily need full browser control.
 
 ---
 
-<div id="p7" />
+<div id="p7"></div>
 
 ## Issue 7: Insufficient permissions, can't install packages
 
@@ -251,16 +246,9 @@ For simply reading web page content (e.g., summarizing articles), Web Fetch is u
 - Use OpenClaw's **skill system** -- many features already have ready-made skills (over 50)
 - If you need a full development environment (pip, apt, etc.), deploy a Zeabur Devbox as OpenClaw's sandbox and let it execute commands there
 
-<TemplateCTA
-  code="ZBVZNH"
-  title="Deploy Devbox"
-  description="Add a full development environment to OpenClaw."
-  buttonText="Deploy Now"
-/>
-
 ---
 
-<div id="p8" />
+<div id="p8"></div>
 
 ## Issue 8: Gateway restart fails
 
@@ -276,7 +264,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ---
 
-<div id="p9" />
+<div id="p9"></div>
 
 ## Issue 9: Can't find the openclaw.json config file
 
@@ -294,7 +282,7 @@ However, it's recommended to use the Config page in the Web UI to modify setting
 
 ---
 
-<div id="p10" />
+<div id="p10"></div>
 
 ## Issue 10: The right way to modify settings
 
@@ -318,7 +306,7 @@ Tell OpenClaw directly in the conversation what settings you want to change, and
 
 ---
 
-<div id="p11" />
+<div id="p11"></div>
 
 ## Issue 11: The right way to upgrade OpenClaw
 
@@ -340,7 +328,7 @@ Tell OpenClaw directly in the conversation what settings you want to change, and
 
 ---
 
-<div id="p12" />
+<div id="p12"></div>
 
 ## Issue 12: Backup and restore
 
@@ -383,7 +371,7 @@ restore backup-xxxxx.tar.gz --strip 2
 
 ---
 
-<div id="p13" />
+<div id="p13"></div>
 
 ## Issue 13: Telegram won't connect after upgrading to 2026.2.17
 
@@ -403,7 +391,7 @@ OPENCLAW_TELEGRAM_DISABLE_AUTO_SELECT_FAMILY=true
 
 ---
 
-<div id="p14" />
+<div id="p14"></div>
 
 ## Issue 14: Telegram logs keep showing 409 Conflict
 
@@ -432,7 +420,7 @@ When you see `{"ok":true,"result":true}`, the webhook has been cleared successfu
 
 ---
 
-<div id="p15" />
+<div id="p15"></div>
 
 ## Issue 15: Web UI won't load after upgrading to 2026.2.23
 

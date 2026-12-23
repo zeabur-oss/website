@@ -2,9 +2,7 @@
 
 > Unlock the potential of Codex CLI with Zeabur AI Hub
 
-<AIHubShutdownNotice />
-
-# How to Use OpenAI Codex CLI your own AI API Key?
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 The **Codex CLI** is a powerful interface for interacting with AI in your terminal. However, locking yourself into a single provider limits your potential.
 

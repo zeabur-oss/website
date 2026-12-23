@@ -2,7 +2,7 @@
 
 > A step-by-step guide to self-hosting your own AI roleplay companion with zero maintenance.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 ## Build Your AI Chatbot Community: A Step-by-Step Guide to Silly Tavern on Zeabur
 

@@ -2,7 +2,7 @@
 
 > 5 個改變生活的自動化捷徑
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 ## n8n 模板部署破萬！精選 5 個改變生活的自動化工作流，用 Zeabur 輕鬆開始
 

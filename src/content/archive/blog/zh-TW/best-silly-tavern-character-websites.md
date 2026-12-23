@@ -10,11 +10,7 @@ Silly Tavern 是很棒的工具，但正如我們常說，它只是主機。真�
 
 我們更新了這份**終極網站清單**，每位 Silly Tavern 使用者都該收藏：從超大的卡庫，到教你成為高手創作者的「秘密」指南，通通包含。
 
-<TemplateCTA
-  code="DX09NM"
-  title="準備好部署 Silly Tavern 了嗎？"
-  description="只需一鍵即可在 Zeabur 上部署你自己的 Silly Tavern 實例。"
-/>
+> [範本 · sillytavern](/zh-TW/catalog/templates/sillytavern)
 
 ---
 
@@ -124,11 +120,7 @@ AI 曾否因「太暴力」或「違反政策」拒絕續寫？或聽起來太�
 
 ---
 
-<TemplateCTA
-  code="DX09NM"
-  title="準備好開始你的 Silly Tavern 之旅了嗎？"
-  description="既然你已經知道哪裡可以找到最好的角色，現在就部署你自己的 Silly Tavern 實例，開始創造精彩的故事吧。"
-/>
+> [範本 · sillytavern](/zh-TW/catalog/templates/sillytavern)
 
 ---
 

@@ -1,10 +1,5 @@
 # Deploy NestJS Application on Zeabur: A Step by Step Guide
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
-
-
 ![](/archive/images/3519d45a26da4e45.avif)
 
 This guide will help you deploy your [NestJS](https://nestjs.com/) app on Zeabur in a few clicks.

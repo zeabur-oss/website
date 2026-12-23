@@ -16,21 +16,27 @@ const messages: Record<string, string[]> = {
     "Zeabur’s hosted service has closed. You can still read the original blog and changelog in our archive.",
     "Visit the archive",
     "Current blog",
+    "Zeabur hosted edition archive",
+    "This article is no longer updated. Instructions may differ in Zeabur OSS.",
   ],
   "zh-TW": [
     "頁面已下架",
     "Zeabur 託管服務已結束。你仍然可以在紀念頁閱讀過去的部落格文章與更新紀錄。",
     "前往紀念頁",
     "閱讀開源版部落格",
+    "Zeabur 託管版封存文章",
+    "本文已停止更新，操作步驟可能不適用於開源版。",
   ],
   "zh-CN": [
     "页面已下架",
     "Zeabur 托管服务已结束。你仍然可以在纪念页阅读过去的博客文章和更新日志。",
     "前往纪念页",
     "阅读开源版博客",
+    "Zeabur 托管版历史文章",
+    "本文已停止更新，操作步骤可能不适用于开源版。",
   ],
 }
-const [title = "", description = "", action, current] = messages[lang] ?? []
+const [title = "", description = "", action, current, label, hint] = messages[lang] ?? []
 const to = (id: string) =>
   (id === "en" ? "" : "/" + id) +
   "/archive" +
@@ -92,6 +98,7 @@ const blog = localePrefix(lang) + "/blog"
     </section>
   ) : article ? (
     <BlogLayout
+      archived
       locale={locale}
       title={article.title}
       description={article.description}
@@ -106,7 +113,14 @@ const blog = localePrefix(lang) + "/blog"
         </span>
       )}
       <aside class="archive-notice">
-        {copy.note} <a href={blog}>{current} ↗</a>
+        <Icon name="archive" />
+        <div>
+          <strong>{label}</strong>
+          <p>{hint}</p>
+        </div>
+        <a href={blog}>
+          {current} <Icon name="arrow_right" />
+        </a>
       </aside>
       <Fragment set:html={article.body} />
     </BlogLayout>

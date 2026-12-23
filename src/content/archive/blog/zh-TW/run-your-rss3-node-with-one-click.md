@@ -1,8 +1,5 @@
 # Run Your RSS3 Node with One Click
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ![](/archive/images/6852f97cfcc86d80.avif)
 
 RSS3 has launched its Alpha Mainnet earlier this month, and it has surged beyond $30M in TVL. Anyone with more than 10,000 tokens can run a RSS3 Node on the Alpha Mainnet, just deploy the node instance somewhere on the cloud and set it up with some easy steps.

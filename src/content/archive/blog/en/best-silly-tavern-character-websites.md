@@ -10,11 +10,7 @@ Whether you want to download a ready-made hero or hand-craft your own complex vi
 
 We have updated our list with the **definitive collection of websites** that every Silly Tavern user needs to bookmark—from massive card databases to the "secret" guides that teach you how to become a master creator.
 
-<TemplateCTA
-  code="DX09NM"
-  title="Ready to Deploy Silly Tavern?"
-  description="Deploy your own Silly Tavern instance on Zeabur with just one click."
-/>
+> [Template · sillytavern](/catalog/templates/sillytavern)
 
 ---
 
@@ -124,11 +120,7 @@ Have you ever had the AI refuse to continue a story because it was "too violent"
 
 ---
 
-<TemplateCTA
-  code="DX09NM"
-  title="Ready to Start Your Silly Tavern Journey?"
-  description="Now that you know where to find the best characters, deploy your own Silly Tavern instance and start creating amazing stories."
-/>
+> [Template · sillytavern](/catalog/templates/sillytavern)
 
 ---
 

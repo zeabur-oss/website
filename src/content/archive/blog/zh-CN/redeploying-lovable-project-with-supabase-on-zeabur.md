@@ -2,7 +2,7 @@
 
 > 在 Zeabur（您的 AI 代理工程师）上，使用 Supabase 后端部署并持续更新您的 AI 协作应用程序的全面演练。
 
-# 从 AI 生成的想法到几分钟内上线：在 Zeabur 上使用 Supabase 重新部署您的 Lovable 项目
+## 从 AI 生成的想法到几分钟内上线：在 Zeabur 上使用 Supabase 重新部署您的 Lovable 项目
 
 **在 Zeabur（您的 AI 代理工程师）上，使用 Supabase 后端部署并持续更新您的 AI 协作应用程序的全面演练。**
 

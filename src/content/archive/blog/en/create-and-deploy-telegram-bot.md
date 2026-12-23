@@ -1,8 +1,5 @@
 # Create and Deploy a Telegram Bot with JavaScript
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 This tutorial will guide you through developing a simple Telegram bot from scratch, utilizing the GrammY framework with JavaScript, and deploying it on Zeabur.
 
 ## What is the GrammY Framework?

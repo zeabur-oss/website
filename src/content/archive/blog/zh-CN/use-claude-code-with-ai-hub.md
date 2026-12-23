@@ -2,7 +2,7 @@
 
 > 免月费，通过 Zeabur AI Hub 按量付费运行 Claude Code CLI。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 
 

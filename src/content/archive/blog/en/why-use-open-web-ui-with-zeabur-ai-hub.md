@@ -2,7 +2,7 @@
 
 > A self-hosted, ChatGPT-style UI to chat with multiple AI models (local or API) while keeping control of your data and costs.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 Open Web UI is a powerful, self-hosted web interface that gives you a unified platform to interact with multiple AI models—both local and API-based—through a clean, ChatGPT-style interface. Think of it as your personal AI command center: one interface to rule them all, with full control over your data, costs, and model selection.
 
@@ -42,6 +42,7 @@ This setup grants you two critical advantages: total isolation of the database a
 
 This is the single best feature for showing off the power the combination of Zeabur AI hub and Open Web UI.
 ![Split View](/archive/images/aceda91d440a5292.avif)
+
 - **What it is:** You can split your screen and ask the *same prompt* to few different models simultaneously.
 - **Why try it:** Set the left side to Gemini 3 Pro Preview and the right side to GPT-5. Ask them to write a piece of code or a marketing email. They would run parallel You will instantly see which "brain" is better for your specific task. It turns you from a user into a judge.
 

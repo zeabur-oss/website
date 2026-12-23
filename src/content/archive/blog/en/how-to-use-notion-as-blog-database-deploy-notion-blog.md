@@ -1,8 +1,5 @@
 # How to Use Notion as Blog Database - Deploy a Notion Based Blog in 3 Minutes
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ![](/archive/images/fc5ffe96c6ff54a4.avif)
 
 Notion is an excellent content management system useful for creating personal and business blogs. It allows you to create shareable web pages filled with headings, text, images, and videos, which you can organize in various ways.

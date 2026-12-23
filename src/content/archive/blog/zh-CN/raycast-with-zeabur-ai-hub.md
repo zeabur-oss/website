@@ -2,7 +2,7 @@
 
 > 在 Mac 上玩转 Raycast AI：快速解答、语境化写作、预设与 Zeabur AI Hub 自定义模型
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 如果你还在每次有快速问题时打开浏览器标签页，输入 "[chatgpt.com](http://chatgpt.com/)"，然后等待页面加载，那你就是在用最麻烦的方式。上下文切换——从代码编辑器切换到浏览器再回来——是工作流状态的无声杀手。
 

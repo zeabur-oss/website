@@ -1,8 +1,5 @@
 # 如何使用 Notion 作為部落格資料庫 - 3 分鐘部署 Notion 部落格
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ![](/archive/images/fc5ffe96c6ff54a4.avif)
 
 Notion 是一個出色的內容管理系統，適合建立個人和商業部落格。它允許您建立可分享的網頁，包含標題、文字、圖片和影片，並可以用各種方式組織。

@@ -2,15 +2,13 @@
 
 > Some services will begin shutting down on December 1, 2026, and all dedicated servers and shared clusters will be shut down by December 31.
 
-<Note label="Key points">
-
-- **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through [Zeabur Support](https://zeabur.com/support). Domains can be transferred out yourself from the [Dashboard](https://zeabur.com/domains).
-- **Starting December 1:** dedicated server renewals are disabled and each server shuts down on its own expiration date. All running services on shared clusters are paused; you can restart them manually to back up your data.
-- **December 31:** all dedicated servers and shared clusters stop operating.
-- **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/blogs/migrate-from-zeabur).
-- **To be announced:** the data deletion date, final data export deadline, and Zeabur Support closing date.
-
-</Note>
+> **Key points**
+>
+> - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through [Zeabur Support](https://zeabur.com/support). Domains can be transferred out yourself from the [Dashboard](https://zeabur.com/domains).
+> - **Starting December 1:** dedicated server renewals are disabled and each server shuts down on its own expiration date. All running services on shared clusters are paused; you can restart them manually to back up your data.
+> - **December 31:** all dedicated servers and shared clusters stop operating.
+> - **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/blogs/migrate-from-zeabur).
+> - **To be announced:** the data deletion date, final data export deadline, and Zeabur Support closing date.
 
 ## Full announcement
 

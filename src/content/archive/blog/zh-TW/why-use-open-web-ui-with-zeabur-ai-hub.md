@@ -2,7 +2,7 @@
 
 > 透過一鍵部署輕鬆管理本地 LLM 模型和聊天介面。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 Open Web UI 是一個強大且可自行託管的網頁介面，為您提供了一個統一的平台，透過簡潔、類似 ChatGPT 的風格與多種 AI 模型（感謝 Zeabur AI Hub）進行互動。把它想像成您的個人 AI 指揮中心：想像他是個介面使用所有模型，讓您完全掌控數據、成本和模型選擇。
 

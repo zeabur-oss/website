@@ -2,7 +2,7 @@
 
 > 告别供应商锁定。通过一个生产级 API 统一编排 OpenAI、Anthropic 和本地模型。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 在 ChatGPT 3.5 推出后，你大概也体会到了 AI 世界中的 AI 产业一天，如隔三秋：今天发布的模型可能到了明天就成了过时的模型，而后天其他 AI 厂商又会推出新的模型。
 

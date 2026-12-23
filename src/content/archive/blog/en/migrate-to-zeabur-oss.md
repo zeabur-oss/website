@@ -10,9 +10,9 @@ Read https://oss.zeabur.com/docs/zeabur/get-started/from-zeabur-com.md and move 
 
 The AI assistant first lists your services on Zeabur, picks a server for you and tells you what it costs each month. Then it installs Zeabur OSS and moves your services and data over. Before any step that costs money or changes something, such as renting a server or switching your domain, it asks you first.
 
-<Note label="Check your deadline first">
-  Per the [shutdown announcement](/en-US/blogs/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. On December 31 all services stop. Plan around your own expiry date, and don't wait until the last day.
-</Note>
+> **Check your deadline first**
+>
+> Per the [shutdown announcement](/en-US/blogs/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. On December 31 all services stop. Plan around your own expiry date, and don't wait until the last day.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > 使用 Silly Tavern 和 Zeabur，在几分钟内即可部署您的个人故事生成引擎。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 
 

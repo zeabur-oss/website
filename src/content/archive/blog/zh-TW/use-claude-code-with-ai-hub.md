@@ -2,7 +2,7 @@
 
 > 免月費，透過 Zeabur AI Hub 按量付費執行 Claude Code CLI。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 Anthropic 推出了 **Claude Code 之後**。工程師社群共同認同他是最強的 AI 開發工具之一 ，讓你能直接在終端機 (Terminal) 中透過 AI 輔助來寫程式。然而，通常要使用Claude Code 並且搭配最強的模型（如新的 Sonnet 或 Haiku 4.5）是需要訂閱 **Claude Pro（每月 $20 美金）**。
 

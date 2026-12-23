@@ -1,13 +1,10 @@
 # Top 5 Self-Hosted, Open Source Alternatives to Google Analytics
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ## **Introduction**
 
 Shifting from Google Analytics to open source, self-hosted alternatives can significantly enhance data privacy and customization. This blog post introduces the top five open source analytics tools, offering a comprehensive comparison of their features, benefits, and unique capabilities.
 
-## **1. **[**Matomo**](https://github.com/matomo-org)** **
+## 1. [Matomo](https://github.com/matomo-org)
 
 ### **A Comprehensive Analytics Suite**
 
@@ -27,7 +24,7 @@ Matomo offers a robust, feature-rich alternative to Google Analytics, with the a
 
 **Use Case Example:** A healthcare website uses Matomo to securely track user interactions while maintaining strict compliance with health data privacy regulations.
 
-## **2. **[**Plausible Analytics**](https://plausible.io/)
+## 2. [Plausible Analytics](https://plausible.io/)
 
 ### **Lightweight and Privacy-Focused**
 
@@ -47,7 +44,7 @@ Plausible stands out for its simplicity and commitment to user privacy, making i
 
 **Use Case Example:** An educational blog opts for Plausible to track user engagement metrics without impacting site performance or user privacy.
 
-## **3. **[**Umami**](https://umami.is/)
+## 3. [Umami](https://umami.is/)
 
 ### **User-Friendly and Minimalistic**
 
@@ -67,7 +64,7 @@ Umami is a straightforward and easy-to-use analytics tool, perfect for those see
 
 **Use Case Example:** A portfolio website for a freelance designer utilizes Umami to monitor visitor interactions and optimize content accordingly.
 
-## **4. **[**Open Web Analytics**](https://github.com/Open-Web-Analytics/Open-Web-Analytics)** (OWA)**
+## 4. [Open Web Analytics](https://github.com/Open-Web-Analytics/Open-Web-Analytics) (OWA)
 
 ### **Feature-Rich and Versatile**
 
@@ -87,7 +84,7 @@ Open Web Analytics offers a comprehensive set of features, rivaling commercial a
 
 **Use Case Example:** An e-commerce site uses OWA to analyze customer paths and improve the shopping experience, boosting conversion rates.
 
-## **5. **[**Countly**](https://github.com/Countly/countly-server)
+## 5. [Countly](https://github.com/Countly/countly-server)
 
 ### **Extensive Analytics for Web & Mobile**
 

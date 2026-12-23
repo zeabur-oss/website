@@ -1,8 +1,5 @@
 # 使用 JavaScript 创建和部署 Telegram 机器人
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 本教程将指导您从头开发一个简单的 Telegram 机器人，使用 GrammY 框架和 JavaScript，并在 Zeabur 上部署。
 
 ## 什么是 GrammY 框架？

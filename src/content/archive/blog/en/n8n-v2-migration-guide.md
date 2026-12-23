@@ -10,7 +10,7 @@ Here is how to migrate your Zeabur project safely.
 
 ---
 
-### 🚀 Just want to start fresh?
+## 🚀 Just want to start fresh?
 
 If you prefer to start with a clean slate rather than migrating an existing instance, we have released a pre-configured **Static n8n v2 Template**. It comes optimized for Zeabur out of the box.
 

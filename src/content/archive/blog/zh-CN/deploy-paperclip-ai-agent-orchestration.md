@@ -2,7 +2,7 @@
 
 > 如何在 Zeabur 上部署 Paperclip，并编排自主 AI 智能体，让它们全天候运营你的业务。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 如果说 OpenClaw 是一名员工，那 **Paperclip 就是整个公司**。
 
@@ -11,14 +11,6 @@
 这正是 **[Paperclip](https://github.com/paperclipai/paperclip)** 要解决的问题。它是一个开源的 AI 智能体团队编排平台，能够在零人工干预的情况下运营一家企业。把它想象成你**AI 员工队伍的 CEO 仪表盘**。
 
 最棒的是？你可以在 Zeabur 上一键部署它。
-
-<TemplateCTA
-  code="E6H44N"
-  title="立即部署 Paperclip"
-  description="一键在 Zeabur 上启动你的 AI 驱动公司。"
-  buttonText="一键部署"
-  note="永久免费套餐可用。"
-/>
 
 ## 什么是 Paperclip？
 
@@ -85,14 +77,6 @@ Paperclip 支持多个 AI 供应商。与其在 Anthropic、OpenAI 和 Google �
 ### 第一步：一键部署
 
 跳过繁琐的手动配置。我们预先配置好的模板会自动处理 Docker 容器、PostgreSQL、网络和环境变量。
-
-<TemplateCTA
-  code="E6H44N"
-  title="立即部署 Paperclip"
-  description="一键在 Zeabur 上启动你的 AI 驱动公司。"
-  buttonText="一键部署"
-  note="永久免费套餐可用。"
-/>
 
 ### 第二步：创建管理员账户
 
@@ -175,13 +159,3 @@ Paperclip 是将独立智能体变成协调团队的**管理层**。
 如果你已经在 Zeabur 上运行 OpenClaw，那 Paperclip 就是你的下一步。你已经证明了单个 AI 智能体能够彻底改变你的生产力。现在想象一下，将其扩展到一整个团队——每个智能体各司其职，所有智能体目标一致，全部在 Zeabur 的基础设施上自主运行。
 
 零人工公司不是科幻小说。它是一个拥有 31,000 颗 GitHub 星标的开源项目，有着一键部署的 Zeabur 模板，以及一个每天都在壮大的社区。
-
-<TemplateCTA
-  code="E6H44N"
-  title="准备好构建你的 AI 公司了吗？"
-  description="在 Zeabur 上部署 Paperclip，开始招募你的第一支智能体团队。"
-  buttonText="一键部署"
-  note="永久免费套餐可用。"
-/>
-
-<BlogSignupCTA />

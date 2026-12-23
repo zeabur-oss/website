@@ -2,7 +2,7 @@
 
 > From Vibe Coding to Vibe Deploying — install one Claude Code plugin and Claude Code can rent servers, deploy apps, manage databases, and bind domains from your terminal.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 **TL;DR:** Zeabur Agent Skills is a collection of Claude Code skills (markdown instruction files) — once installed, your Claude Code can rent servers, deploy projects, enable AI models, manage databases, and register domains, all without leaving the terminal or opening a single dashboard.
 
@@ -117,14 +117,6 @@ You just say:
 
 Claude Code searches available domains, completes registration ($8.99/year), sets up the DNS records, binds to your service, and enables SSL — **one conversation, all four steps done**.
 
-<BlogSignupCTA
-  title="Want to hear first when new skills ship?"
-  description="Every time Agent Skills adds a new skill, ships a major upgrade, or wires in a fresh Claude integration, you'll hear first. Nothing else."
-  buttonText="Get skill updates"
-  note="One confirmation email, then silent until there's news."
-  surveyId="019da9c2-70d6-0000-a7aa-8afc367124a9"
-/>
-
 ---
 
 ## What happens when things go wrong? How capable is the agent at debugging?
@@ -212,12 +204,3 @@ claude plugin marketplace add zeabur/agent-skills && claude plugin install zeabu
 ```
 
 Once installed, open Claude Code and start talking to your infrastructure. The full capability demo and example library live at [zeabur.com/skills](https://zeabur.com/skills).
-
-<BlogSignupCTA
-  title="Skills installed? Ship your first service."
-  description="One conversation rents a server, deploys, manages a database — Free Plan to start, Team Plan when your team grows."
-  buttonText="Get started free"
-  note="No credit card required."
-  secondaryHref="/pricing"
-  secondaryText="Need to scale? See plans"
-/>

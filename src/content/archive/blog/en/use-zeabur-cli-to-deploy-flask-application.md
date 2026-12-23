@@ -1,8 +1,5 @@
 # How to Use Zeabur CLI to Deploy a Simple Flask Application
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 ## Introduction
 
 This article will guide you to complete the building and deploying of a Flask back-end application from scratch using [Zeabur CLI](https://github.com/zeabur/cli) to [Zeabur](https://zeabur.com) within 10 minutes.

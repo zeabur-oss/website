@@ -2,7 +2,7 @@
 
 > How to deploy Paperclip on Zeabur and orchestrate autonomous AI agents that operate your business 24/7.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 If OpenClaw is an employee, **Paperclip is the company**.
 
@@ -11,14 +11,6 @@ The [OpenClaw explosion](https://zeabur.com/templates/VTZ4FX) showed the world t
 That's exactly what **[Paperclip](https://github.com/paperclipai/paperclip)** does. It's an open-source orchestration platform for teams of AI agents that operate a business with zero human intervention. Think of it as the **CEO dashboard for your AI workforce**.
 
 And the best part? You can deploy it on Zeabur in one click.
-
-<TemplateCTA
-  code="E6H44N"
-  title="Deploy Paperclip Now"
-  description="Launch your AI-powered company on Zeabur with one click."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
 
 ## What is Paperclip?
 
@@ -85,14 +77,6 @@ Paperclip supports multiple AI providers. Instead of juggling API keys from Anth
 ### Step 1: One-Click Deploy
 
 Skip the manual setup. Our pre-configured template handles Docker containers, PostgreSQL, networking, and environment variables automatically.
-
-<TemplateCTA
-  code="E6H44N"
-  title="Deploy Paperclip Now"
-  description="Launch your AI-powered company on Zeabur with one click."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
 
 ### Step 2: Create Your Admin Account
 
@@ -175,13 +159,3 @@ Paperclip is the **management layer** that turns independent agents into a coord
 If you're already running OpenClaw on Zeabur, Paperclip is your next step. You've proven that a single AI agent can transform your productivity. Now imagine scaling that to an entire team—each agent specialized, all aligned to your goals, and all running autonomously on Zeabur's infrastructure.
 
 The zero-human company isn't science fiction. It's an open-source project with 31,000 GitHub stars, a one-click Zeabur template, and a community that's growing every day.
-
-<TemplateCTA
-  code="E6H44N"
-  title="Ready to Build Your AI Company?"
-  description="Deploy Paperclip on Zeabur and start hiring your first agent team."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
-
-<BlogSignupCTA />

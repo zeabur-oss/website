@@ -10,11 +10,7 @@ Silly Tavern 是一款很棒的工具，但正如我们常说，它只是主机�
 
 我们更新了这份**终极网站合集**，是每个 Silly Tavern 用户都该收藏的：从超大的卡片库，到教你成为高手创作者的「隐藏」指南，一网打尽。
 
-<TemplateCTA
-  code="DX09NM"
-  title="准备好部署 Silly Tavern 了吗？"
-  description="只需一键即可在 Zeabur 上部署你自己的 Silly Tavern 实例。"
-/>
+> [模板 · sillytavern](/zh-CN/catalog/templates/sillytavern)
 
 ---
 
@@ -124,11 +120,7 @@ AI 是否曾因「过于暴力」或「违反政策」而拒绝继续故事？�
 
 ---
 
-<TemplateCTA
-  code="DX09NM"
-  title="准备好开始你的 Silly Tavern 之旅了吗？"
-  description="既然你已经知道哪里可以找到最好的角色，现在就部署你自己的 Silly Tavern 实例，开始创造精彩的故事吧。"
-/>
+> [模板 · sillytavern](/zh-CN/catalog/templates/sillytavern)
 
 ---
 

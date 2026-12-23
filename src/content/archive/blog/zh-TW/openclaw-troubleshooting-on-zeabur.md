@@ -2,7 +2,7 @@
 
 > 從真實客服紀錄整理出來的解法，讓你五分鐘內自己搞定。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 OpenClaw 在 Zeabur 上跑得好好的，直到它突然不動了。
 
@@ -37,7 +37,7 @@ OpenClaw 在 Zeabur 上跑得好好的，直到它突然不動了。
 
 ---
 
-<div id="rescue" />
+<div id="rescue"></div>
 
 ## 先學會這個：救援模式
 
@@ -67,7 +67,7 @@ Gateway 崩潰時，打開服務網址會自動顯示**輔助頁面**，裡面�
 
 ---
 
-<div id="p1" />
+<div id="p1"></div>
 
 ## 問題一：改完設定後服務崩潰，一直重啟
 
@@ -112,7 +112,7 @@ Run: openclaw doctor --fix
 
 ---
 
-<div id="p2" />
+<div id="p2"></div>
 
 ## 問題二：服務卡在「啟用中」，啟動探針超時
 
@@ -133,7 +133,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p3" />
+<div id="p3"></div>
 
 ## 問題三：接上 AI Hub 但 bot 沒有回應
 
@@ -156,7 +156,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p4" />
+<div id="p4"></div>
 
 ## 問題四：想換模型，不知道怎麼設定
 
@@ -192,7 +192,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p5" />
+<div id="p5"></div>
 
 ## 問題五：502 SERVICE_UNAVAILABLE
 
@@ -215,7 +215,7 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 ---
 
-<div id="p6" />
+<div id="p6"></div>
 
 ## 問題六：瀏覽器工具不能用
 
@@ -227,18 +227,13 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 
 部署 OpenClaw Sandbox Browser 模板，它會自動配好 headless Chrome。部署後需要在 OpenClaw 的 Config 裡設定 `remote` Profile 指向 sandbox。
 
-<TemplateCTA
-  code="H8L4G1"
-  title="部署 Sandbox Browser"
-  description="為 OpenClaw 加上瀏覽器控制能力。"
-  buttonText="一鍵部署"
-/>
+> [範本 · openclaw-browser-sandbox](/zh-TW/catalog/templates/openclaw-browser-sandbox)
 
 對於單純讀取網頁內容（例如摘要文章），Web Fetch 通常就夠用了，不一定需要完整的瀏覽器控制。
 
 ---
 
-<div id="p7" />
+<div id="p7"></div>
 
 ## 問題七：權限不足，無法安裝套件
 
@@ -251,16 +246,9 @@ Startup probe failed: dial tcp 10.0.5.87:18789: connect: connection refused
 - 用 OpenClaw 的 **skill 系統**，很多功能已經有現成的 skill（超過 50 個）
 - 如果需要完整的開發環境（pip、apt 等），可以部署 Zeabur Devbox 作為 OpenClaw 的 sandbox，讓它在裡面執行指令
 
-<TemplateCTA
-  code="ZBVZNH"
-  title="部署 Devbox"
-  description="為 OpenClaw 加上完整的開發環境。"
-  buttonText="一鍵部署"
-/>
-
 ---
 
-<div id="p8" />
+<div id="p8"></div>
 
 ## 問題八：Gateway restart 失敗
 
@@ -276,7 +264,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ---
 
-<div id="p9" />
+<div id="p9"></div>
 
 ## 問題九：找不到 openclaw.json 設定檔
 
@@ -294,7 +282,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ---
 
-<div id="p10" />
+<div id="p10"></div>
 
 ## 問題十：修改設定的正確方式
 
@@ -318,7 +306,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ---
 
-<div id="p11" />
+<div id="p11"></div>
 
 ## 問題十一：升級 OpenClaw 的正確方式
 
@@ -340,7 +328,7 @@ Gateway service check failed: Error: systemctl --user unavailable: spawn systemc
 
 ---
 
-<div id="p12" />
+<div id="p12"></div>
 
 ## 問題十二：備份與還原
 
@@ -383,7 +371,7 @@ restore backup-xxxxx.tar.gz --strip 2
 
 ---
 
-<div id="p13" />
+<div id="p13"></div>
 
 ## 問題十三：升級 2026.2.17 後 Telegram 連不上
 
@@ -403,7 +391,7 @@ OPENCLAW_TELEGRAM_DISABLE_AUTO_SELECT_FAMILY=true
 
 ---
 
-<div id="p14" />
+<div id="p14"></div>
 
 ## 問題十四：Telegram 日誌一直出現 409 Conflict
 
@@ -432,7 +420,7 @@ curl https://api.telegram.org/bot<TOKEN>/deleteWebhook
 
 ---
 
-<div id="p15" />
+<div id="p15"></div>
 
 ## 問題十五：升級 2026.2.23 後 Web UI 打不開
 

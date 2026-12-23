@@ -2,7 +2,7 @@
 
 > 5 Life-Changing Automation Shortcuts
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 ## n8n Template Deployments Surpass 10,000! Top 5 Life-Changing Automation Workflows to Get Started with on Zeabur
 

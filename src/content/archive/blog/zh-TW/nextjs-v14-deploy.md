@@ -1,15 +1,12 @@
 # How to Deploy Next.JS 14 Application in 3 Minutes
 
-import ChangelogLayout from '@/src/components/Changelog/ChangelogLayout';
-
-
 This guide will help you deploy your [Next.JS](https://nextjs.org/learn-pages-router/foundations/about-nextjs) app on Zeabur in just a few clicks.
 
-### What is Next.JS
+## What is Next.JS
 
 Next.js is a flexible **React framework** that gives you building blocks to create fast **web applications**.
 
-### What’s Changed in Next.js v14?
+## What’s Changed in Next.js v14?
 
 - Dive into [**Turbopack**](https://nextjs.org/blog/next-14#nextjs-compiler-turbocharged): Successful passage of 5,000 tests for both App & Pages Router.
 
@@ -25,7 +22,7 @@ Next.js is a flexible **React framework** that gives you building blocks to cr
 
 - Introducing [**Partial Prerendering (Preview)**](https://nextjs.org/blog/next-14#partial-prerendering-preview): Swift primary static output coupled with streaming of dynamic data.
 
-### Bootstrap a Nesx.JS v14 Application
+## Bootstrap a Nesx.JS v14 Application
 
 To start, we need to prepare the application. Launch your terminal and execute the command below to set up the CLI.
 
@@ -41,7 +38,7 @@ And as you can see, the app we’ve created is using Next.js 14.0.0 now.
 
 Then, you just need to create a remote repository to store your codes.
 
-### Register Zeabur Account
+## Register Zeabur Account
 
 If you haven't set up a Zeabur account yet, you'll want to do so once your repository is prepared.
 
@@ -49,7 +46,7 @@ Head over to [https://zeabur.com](https://zeabur.com) and click on the Get Start
 
 ![](/archive/images/52740d26fb251415.avif)
 
-### Deploy Your Next.JS Application
+## Deploy Your Next.JS Application
 
 In the dashboard of Zeabur, press on the **Create Project** button to select a region you prefer, then Zeabur will create a project in the selected region for you.
 
@@ -65,6 +62,6 @@ As you can see, Zeabur will automatically detect that your application’s frame
 
 ![](/archive/images/d4c019852cc33b18.avif)
 
-### Bind a Domain
+## Bind a Domain
 
 If you wish to access your application, you must assign a domain to it. Navigate to the domain tab within the service page. There, you have the option to select **Generate Domain** to avail of a complimentary domain with a **.zeabur.app** extension. Choose an appropriate domain, hit save, and then you're all set to access your service via the chosen domain.

@@ -2,7 +2,7 @@
 
 > 精通 Mac 上的 Raycast AI：即時答案、上下文感知寫作、預設，以及通過 Zeabur AI Hub 使用自定義模型
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服務](/zh-TW/archive/changelog/aihub-shutdown)
 
 如果你還在每次有快速問題時打開瀏覽器標籤頁，輸入 "[chatgpt.com](http://chatgpt.com/)"，然後等待頁面載入，那你就是在用最麻煩的方式。上下文切換——從程式碼編輯器切換到瀏覽器再回來——是工作流狀態的無聲殺手。
 

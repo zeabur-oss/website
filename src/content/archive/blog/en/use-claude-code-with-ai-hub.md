@@ -2,7 +2,7 @@
 
 > Run Claude Code on a pay-as-you-go basis via Zeabur AI Hub. No monthly fees.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 Anthropic  launched  our beloved coding tool: **Claude Code**, an incredible CLI tool that lets you code directly in your terminal with AI assistance. Usually, accessing the best models (like the new Sonnet or Haiku 4.5) requires a **Claude Pro subscription ($20/month)**.
 

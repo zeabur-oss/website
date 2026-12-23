@@ -2,7 +2,7 @@
 
 > How to turn your computer into a proactive, self-hosted agent that manages your life.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 Imagine an AI assistant that knows your schedule, reads your emails, and actually executes tasks—not just chats about them. This is **OpenClaw**, the open-source AI assistant that is rapidly becoming what Siri should have been.
 
@@ -33,13 +33,7 @@ Instead of buying a $600 Mac Mini to solve these problems, smart users are deplo
 
 OpenClaw on Zeabur isn't just an assistant; it's a secure, autonomous employee that lives in the cloud but answers to your phone.
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="Ready to Deploy OpenClaw?"
-  description="Deploy OpenClaw on Zeabur with just one click."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
+> [Template · openclaw](/catalog/templates/openclaw)
 
 ### Why is Everyone Buying Mac Minis?
 
@@ -109,13 +103,7 @@ We have streamlined the entire process into a **Pre-Configured Template**. We ha
 
 Skip the complex CLI installation. Simply use our template to deploy the OpenClaw container instantly.
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="Ready to Deploy OpenClaw?"
-  description="Deploy OpenClaw on Zeabur with just one click."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
+> [Template · openclaw](/catalog/templates/openclaw)
 
 ### Step 2: Access the Gateway
 
@@ -212,13 +200,7 @@ You can instruct it to be:
 
 This file makes the AI feel less like a corporate robot and more like a personalized extension of yourself. It evolves as you give it feedback, updating its own system files to better serve you.
 
-<TemplateCTA
-  code="VTZ4FX"
-  title="Ready to Deploy OpenClaw?"
-  description="Deploy OpenClaw on Zeabur with just one click."
-  buttonText="One Click Deploy"
-  note="Free forever tier available."
-/>
+> [Template · openclaw](/catalog/templates/openclaw)
 
 ## Security Implications: Why "Cloud Sandboxing" is Safer
 
@@ -249,5 +231,3 @@ OpenClaw represents a massive leap forward in personal automation. It transforms
 While it creates security concerns and requires a bit of technical know-how to optimize, the ability to control your computer via text from anywhere in the world is a superpower. Whether you are a developer looking to automate coding tasks or a busy professional trying to manage a chaotic schedule, OpenClaw offers a glimpse into a future where our computers work for us, not the other way around.
 
 If you are ready to embrace the future of the **open-source AI assistant**, OpenClaw is the project to watch in 2026.
-
-<BlogSignupCTA />

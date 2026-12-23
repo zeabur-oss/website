@@ -142,6 +142,7 @@ Zeabur 通过提供 **Serverless 容器化** 改变了计算方式。与其为 5
 1. 前往 **Zeabur 模版市场**。
 2. 搜索 "n8n"。
 ![用户搜索并浏览 Zeabur 模板页面找到 n8n 模板的截图](/archive/images/f0ad89f241150a03.avif "用户搜索并浏览 Zeabur 模板页面找到 n8n 模板的截图")
+
 3. 点击 **Deploy**。Zeabur 会自动配置 PostgreSQL 数据库并将其链接到 n8n 容器。
 ![n8n 模板及用户点击部署按钮的截图](/archive/images/29f1aeed4fa2f90c.avif "n8n 模板及用户点击部署按钮的截图")
 

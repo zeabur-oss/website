@@ -2,7 +2,7 @@
 
 > Stop paying monthly subscriptions. Connect OpenCode to Zeabur AI Hub to access GPT-5 and Claude 4.5 in your terminal with a unified pay-as-you-go API.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 Imagine a tool as powerful as [**Claude Code**](https://zeabur.com/blogs/use-claude-code-with-ai-hub), but with the ability to switch models from **GPT-5** to **Claude Sonnet 4.5** instantly—without manually managing multiple subscriptions and API keys.
 

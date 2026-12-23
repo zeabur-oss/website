@@ -2,7 +2,7 @@
 
 > A comprehensive walkthrough on deploying and continuously updating your AI Co-Create application with a Supabase backend on Zeabur - Your AI Agent Engineer.
 
-# From AI-Generated Idea to Live in Minutes: Redeploying Your Lovable Project with Supabase on Zeabur
+## From AI-Generated Idea to Live in Minutes: Redeploying Your Lovable Project with Supabase on Zeabur
 
 **A comprehensive walkthrough on deploying and continuously updating your AI Co-Create application with a Supabase backend on the Zeabur - Your AI Agent Engineer.**
 

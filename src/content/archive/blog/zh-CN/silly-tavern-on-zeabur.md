@@ -2,7 +2,7 @@
 
 > 一步步教你零维护自托管属于你的 AI 角色扮演伴侣。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 ## 打造您的 AI 聊天机器人社区：在 Zeabur 上部署 Silly Tavern 的逐步指南
 

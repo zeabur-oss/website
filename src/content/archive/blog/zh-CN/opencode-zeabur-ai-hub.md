@@ -2,7 +2,7 @@
 
 > 无需订阅，按量付费。将 OpenCode 连接至 Zeabur AI Hub，在终端通过统一 API 使用 GPT-5 和 Claude 4.5。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 想象一下，有一款像 **[Claude Code](https://zeabur.com/blogs/use-claude-code-with-ai-hub)** 一样强大的工具，能够瞬间从 **GPT-5** 切换到 **Claude Sonnet 4.5**，而无需手动管理多个订阅和 API 密钥，这会是一种怎样的体验？
 
@@ -14,7 +14,7 @@
 
 ![OpenCode Logo ](/archive/images/221f6ebfecbee72b.avif)
 
-OpenCode 是一款开源的 AI 编程助手，旨在驻留在您的终端中。与锁定特定模型的专有工具不同，OpenCode 是**供应商中立（Provider-agnostic）**的。这允许您将编程查询路由到 OpenAI、Anthropic 或自定义端点。对于重视隐私和代码库数据控制权的开发者来说，这种灵活性使其成为首选。
+OpenCode 是一款开源的 AI 编程助手，旨在驻留在您的终端中。与锁定特定模型的专有工具不同，OpenCode 是**供应商中立（Provider-agnostic）** 的。这允许您将编程查询路由到 OpenAI、Anthropic 或自定义端点。对于重视隐私和代码库数据控制权的开发者来说，这种灵活性使其成为首选。
 
 ## 什么是 Zeabur AI Hub？
 

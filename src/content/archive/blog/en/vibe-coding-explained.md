@@ -2,7 +2,7 @@
 
 > Unlock a new creative workflow with vibe coding—AI-powered, flow-state software development for indie devs, startups, and anyone ready to build without barriers. Learn mindset shifts, practical guides, and real-world examples to start coding and deploying with pure vibes.
 
-# Introduction: Why Vibe Coding Is Trending
+## Introduction: Why Vibe Coding Is Trending
 
 If you've been following the pulse of developer workflows and next-gen automation, you've probably heard whispers—and maybe some memes—about "vibe coding." The term, coined and recently popularized by Andrej Karpathy, has quickly swept through engineering circles and Twitter alike. It's not just hype: vibe coding represents a real explosion in AI-assisted software development, with tools and workflows emerging to make building, iterating, and shipping feel more like a creative jam session than a slog through config files.
 
@@ -12,7 +12,7 @@ But is vibe coding truly the next developer revolution, or just the shiny new th
 
 ---
 
-## Defining Vibe Coding: Origins and Meaning
+### Defining Vibe Coding: Origins and Meaning
 
 Vibe coding began as a playful but profound suggestion from Andrej Karpathy himself: "Fully give in to the vibes, embrace exponentials, and forget that code even exists." In less poetic terms, it's a workflow where you let AI handle most of the heavy lifting—generating, tweaking, and deploying code—while you steer the process with natural language, prompts, and real-time feedback.
 
@@ -20,7 +20,7 @@ Vibe coding began as a playful but profound suggestion from Andrej Karpathy hims
 
 Unlike traditional "AI pair programming," which still leans on manual review and careful code-by-code annotation, vibe coding is all about flow-state experimentation. The developer becomes more of a creative conductor than a line-by-line coder, describing intent and letting the AI run wild (within context, of course). And this is where the term "vibe" comes in and establish a new way, or even an attitude of "coding". Ever since the first introduction by Andrej, the term has quickly emerged as the default way for next-gen builders, indie devs, and even non-engineers to launch ambitious projects—no YAML, no gatekeeping, and definitely no 50-page manuals required.
 
-## Myths, Real Challenges, and How to Avoid the Pitfalls while you Vibe Code
+### Myths, Real Challenges, and How to Avoid the Pitfalls while you Vibe Code
 
 Let's get something straight: vibe coding is never a magical "no work, just vibes" button. It's easy to romanticize the idea—just describe your dream app and let the AI do the rest. But the reality, as any seasoned developer knows, is that even the most advanced workflow still demands clarity, iteration, and rigorous testing.
 
@@ -37,9 +37,9 @@ So, what separates productive vibe coders from the rest? A few best practices, e
 
 ---
 
-## The Vibe Coding Workflow: From Flow to Tools
+### The Vibe Coding Workflow: From Flow to Tools
 
-### How Vibe Coding Works in Practice
+#### How Vibe Coding Works in Practice
 
 What does vibe coding actually look like beyond buzzwords? It's a repeatable, intuitive flow that flattens the learning curve for developers—and even non-developers—looking to turn an idea into reality, fast. Here's the step-by-step anatomy of a typical vibe coding session:
 
@@ -57,7 +57,7 @@ Recent developer posts show vibe coding across platforms:
 - Rapid prototyping using IDEs like **Cursor**, **Replit**, or leveraging AI models like **Claude** and **Bolt** to scaffold applications and automate tedious tasks.
 - Testing, deploying, and hosting with platforms like Zeabur—the "manual ops" are removed, letting creators focus on the build, not the setup.
 
-### Vibe Coding Toolbox: Platforms to Supercharge Your Flow
+#### Vibe Coding Toolbox: Platforms to Supercharge Your Flow
 
 Vibe coding's rise owes much to new wave platforms that make "prompt → product" frictionless. Top choices include:
 
@@ -72,7 +72,7 @@ Which one to start with? If you're new, [compare Lovable and Replit](https://zea
 
 Across the board, these tools are designed to empower vibe coders and automate away the repetitive, push real insights, and spotlight creativity. Whether you're coding your first app or iterating at scale, pairing the vibe workflow with Zeabur and next-gen infra platforms means less busywork, more momentum—and a developer experience (DX) built for creators.
 
-## Vibe Coding in Action: Beginner-Friendly Guides & First Projects
+### Vibe Coding in Action: Beginner-Friendly Guides & First Projects
 
 ![This is me vibe coded my website after several (numerous) iterations](/archive/images/f146e3564fc50a27.avif)
 
@@ -80,15 +80,15 @@ If you're new to vibe coding, here's a real, streamlined workflow based on build
 
 Ready to try your first vibe-coded app? Check out how I my documentation for the first ever vibe coding try-out: [Claude, MongoDB, and a URL Shortener](https://zeabur.com/blogs/vibe-coding-claude-mongodb-url-shortener). You'll see how a non-technical builder moved from prompt to production, with troubleshooting strategies and deployment best practices.
 
-## Why Vibe Coding Resonates: Developer Experience and New Creation Flows
+### Why Vibe Coding Resonates: Developer Experience and New Creation Flows
 
-### The DX Advantage
+#### The DX Advantage
 
 At its core, vibe coding is a win for Developer Experience (DX). Its approach dramatically compresses the learning curve, allowing developers and non-developers alike to leap from idea to prototype with minimal friction. Instead of wrangling configs or wrestling with boilerplate, builders spend more time creating, experimenting, and shipping real features.
 
 For indie devs, startup founders, and the new wave of "vibe coders," this means the freedom to ship without getting bogged down in process. From fast, iterative prototyping to launching ambitious projects solo, vibe coding unlocks doors that used to be reserved for well-resourced teams. Zeabur's platform is designed to amplify this momentum—supporting builders so they can move seamlessly from a concept, to code, to infra, and finally online, all with the flow that vibe coding promises.
 
-### Closing Thoughts
+#### Closing Thoughts
 
 Vibe coding isn't about replacing developers—it's about enabling radical new modes for creation, collaboration, and launching. The conversation online underscores its democratizing impact: anyone can build, anyone can ship. Simplicity and instant feedback, powered by AI, lower the barrier for innovation and rapid learning.
 

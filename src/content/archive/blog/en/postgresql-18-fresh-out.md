@@ -3,9 +3,7 @@
 > Breakthrough Speed. Major New Features.
 
 ## Breakthrough Speed. Major New Features.
-#
-
-<img src="/archive/images/f4346213709cd73b.avif" alt="PostgreSQL 18" className="w-full rounded-xl" />
+![PostgreSQL 18](/archive/images/f4346213709cd73b.avif)
 
 
 The wait is over. The PostgreSQL Global Development Group has officially released **PostgreSQL 18**, continuing its nearly decade-long tradition of delivering major updates every fall. This isn't just another incremental update; it’s a landmark release packed with **202 new features**—a 25% increase over last year.

@@ -15,6 +15,7 @@ interface Props {
   description?: string
   published: string
   headings: MarkdownHeading[]
+  archived?: boolean
   backHref: string
   backLabel: string
 }
@@ -23,7 +24,7 @@ const t = blogCopy[locale]
 const date = dateFormat(locale, "long")
 ---
 
-<article class="wrap post">
+<article class="wrap post" data-archive={Astro.props.archived || undefined}>
   <a class="post-back" href={backHref}>
     <Icon name="arrow_left" />
     {backLabel}

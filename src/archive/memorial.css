@@ -55,16 +55,75 @@
   }
 }
 
-.post-body .archive-notice {
-  margin-bottom: 2rem;
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-inline-start: 2px solid var(--site-accent);
-  color: var(--site-muted);
-  font-size: 0.9375rem;
-  line-height: 1.7;
+.post[data-archive] .post-head {
+  overflow-wrap: anywhere;
 }
-.archive-notice a {
-  white-space: nowrap;
+.post[data-archive] .post-head .zh-words .whitespace-nowrap {
+  white-space: normal;
+}
+
+/* Archived Markdown also contains images followed by text in one paragraph.
+   Keep these in normal flow instead of widening them into the blog gutter. */
+.post[data-archive] .post-body {
+  overflow-wrap: anywhere;
+}
+.post[data-archive] .post-body > p:has(> img) {
+  display: block;
+}
+.post[data-archive] .post-body img {
+  display: block;
+  max-width: 100%;
+  margin: 1em auto;
+}
+.post[data-archive] .post-body :is(table, pre) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.post-body .archive-notice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-bottom: 2rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 18%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--site-accent) 5%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.archive-notice > .icon {
+  align-self: start;
+  font-size: 1.375rem;
+  color: var(--site-accent);
+}
+.archive-notice p {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  color: var(--site-muted);
+}
+.post-body .archive-notice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  color: var(--site-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.archive-notice a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 44rem) {
+  .post-body .archive-notice {
+    grid-template-columns: auto 1fr;
+    padding: 1rem;
+  }
+  .archive-notice a {
+    grid-column: 2;
+  }
 }
 archive-index {
   display: block;

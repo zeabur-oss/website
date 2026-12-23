@@ -80,9 +80,15 @@ test("timeline references and archived mail are available in every site language
       expect(html).toContain('class="post-head"')
       expect(html).toContain('class="post-byline"')
       expect(html).toContain('class="archive-notice"')
+      const markdown = readFileSync("dist" + base + "/blog/" + name, "utf8")
+      expect(markdown).not.toMatch(
+        /^(?:import ChangelogLayout|<(?:TemplateCTA|BlogSignupCTA|AIHubShutdownNotice|Note|ActivityTimeline|ConvergingChain|NetworkPivot|NamespaceCrossing|EscalationLadder)\b)/m,
+      )
+      expect(html).not.toContain("**Zeabur：**")
+      expect(html).not.toMatch(/<p><img [^>]*>\s*(?:第四步|Step 4)/)
       expect(html).toContain('datetime="' + date + '"')
       expect(html).toContain(">" + author + "</span>")
-      expect(readFileSync("dist" + base + "/blog/" + name, "utf8")).toContain(author + " · " + date)
+      expect(markdown).toContain(author + " · " + date)
     }
   }
   expect(postMetadata("zh-TW", "n8n-intro").date).toBe("2025-10-18")

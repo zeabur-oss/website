@@ -201,9 +201,9 @@ Put visibility → boundaries → audit together and they solve problems at diff
 
 We've been treating "sandbox" as the answer this whole time. Here's what it actually is.
 
-<Note label="In one sentence" type="secondary">
-  A sandbox is a fenced playground: employees build freely inside (write code, deploy, wire in company data, whatever they want), but the fence is IT's. IT can see what's running, control who gets in, and nothing escapes the boundary.
-</Note>
+> **In one sentence**
+>
+> A sandbox is a fenced playground: employees build freely inside (write code, deploy, wire in company data, whatever they want), but the fence is IT's. IT can see what's running, control who gets in, and nothing escapes the boundary.
 
 The concept itself isn't new: browsers have sandboxes (web pages can't freely touch your local files), iOS has sandboxes (each app can only touch its own data), and language runtimes have their own isolation designs too, all at least a decade old. What's new is that in the last year or two it got pushed to the center of IT governance discussion and became the default answer for the enterprise security perimeter, because the three forces above (deployment threshold to zero, AI needing real data, agents bypassing the IDP) punched through the old line.
 

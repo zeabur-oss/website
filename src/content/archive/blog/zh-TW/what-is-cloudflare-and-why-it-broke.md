@@ -75,7 +75,7 @@
 | **4. DNS 服務** | **AWS Route53** | **BIND** | **Cloudflare。** 經獨立評測，它是客觀上全球最快的 DNS，且極度重視隱私。Route53 很棒，但速度較慢。 |
 | **5. 零信任 (Zero Trust)** | **Zscaler** | **WireGuard** / Tailscale | **Tailscale (基於開源) 或 Cloudflare。** 如果要純粹取代 VPN，基於 WireGuard 的 **Tailscale** 最簡單。如果要不改 Code 就保護 Web 應用，**Cloudflare Access** 是贏家。 |
 | **6. 負載平衡** | **AWS ELB** | **NGINX** | **視範圍而定。** **NGINX** 是單一資料中心內（本地）流量平衡的王者。**Cloudflare** 則是不同國家間（全球）流量平衡的贏家。 |
-| **7. Workers (邊緣運算)** | **AWS Lambda** | **OpenFaaS** | **Cloudflare Workers。** 對於高流量/低延遲的任務，Cloudflare 因 **0ms 冷啟動（Cold starts）**和較低成本獲勝。AWS Lambda 僅在你需要長執行時間（如 >30 秒）時較佳。 |
+| **7. Workers (邊緣運算)** | **AWS Lambda** | **OpenFaaS** | **Cloudflare Workers。** 對於高流量/低延遲的任務，Cloudflare 因 **0ms 冷啟動（Cold starts）** 和較低成本獲勝。AWS Lambda 僅在你需要長執行時間（如 >30 秒）時較佳。 |
 | **8. R2 儲存** | **AWS S3** | **MinIO** | 在 Zeabur 上架設 MinIO 是最佳選則，價格上一定比 R2 有優勢（因為自架），效能上差別也不大 |
 | **9. 機器人管理** | **DataDome** | **CrowdSec** | **Cloudflare。** 因為 Cloudflare 掌握了全球約 20% 的網路流量，他們能在他處發現機器人後，瞬間在你的網站上封鎖它，這是小型開源清單無法比擬的。 |
 

@@ -3,9 +3,7 @@
 > 突破性的速度。重大的新功能。
 
 ## 速度突破，功能革新。
-#
-
-<img src="/archive/images/f4346213709cd73b.avif" alt="PostgreSQL 18" className="w-full rounded-xl" />
+![PostgreSQL 18](/archive/images/f4346213709cd73b.avif)
 
 漫長的等待終於結束。PostgreSQL 全球開發組已正式發布 **PostgreSQL 18**，延續其近十年來每年秋季發布重大更新的傳統。這不僅是一次常規的增量更新，更是一個里程碑式的版本，包含了 **202 項新功能**——比去年增加了 25%。
 

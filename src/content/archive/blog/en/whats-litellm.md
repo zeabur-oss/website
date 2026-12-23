@@ -2,7 +2,7 @@
 
 > Stop vendor lock-in. Orchestrate OpenAI, Anthropic, and local models with a single, production-ready API.
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 After rolling out ChatGPT 3.5, you might experience how hard AI engineers work, the model rolled out today is a yesterday model, another AI vendors will roll out another model the day after.
 

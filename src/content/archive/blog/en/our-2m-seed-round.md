@@ -16,7 +16,7 @@ In the following sections, we’ll share photos and stories from this journey.
 
 ![Zeabur team visiting Cursor’s San Francisco HQ](/archive/images/0798bd27e1466645.avif)
 
-# How Did We Get Here?
+## How Did We Get Here?
 
 Two years ago, I was still at Zhejiang University, struggling with my thesis while juggling outsourced development projects that all needed deployment. Managing backend infrastructure felt frustrating and unintuitive.
 
@@ -46,11 +46,11 @@ Whether you’re running on **GCP, AWS, DigitalOcean, Linode, Hetzner**, or even
 
 ![Zeabur’s first celebration dinner featuring Guanglin’s homemade pasta](/archive/images/a09e042fa04bf3bd.avif)
 
-# Where We’re Headed Next
+## Where We’re Headed Next
 
 I’d like to share our roadmap in two parts: infrastructure and product.
 
-## Infrastructure
+### Infrastructure
 
 We deeply understand how critical DevOps is to any product, team, or company. As an AI DevOps Engineer, our top priority from day one has been ensuring every deployment plan is better than the last, and that every incident can be diagnosed and resolved with minimal effort and downtime.
 
@@ -60,7 +60,7 @@ Our next step is to honor that trust. We are expanding our engineering and custo
 
 ![Zeabur visiting resident teams at San Francisco incubator Founders Inc.](/archive/images/f2c51cab71bdad4a.avif)
 
-## Product
+### Product
 
 Zeabur has pivoted several times, and our latest—and most significant—shift is the Zeabur Agent. Our goal is to refine the experience until managing infrastructure feels as smooth as building software in Cursor.
 
@@ -70,7 +70,7 @@ Beyond the Agent, we’re constantly exploring other places in the DevOps lifecy
 
 ![Zeabur meeting Y Combinator-selected teams in Silicon Valley](/archive/images/a90deafac1edd955.avif)
 
-# Coming Soon: Our First Office
+## Coming Soon: Our First Office
 
 After this trip to Silicon Valley, we’ll open Zeabur’s first office in Taipei by the end of the year. We want our team to collaborate more closely and iterate faster on our product and services. Once the office is ready, we’ll publish another article (or video) to show you around!
 

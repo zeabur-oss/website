@@ -2,7 +2,7 @@
 
 > Master Raycast AI on Mac: instant answers, context-aware writing, chat presets, and custom models via Zeabur AI Hub
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub has shut down](/archive/changelog/aihub-shutdown)
 
 If you are still opening a browser tab, typing "[chatgpt.com](http://chatgpt.com/)," and waiting for the page to load every time you have a quick question, you are doing it the hard way. Context switching—moving from your code editor to a browser and back—is the silent killer of flow state.
 

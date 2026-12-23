@@ -8,7 +8,7 @@
 
 这次事件暴露了 Zeabur 在内部凭证的保存与权限划分、共享集群的网络隔离，以及异常访问的监控与告警等方面的不足。对于本次事件造成的影响，Zeabur 团队向所有受影响的用户致以最诚挚的歉意。
 
-<div id="confirmed-impact-scope" />
+<div id="confirmed-impact-scope"></div>
 
 ## 已确认的影响范围
 
@@ -28,41 +28,17 @@ Zeabur 已完成[平台内部凭证的处理](#internal-credential-response)，�
 
 目前确认的事件路径跨越四个系统边界：攻击者先通过公开服务的远程代码执行漏洞（Remote Code Execution, RCE）进入共享集群内网，接着取得缓存中的高权限 Zeabur Legacy API Key，并用该密钥读取内部管理服务的环境变量。其中的 AWS root 密钥让攻击者取得云端基础设施的最高权限；共享集群原有的私有网络连接和数据库凭证，则让攻击者得以访问生产环境数据库。
 
-<EscalationLadder
-  title="事件路径"
-  description="虚线代表系统之间原有的边界；各箭头标示攻击者在该阶段取得的权限。"
-  entry={{
-    title: '公网上的攻击者',
-    detail: '起点为一项对外开放的用户服务',
-  }}
-  crossings={[
-    {
-      boundary: '边界一　应用程序',
-      reason: 'NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授权检查不足',
-      zone: '共享集群 user namespace',
-      gained: '容器内的代码执行权',
-    },
-    {
-      boundary: '边界二　共享集群的内网',
-      reason: '共享集群支持跨项目内网连接，相关活动经由内网访问路由缓存',
-      zone: 'Zeabur 平台',
-      gained: '团队管理员的 Legacy API Key',
-    },
-    {
-      boundary: '边界三　平台账号与云端账号',
-      reason: '内部管理服务的配置中包含长期使用的 AWS root 密钥',
-      zone: 'AWS 账号',
-      gained: 'AWS root 权限与东京共享集群的控制权',
-    },
-    {
-      boundary: '边界四　共享集群与核心生产环境',
-      reason: '既有运维任务具备连接生产环境的私有网络和数据库凭证',
-      zone: '核心生产环境',
-      gained: '核心生产数据库的读取权',
-    },
-  ]}
-  caption="图 1：目前确认的事件路径，以及攻击者在每个阶段取得的权限"
-/>
+**事件路径**
+
+虚线代表系统之间原有的边界；各箭头标示攻击者在该阶段取得的权限。
+
+1. 公网上的攻击者 · 起点为一项对外开放的用户服务
+2. 边界一　应用程序 · NextChat v2.16.1 的 CVE-2026-7644，MCP 功能授权检查不足 · 共享集群 user namespace · 容器内的代码执行权
+3. 边界二　共享集群的内网 · 共享集群支持跨项目内网连接，相关活动经由内网访问路由缓存 · Zeabur 平台 · 团队管理员的 Legacy API Key
+4. 边界三　平台账号与云端账号 · 内部管理服务的配置中包含长期使用的 AWS root 密钥 · AWS 账号 · AWS root 权限与东京共享集群的控制权
+5. 边界四　共享集群与核心生产环境 · 既有运维任务具备连接生产环境的私有网络和数据库凭证 · 核心生产环境 · 核心生产数据库的读取权
+
+*图 1：目前确认的事件路径，以及攻击者在每个阶段取得的权限*
 
 这条路径涉及两项在事故前便已进入下线阶段的旧产品机制：共享集群（Shared Cluster）及 Zeabur Legacy API Key。我们已在 2026 年 2 月[公告共享集群下线计划](/changelogs/phasing-out-shared-cluster)，并在 3 月停止创建新项目、4 月停止在已有项目中创建新服务。本次涉及的服务在下线公告发布前便已部署，事发时仍在运行。
 
@@ -70,32 +46,18 @@ Zeabur 已完成[平台内部凭证的处理](#internal-credential-response)，�
 
 调查确认，攻击者最先利用的是用户此前部署在共享集群、事发时仍在运行的 [NextChat](https://github.com/ChatGPTNextWeb/NextChat) v2.16.1 服务。该服务的运行日志留下了明确的漏洞利用痕迹，指向与 MCP 功能授权检查有关的 [CVE-2026-7644](https://nvd.nist.gov/vuln/detail/CVE-2026-7644)。取得该服务的代码执行权后，相关活动也可以通过共享集群内网连接到该服务原本可访问的内部端点。
 
-<NamespaceCrossing
-  title="由用户服务连接至平台路由缓存"
-  description="攻击者进入共享集群后，经由内网连接到保存路由信息的缓存"
-  clusterLabel="东京共享集群（hnd1）"
-  left={{
-    zone: 'user namespace',
-    title: 'NextChat 服务 v2.16.1',
-    detail: '遭 CVE-2026-7644 利用后，攻击者在容器内取得代码执行能力',
-  }}
-  right={{
-    zone: 'ingress namespace',
-    title: '路由缓存',
-    detail: '用于保存 ingress 路由信息，其中也存有 Zeabur Legacy API Key',
-  }}
-  crossing={{
-    label: '经由共享集群内网连接',
-    note: '当时的访问控制未能阻止这次连接',
-  }}
-  outbound={{
-    label: '以取得的管理员密钥调用',
-    zone: '平台控制面',
-    title: 'Zeabur API',
-    detail: '请求记录显示该身份被用来查询账号、AI Hub、项目与服务配置',
-  }}
-  caption="图 2：攻击者从 NextChat 进入共享集群后，经由内网取得路由缓存中的 Legacy API Key"
-/>
+**由用户服务连接至平台路由缓存**
+
+攻击者进入共享集群后，经由内网连接到保存路由信息的缓存
+
+东京共享集群（hnd1）
+
+1. user namespace · NextChat 服务 v2.16.1 · 遭 CVE-2026-7644 利用后，攻击者在容器内取得代码执行能力
+2. 经由共享集群内网连接 · 当时的访问控制未能阻止这次连接
+3. ingress namespace · 路由缓存 · 用于保存 ingress 路由信息，其中也存有 Zeabur Legacy API Key
+4. 以取得的管理员密钥调用 · 平台控制面 · Zeabur API · 请求记录显示该身份被用来查询账号、AI Hub、项目与服务配置
+
+*图 2：攻击者从 NextChat 进入共享集群后，经由内网取得路由缓存中的 Legacy API Key*
 
 这份缓存原本用于保存域名与服务的对应关系，其中同时存有 Zeabur Legacy API Key。攻击者读取缓存后，访问范围便不再只限于 NextChat。
 
@@ -117,28 +79,15 @@ Zeabur 的核心系统部署在另一家云服务商，生产环境数据库没�
 
 这项定时任务用于清理共享集群中的服务，因此需要连接核心系统。该任务持有的数据库凭证可读取超出实际需要的内容，并可通过私有网络连回核心系统。攻击者在控制东京共享集群后，同时取得了这组网络连接和数据库权限。
 
-<NetworkPivot
-  title="共享集群连回生产环境的路径"
-  description="生产环境数据库没有公开入口；共享集群中的运维任务可通过私有网络连接"
-  blocked={{
-    title: '公网',
-    label: '没有公开入口，连接被拦截',
-  }}
-  pivot={{
-    zone: 'AWS · 东京共享集群',
-    title: '共享集群服务清理定时任务',
-    detail:
-      '这项任务因业务需要，持有一组权限超出任务所需的核心数据库凭证，也能通过私有网络连回核心系统；攻击者控制集群后两者一并取得',
-    label: '私有网络 · 受信任流量',
-  }}
-  target={{
-    zone: '核心生产环境 · 另一家云服务商',
-    title: '生产环境数据库',
-    detail:
-      '攻击者以该服务身份读取项目环境变量：07:54 出现首次确认的入侵记录，11:52 起出现大量读取',
-  }}
-  caption="图 3：共享集群中的运维任务同时持有私有网络连接与数据库凭证，攻击者因此能访问生产环境数据库"
-/>
+**共享集群连回生产环境的路径**
+
+生产环境数据库没有公开入口；共享集群中的运维任务可通过私有网络连接
+
+1. 公网 · 没有公开入口，连接被拦截
+2. AWS · 东京共享集群 · 共享集群服务清理定时任务 · 这项任务因业务需要，持有一组权限超出任务所需的核心数据库凭证，也能通过私有网络连回核心系统；攻击者控制集群后两者一并取得 · 私有网络 · 受信任流量
+3. 核心生产环境 · 另一家云服务商 · 生产环境数据库 · 攻击者以该服务身份读取项目环境变量：07:54 出现首次确认的入侵记录，11:52 起出现大量读取
+
+*图 3：共享集群中的运维任务同时持有私有网络连接与数据库凭证，攻击者因此能访问生产环境数据库*
 
 数据库记录确认，攻击者使用这个服务身份读取了生产环境中的项目环境变量。我们比对查询记录后，没有发现其他数据遭到读取，并已[撤销这组凭证](#production-access-response)、移除共享集群连回核心系统的路径。
 
@@ -152,19 +101,19 @@ NextChat 的漏洞是本次事件的最初入口。作为允许用户部署及�
 
 ### 已完成
 
-- <span id="internal-credential-response" />
+- <span id="internal-credential-response"></span>
   **平台内部凭证处置：**
   已停用或轮换所有内部管理密钥、数据库密码与缓存密码，并全面停用 Zeabur Legacy
   API Key 认证方式；所有旧密钥均无法再用于访问 Zeabur。
-- <span id="ai-hub-response" />
+- <span id="ai-hub-response"></span>
   **AI Hub 访问密钥处置：** 经确认由攻击者创建的 AI Hub 访问密钥均已撤销；AI Hub
   功能目前仍维持停用，后续处理方式将另行公告。
-- <span id="api-authorization-response" />
+- <span id="api-authorization-response"></span>
   **API 授权与访问记录：** 已加强现有 API 的授权检查，并在现行 Access Token
   中加入访问记录功能。用户可前往 [Access Token
   管理页面](https://zeabur.com/account/api-keys)，查看每一个 Token
   发起请求的时间、来源及执行的操作，以识别不明使用并追查异常访问。
-- <span id="production-access-response" />
+- <span id="production-access-response"></span>
   **生产环境访问路径与数据库凭证：**
   已切断共享集群原有的生产环境数据库连接、撤销对应的数据库服务账号，并移除已识别的异常集群授权。
 - **旧有内部服务与共享集群：** 已停用涉及本次事件的旧有内部服务、分离路由信息与用户凭证、清除旧缓存中的凭证，并完成共享集群主机更换。
@@ -175,13 +124,13 @@ NextChat 的漏洞是本次事件的最初入口。作为允许用户部署及�
 
 - **跨系统记录比对：** 持续比对云端、集群、数据库与应用程序记录，确认是否仍有其他与事件相关的操作。
 - **支持、补偿与机关说明：** 持续处理受影响用户提出的支持与补偿申请，并向相关机关说明调查结果。
-- <span id="third-party-credential-response" />
+- <span id="third-party-credential-response"></span>
   **受影响用户的第三方凭证更换：** 团队已于 8 月 28 日 08:53
   发出第一封紧急通知，并于同日 17:03
   补发第二封通知。尚未完成处置的用户仍需撤销通知中列出的凭证、创建新的凭证、更新服务配置并重新部署相关服务，同时核对访问记录与费用。
 - **预防性凭证更换：** 为降低后续风险，建议用户更换所有曾存放在 Zeabur 环境变量中且目前仍然有效的凭证，包括通知中未列出的项目。
 
-<div id="product-and-security-improvements" />
+<div id="product-and-security-improvements"></div>
 
 ## 产品与安全改善
 

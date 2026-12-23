@@ -2,7 +2,7 @@
 
 > 通过一键部署轻松管理本地 LLM 模型和聊天界面。
 
-<AIHubShutdownNotice />
+> [Zeabur AI Hub 已停止服务](/zh-CN/archive/changelog/aihub-shutdown)
 
 Open Web UI 是一个强大且可自托管的网页界面，为您提供了一个统一的平台，通过简洁、类似 ChatGPT 的风格与多种 AI 模型（感谢 Zeabur AI Hub）进行互动。把它想象成您的个人 AI 指挥中心：它是一个界面，可以使用所有模型，让您完全掌控数据、成本和模型选择。
 
@@ -32,6 +32,7 @@ Open Web UI 是一个强大且可自托管的网页界面，为您提供了一�
 ### 3. “分割视图”（同时与两个模型对话）
 这是展示 Zeabur AI Hub 与 Open Web UI 结合威力的最佳单一功能。
 ![side by side comparison.png](/archive/images/aceda91d440a5292.avif)
+
 - **这是什么：** 您可以分割屏幕，同时向几个不同的模型询问*同一个提示词*。
 - **如何尝试：** 将左侧设置为 Gemini 3 Pro Preview，右侧设置为 GPT-5。要求它们写一段代码或一封营销邮件。它们会并行运作，您将立即看到哪个“大脑”更适合您的特定任务。这让您从用户变成了评委。
 
