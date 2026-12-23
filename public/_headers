@@ -1,4 +1,4 @@
-# Cloudflare sends these with the static files (src/worker/cloudflare.config.ts).
+# Cloudflare sends these with the static files (cloudflare.config.ts).
 # Astro puts a content hash in every file name under /_astro/.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

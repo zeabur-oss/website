@@ -12,6 +12,5 @@ node_modules
 /public/_redirects
 /public/docs-assets
 /dist
-/src/worker/dist
-/src/worker/.cloudflare
-/src/worker/.wrangler
+/.cloudflare
+/.wrangler

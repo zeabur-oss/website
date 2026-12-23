@@ -16,7 +16,7 @@ function* pages(dir: string): Generator<string> {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) yield* pages(path)
-    else if (entry.name === "index.html") yield path
+    else if (entry.name === "index.html" || entry.name === "404.html") yield path
   }
 }
 
@@ -49,7 +49,7 @@ test("docs text links stay on the site", () => {
 
 test("every page's social image is a PNG with the advertised dimensions", () => {
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
     // Redirects for moved pages have no head of their own.
     if (html.includes('http-equiv="refresh"')) continue
@@ -73,7 +73,7 @@ test("every page's social image is a PNG with the advertised dimensions", () => 
 
 test("local images and picture sources resolve on every built page", () => {
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
     const base = new URL(page.slice(dist.length), siteOrigin)
     for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
@@ -97,7 +97,7 @@ test("language links and hreflang alternates go to built pages", () => {
   const built = (path: string) =>
     path === "/" || existsSync(join(dist, path, "index.html")) || existsSync(join(dist, path))
   const missing: string[] = []
-  for (const page of [...pages(dist), join(dist, "404.html")]) {
+  for (const page of pages(dist)) {
     const html = readFileSync(page, "utf8")
     const links = [
       ...html.matchAll(/<a href="(\/[^"#]*)[^"]*" hreflang=/g),

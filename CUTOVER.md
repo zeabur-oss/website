@@ -1,28 +1,16 @@
 # Moving to zeabur.com
 
-See [#276](https://github.com/zeabur-oss/website/issues/276). oss.zeabur.com already answers every
-old zeabur.com address the way zeabur.com will: `src/redirects.ts` lists the ones that moved (301)
-and the ones that are gone (410). To try them locally:
+See [#276](https://github.com/zeabur-oss/website/issues/276). The switch is on January 1, 2027, the
+day the hosted dashboard closes. Old zeabur.com addresses already redirect on oss.zeabur.com
+(`src/redirects.ts`). An address without a replacement answers 404.
 
-```sh
-bun run build
-cd src/worker && bun cf dev   # http://localhost:8792
-```
-
-## Switch
-
-1. Set `siteOrigin` in `src/lib/urls.ts` to `https://zeabur.com`, and the sitemap address in
-   `public/robots.txt`.
-2. While the hosted dashboard is open (#277), it shares zeabur.com with this site. In
-   `src/worker/cloudflare.config.ts` use a route on `zeabur.com/*` in place of the custom domain, so
-   that the old origin stays behind the Worker. In `src/worker/worker.ts` send the origin every
-   request that is not a GET or HEAD, and every request that would answer 404. When the dashboard
-   closes, go back to the custom domain and drop both.
-3. Add Cloudflare redirect rules (301, keeping the query string): `oss.zeabur.com/*` and
-   `www.zeabur.com/*` to `https://zeabur.com/*`, and `docs.zeabur.com/*` to
-   `https://zeabur.com/docs/*`. Leave the API hosts alone.
-4. Check sign-in, export and refunds on the dashboard, then submit the sitemap and the address
-   change in Search Console.
+1. Set `siteOrigin` in `src/lib/urls.ts` to `https://zeabur.com`. The custom domain, canonical
+   links, sitemap and `robots.txt` follow it.
+2. Point zeabur.com at the site in Cloudflare DNS.
+3. Add Cloudflare redirect rules (301, keeping the query string). `oss.zeabur.com/*` and
+   `www.zeabur.com/*` go to `https://zeabur.com/*`. `docs.zeabur.com/*` goes to
+   `https://zeabur.com/docs/zeabur`. Leave the API hosts alone.
+4. In Search Console, submit the sitemap and the change of address from oss.zeabur.com.
 
 To roll back, revert the pull request and remove the redirect rules. Browsers keep permanent
 redirects they have already seen.

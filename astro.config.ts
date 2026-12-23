@@ -1,12 +1,14 @@
+import { renameSync, rmdirSync } from "node:fs"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
 import expressiveCode from "astro-expressive-code"
+import type { AstroIntegration } from "astro"
 import { defineConfig } from "astro/config"
 import type { SiteData } from "./scripts/sync-docs.ts"
 import { readContent } from "./src/lib/content.ts"
-import { locales, siteOrigin } from "./src/lib/urls.ts"
+import { localePrefix, locales, siteOrigin } from "./src/lib/urls.ts"
 import { rehypeReferences } from "./src/blog/rehype-references.ts"
 import { remarkTerms } from "./src/blog/remark-terms.ts"
 import { rehypeDocsHtml } from "./src/mdx/rehype-docs-html.ts"
@@ -18,8 +20,22 @@ const site = readContent<SiteData>("site.json")
 // meta-refresh pages are for `astro preview`.
 const redirects = Object.fromEntries(site.redirects.map(({ from, to }) => [from, to]))
 
+/** Astro writes only the root /404 as a file. Cloudflare looks for one in each language too. */
+const localized404: AstroIntegration = {
+  name: "localized-404",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      for (const prefix of locales.map(localePrefix).filter(Boolean)) {
+        const page = new URL(`.${prefix}/404`, dir)
+        renameSync(new URL(`${page}/index.html`), new URL(`${page}.html`))
+        rmdirSync(page)
+      }
+    },
+  },
+}
+
 /** Of the hosted edition's archive only the blog posts belong in search. */
-const noindex = /\/(?:410|archive|archive\/(?:changelog|newsletter)\/[^/]+)$/
+const noindex = /\/(?:404|archive|archive\/(?:changelog|newsletter)\/[^/]+)$/
 
 export default defineConfig({
   site: siteOrigin,
@@ -59,6 +75,7 @@ export default defineConfig({
       },
     }),
     mdx(),
+    localized404,
   ],
   vite: {
     plugins: [tailwindcss()],

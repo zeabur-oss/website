@@ -2,7 +2,6 @@
 import { expect, test } from "bun:test"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import worker from "../src/worker/worker.ts"
 
 const dist = join(import.meta.dir, "..", "dist")
 const rows = readFileSync(join(dist, "_redirects"), "utf8")
@@ -15,7 +14,7 @@ test("every redirect lands on a page in one hop", () => {
   const wrong = rows.filter(([, to]) => {
     if (to.includes(":")) return false
     const [path = "", hash] = to.split("#")
-    const file = join(dist, path, "index.html")
+    const file = join(dist, path, path.endsWith(".md") ? "" : "index.html")
     if (sources.has(path) || !existsSync(file)) return true
     return hash !== undefined && !readFileSync(file, "utf8").includes(`id="${hash}"`)
   })
@@ -29,23 +28,11 @@ test("Cloudflare accepts the number and the order of the redirects", () => {
   expect(dynamic.slice(dynamic.indexOf(true))).not.toContain(false)
 })
 
-/** Answers with the path of a file in dist/, as the assets binding would with its content. */
-const ASSETS = {
-  async fetch(request: Request | URL) {
-    const { pathname } = new URL(request instanceof URL ? request : request.url)
-    const found = existsSync(join(dist, pathname, "index.html"))
-    return new Response(found ? pathname : "missing", { status: found ? 200 : 404 })
-  },
-}
-const answer = async (path: string) => {
-  const response = await worker.fetch(new Request(`https://example.com${path}`), { ASSETS })
-  return [response.status, await response.text()]
-}
-
-test("a removed address answers 410 in its language, and only when the site has no page there", async () => {
-  expect(await answer("/pricing")).toEqual([410, "/410"])
-  expect(await answer("/zh-TW/templates/8MPTQU")).toEqual([410, "/zh-TW/410"])
-  expect(await answer("/docs/deploy/nodejs")).toEqual([410, "/410"])
-  expect(await answer("/docs/zeabur")).toEqual([200, "/docs/zeabur"])
-  expect(await answer("/pricing-page")).toEqual([404, "missing"])
+test("each language has a page for missing addresses", () => {
+  for (const [path, title] of [
+    ["404.html", "Page not found"],
+    ["zh-TW/404.html", "找不到這個頁面"],
+    ["zh-CN/404.html", "找不到这个页面"],
+  ] as const)
+    expect(readFileSync(join(dist, path), "utf8")).toContain(title)
 })

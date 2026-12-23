@@ -18,7 +18,7 @@ type DocsCopy = {
   /** What the copy buttons put on the clipboard; `url` is the page's Markdown copy. */
   prompt: (url: string) => string
   callout: Record<"info" | "warn" | "error" | "success", string>
-  notFound: { title: string; body: string; home: string }
+  notFound: { title: string; body: string; home: string; archive: string }
 }
 
 export const docsCopy: Record<SiteLocale, DocsCopy> = {
@@ -43,6 +43,7 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
       title: "Page not found",
       body: "The page may have moved. The docs and the blog are a click away.",
       home: "Home",
+      archive: "Looking for something from the original Zeabur?",
     },
   },
   "zh-TW": {
@@ -65,6 +66,7 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
       title: "找不到這個頁面",
       body: "頁面可能搬家了，可以從文件或部落格找找看。",
       home: "首頁",
+      archive: "在找原本 Zeabur 的內容嗎？",
     },
   },
   "zh-CN": {
@@ -87,6 +89,7 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
       title: "找不到这个页面",
       body: "页面可能搬走了，可以从文档或博客找找看。",
       home: "首页",
+      archive: "在找原来 Zeabur 的内容吗？",
     },
   },
 }

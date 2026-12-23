@@ -1,7 +1,7 @@
 name: Pages
 
 # Builds the site in the repository's Nix dev shell and, on main, deploys it to Cloudflare
-# Workers (src/worker/cloudflare.config.ts). Pull requests only build.
+# Workers (cloudflare.config.ts). Pull requests only build.
 # The schedule picks up each repository's newest release every 6 hours.
 on:
   push:
@@ -64,18 +64,14 @@ jobs:
         run: bun run astro build
       - name: Test
         run: bun run test
-      - name: Build the Worker
-        run: |
-          cd src/worker
-          bun cf build
-          bun cf deploy --prebuilt --dry-run
+      - name: Check the deployment
+        run: bun cf deploy ./dist --dry-run
       - name: Upload build artifacts
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
-          path: src/worker/.cloudflare/output
-          include-hidden-files: true
+          path: dist
           retention-days: 1
 
   deploy:
@@ -100,14 +96,14 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
-          path: src/worker/.cloudflare/output
+          path: dist
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           DO_NOT_TRACK: "1"
+        # The built dist/ as static files. Without the path cf runs astro build, without the docs sync.
         shell: nix develop .#deploy --command bash -eo pipefail {0}
         run: |
           bun install --frozen-lockfile
-          cd src/worker
-          bun cf deploy --prebuilt
+          bun cf deploy ./dist

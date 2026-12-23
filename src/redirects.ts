@@ -6,6 +6,8 @@ export const moved: Record<string, string> = {
   "/blogs/zeabur-cli": "/archive/changelog/zeabur-cli",
   "/blogs/clawdbot-with-zeabur-ai": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai",
   "/blogs/moltbot-with-zeabur-ai": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai",
+  "/blogs/clawdbot-with-zeabur-ai.md": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai.md",
+  "/blogs/moltbot-with-zeabur-ai.md": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai.md",
   "/blogs/:slug": "/archive/blog/:slug",
   "/changelog": "/archive#changelog",
   "/changelog/:slug": "/archive/changelog/:slug",
@@ -188,32 +190,6 @@ export const moved: Record<string, string> = {
   "/templates/ZKTBDH": "/catalog/templates/langbot",
   "/templates/ZPSXIH": "/catalog/templates/dify",
 }
-
-/** 410, for the address and everything below it. A page the site has, or a row above, comes first. */
-export const gone = [
-  "/about",
-  "/ai",
-  "/aws-byos",
-  "/billing-terms",
-  "/canvas",
-  "/careers",
-  "/chat",
-  "/claude-code",
-  "/create-template",
-  "/docs",
-  "/events",
-  "/forum",
-  "/legal",
-  "/marketplace",
-  "/pricing",
-  "/privacy-policy",
-  "/product",
-  "/providers",
-  "/signup",
-  "/skills",
-  "/templates",
-  "/terms-of-service",
-]
 
 /** Languages the site has no pages in: their addresses go to the English ones. */
 export const retiredLocales = ["en-US", "ja-JP", "es-ES", "id-ID"]

@@ -136,6 +136,9 @@ text of their own.
 | Words on more than one page: header, footer, product list, section labels        | `src/lib/chrome.ts`                                           |
 | Labels quoted from a product's screens, in the drawn scenes                      | `src/landing/scenes/ui.ts`                                    |
 
+Addresses that moved are in `src/redirects.ts`, or in `docs/redirects.yaml` of a product's
+repository for its docs.
+
 ### Names
 
 The [overview](docs/index.mdx) lists each project's name and job. Every page, README and string uses those names:

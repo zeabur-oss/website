@@ -2,9 +2,6 @@
   "name": "zeabur-oss-website",
   "version": "0.0.0",
   "private": true,
-  "workspaces": [
-    "src/worker"
-  ],
   "type": "module",
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",

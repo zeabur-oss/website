@@ -24,7 +24,7 @@ test("search engines get the archived blog posts and nothing else of the archive
     return listed !== isPost || noindex === isPost
   })
   expect(wrong.map(({ path }) => path)).toEqual([])
-  expect(sitemap).not.toContain("/410</loc>")
+  expect(sitemap).not.toContain("/404</loc>")
 })
 
 test("links in archived entries stay in the archive or go to a built page", () => {
