@@ -1,8 +1,9 @@
 import { noindexArchive } from "../archive/indexing.ts"
 import manifest from "../../.local/routes.json"
-import { router } from "./routes.ts"
+import { legacyRoute, router } from "./routes.ts"
 
 const route = router(manifest)
+const legacy = legacyRoute(manifest, "https://oss.zeabur.com")
 
 export default {
   async fetch(request, env) {
@@ -10,7 +11,11 @@ export default {
     // Preview the apex on the local development server without proxying real accounts.
     const preview = env.LOCAL_PREVIEW === "yes"
     if (preview) url.hostname = request.headers.get("X-Preview-Host") ?? "zeabur.com"
-    const result = route(url, env.DASHBOARD, Date.now() < Date.parse(env.SITEMAPS_UNTIL))
+    const oss = env.OSS === "yes"
+    const result = oss
+      ? legacy(url.pathname + url.search)
+      : route(url, env.DASHBOARD, Date.now() < Date.parse(env.SITEMAPS_UNTIL))
+    if (!result) return env.ASSETS.fetch(request)
     if (result.status === 0)
       return preview ? new Response("Origin pass-through", { status: 503 }) : fetch(request)
     if (result.location) return Response.redirect(result.location, result.status)

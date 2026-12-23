@@ -42,7 +42,7 @@ function split(path: string) {
   }
 }
 
-export function router(manifest: Manifest) {
+export function router(manifest: Manifest, redirectOrigin = origin) {
   const changes = new Set(manifest.changelogs)
   const pages = new Set(manifest.docs)
   const aliases = new Map(Object.entries(manifest.aliases))
@@ -54,7 +54,7 @@ export function router(manifest: Manifest) {
     const { hostname, pathname, search } = url
     const redirect = (path: string, status = 301, query = search) => ({
       status,
-      location: origin + path + query,
+      location: redirectOrigin + path + query,
     })
     const asset = { status: 200 }
     const key = pathname.replace(/\/+$/, "") || "/"
@@ -138,5 +138,24 @@ export function router(manifest: Manifest) {
     )
       return gone
     return direct(canonical)
+  }
+}
+
+// Before cutover, only take over retired URLs. Leave current site redirects,
+// missing pages and static assets to Astro or the OSS assets binding.
+export function legacyRoute(manifest: Manifest, redirectOrigin = origin) {
+  const route = router(manifest, redirectOrigin)
+  return (path: string) => {
+    const url = new URL(path, origin)
+    if (url.origin !== origin) return
+    const result = route(url)
+    if (
+      result.page ||
+      (result.location &&
+        /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:templates|blogs|changelogs?|models|product|docs\/(?:[a-z]{2}-[a-z]{2}\/)?marketplace)(?:\/|$)/i.test(
+          url.pathname,
+        ))
+    )
+      return result
   }
 }

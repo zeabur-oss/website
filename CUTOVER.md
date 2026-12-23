@@ -1,6 +1,6 @@
 # January 1, 2027 cutover
 
-See [#276](https://github.com/zeabur-oss/website/issues/276). The Pages workflow still ships the current OSS site until the repository variable `APEX_LIVE` is exactly `true`. No timed switch is configured.
+See [#276](https://github.com/zeabur-oss/website/issues/276). Until the repository variable `APEX_LIVE` is exactly `true`, Pages deploys the OSS Worker on oss.zeabur.com only. Existing assets and documentation aliases take priority. Retired URLs return 410 or redirect to their replacements on oss.zeabur.com. Unrelated missing URLs still return 404. No timed switch is configured.
 
 ## Rehearse
 
@@ -17,7 +17,9 @@ cd src/worker
 ../../node_modules/.bin/cf dev --mode development
 ```
 
-Run `bun scripts/preview-apex.ts` in another shell. The preview checks the absolute Locations and every destination. The local server returns 503 for origin requests so it never sends real credentials to the production dashboard.
+For the current OSS site, use `cf build --mode oss`, `cf deploy --prebuilt --mode oss --dry-run` and `cf dev --mode oss` in the same Worker directory instead. Check `/pricing` for 410 and `/templates/JP88UN` for a 301 to https://oss.zeabur.com/catalog/templates/n8n. Each build replaces the previous build output.
+
+For the apex rehearsal, run `bun scripts/preview-apex.ts` in another shell. The preview checks the absolute Locations and every destination. The local server returns 503 for origin requests so it never sends real credentials to the production dashboard.
 
 The December 23 snapshot contains the old public sitemaps and blog Markdown, plus rendered changelog bodies. The two agent guides use their agent editions. The table combines the reviewed rows in [#273](https://github.com/zeabur-oss/website/issues/273) with normalized catalog names and service matches. The second pass checked the 1,824 public codes against v0.7.18 using service names, images, repository IDs and descriptions. Of these, 153 redirect and 1,671 return 410. Four retired aliases outside the sitemap (W2H4RW, RRSPSD, N5LZEX and C0HVBU) go straight to n8n or LobeChat. Single-service n8n variants use the SQLite edition, PostgreSQL variants without queue workers use n8n, and the old gateway and Redis duplicates follow the replacements in #273. A shared database, sidecar or icon alone is not a match. Recheck new posts, template codes and the shutdown notice just before launch. Local AVIFs include animated screenshots. For 15 unavailable images the articles retain text in place of broken embeds. The OSS site serves the archive in English, Traditional Chinese and Simplified Chinese before cutover. Retired blog locales redirect to the English article at cutover.
 
