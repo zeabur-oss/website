@@ -1,6 +1,6 @@
 import { legacyPages } from "./legacy-pages.ts"
 import { expect, test } from "bun:test"
-import { router } from "../src/worker/routes.ts"
+import { legacyRoute, router } from "../src/worker/routes.ts"
 
 const root = "/docs/zeabur"
 const guide = root + "/get-started/from-zeabur-com"
@@ -157,5 +157,33 @@ test("hosted variants go to the matching app, not a similarly named dependency",
   }
   for (const code of ["A2TNYB", "MY0JZG", "G3451V", "LP3YS9", "ZBVZNH"]) {
     expect(route(new URL(apex + "/templates/" + code)).status).toBe(410)
+  }
+})
+
+test("before cutover the OSS site only handles retired links and keeps redirects on OSS", () => {
+  const oss = "https://oss.zeabur.com"
+  const fallback = legacyRoute({ aliases: {}, docs: [root], changelogs: ["aihub-shutdown"] }, oss)
+  for (const [path, target] of [
+    ["/templates/JP88UN?ref=old", "/catalog/templates/n8n?ref=old"],
+    ["/zh-TW/blogs/whats-litellm", "/zh-TW/archive/blog/whats-litellm"],
+    ["/changelogs/aihub-shutdown", "/archive/changelog/aihub-shutdown"],
+    ["/docs/marketplace/n8n", "/catalog/templates/n8n"],
+  ] as const) {
+    expect(fallback(path)).toEqual({ status: 301, location: oss + target })
+    expect(fallback(target)).toBeUndefined()
+  }
+  for (const path of ["/pricing", "/templates/8MPTQU", "/docs/old-page"]) {
+    expect(fallback(path)).toEqual({ status: 410, page: "/archive/removed" })
+  }
+  for (const path of [
+    "/",
+    root,
+    "/archive",
+    "/unknown",
+    "/login",
+    "/api",
+    "//example.org/pricing",
+  ]) {
+    expect(fallback(path)).toBeUndefined()
   }
 })

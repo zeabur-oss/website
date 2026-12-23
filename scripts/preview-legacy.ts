@@ -1,5 +1,5 @@
 import type { AstroIntegration } from "astro"
-import { router } from "../src/worker/routes.ts"
+import { legacyRoute } from "../src/worker/routes.ts"
 
 import { docsPages } from "../src/lib/content.ts"
 import { locales, localePrefix } from "../src/lib/urls.ts"
@@ -10,20 +10,7 @@ import changes from "../src/content/archive/changelogs/en.json"
 export function previewRoute(aliases: Record<string, string>) {
   const docs = [...docsPages().values()].flatMap(({ path }) => [path, path + ".md"])
   for (const locale of locales) docs.push(localePrefix(locale) + "/docs/search.json")
-  const route = router({ aliases, docs, changelogs: changes.map(({ slug }) => slug) })
-  return (path: string) => {
-    const url = new URL(path, "https://zeabur.com")
-    if (url.origin !== "https://zeabur.com") return
-    const result = route(url)
-    if (
-      result.page ||
-      (result.location &&
-        /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:templates|blogs|changelogs?|models|product|docs\/(?:[a-z]{2}-[a-z]{2}\/)?marketplace)(?:\/|$)/i.test(
-          url.pathname,
-        ))
-    )
-      return result
-  }
+  return legacyRoute({ aliases, docs, changelogs: changes.map(({ slug }) => slug) })
 }
 
 export const previewLegacy = (aliases: Record<string, string>): AstroIntegration => ({
