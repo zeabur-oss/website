@@ -15,7 +15,6 @@
 
 **Terms used in this article:** "Confirmed" means a log directly records it. "Assessed" means the timing and content match, but there is no direct record. "Cannot be confirmed" means there are no records to check, and we treat it as leaked. "Hypothesis" means a possible explanation supported only by indirect evidence; these are collected in [Unconfirmed hypotheses](#hypotheses).
 
-<div id="what-happened" />
 
 ## What happened
 
@@ -529,7 +528,6 @@ The following are the explanations we currently consider most likely. They are s
 - **Hypothesis:** From October 16, 01:50 to 02:56, an OpenAI API key that a user stored on Zeabur was used to send about 1,107 image generation requests. We hypothesize that this key came from the environment variables leaked in this incident.
 - **Not yet proven:** We cannot rule out that the key leaked through another channel. This is also why this article recommends that all users replace their keys; see [What you need to do](#user-actions).
 
-<div id="indicators-of-compromise" />
 
 ## Indicators of compromise
 

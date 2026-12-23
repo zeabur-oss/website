@@ -110,6 +110,12 @@ console.log("Sitemap status counts", Object.fromEntries(counts))
 for (const file of files) {
   if (!/^(?:[^/]+\/)?archive\/(?:blog|changelog)\/[^/]+\/index\.html$/.test(file)) continue
   const html = read(join(out, file))
+  if (file.includes("/archive/blog/") || file.startsWith("archive/blog/")) {
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+      if (id && !html.includes('id="' + decodeURIComponent(id) + '"'))
+        throw Error(file + " has broken anchor " + id)
+    }
+  }
   if (!html.includes('name="robots" content="noindex"')) throw Error("Missing noindex on " + file)
   for (const [, href] of html.matchAll(
     /href="(?:https:\/\/zeabur\.com)?(\/(?:[a-z]{2}-[A-Z]{2}\/)?archive\/[^"?#]+)"/g,

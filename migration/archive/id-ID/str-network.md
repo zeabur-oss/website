@@ -94,6 +94,8 @@ Menjawab kalimat tentang membangun tanpa rasa takut, lebih banyak utang teknis, 
 
 Berikut adalah produk dan sistem STR Network yang berjalan di Zeabur. Sebagian berjalan di [shared cluster](https://zeabur.com/changelog/phasing-out-shared-cluster) Zeabur (tidak lagi terbuka untuk proyek baru sejak 2026-02-23), sebagian terhubung ke host GCP mereka sendiri melalui [BYOS](https://zeabur.com/docs/zh-TW/byos/gcp).
 
+<div id="1-inviti-sistem-undangan-tamu"></div>
+
 ### 1. INVITI — sistem undangan tamu
 
 INVITI tidak dimulai dari menulis kode, melainkan dari inventarisasi yang dikerjakan sebulan oleh Jerry, asisten CEO yang sangat pusing menangani tiket PR.

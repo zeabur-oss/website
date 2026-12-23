@@ -1,8 +1,10 @@
-import { marked } from "marked"
+import { Marked } from "marked"
+import { gfmHeadingId } from "marked-gfm-heading-id"
 import sanitize from "sanitize-html"
 import { stories } from "./stories.ts"
 
 import { readFileSync } from "node:fs"
+const marked = new Marked(gfmHeadingId())
 const read = (p: string) => readFileSync(p, "utf8")
 const prefix = (lang: string) => (lang === "en" ? "" : "/" + lang)
 type Entry = { date: string; slug: string; title: string; html?: string; md?: string }
@@ -46,7 +48,7 @@ export function archivePaths() {
     const paths = groups.flatMap((group) =>
       group.entries.map((entry) => ({
         slug: group.id + "/" + entry.slug,
-        article: { ...entry, body: articleBody(entry), section: group.id },
+        article: { ...entry, body: archiveLinks(articleBody(entry), base), section: group.id },
       })),
     )
     return [{ slug: undefined, article: null }, { slug: "removed", article: null }, ...paths].map(
@@ -58,17 +60,21 @@ export function archivePaths() {
   })
 }
 
-export function postMarkdown(lang: string, slug: string) {
-  const base = prefix(lang) + "/archive"
-  return (
-    read("migration/archive/" + lang + "/" + slug + ".md")
+function archiveLinks(text: string, base: string) {
+  return text.replace(
+    /(https:\/\/zeabur\.com|[("])(?:\/(?:zh-TW|zh-CN|en-US|ja-JP|es-ES|id-ID))?\/(blogs|changelogs)\/([\w-]+)/g,
+    (_, start: string, section: string, slug: string) => {
       // The Flask tutorial names the CLI release as a blog post, but it was a changelog.
-      .replaceAll(
-        "https://zeabur.com/blogs/zeabur-cli",
-        "https://zeabur.com" + base + "/changelog/zeabur-cli",
-      )
-      .replaceAll("https://oss.zeabur.com", "https://zeabur.com")
-      .replaceAll("https://zeabur.com/blogs/", "https://zeabur.com/archive/blog/")
-      .replaceAll("](/blogs/", "](" + base + "/blog/")
+      const folder = section === "changelogs" || slug === "zeabur-cli" ? "changelog" : "blog"
+      return start + base + "/" + folder + "/" + slug
+    },
+  )
+}
+
+export function postMarkdown(lang: string, slug: string) {
+  const md = read("migration/archive/" + lang + "/" + slug + ".md")
+  return archiveLinks(
+    md.replaceAll("https://oss.zeabur.com", "https://zeabur.com"),
+    prefix(lang) + "/archive",
   )
 }

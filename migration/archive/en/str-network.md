@@ -94,6 +94,8 @@ The answer to "construct without fear" is to look at every new system, at the so
 
 Below are the products and systems STR Network runs on Zeabur. Some live on Zeabur's [shared cluster](https://zeabur.com/changelog/phasing-out-shared-cluster) (no new projects after 2026-02-23), some run on their own GCP machines through [BYOS](https://zeabur.com/docs/zh-TW/byos/gcp).
 
+<div id="1-inviti-the-guest-invitation-system"></div>
+
 ### 1. INVITI — the guest invitation system
 
 INVITI didn't start with code. It started with the CEO's assistant, Jerry, spending a month auditing the comp-ticket workflow because it had become a headache to handle.

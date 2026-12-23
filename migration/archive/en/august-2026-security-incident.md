@@ -199,7 +199,6 @@ For the [confirmed scope described above](#confirmed-impact-scope), we first clo
   charges.
 - **Preventive credential replacement:** To reduce further risk, we recommend replacing every credential that was ever stored in a Zeabur environment variable and remains valid, including any not listed in the notices.
 
-<div id="product-and-security-improvements" />
 
 ## Product and security improvements
 
