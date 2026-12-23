@@ -38,7 +38,7 @@ function articleBody(entry: Entry) {
 export function buildArchive(out: string) {
   cpSync("migration/images", join(out, "images"), { recursive: true })
   cpSync("migration/photos", join(out, "archive/photos"), { recursive: true })
-  cpSync("migration/archive.css", join(out, "archive/style.css"))
+  cpSync("migration/memorial.css", join(out, "archive/style.css"))
   const posts = [
     ...read("migration/sitemaps/blogs.xml").matchAll(
       /zeabur\.com\/blogs\/([^<]+)<\/loc><lastmod>([^<]+)/g,

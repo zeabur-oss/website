@@ -26,6 +26,8 @@ async function check(list: Set<string>, final: boolean) {
           redirect: "manual",
         })
         const body = await response.text()
+        if (final && !response.headers.get("content-type")?.includes("text/html"))
+          throw Error("Not HTML " + href)
         if (url.hash && !body.includes('id="' + url.hash.slice(1) + '"'))
           throw Error("Missing anchor " + href)
         const expected = route(url)

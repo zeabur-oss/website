@@ -9,7 +9,7 @@ import {
   unlinkSync,
 } from "node:fs"
 import { join } from "node:path"
-import { buildArchive } from "./archive.ts"
+import { buildArchive } from "./build-archive.ts"
 import { router, type Manifest } from "./routes.ts"
 
 const out = ".local/apex"
@@ -48,7 +48,7 @@ buildArchive(out)
 // Verify against the files that Cloudflare will serve, including all localized legacy URLs.
 const route = router(manifest)
 const files = new Set(readdirSync(out, { recursive: true, encoding: "utf8" }))
-let count = 0
+const counts = new Map<number, number>()
 for (const file of [
   ...readdirSync("migration/sitemaps")
     .filter((f) => f !== "index.xml")
@@ -57,14 +57,23 @@ for (const file of [
 ]) {
   for (const [, href] of read(file).matchAll(/<loc>([^<]+)<\/loc>/g)) {
     if (!href) continue
-    count++
+
     const url = new URL(href)
     const result = route(url)
+    counts.set(result.status, (counts.get(result.status) ?? 0) + 1)
     if (file.startsWith(out) && (url.hostname !== "zeabur.com" || result.status !== 200))
       throw Error("Noncanonical " + href)
     if (result.status === 410) continue
     const target = new URL(result.location ?? href)
     const path = target.pathname.slice(1)
+    if (target.hash) {
+      const archive = read(join(out, path, "index.html"))
+      if (
+        !archive.includes('id="' + target.hash.slice(1) + '"') ||
+        !archive.includes('name="robots" content="noindex"')
+      )
+        throw Error("Invalid archive destination for " + href)
+    }
     if (
       ![200, 301].includes(result.status) ||
       route(target).status !== 200 ||
@@ -73,4 +82,4 @@ for (const file of [
       throw Error(href + " -> " + JSON.stringify(result))
   }
 }
-console.log("Checked " + count + " sitemap URLs")
+console.log("Sitemap status counts", Object.fromEntries(counts))
