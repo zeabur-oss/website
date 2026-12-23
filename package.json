@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "docs-check": "bun scripts/docs-check.ts",
     "typecheck": "tsc --noEmit --runExternalCode",
-    "test": "bun test scripts/",
+    "test": "bun test scripts/ migration/",
     "lint": "oxlint --deny-warnings",
     "fallow": "bunx fallow@3.33.1",
     "fmt": "oxfmt",
@@ -52,15 +52,19 @@
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.12",
+    "@types/sanitize-html": "2.16.2",
     "cf": "1.1.0",
+    "marked": "18.4.2",
     "mdast-util-mdx-jsx": "3.2.2",
     "mdast-util-mdxjs-esm": "2.0.1",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "playwright-core": "1.65.0",
+    "sanitize-html": "2.18.2",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vfile": "6.0.3"
+    "vfile": "6.0.3",
+    "wrangler": "4.173.1"
   }
 }

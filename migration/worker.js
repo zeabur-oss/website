@@ -1,0 +1,23 @@
+import manifest from "../.local/routes.json"
+import { router } from "./routes.ts"
+
+const route = router(manifest)
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    // Preview the apex on the local development server without proxying real accounts.
+    const preview = env.LOCAL_PREVIEW === "yes"
+    if (preview) url.hostname = request.headers.get("X-Preview-Host") ?? "zeabur.com"
+    const result = route(url, env.DASHBOARD, Date.now() < Date.parse(env.SITEMAPS_UNTIL))
+    if (result.status === 0)
+      return preview ? new Response("Origin pass-through", { status: 503 }) : fetch(request)
+    if (result.location) return Response.redirect(result.location, result.status)
+    if (result.status !== 200) return new Response(null, { status: result.status })
+    const response = await env.ASSETS.fetch(request)
+    if (!url.pathname.includes("/blog/legacy")) return response
+    const archived = new Response(response.body, response)
+    archived.headers.set("X-Robots-Tag", "noindex")
+    return archived
+  },
+}

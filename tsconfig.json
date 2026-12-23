@@ -1,5 +1,12 @@
 {
-  "include": ["src/**/*.ts", "src/**/*.astro", "scripts", "*.ts", ".astro/types.d.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.astro",
+    "scripts",
+    "migration/*.ts",
+    "*.ts",
+    ".astro/types.d.ts"
+  ],
   "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }],
   "compilerOptions": {
     "target": "es2023",

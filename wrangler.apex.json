@@ -1,0 +1,21 @@
+{
+  "name": "zeabur-apex",
+  "main": "migration/worker.js",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.local/apex",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "vars": { "DASHBOARD": "open", "SITEMAPS_UNTIL": "2027-01-15T00:00:00Z" },
+  "routes": [
+    { "pattern": "zeabur.com/*", "zone_name": "zeabur.com" },
+    { "pattern": "www.zeabur.com/*", "zone_name": "zeabur.com" },
+    { "pattern": "docs.zeabur.com/*", "zone_name": "zeabur.com" },
+    { "pattern": "oss.zeabur.com/*", "zone_name": "zeabur.com" }
+  ]
+}
