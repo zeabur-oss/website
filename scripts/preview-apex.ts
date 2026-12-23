@@ -1,3 +1,4 @@
+import { legacyPages } from "./legacy-pages.ts"
 import { readFileSync } from "node:fs"
 import { router, type Manifest } from "../src/worker/routes.ts"
 
@@ -12,6 +13,17 @@ for (const name of ["home", "docs", "templates", "changelogs", "providers", "blo
   for (const [, href] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     if (href) jobs.add(name === "new" ? href.replace("https://", "https://oss.") : href)
   }
+}
+for (const [path, to] of legacyPages()) {
+  const href = "https://zeabur.com" + path
+  const result = route(new URL(href))
+  if (
+    to
+      ? result.location !== "https://zeabur.com" + to || result.status !== 301
+      : result.status !== 410
+  )
+    throw Error("Unexpected legacy route " + href)
+  jobs.add(href)
 }
 const targets = new Set<string>()
 async function check(list: Set<string>, final: boolean) {

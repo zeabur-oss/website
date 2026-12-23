@@ -1,3 +1,4 @@
+import { legacyPages } from "./legacy-pages.ts"
 import { expect, test } from "bun:test"
 import { router } from "../src/worker/routes.ts"
 
@@ -5,7 +6,7 @@ const root = "/docs/zeabur"
 const guide = root + "/get-started/from-zeabur-com"
 const route = router({
   aliases: { "/docs": root, "/agent": guide, "/docs/old": root },
-  changelogs: ["aihub-shutdown"],
+  changelogs: ["aihub-shutdown", "phasing-out-shared-cluster", "zeabur-cli"],
   docs: [root, guide, "/zh-TW" + guide, "/zh-CN" + guide, root + ".md", "/zh-TW/docs/catalog"],
 })
 const apex = "https://zeabur.com"
@@ -93,4 +94,43 @@ test("origin routes take precedence until explicitly retired", () => {
   )
   expect(route(new URL(apex + "/docs/sitemap.xml"), "open", false).status).toBe(410)
   check("zeabur.com/templates/search?search=a", "/catalog/browse")
+})
+
+test("Astro preview serves retired pages while preserving live docs and archive links", async () => {
+  const { previewRoute } = await import("./preview-legacy.ts")
+  const preview = previewRoute({ "/docs/old": root })
+  for (const [path, to] of legacyPages()) {
+    const expected = to ? { status: 301, location: apex + to } : { status: 410 }
+    expect(route(new URL(apex + path)), path).toMatchObject(expected)
+    expect(preview(path), path).toMatchObject(expected)
+  }
+  for (const path of [
+    "/pricing",
+    "/about",
+    "/providers/aws",
+    "/blogs",
+    "/changelogs",
+    "/docs/en-US/pricing",
+  ]) {
+    expect(preview(path)).toEqual({ status: 410, page: "/archive/removed" })
+  }
+  for (const lang of ["zh-TW", "zh-CN"]) {
+    expect(preview("/" + lang + "/pricing/?ref=test")?.page).toBe("/" + lang + "/archive/removed")
+    expect(preview("/docs/" + lang + "/pricing")?.page).toBe("/" + lang + "/archive/removed")
+  }
+  for (const path of [
+    root,
+    root + ".md",
+    "/docs/search.json",
+    "/docs/old",
+    "/archive/removed",
+    "/blog",
+    "/@vite/client",
+    "/unknown",
+  ]) {
+    expect(preview(path)).toBeUndefined()
+  }
+  expect(preview("/templates/JP88UN")?.status).toBe(301)
+  expect(preview("/blogs/whats-litellm")?.status).toBe(301)
+  expect(preview("/changelogs/aihub-shutdown")?.status).toBe(301)
 })

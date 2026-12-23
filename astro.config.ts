@@ -1,4 +1,4 @@
-import { previewTemplates } from "./scripts/preview-templates.ts"
+import { previewLegacy } from "./scripts/preview-legacy.ts"
 import { noindexArchive } from "./src/archive/indexing.ts"
 import sitemap from "@astrojs/sitemap"
 import { unified } from "@astrojs/markdown-remark"
@@ -58,7 +58,7 @@ export default defineConfig({
       },
     }),
     mdx(),
-    previewTemplates,
+    previewLegacy(redirects),
   ],
   vite: {
     plugins: [tailwindcss()],

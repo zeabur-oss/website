@@ -11,6 +11,24 @@ const dashboard =
 const api = /^\/(?:api|graphql)(?:\/|$)/
 const sitemap =
   /^\/(?:(?:(?:blogs|templates|providers|changelogs|docs)\/)?sitemap|sitemap_index)\.xml$/
+// The old docs app redirected these marketplace aliases to template codes.
+const marketplace = new Map(
+  Object.entries({
+    dragonfly: "UKMPPL",
+    ghost: "SHEU50",
+    halo: "Q6H2MA",
+    memos: "KIJROJ",
+    mongodb: "KXL04P",
+    mysql: "DGLGRG",
+    n8n: "W2H4RW",
+    postgresql: "B20CX0",
+    redis: "KQZHXT",
+    rsshub: "X46PTP",
+    umami: "01NQCC",
+    "uptime-kuma": "Q764RP",
+    wordpress: "CV344X",
+  }),
+)
 const codes = new Map(Object.entries(templates))
 
 function split(path: string) {
@@ -68,16 +86,35 @@ export function router(manifest: Manifest) {
     if (!docsHost && /^\/archive(?:\/|$)/.test(path)) return direct(prefix + path)
     const canonical = path === "/" ? prefix || "/" : prefix + path
     // Only the OSS host owns /docs as an alias. The hosted docs have retired.
+    const doc = docsHost
+      ? { path, prefix }
+      : path.startsWith("/docs/")
+        ? split(path.slice(5))
+        : null
+    if (doc?.path === "/marketplace") return redirect((doc.prefix || prefix) + "/catalog")
+    if (doc?.path.startsWith("/marketplace/")) {
+      const slug = codes.get(marketplace.get(doc.path.slice("/marketplace/".length)) ?? "")
+      if (slug) return redirect((doc.prefix || prefix) + "/catalog/templates/" + slug)
+      return gone
+    }
     if (docsHost) return gone
     if (pages.has(canonical)) return direct(canonical)
     if (path === "/docs") return gone
     const alias = aliases.get(canonical)
     if (alias) return redirect(alias)
     if (path.startsWith("/docs/")) return gone
-    if (path.startsWith("/changelogs/") && changes.has(path.slice(12)))
-      return redirect(prefix + "/archive/changelog/" + path.slice(12))
+    if (path === "/product/ai-hub" || /^\/models(?:\/|$)/.test(path))
+      return redirect(prefix + "/archive/changelog/aihub-shutdown")
+    const change = path.match(/^\/changelogs?\/([^/]+)$/)?.[1]
+    if (change && changes.has(change)) return redirect(prefix + "/archive/changelog/" + change)
+    if (path === "/blogs/zeabur-cli") return redirect(prefix + "/archive/changelog/zeabur-cli")
     if (path.startsWith("/blogs/")) {
-      const name = path.slice(7)
+      const name = path
+        .slice(7)
+        .replace(
+          /^(?:clawdbot|moltbot)-with-zeabur-ai(?=\.md$|$)/,
+          "openclaw-moltbot-clawdbot-with-zeabur-ai",
+        )
       return Object.hasOwn(posts, name.replace(/\.md$/, ""))
         ? redirect(prefix + "/archive/blog/" + name)
         : gone
@@ -95,7 +132,7 @@ export function router(manifest: Manifest) {
     }
     if (/^\/(?:404|500)$/.test(path)) return { status: 404 }
     if (
-      /^\/(?:pricing|about|changelogs|careers|events|terms-of-service|privacy-policy|billing-terms|legal|product|providers|forum|skills|claude-code|blogs)(?:\/|$)/.test(
+      /^\/(?:pricing|about|changelogs?|ai|canvas|chat|signup|aws-byos|create-template|marketplace|careers|events|terms-of-service|privacy-policy|billing-terms|legal|product|providers|forum|skills|claude-code|blogs)(?:\/|$)/.test(
         path,
       )
     )
