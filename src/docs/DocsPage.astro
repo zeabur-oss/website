@@ -4,14 +4,15 @@ import type { CollectionEntry } from "astro:content"
 import "./docs.css"
 import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
+import Toc from "../components/Toc.astro"
 import Site from "../layouts/Site.astro"
 import { chrome } from "../lib/chrome.ts"
 import { productIds, productName, type ProductId } from "../lib/products.ts"
 import { organization, summary } from "../lib/seo.ts"
 import { docsUrl, markdownPath, siteOrigin } from "../lib/urls.ts"
 import { docsCopy } from "./copy.ts"
+import DocsActions from "./DocsActions.astro"
 import DocsSidebar from "./DocsSidebar.astro"
-import DocsToc from "./DocsToc.astro"
 import StartCards from "./StartCards.astro"
 import { startCards } from "./start-cards.ts"
 import { docsPageData, entryPath } from "./page-data.ts"
@@ -30,14 +31,12 @@ const product = (productIds as readonly string[]).includes(repo)
   ? productName[repo as ProductId]
   : undefined
 const markdown = `${siteOrigin}${markdownPath(path)}`
-const prompt = t.prompt(markdown)
+const actions = { prompt: t.prompt(markdown), markdown, editUrl: data.editUrl }
 const toc = headings.filter((h) => h.depth === 2)
 const isStart = path === docsUrl(locale, repo)
 const { cards, after } = isStart
   ? await startCards(locale, repo, headings)
   : { cards: [], after: false }
-// The rail shows the prompt with the page's path only, so the URL doesn't wrap per character.
-const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}`)
 ---
 
 <Site
@@ -70,7 +69,7 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         {data.group && (
           <>
             <span aria-hidden="true">/</span>
-            <b>{data.group}</b>
+            <span>{data.group}</span>
           </>
         )}
       </nav>
@@ -78,31 +77,8 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
         <HeadingText text={title} />
       </h1>
       {entry.data.description && <p class="docs-lead">{entry.data.description}</p>}
-      <div class="docs-actions">
-        <button type="button" class="docs-action" data-copy={prompt} data-copied={t.copied}>
-          <Icon name="copy_2" />
-          <span aria-live="polite">{t.copyPrompt}</span>
-        </button>
-        <a class="docs-action" href={markdown}>
-          <Icon name="markdown" />
-          {t.viewMarkdown}
-        </a>
-        {data.editUrl && (
-          <a class="docs-action" href={data.editUrl}>
-            <Icon name="si:github" />
-            {t.edit}
-          </a>
-        )}
-      </div>
-      {toc.length > 1 && (
-        <details class="docs-toc-inline">
-          <summary>
-            {t.onThisPage}
-            <Icon name="down" class="size-3.5" />
-          </summary>
-          <DocsToc headings={toc} label={t.onThisPage} />
-        </details>
-      )}
+      <DocsActions {...actions} class="docs-actions-inline" />
+      <Toc headings={toc} label={t.onThisPage} variant="inline" />
       <div class="docs-prose">
         {!after && <StartCards cards={cards} />}
         <slot />
@@ -134,20 +110,8 @@ const shownPrompt = t.prompt(`…${markdownPath(path).replace(/^.*?\/docs/, "")}
       )}
     </article>
     <aside class="docs-rail">
-      {toc.length > 1 && (
-        <>
-          <p class="docs-rail-label">{t.onThisPage}</p>
-          <DocsToc headings={toc} label={t.onThisPage} track />
-        </>
-      )}
-      <div class="docs-ai">
-        <b>{t.aiTitle}</b>
-        <span>{t.aiBody}</span>
-        <code>{shownPrompt}</code>
-        <button type="button" data-copy={prompt} data-copied={t.copied}>
-          <span aria-live="polite">{t.copy}</span>
-        </button>
-      </div>
+      <Toc headings={toc} label={t.onThisPage} variant="side" />
+      <DocsActions {...actions} class="docs-actions-side" />
     </aside>
   </div>
 </Site>

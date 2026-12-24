@@ -189,12 +189,13 @@ const tiles = copy[siteLocale(Astro.currentLocale)]
   .tile:is([data-area="desktop"], [data-area="port"]) {
     display: none;
   }
-  @media (min-width: 720px) {
+  @container (min-width: 36rem) {
     .release-cover .cover-wall {
-      grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-        "hero agent install"
-        "hero desktop port";
+        "hero hero"
+        "agent install"
+        "desktop port";
     }
     .tile:is([data-area="desktop"], [data-area="port"]) {
       display: flex;

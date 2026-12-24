@@ -3,7 +3,7 @@ import { docsUrl, localePrefix, type SiteLocale } from "../lib/urls.ts"
 // The use cases: the hub's groups and cards, and the pages each use case has.
 
 /** The use cases with a page of their own, in the order the menu lists them. */
-export const useCasePages = [
+const useCasePages = [
   "from-zeabur",
   "from-cloud",
   "hosts",
@@ -257,17 +257,4 @@ export function cardUrl(locale: SiteLocale, id: CardId) {
   if (id === "kubesolo") return docsUrl(locale, "zeabur", "install/one-command")
   if (id === "team") return docsUrl(locale, "zeabur", "cluster/members")
   return useCaseUrl(locale, id)
-}
-
-/** The hub card's colour. */
-export const cardTone: Record<CardId, "violet" | "ink" | "paper" | "orange"> = {
-  "from-zeabur": "violet",
-  "from-cloud": "ink",
-  hosts: "ink",
-  "high-availability": "ink",
-  kubesolo: "paper",
-  "existing-cluster": "paper",
-  team: "violet",
-  ai: "violet",
-  security: "orange",
 }

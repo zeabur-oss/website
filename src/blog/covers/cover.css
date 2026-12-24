@@ -58,7 +58,6 @@
   padding: 1.25rem;
   background: var(--site-card);
   color: var(--site-text);
-  container-type: inline-size;
 }
 .cover-wall p {
   margin: 0;
@@ -83,7 +82,6 @@
 
 .cover-wall .tile-hero {
   justify-content: flex-end;
-  min-height: 15rem;
 }
 .cover-wall .tile-logo {
   height: 1.375rem;

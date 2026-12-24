@@ -2,8 +2,8 @@
    prints. Outside any layer, so it wins over the utilities on the components inside a post. */
 
 .prose {
-  max-width: 44rem;
-  font-size: 1.125rem;
+  max-width: var(--measure);
+  font-size: var(--fs-prose);
   line-height: 1.75;
   color: var(--site-text);
 }
@@ -20,7 +20,7 @@
 }
 .prose h2 {
   margin-top: 2.2em;
-  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);
+  font-size: var(--fs-prose-h2);
   line-height: 1.25;
   font-weight: 800;
 }
@@ -55,10 +55,10 @@
   color: var(--site-muted);
 }
 .prose :not(pre) > code {
-  padding: 0.1em 0.35em;
-  border: 1px solid var(--site-line);
+  padding: 0.125rem 0.375rem;
   border-radius: var(--radius-sm);
-  font-size: 0.86em;
+  background: var(--site-hover);
+  font-size: 0.875em;
   overflow-wrap: anywhere;
 }
 .prose pre:not(.expressive-code pre) {
@@ -84,25 +84,6 @@
 }
 .prose .post-figure {
   margin-block: 2em;
-}
-/* Diagrams widen into the left gutter, clear of the contents; a screenshot that fits the text stays
-   centred on it, a wider one grows left from the text's right edge. */
-@media screen and (min-width: 1200px) {
-  .prose {
-    --post-bleed: min(var(--post-rail) + var(--post-gap), 12rem);
-  }
-  .prose > .post-figure {
-    margin-left: calc(-1 * var(--post-bleed));
-  }
-  .prose > p:has(> img:only-child) {
-    display: flex;
-    justify-content: flex-end;
-  }
-  .prose > p > img:only-child {
-    flex-shrink: 0;
-    max-width: calc(100% + var(--post-bleed));
-    margin-inline: auto;
-  }
 }
 .prose table {
   width: 100%;
