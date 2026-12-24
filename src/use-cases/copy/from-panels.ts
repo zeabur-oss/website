@@ -43,8 +43,8 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
         "什麼時候該留在 Coolify 或 Dokploy，什麼時候適合換到 Kubernetes。三個平台的主機需求、多台主機和移除方式對照，以及先搬一個服務試用的步驟。",
     },
     title: "從 Coolify、Dokploy 搬過來，",
-    accent: "先搬一個服務試試。",
-    lead: "服務要分散到好幾台主機，或團隊開始用 Helm 和 Argo CD，就適合換到 Kubernetes。原本的面板照常執行，在新主機上測試過，再決定要不要搬其他服務。",
+    accent: "先搬一個服務試試",
+    lead: "當服務要分散到多台主機，或團隊開始用 Helm 和 Argo CD 時，就適合換到 Kubernetes。先讓原本的面板照常執行，在新主機上試搬一個服務，再決定要不要搬其他的。",
     prompt: prompt(
       "zh-TW",
       `我現在用 Coolify 或 Dokploy。照著 {move} 和 {compose}，先挑一個服務搬到新主機上的 Zeabur 開源版試用。
@@ -66,7 +66,7 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
         title: "這些情況，適合搬到 Zeabur 開源版",
         items: [
           "有好幾台主機，想讓叢集決定服務跑在哪一台。",
-          "已經在用 Helm、Argo CD 或 Flux，面板要能一起用。",
+          "已經在用 Helm、Argo CD 或 Flux，希望面板能一起搭配。",
           "想用標準的 Kubernetes 物件，日後換工具也不用重建服務。",
         ],
       },
@@ -94,7 +94,7 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
           what: "加第二台主機",
           facts: [
             {
-              text: "同一個應用可以部署到多台，要準備映像檔倉庫和負載平衡器。有持久儲存的應用和 Compose 應用不支援。",
+              text: "同一個應用程式可以部署到多台主機，但需要準備映像檔倉庫和負載平衡器，且不支援有持久儲存或用 Compose 部署的應用程式。",
               href: coolify.servers,
             },
             {
@@ -110,7 +110,7 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
           what: "移除面板後",
           facts: [
             {
-              text: "應用的容器繼續執行。移除 Coolify Proxy 後，經過它的網域和 HTTPS 會中斷。",
+              text: "應用程式的容器會繼續執行，但移除 Coolify Proxy 後，經過它的網域和 HTTPS 會中斷。",
               href: coolify.uninstall,
             },
             {
@@ -127,8 +127,8 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
       title: "原本的東西搬到哪裡",
       head: ["在 Coolify 或 Dokploy", "在 Zeabur 開源版"],
       rows: [
-        ["從 Git 建置的應用", "從同一個 Git 儲存庫建置的服務"],
-        ["Docker Compose", "匯入 Compose 檔，每個有 image 的服務會建立成一個服務"],
+        ["從 Git 建置的應用程式", "從同一個 Git 儲存庫建置的服務"],
+        ["Docker Compose", "匯入 Compose 檔後，每個有 image 的項目都會建立成獨立服務"],
         ["只有 build: 的 Compose 服務", "改從 Git 部署"],
         ["PostgreSQL、MySQL、MariaDB、MongoDB", "Zeabur 開源版的資料庫，資料匯出後還原"],
         ["Redis", "Dragonfly（相容 Redis），或沿用 Redis 映像檔"],
@@ -141,33 +141,38 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
     steps: {
       title: "先搬一個，再搬其他的",
       items: [
-        { title: "準備一台新主機", body: "裝好 K3s 和 Zeabur 開源版。原本的主機不用動。" },
-        { title: "挑一個小服務", body: "選沒有資料，或資料可以重建的服務，在新主機上重新部署。" },
+        {
+          title: "準備一台新主機",
+          body: "在新主機裝好 K3s 和 Zeabur 開源版，不用動到原本的主機。",
+        },
+        {
+          title: "挑一個小服務",
+          body: "挑一個沒有資料、或資料可以重建的服務，在新主機上重新部署。",
+        },
         {
           title: "用臨時網址測試",
-          body: "沒有設定網域，也有 sslip.io 的網址可以打開。看日誌、改設定、退回上一版都試一次。",
+          body: "還沒設定網域時，就能先用 sslip.io 的網址打開服務，把看日誌、改設定和退回上一版都試過一次。",
         },
-        { title: "決定要不要繼續", body: "要搬，就還原資料，再改 DNS。不搬，刪掉新主機就好。" },
+        {
+          title: "決定要不要繼續",
+          body: "決定要搬就還原資料再改 DNS，不搬的話直接刪掉新主機就好。",
+        },
       ],
     },
     faq: {
       title: "搬之前會問的事",
       items: [
         {
-          q: "我不想再搬第三次。",
-          a: "服務在叢集裡是一般的 Deployment、Service 和 Ingress。日後移除 Zeabur 開源版，服務留在原處，用 kubectl 或 Helm 就能接著管理。",
+          q: "我不想再搬第三次",
+          a: "服務在叢集裡都是一般的 Deployment、Service 和 Ingress，日後就算移除 Zeabur 開源版，服務仍留在原處，用 kubectl 或 Helm 就能接著管理。",
         },
         {
           q: "Zeabur 開源版停止維護怎麼辦？",
-          a: "服務不靠面板執行，會照常運作。原始碼採 Apache-2.0 授權，任何人都能 fork 後繼續維護。",
+          a: "服務不靠面板執行，會繼續照常運作，而且原始碼採 Apache-2.0 授權，任何人都能 fork 後繼續維護。",
         },
         {
           q: "要先學會 Kubernetes 嗎？",
-          a: "部署、網域、變數和備份都在面板上操作。服務出錯時，畫面會用一般的文字寫出原因。",
-        },
-        {
-          q: "原本的面板可以一起用嗎？",
-          a: "可以，放在不同的主機上。搬完之前，兩邊各自管理自己的服務。",
+          a: "不用，部署、網域、變數和備份都能在面板上操作，服務出錯時畫面也會直接寫出原因。",
         },
       ],
     },
@@ -179,8 +184,8 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
         "什么时候该留在 Coolify 或 Dokploy，什么时候适合换到 Kubernetes。三个平台的服务器要求、多台服务器和卸载方式对照，以及先迁一个服务试用的步骤。",
     },
     title: "从 Coolify、Dokploy 迁过来，",
-    accent: "先迁一个服务试试。",
-    lead: "服务要分散到好几台服务器，或团队开始用 Helm 和 Argo CD，就适合换到 Kubernetes。原来的面板照常运行，在新服务器上测试过，再决定要不要迁其他服务。",
+    accent: "先迁一个服务试试",
+    lead: "当服务要分散到多台服务器，或团队开始用 Helm 和 Argo CD 时，就适合换到 Kubernetes。先让原来的面板照常运行，在新服务器上试迁一个服务，再决定要不要迁其他的。",
     prompt: prompt(
       "zh-CN",
       `我现在用 Coolify 或 Dokploy。按照 {move} 和 {compose}，先挑一个服务迁到新服务器上的 Zeabur 开源版试用。
@@ -202,7 +207,7 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
         title: "这些情况，适合迁到 Zeabur 开源版",
         items: [
           "有好几台服务器，想让集群决定服务在哪一台运行。",
-          "已经在用 Helm、Argo CD 或 Flux，面板要能一起用。",
+          "已经在用 Helm、Argo CD 或 Flux，希望面板能一起配合。",
           "想用标准的 Kubernetes 对象，以后换工具也不用重建服务。",
         ],
       },
@@ -272,33 +277,38 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
     steps: {
       title: "先迁一个，再迁其他的",
       items: [
-        { title: "准备一台新服务器", body: "装好 K3s 和 Zeabur 开源版。原来的服务器不用动。" },
-        { title: "挑一个小服务", body: "选没有数据，或数据可以重建的服务，在新服务器上重新部署。" },
+        {
+          title: "准备一台新服务器",
+          body: "在新服务器装好 K3s 和 Zeabur 开源版，不用动原来的服务器。",
+        },
+        {
+          title: "挑一个小服务",
+          body: "挑一个没有数据、或数据可以重建的服务，在新服务器上重新部署。",
+        },
         {
           title: "用临时地址测试",
-          body: "没有设置域名，也有 sslip.io 的地址可以打开。看日志、改配置、退回上一版都试一次。",
+          body: "还没设置域名时，就能先用 sslip.io 的地址打开服务，把看日志、改配置和回滚到上一版都试一遍。",
         },
-        { title: "决定要不要继续", body: "要迁，就恢复数据，再改 DNS。不迁，删掉新服务器就好。" },
+        {
+          title: "决定要不要继续",
+          body: "决定要迁就恢复数据再改 DNS，不迁的话直接删掉新服务器就好。",
+        },
       ],
     },
     faq: {
       title: "迁移之前会问的事",
       items: [
         {
-          q: "我不想再迁第三次。",
-          a: "服务在集群里是普通的 Deployment、Service 和 Ingress。以后卸载 Zeabur 开源版，服务留在原处，用 kubectl 或 Helm 就能接着管理。",
+          q: "我不想再迁第三次",
+          a: "服务在集群里都是普通的 Deployment、Service 和 Ingress，以后就算卸载 Zeabur 开源版，服务仍留在原处，用 kubectl 或 Helm 就能接着管理。",
         },
         {
           q: "Zeabur 开源版停止维护怎么办？",
-          a: "服务不靠面板运行，会照常工作。源代码采用 Apache-2.0 许可，任何人都能 fork 后继续维护。",
+          a: "服务不靠面板运行，会继续照常工作，而且源代码采用 Apache-2.0 许可，任何人都能 fork 后继续维护。",
         },
         {
           q: "要先学会 Kubernetes 吗？",
-          a: "部署、域名、变量和备份都在面板上操作。服务出错时，界面会直接写出原因。",
-        },
-        {
-          q: "原来的面板可以一起用吗？",
-          a: "可以，放在不同的服务器上。迁完之前，两边各自管理自己的服务。",
+          a: "不用，部署、域名、变量和备份都能在面板上操作，服务出错时界面也会直接提示原因。",
         },
       ],
     },
@@ -307,11 +317,11 @@ export const fromPanelsCopy: Record<SiteLocale, FromPanelsCopy> = {
     meta: {
       title: "Move from Coolify or Dokploy to Zeabur OSS",
       description:
-        "When to stay on Coolify or Dokploy and when Kubernetes fits better. Compare server requirements, multiple servers and removal, then try Zeabur OSS with one service first.",
+        "See when to stay on Coolify or Dokploy and when Kubernetes fits better. Compare server requirements, multi-server setups, and removal, then try one service first.",
     },
     title: "Coming from Coolify or Dokploy?",
-    accent: "Move one service first.",
-    lead: "Kubernetes starts to make sense when services need to spread over several servers, or when your team picks up Helm and Argo CD. Your current panel keeps running. Test one service on a new server, then decide about the rest.",
+    accent: "Move one service first",
+    lead: "Kubernetes pays off when services span multiple servers or your team adopts Helm and Argo CD. Keep your current panel running, test one service on a new server, and decide from there.",
     prompt: prompt(
       "en",
       `I use Coolify or Dokploy today. Follow {move} and {compose} to move one service to Zeabur OSS on a new server as a trial.
@@ -320,11 +330,11 @@ Don't touch the current panel, its services or its data.`,
     ),
     promptNote: "Paste this into Claude Code or Codex.",
     choose: {
-      title: "Check whether you need to move",
+      title: "When to stay and when to move",
       stay: {
         title: "Stay on your current panel if",
         items: [
-          "One server with 2 GB of memory is enough, and you build from Git on it.",
+          "A single 2 GB server is enough, including Git builds.",
           "Your Compose files mount host folders or the Docker socket, or run privileged containers.",
           "Only Coolify or Dokploy has a template for the software you use.",
         ],
@@ -332,20 +342,20 @@ Don't touch the current panel, its services or its data.`,
       move: {
         title: "Move to Zeabur OSS if",
         items: [
-          "You have several servers and want the cluster to decide where each service runs.",
-          "You already use Helm, Argo CD or Flux and need a dashboard that works alongside them.",
+          "You run multiple servers and want the cluster to decide where each service runs.",
+          "You already use Helm, Argo CD, or Flux and want a dashboard that works alongside them.",
           "You want standard Kubernetes objects, so changing tools later doesn't mean rebuilding services.",
         ],
       },
     },
     compare: {
-      title: "How the three differ",
+      title: "Compare Coolify, Dokploy, and Zeabur OSS",
       rows: [
         {
           what: "Services run on",
           facts: [
             { text: "Docker on each server", href: coolify.servers },
-            { text: "Docker, with Docker Swarm for several servers", href: dokploy.cluster },
+            { text: "Docker, with Docker Swarm for multiple servers", href: dokploy.cluster },
             { text: "Kubernetes: K3s, RKE2 or your existing cluster" },
           ],
         },
@@ -361,7 +371,7 @@ Don't touch the current panel, its services or its data.`,
           what: "Adding a second server",
           facts: [
             {
-              text: "One app can run on several servers, with a registry and load balancer you provide. Apps with persistent storage and Compose apps aren't supported.",
+              text: "One app can run on multiple servers, with a registry and load balancer you provide. Apps with persistent storage and Compose apps aren't supported.",
               href: coolify.servers,
             },
             {
@@ -379,7 +389,7 @@ Don't touch the current panel, its services or its data.`,
               href: coolify.uninstall,
             },
             {
-              text: "The removal steps delete Dokploy's Traefik, Docker networks, and settings folder.",
+              text: "Removing Dokploy deletes its Traefik instance, Docker networks, and settings folder.",
               href: dokploy.uninstall,
             },
             { text: "Services, domains and HTTPS stay in the cluster and keep working." },
@@ -387,10 +397,10 @@ Don't touch the current panel, its services or its data.`,
         },
       ],
       checked:
-        "Coolify and Dokploy facts come from their official docs, read on December 24, 2026.",
+        "Coolify and Dokploy details come from their official docs, checked December 24, 2026.",
     },
     map: {
-      title: "Where everything goes",
+      title: "How your setup maps to Zeabur OSS",
       head: ["In Coolify or Dokploy", "In Zeabur OSS"],
       rows: [
         ["An app built from Git", "A service built from the same Git repository"],
@@ -400,28 +410,28 @@ Don't touch the current panel, its services or its data.`,
         ["Redis", "Dragonfly (Redis-compatible), or keep the Redis image"],
         ["Environment variables", "Environment variables, with secret values stored separately"],
         ["Volumes", "A new volume, with the files copied over"],
-        ["Domains", "The same domain; HTTPS is issued after you change DNS"],
+        ["Domains", "The same domain; HTTPS certificates are issued after you change DNS"],
       ],
-      note: "Importing Compose only creates the services; move the data separately. Zeabur OSS and your current panel both need ports 80 and 443, so install Zeabur OSS on another server.",
+      note: "Compose import creates services only; move data separately. Install Zeabur OSS on another server, since both panels need ports 80 and 443.",
     },
     steps: {
-      title: "Move one, then the rest",
+      title: "Try one service, then move the rest",
       items: [
         {
-          title: "Get a new server",
-          body: "Install K3s and Zeabur OSS on it. Leave the old server alone.",
+          title: "Spin up a new server",
+          body: "Install K3s and Zeabur OSS on it, and leave your current server untouched.",
         },
         {
-          title: "Pick a small service",
-          body: "Choose one with no data, or data you can recreate, and deploy it on the new server.",
+          title: "Pick a low-risk service",
+          body: "Choose a service with no data, or data you can recreate, and deploy it on the new server.",
         },
         {
           title: "Test on a temporary URL",
-          body: "An sslip.io address works before you set up a domain. Read the logs, change a setting and roll back.",
+          body: "Use an sslip.io address before setting up a domain. Check logs, change a setting, and test a rollback.",
         },
         {
-          title: "Decide whether to go on",
-          body: "To move, restore the data and change DNS. To stop, delete the new server.",
+          title: "Keep going or delete the server",
+          body: "To move, restore your data and update DNS. If you decide not to move, delete the new server.",
         },
       ],
     },
@@ -429,20 +439,16 @@ Don't touch the current panel, its services or its data.`,
       title: "Before you move",
       items: [
         {
-          q: "I don't want to migrate a third time.",
-          a: "In the cluster, your services are ordinary Deployments, Services and Ingresses. If you stop using Zeabur OSS, remove it. The services stay where they are, and you manage them with kubectl or Helm.",
+          q: "Will I have to migrate a third time?",
+          a: "Your services run as standard Deployments, Services, and Ingresses. If you remove Zeabur OSS, they keep running and you manage them with kubectl or Helm.",
         },
         {
           q: "What if Zeabur OSS stops being maintained?",
-          a: "Running services don't depend on the dashboard, so they keep working. The source is Apache-2.0 licensed, and anyone can fork it and carry on.",
+          a: "Running services don't depend on the dashboard and keep working without it. The source is Apache-2.0 licensed, so anyone can fork and maintain it.",
         },
         {
           q: "Do I have to learn Kubernetes first?",
-          a: "You deploy, add domains, set variables and make backups in the dashboard. When a service fails, it states the cause in plain words.",
-        },
-        {
-          q: "Can I run both panels?",
-          a: "Yes, on separate servers. Until you finish moving, each one manages its own services.",
+          a: "No. You deploy, add domains, set variables, and run backups in the dashboard. When a service fails, it explains the cause in plain language.",
         },
       ],
     },

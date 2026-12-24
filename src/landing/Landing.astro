@@ -119,14 +119,6 @@ const crops: Record<
         height={img(t.stage.templates.id).height / 2}
         loading="lazy"
       />
-      <span class="tag tag-side">
-        <i class="bg-[#EE430E]"></i>
-        {t.stage.tagTemplates}
-      </span>
-      <span class="tag tag-main">
-        <i class="bg-[#2BC46B]"></i>
-        {t.stage.tagProject}
-      </span>
     </div>
   </div>
 
@@ -134,24 +126,13 @@ const crops: Record<
     <h2 id="intro-title" class="heavy">
       <Lines text={t.intro.title} />
     </h2>
-    <p class="lead mt-6 max-w-[44rem]">
-      <HeadingText text={t.intro.body} />
-    </p>
     {t.intro.pillars.map((p) => (
       <div class="pillar">
-        <div class="pillar-head">
-          <h3 class="heavy">{p.name}</h3>
-          <p>
-            <HeadingText text={p.body} />
-          </p>
-        </div>
+        <h3 class="heavy">{p.name}</h3>
         <ul class="bento">
           {p.cells.map((cell) => {
             const head = (
               <>
-                <p class="bento-before">
-                  <s>{cell.before}</s>
-                </p>
                 <h3>{cell.title}</h3>
                 <p>
                   <HeadingText text={cell.body} />
@@ -286,9 +267,6 @@ const crops: Record<
       <h2 id="features-title" class="heavy">
         <Lines text={t.features.title} />
       </h2>
-      <p>
-        <HeadingText text={t.features.body} />
-      </p>
     </div>
     <div class="marquees">
       {t.features.rows.map((row, r) => {

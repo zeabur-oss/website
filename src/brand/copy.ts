@@ -4,7 +4,6 @@ type Section = { title: string; line: string }
 
 export type BrandCopy = {
   meta: { title: string; description: string }
-  label: string
   title: string
   lead: string
   download: string
@@ -20,7 +19,6 @@ const zhTW: BrandCopy = {
     title: "Zeabur 品牌素材",
     description: "Zeabur 的標誌和圖示，提供 SVG、PNG 與 PDF 下載。",
   },
-  label: "品牌素材",
   title: "Zeabur 品牌素材",
   lead: "要在文章、簡報或專案裡放 Zeabur 的標誌，請用這裡的檔案。",
   download: "下載品牌素材包",
@@ -43,7 +41,6 @@ const zhCN: BrandCopy = {
     title: "Zeabur 品牌素材",
     description: "Zeabur 的标志和图标，提供 SVG、PNG 和 PDF 下载。",
   },
-  label: "品牌素材",
   title: "Zeabur 品牌素材",
   lead: "要在文章、演示文稿或项目里放 Zeabur 的标志，请用这里的文件。",
   download: "下载品牌素材包",
@@ -66,7 +63,6 @@ const en: BrandCopy = {
     title: "Zeabur brand assets",
     description: "The Zeabur logo and mark, as SVG, PNG and PDF files.",
   },
-  label: "Brand",
   title: "Zeabur brand assets",
   lead: "Use these files when you put the Zeabur logo in an article, a slide deck or a project.",
   download: "Download the brand kit",

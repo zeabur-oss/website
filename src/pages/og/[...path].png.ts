@@ -133,7 +133,7 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
     case "small-team":
       return {
         kind: "steps",
-        steps: smallTeamCopy[locale].pillars.map((p, i) => ({
+        steps: landingCopy[locale].intro.pillars.map((p, i) => ({
           icon: ["git_branch", "first_aid_kit"][i] ?? "storage",
           name: p.name,
         })),

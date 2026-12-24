@@ -43,7 +43,6 @@ const tools = [
   return (
     <article class="case">
       <div class="case-text">
-        {x.tab && <p class="case-tab">{x.tab}</p>}
         <h3 class="heavy">
           <HeadingText text={x.title} />
         </h3>
@@ -110,8 +109,7 @@ const tools = [
         ) : (
           <AiChat chat={chats[locale]} class="case-main" />
         )}
-        <figure class="case-detail">
-          <figcaption>{x.detail.label}</figcaption>
+        <div class="case-detail">
           <img
             src={detail.src}
             alt={x.detail.alt}
@@ -119,7 +117,7 @@ const tools = [
             height={detail.height / 2}
             loading="lazy"
           />
-        </figure>
+        </div>
       </div>
     </article>
   )

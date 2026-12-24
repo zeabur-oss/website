@@ -1,5 +1,6 @@
 ---
 import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
 import { fromPanelsCopy } from "../../../use-cases/copy/from-panels.ts"
 import Heading from "../../../use-cases/Heading.astro"
@@ -34,10 +35,11 @@ const schema = {
   schema={schema}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-      <Prompt id="from-panels-prompt" text={t.prompt} note={t.promptNote} />
-      {compose && <Shot id={compose.id} alt={compose.alt} />}
-    </div>
+    <a href="#steps" class="button primary large mt-10">
+      {landingCopy[locale].ai.migrate.label}
+      <Icon name="arrow_right" class="go" />
+    </a>
+    {compose && <Shot id={compose.id} alt={compose.alt} class="uc-wide-shot" />}
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="choose">
@@ -89,6 +91,22 @@ const schema = {
     </p>
   </section>
 
+  <section class="wrap uc-section reveal" aria-labelledby="faq">
+    <Heading id="faq" title={t.faq.title} />
+    <dl class="uc-rows">
+      {t.faq.items.map((item) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={item.q} />
+          </dt>
+          <dd>
+            <HeadingText text={item.a} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
   <section class="wrap uc-section reveal" aria-labelledby="map">
     <Heading id="map" title={t.map.title} />
     <div class="uc-compare uc-two">
@@ -132,21 +150,11 @@ const schema = {
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="faq">
-    <Heading id="faq" title={t.faq.title} />
-    <dl class="uc-rows">
-      {t.faq.items.map((item) => (
-        <div class="uc-row">
-          <dt>
-            <HeadingText text={item.q} />
-          </dt>
-          <dd>
-            <HeadingText text={item.a} />
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <Prompt
+      id="from-panels-prompt"
+      text={t.prompt}
+      note={t.promptNote}
+      class="mt-10 max-w-[52rem]"
+    />
   </section>
 </UseCasePage>

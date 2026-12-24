@@ -138,11 +138,14 @@ const servers = [
           </div>
         </div>
       </div>
-      <p class="scene-who">{row.who}</p>
-      <h3 class="scene-where">
-        <HeadingText text={row.where} />
+      <h3 class="scene-who">
+        <HeadingText text={row.who} />
       </h3>
       <dl>
+        <div>
+          <dt>{t.heads[1]}</dt>
+          <dd>{row.where}</dd>
+        </div>
         <div>
           <dt>{t.heads[2]}</dt>
           <dd>{row.ai}</dd>

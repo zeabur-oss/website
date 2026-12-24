@@ -37,9 +37,7 @@ const hub = hubCopy[locale]
     </a>
   </section>
   <section class="wrap uc-section reveal" aria-labelledby="related-title">
-    <p id="related-title" class="eyebrow text-site-faint">
-      {hub.related}
-    </p>
+    <Heading id="related-title" title={hub.related} />
     <div class="uc-related">
       {related.map((id) => (
         <a href={useCaseUrl(locale, id)}>
