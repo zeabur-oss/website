@@ -5,7 +5,7 @@ import { localePrefix, type SiteLocale } from "../lib/urls.ts"
 export type ArchiveEntry = CollectionEntry<"archive">
 
 /** The archive's sections in the order it lists them. Names are not translated. */
-export const sections = { blog: "Blog", newsletter: "Newsletter", changelog: "Changelog" } as const
+export const sections = { blog: "Blog", changelog: "Changelog" } as const
 export type Section = keyof typeof sections
 export const sectionIds = Object.keys(sections) as Section[]
 
