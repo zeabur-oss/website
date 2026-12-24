@@ -11,7 +11,7 @@ import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
 import { hubCopy, useCasesUrl, useCaseUrl } from "../use-cases/list.ts"
 import CaseList from "./CaseList.astro"
-import AiEntry from "./AiEntry.astro"
+import CommandBlock from "./CommandBlock.astro"
 import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
@@ -82,12 +82,19 @@ const crops: Record<
       <div class="hero-install">
         <h2 class="hero-install-title">{t.ai.title}</h2>
         <p class="body mt-2">{t.ai.line}</p>
-        <AiEntry id="hero-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-5">
-          <a href={zeaburDocs("install/one-command")} class="button">
+        <CommandBlock
+          id="hero-prompt"
+          code={t.hero.prompt}
+          copy={t.copy}
+          wrap
+          class="prompt mt-5"
+        />
+        <p class="mt-5">
+          <a href={zeaburDocs("install/one-command")} class="more">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
           </a>
-        </AiEntry>
+        </p>
       </div>
       <div class="hero-more">
         <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -354,7 +361,14 @@ const crops: Record<
       </h2>
       <div class="final-body">
         <p class="lead">{t.ai.line}</p>
-        <AiEntry id="final-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-8">
+        <CommandBlock
+          id="final-prompt"
+          code={t.hero.prompt}
+          copy={t.copy}
+          wrap
+          class="prompt mt-8"
+        />
+        <div class="mt-6 flex flex-wrap gap-3">
           <a href={zeaburDocs("install/one-command")} class="button">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
@@ -363,7 +377,7 @@ const crops: Record<
             <Icon name="si:github" />
             {t.hero.source}
           </a>
-        </AiEntry>
+        </div>
       </div>
     </div>
   </section>

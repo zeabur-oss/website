@@ -24,13 +24,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       description:
         "給沒有專職維運的小型技術團隊：從 Git 部署、自動申請 HTTPS，出錯時看得到原因，成員只碰得到自己的專案，資料庫每天備份、可以還原。",
     },
-    title: "沒有專職維運，",
-    accent: "也能管好正式環境",
+    title: "沒有專職維運的團隊，",
+    accent: "怎麼管正式環境",
     lead: "在自己的主機裝上 Zeabur 開源版，就能用同一個面板管好部署、監控、權限和備份。",
     start: "開始安裝",
     pillars: [
       {
-        title: "推上 Git，服務就上線",
+        title: "從 Git 部署",
         body: "接上 GitHub 或任何 Git 儲存庫後，每次推送都會重新建置並部署，套用設定前畫面也會先列出要改哪些內容。",
         alt: "建置紀錄：每次推送的 commit、狀態和時間",
         items: [
@@ -55,7 +55,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "出錯時，先看到原因和處理方式",
+        title: "查看出錯的原因和處理方式",
         body: "碰到記憶體不夠、映像檔拉不下來或健康檢查失敗，服務頁都會寫出原因和處理方式，同一個原因造成的問題也會合成一組。",
         alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
         items: [
@@ -80,7 +80,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "改壞或刪錯了都能救回來",
+        title: "從備份還原或退回上一版",
         body: "整個專案的備份會還原成一個新專案，原本的專案不會變動，確認資料沒問題後再把網域接過去。",
         alt: "從備份還原 analytics 之前，先列出要新增的專案和不會變動的部分",
         items: [
@@ -97,7 +97,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
             slug: "configure/restart-rollback",
           },
           {
-            title: "壞一台主機，服務會移到別台",
+            title: "一台主機故障時，服務會移到別台",
             body: "三台主機組成叢集時，其中一台壞掉約 6 分鐘後，上面的服務就會移到另外兩台。",
             link: "加入節點",
             slug: "cluster/nodes",
@@ -130,13 +130,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       description:
         "给没有专职运维的小型技术团队：从 Git 部署、自动申请 HTTPS，出错时能看到原因，成员只能访问自己的项目，数据库每天备份、可以恢复。",
     },
-    title: "没有专职运维，",
-    accent: "也能管好生产环境",
+    title: "没有专职运维的团队，",
+    accent: "怎么管理生产环境",
     lead: "在自己的服务器上装好 Zeabur 开源版，就能用同一个面板管好部署、监控、权限和备份。",
     start: "开始安装",
     pillars: [
       {
-        title: "推送到 Git，服务就上线",
+        title: "从 Git 部署",
         body: "接入 GitHub 或任何 Git 仓库后，每次推送都会重新构建并部署，应用配置前界面也会先列出要改哪些内容。",
         alt: "构建记录：每次推送的提交、状态和时间",
         items: [
@@ -161,7 +161,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "出错时，先看到原因和处理办法",
+        title: "查看出错的原因和处理办法",
         body: "碰到内存不够、镜像拉不下来或健康检查失败，服务页都会提示原因和处理办法，同一个原因造成的问题也会归为一组。",
         alt: "服务概览提示 worker 反复崩溃，并附上处理办法",
         items: [
@@ -186,7 +186,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "改坏或删错了都能救回来",
+        title: "从备份恢复或退回上一版",
         body: "整个项目的备份会恢复成一个新项目，原来的项目不会变动，确认数据没问题后再把域名接过去。",
         alt: "从备份恢复 analytics 之前，先列出要新增的项目和不会变动的部分",
         items: [
@@ -242,7 +242,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
     start: "Install Zeabur OSS",
     pillars: [
       {
-        title: "Push to Git and it's live",
+        title: "Deploy from Git",
         body: "Build from GitHub or any Git repo and redeploy on every push. Review what will change before the dashboard applies a setting.",
         alt: "Build history with each push's commit, status and time",
         items: [
@@ -292,7 +292,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "Undo bad changes or accidental deletes",
+        title: "Restore a backup or roll back",
         body: "Restore a project backup as a new project while leaving the original untouched. Verify the data, then point your domain at the new one.",
         alt: "Before restoring analytics from a backup, a list of what will be added and what stays the same",
         items: [
@@ -309,7 +309,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
             slug: "configure/restart-rollback",
           },
           {
-            title: "Survive a server failure",
+            title: "Move services off a failed server",
             body: "In a three-server cluster, services move off a failed server to the other two in about 6 minutes.",
             link: "Add nodes",
             slug: "cluster/nodes",

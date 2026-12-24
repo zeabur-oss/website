@@ -56,7 +56,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "讀 {doc}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。",
     ),
     why: {
-      title: "操作和以前一樣，主機和資料歸你管",
+      title: "搬家後的資料和費用",
       items: [
         {
           title: "資料在你自己的主機上",
@@ -184,7 +184,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "读 {doc}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。",
     ),
     why: {
-      title: "操作和以前一样，服务器和数据归你管",
+      title: "迁移后的数据和费用",
       items: [
         {
           title: "数据在你自己的服务器上",
@@ -312,7 +312,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "Read {doc} and move my services from the old Zeabur to Zeabur OSS on my own server.",
     ),
     why: {
-      title: "Same workflow, your own server",
+      title: "Data and costs after the move",
       items: [
         {
           title: "Your data stays on your server",

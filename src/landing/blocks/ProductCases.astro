@@ -4,7 +4,8 @@
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../../lib/urls.ts"
-import AiEntry from "../AiEntry.astro"
+import CommandBlock from "../CommandBlock.astro"
+import { landingCopy } from "../copy.ts"
 import { anyShot } from "../shots.ts"
 
 type CaseItem = {
@@ -85,7 +86,12 @@ const withDocs = (text: string) =>
       ) : (
         x.prompt && (
           <div class="uc-prompt">
-            <AiEntry id={`${id}-prompt-${i + 1}`} prompt={withDocs(x.prompt.text)} />
+            <CommandBlock
+              id={`${id}-prompt-${i + 1}`}
+              code={withDocs(x.prompt.text)}
+              copy={landingCopy[locale].copy}
+              wrap
+            />
             {x.prompt.note && (
               <p class="mt-3 text-sm text-site-faint">
                 <HeadingText text={x.prompt.note} />

@@ -1061,10 +1061,6 @@
 .final .lead {
   color: rgb(var(--zGray-300));
 }
-.final .ai-entry .ai-entry-panel {
-  border-color: rgb(var(--zGray-750));
-  background: rgb(var(--zGray-850));
-}
 .final .prompt pre {
   border-color: rgb(var(--zGray-750));
   background: rgb(var(--zGray-850));

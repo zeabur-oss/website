@@ -1,4 +1,4 @@
-import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, markdownPath, promptUrl, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 import type { UseCasePage } from "../use-cases/list.ts"
 
 // The home page's words, one key per string. All three locales say the same things.
@@ -20,8 +20,6 @@ export type Case = {
   page?: UseCasePage
   /** A prompt to copy, shown above the link. */
   prompt?: string
-  /** What the prompt does, for the words on its button. */
-  kind?: AiKind
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
   detail: Shot
@@ -73,22 +71,16 @@ export type LandingCopy = {
   }
   final: { title: string; install: string }
   copy: { label: string; done: string; failed: string }
-  /** A prompt behind a button (AiEntry): the hero's heading and line, then the buttons. */
+  /** The heading and line above the install prompt. */
   ai: {
     title: string
     line: string
-    full: string
-    claude: string
-    codex: string
-  } & Record<AiKind, { label: string; copy: string }>
+  }
   /** The tooltip on the Nuphos tile among the AI tools. */
   nuphos: string
   members: { title: string; lead: string; community: string }
   discord: { link: string }
 }
-
-/** Install and migration prompts name the task on their button; any other prompt is `hand`. */
-export type AiKind = "install" | "hand"
 
 type Row = { who: string; where: string; ai: string; leave: string }
 
@@ -122,10 +114,9 @@ const zhTW: LandingCopy = {
     lead: "就算沒有專職維運，在自己的主機裝上 Zeabur 開源版，也能用同一個面板部署服務、查問題、分權限和做備份。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
     install: "自己動手安裝",
     source: "GitHub",
-    prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
-如果我還沒有伺服器，先問我預算和想用的主機商，再比較 2 vCPU、4 GiB 記憶體以上的方案。列出方案、地區和月費，等我同意後，再用主機商自己的 CLI 建立伺服器。付款方式我自己在主機商網站設定。
-如果伺服器已經裝好 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
-每次改動伺服器之前，先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
+    prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，把 Zeabur 開源版裝到我的主機上。
+如果我還沒有主機，先照 ${promptUrl("zh-TW", "create-hosts")} 報價給我；如果主機已經裝好 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
+每次改動之前先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
   },
   stage: {
     main: {
@@ -160,7 +151,7 @@ const zhTW: LandingCopy = {
           {
             id: "service-problem",
             alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
-            title: "出錯時不用從日誌找原因",
+            title: "查看服務出錯的原因",
             body: "服務頁會用一句話寫出哪裡出錯，以及該怎麼處理。",
           },
           {
@@ -192,7 +183,7 @@ const zhTW: LandingCopy = {
     ],
   },
   features: {
-    title: "除了部署\n這些功能也都有",
+    title: "其他功能",
     rows: [
       [
         "從 Git 部署",
@@ -240,7 +231,7 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    title: "部署、查問題和升級\n也能交給 AI 工具",
+    title: "用 AI 工具部署、\n查問題和升級",
     list: [
       {
         title: "請 Claude Code 幫你部署和升級",
@@ -269,10 +260,10 @@ const zhTW: LandingCopy = {
       },
     ],
   },
-  who: { title: "跑正式環境\n最常卡住的四件事" },
+  who: { title: "常見的使用情境" },
   more: [
     {
-      title: "沒有專職維運，正式環境怎麼顧？",
+      title: "沒有專職維運的團隊",
       body: "部署、查問題、成員權限和備份都在同一個面板上處理，先從一台主機開始就好，不用另外請人顧叢集。",
       link: "小團隊怎麼管",
       slug: "cluster/members",
@@ -281,7 +272,7 @@ const zhTW: LandingCopy = {
       detail: { id: "backup-list", alt: "備份紀錄列出每次備份的狀態、項目數和保留期限" },
     },
     {
-      title: "每次更新，網站就斷線",
+      title: "更新時網站會中斷",
       body: "在 Coolify 或 Dokploy 上也遇過的話，可以把更新交給叢集。新版本準備好接流量之後，才會停掉舊版本。",
       link: "看更新怎麼不中斷",
       slug: "configure/service-settings",
@@ -293,7 +284,7 @@ const zhTW: LandingCopy = {
       },
     },
     {
-      title: "一台主機壞掉，服務全停",
+      title: "主機故障時服務會停",
       body: "把三台主機組成叢集後，其中一台斷網或當機約 6 分鐘，上面的服務就會移到另外兩台，節點離線時也會通知你。",
       link: "三台主機怎麼組",
       slug: "cluster/nodes",
@@ -302,13 +293,12 @@ const zhTW: LandingCopy = {
       detail: { id: "notify-channel-add", alt: "新增通知管道：送到 Slack，勾選三種事件" },
     },
     {
-      title: "Pod 起不來，又要翻日誌",
+      title: "現有叢集的 Pod 起不來",
       body: "用 Zeabur Desktop 接上現有的 Kubernetes 叢集，不用在叢集裡裝任何東西，就能直接看到原因和處理方式，Helm、Argo CD 和 kubectl 也都照常使用。",
       link: "接上現有叢集",
       prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立或修改什麼，等我同意。`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
       main: { id: "service-problem", alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式" },
       detail: { id: "change-review", alt: "儲存 web 的變更：列出 YAML 的前後差異" },
     },
@@ -349,7 +339,7 @@ const zhTW: LandingCopy = {
     ],
   },
   compare: {
-    title: "面板壞了或拿掉\n網站都還在",
+    title: "面板停掉或移除後\n服務照常執行",
     body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費也不照用量計費，主機直接向你選的主機商租。主機和 Zeabur 開源版什麼時候升級也由你決定，可以照文件自己做，或交給 AI 處理。",
     hosts: "還沒有主機的話，AI 可以幫你在這些主機商開",
     heads: ["做法", "部署設定存在哪裡", "AI 怎麼操作", "不用了的時候"],
@@ -382,12 +372,7 @@ const zhTW: LandingCopy = {
   copy: { label: "複製", done: "已複製", failed: "無法複製" },
   ai: {
     title: "用 AI 安裝 Zeabur 開源版",
-    line: "AI 先列出安裝計畫，你同意後才動手。",
-    full: "查看完整指令",
-    claude: "在 Claude Code 開啟",
-    codex: "在 Codex 開啟",
-    install: { label: "用 AI 安裝", copy: "複製安裝指令" },
-    hand: { label: "交給 AI", copy: "複製指令" },
+    line: "貼到 Claude Code 或 Codex，AI 會先列出安裝計畫，等你同意才動手。",
   },
   nuphos: "把工作交給 Nuphos 的 Bot 吧",
   members: {
@@ -409,10 +394,9 @@ const zhCN: LandingCopy = {
     lead: "就算没有专职运维，在自己的服务器上装 Zeabur 开源版，也能用同一个面板部署服务、排查问题、分配权限和做备份。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
     install: "自己动手安装",
     source: "GitHub",
-    prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
-如果我还没有服务器，先问我预算和想用的云服务商，再比较 2 vCPU、4 GiB 内存以上的方案。列出方案、地域和月费，等我同意后，再用服务商自己的 CLI 创建服务器。付款方式我自己在服务商网站设置。
-如果服务器上已经在运行 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
-每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
+    prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，把 Zeabur 开源版装到我的服务器上。
+如果我还没有服务器，先按 ${promptUrl("zh-CN", "create-hosts")} 给我报价；如果服务器上已经有 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
+每次改动之前先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
   },
   stage: {
     main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储和备份" },
@@ -444,7 +428,7 @@ const zhCN: LandingCopy = {
           {
             id: "service-problem",
             alt: "服务概览提示 worker 反复崩溃，并附上处理办法",
-            title: "出错时不用翻日志找原因",
+            title: "查看服务出错的原因",
             body: "服务页会用一句话说明哪里出错，以及该怎么处理。",
           },
           {
@@ -476,7 +460,7 @@ const zhCN: LandingCopy = {
     ],
   },
   features: {
-    title: "除了部署\n这些功能也都有",
+    title: "其他功能",
     rows: [
       [
         "从 Git 部署",
@@ -524,7 +508,7 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    title: "部署、排查问题和升级\n也能交给 AI 工具",
+    title: "用 AI 工具部署、\n排查问题和升级",
     list: [
       {
         title: "让 Claude Code 帮你部署和升级",
@@ -553,10 +537,10 @@ const zhCN: LandingCopy = {
       },
     ],
   },
-  who: { title: "跑生产环境\n最常卡住的四件事" },
+  who: { title: "常见的使用场景" },
   more: [
     {
-      title: "没有专职运维，生产环境怎么管？",
+      title: "没有专职运维的团队",
       body: "部署、排错、成员权限和备份都在同一个面板上处理，先从一台服务器开始就好，不用另外请人管集群。",
       link: "小团队怎么管",
       slug: "cluster/members",
@@ -565,7 +549,7 @@ const zhCN: LandingCopy = {
       detail: { id: "backup-list", alt: "备份记录列出每次备份的状态、条目数和保留期限" },
     },
     {
-      title: "每次更新，网站就断线",
+      title: "更新时网站会中断",
       body: "在 Coolify 或 Dokploy 上也遇到过的话，可以把更新交给集群。新版本准备好接流量之后，才会停掉旧版本。",
       link: "看更新怎么不中断",
       slug: "configure/service-settings",
@@ -577,7 +561,7 @@ const zhCN: LandingCopy = {
       },
     },
     {
-      title: "一台服务器宕机，服务全停",
+      title: "服务器故障时服务会停",
       body: "把三台服务器组成集群后，其中一台断网或宕机约 6 分钟，上面的服务就会迁移到另外两台，节点离线时也会通知你。",
       link: "三台服务器怎么组",
       slug: "cluster/nodes",
@@ -586,13 +570,12 @@ const zhCN: LandingCopy = {
       detail: { id: "notify-channel-add", alt: "添加通知渠道：发到 Slack，勾选三种事件" },
     },
     {
-      title: "Pod 起不来，又要翻日志",
+      title: "现有集群的 Pod 起不来",
       body: "用 Zeabur Desktop 连接现有的 Kubernetes 集群，不用在集群里装任何东西，就能直接看到原因和处理方式，Helm、Argo CD 和 kubectl 也都照常使用。",
       link: "连接现有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
       main: { id: "service-problem", alt: "worker 反复崩溃，服务概览写出原因和处理方式" },
       detail: { id: "change-review", alt: "保存 web 的更改：列出 YAML 的前后差异" },
     },
@@ -633,7 +616,7 @@ const zhCN: LandingCopy = {
     ],
   },
   compare: {
-    title: "面板坏了或卸载\n网站都还在",
+    title: "面板停掉或卸载后\n服务照常运行",
     body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费也不按用量计费，服务器直接向你选的云服务商租。服务器和 Zeabur 开源版什么时候升级也由你决定，可以按文档自己做，或交给 AI 处理。",
     hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存放在", "AI 怎么操作", "不用了的时候"],
@@ -666,12 +649,7 @@ const zhCN: LandingCopy = {
   copy: { label: "复制", done: "已复制", failed: "无法复制" },
   ai: {
     title: "用 AI 安装 Zeabur 开源版",
-    line: "AI 会先列出安装计划，等你同意才动手。",
-    full: "查看完整指令",
-    claude: "在 Claude Code 中打开",
-    codex: "在 Codex 中打开",
-    install: { label: "用 AI 安装", copy: "复制安装指令" },
-    hand: { label: "交给 AI", copy: "复制指令" },
+    line: "粘贴到 Claude Code 或 Codex，AI 会先列出安装计划，等你同意才动手。",
   },
   nuphos: "把工作交给 Nuphos 的 Bot 吧",
   members: {
@@ -693,10 +671,9 @@ const en: LandingCopy = {
     lead: "One open-source dashboard for deploys, monitoring, permissions, and backups, for small teams running production on their own servers. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
     install: "Read the install guide",
     source: "View on GitHub",
-    prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
-If I don't have a server yet, ask me for my budget and preferred provider, then compare plans with at least 2 vCPUs and 4 GiB of memory. List the plan, region and monthly price, and wait for my OK before you create it with the provider's own CLI. I set up payment on the provider's site myself.
-If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
-Before each change to the server, tell me what you will do and wait for my OK. Give me the link for setting up the admin account; don't open it yourself.`,
+    prompt: `Read ${promptUrl("en", "vps-cluster")} and install Zeabur OSS on my server.
+If I don't have a server yet, follow ${promptUrl("en", "create-hosts")} and quote me a price first. If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
+Before each change, tell me what you will do and wait for my OK. Give me the link that creates the admin account, and don't open it yourself.`,
   },
   stage: {
     main: {
@@ -771,7 +748,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   features: {
-    title: "Everything else\nyou need",
+    title: "Other features",
     rows: [
       [
         "Deploy from Git",
@@ -819,7 +796,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   cases: {
-    title: "Let AI handle deploys,\ndebugging, and upgrades",
+    title: "Deploy, debug, and upgrade\nwith AI tools",
     list: [
       {
         title: "Deploy from Claude Code or Codex",
@@ -848,10 +825,10 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     ],
   },
-  who: { title: "What breaks\nin production" },
+  who: { title: "Common use cases" },
   more: [
     {
-      title: "Running production without a DevOps engineer",
+      title: "Teams without a DevOps engineer",
       body: "Deploy, debug, manage access, and run backups from one dashboard. Start on a single server, with no DevOps hire.",
       link: "How small teams run it",
       slug: "cluster/members",
@@ -866,7 +843,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "Every update drops the site",
+      title: "Sites that go down during updates",
       body: "If you have seen this on Coolify or Dokploy, let the cluster handle updates. The old version stops only after the new one is ready for traffic.",
       link: "How updates stay online",
       slug: "configure/service-settings",
@@ -878,7 +855,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "One dead server stops everything",
+      title: "Services that stop when a server fails",
       body: "Run three servers as one cluster. If one loses its network or crashes, its services move to the other two in about 6 minutes, and you get an alert.",
       link: "Build a three-server cluster",
       slug: "cluster/nodes",
@@ -893,13 +870,12 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "A Pod fails and you dig through logs",
+      title: "Pods that won't start in your cluster",
       body: "Open your Kubernetes cluster in Zeabur Desktop to see the cause and the fix, with nothing to install in the cluster. Helm, Argo CD, and kubectl keep working.",
       link: "Open an existing cluster",
       prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
       main: {
         id: "service-problem",
         alt: "worker is crash-looping; the overview shows the cause and the fix",
@@ -976,12 +952,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },
   ai: {
     title: "Install Zeabur OSS with AI",
-    line: "AI shows the install plan first and waits for your approval.",
-    full: "View full prompt",
-    claude: "Open in Claude Code",
-    codex: "Open in Codex",
-    install: { label: "Install with AI", copy: "Copy install prompt" },
-    hand: { label: "Set up with AI", copy: "Copy prompt" },
+    line: "Paste this into Claude Code or Codex. It shows the install plan first and waits for your approval.",
   },
   nuphos: "Hand your to-dos to a little Nuphos bot",
   members: {

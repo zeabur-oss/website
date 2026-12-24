@@ -57,21 +57,21 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "沒有專職維運的小團隊、用 Coolify 或 Dokploy 遇到瓶頸的人，以及已經有 Kubernetes 叢集的團隊，各自怎麼開始用 Zeabur 開源版。",
     },
     label: "使用情境",
-    title: "先解決最急的那一個問題",
+    title: "使用情境",
     all: "更多使用情境",
     related: "其他使用情境",
-    cta: { title: "把安裝提示詞貼給 Claude Code 或 Codex 就能開始", link: "所有安裝提示詞" },
+    cta: { title: "用 AI 安裝 Zeabur 開源版", link: "所有安裝方式" },
     cards: {
       "small-team": {
-        title: "沒有專職維運，正式環境怎麼顧？",
+        title: "沒有專職維運的團隊",
         line: "部署、查問題、權限和備份，都在同一個面板處理。",
       },
       "coolify-dokploy": {
-        title: "每次更新，網站就斷線",
+        title: "更新時網站會中斷",
         line: "用 Coolify 或 Dokploy 也遇過？Zeabur 開源版會等新版準備好，才停掉舊版。",
       },
       "existing-cluster": {
-        title: "Pod 起不來，又要翻日誌",
+        title: "現有叢集的 Pod 起不來",
         line: "用 Zeabur Desktop 接上現有的 Kubernetes 叢集，直接看到原因和處理方式。",
       },
       security: {
@@ -87,15 +87,15 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "從 Heroku 和 Fly.io 搬過來也可以，服務、變數和資料庫都能交給 Claude Code 或 Codex 搬。",
       },
       hosts: {
-        title: "一台 4 GB 的主機，架好自己的部署面板",
+        title: "用一台 4 GB 的主機架部署面板",
         line: "由 Claude Code 或 Codex 先報價，等你同意後，才在你的雲端帳號建立主機並裝好 Zeabur 開源版。",
       },
       "high-availability": {
-        title: "一台主機壞掉，服務全停",
+        title: "主機故障時服務會停",
         line: "三台主機組成叢集後，壞掉那台的服務約 6 分鐘後會移到另外兩台。",
       },
       ai: {
-        title: "Claude Code 會用 Kubernetes，就會管理 Zeabur 開源版",
+        title: "用 Claude Code 管理 Zeabur 開源版",
         line: "連上主機後，就能讓 Claude Code 或 Codex 幫忙部署、查問題和改設定。",
       },
     },
@@ -107,21 +107,21 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "没有专职运维的小团队、用 Coolify 或 Dokploy 遇到瓶颈的人，以及已经有 Kubernetes 集群的团队，各自怎么开始用 Zeabur 开源版。",
     },
     label: "使用场景",
-    title: "先解决最急的那一个问题",
+    title: "使用场景",
     all: "更多使用场景",
     related: "其他使用场景",
-    cta: { title: "把安装提示词粘贴给 Claude Code 或 Codex 就能开始", link: "所有安装提示词" },
+    cta: { title: "用 AI 安装 Zeabur 开源版", link: "所有安装方式" },
     cards: {
       "small-team": {
-        title: "没有专职运维，生产环境怎么管？",
+        title: "没有专职运维的团队",
         line: "部署、排错、权限和备份，都在同一个面板处理。",
       },
       "coolify-dokploy": {
-        title: "每次更新，网站就断线",
+        title: "更新时网站会中断",
         line: "用 Coolify 或 Dokploy 也遇到过？Zeabur 开源版会等新版准备好，才停掉旧版。",
       },
       "existing-cluster": {
-        title: "Pod 起不来，又要翻日志",
+        title: "现有集群的 Pod 起不来",
         line: "用 Zeabur Desktop 连接现有的 Kubernetes 集群，直接看到原因和处理方式。",
       },
       security: {
@@ -137,15 +137,15 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "从 Heroku 和 Fly.io 迁过来也可以，服务、变量和数据库都能交给 Claude Code 或 Codex 迁移。",
       },
       hosts: {
-        title: "一台 4 GB 的服务器，搭好自己的部署面板",
+        title: "用一台 4 GB 的服务器搭部署面板",
         line: "由 Claude Code 或 Codex 先报价，等你同意后，才在你的云账号创建服务器并装好 Zeabur 开源版。",
       },
       "high-availability": {
-        title: "一台服务器宕机，服务全停",
+        title: "服务器故障时服务会停",
         line: "三台服务器组成集群，宕机那台的服务约 6 分钟后会迁移到另外两台。",
       },
       ai: {
-        title: "Claude Code 会用 Kubernetes，就会管理 Zeabur 开源版",
+        title: "用 Claude Code 管理 Zeabur 开源版",
         line: "连上服务器后，就能让 Claude Code 或 Codex 帮忙部署、排查问题和改配置。",
       },
     },
@@ -157,28 +157,28 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "Start with Zeabur OSS as a small team without a DevOps engineer, get past the limits of Coolify or Dokploy, or connect an existing Kubernetes cluster.",
     },
     label: "Use cases",
-    title: "Start with the problem you have",
+    title: "Use cases",
     all: "More use cases",
     related: "Other use cases",
     cta: {
-      title: "Install with Claude Code or Codex",
-      link: "All install prompts",
+      title: "Install Zeabur OSS with AI",
+      link: "All ways to install",
     },
     cards: {
       "small-team": {
-        title: "Running production without a DevOps engineer",
+        title: "Teams without a DevOps engineer",
         line: "Deploy, debug, manage access, and run backups from one dashboard.",
       },
       "coolify-dokploy": {
-        title: "Every update drops the site",
+        title: "Sites that go down during updates",
         line: "Seen this on Coolify or Dokploy? Zeabur OSS stops the old version only after the new one is ready.",
       },
       "existing-cluster": {
-        title: "A Pod fails and you dig through logs",
+        title: "Pods that won't start in your cluster",
         line: "Open your Kubernetes cluster in Zeabur Desktop and see the cause and the fix.",
       },
       security: {
-        title: "Don't hand your server keys to a dashboard",
+        title: "Limit what the dashboard can access",
         line: "Every request uses the signed-in user's permissions. The dashboard stores no SSH keys and has no cluster access of its own.",
       },
       "from-zeabur": {
@@ -194,11 +194,11 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "Claude Code or Codex quotes the price first. Once you approve, it creates servers in your cloud account and installs Zeabur OSS.",
       },
       "high-availability": {
-        title: "One dead server stops everything",
+        title: "Services that stop when a server fails",
         line: "Run three servers as one cluster. Services on a failed server move to the other two in about 6 minutes.",
       },
       ai: {
-        title: "Claude Code already knows Kubernetes",
+        title: "Manage Zeabur OSS with Claude Code",
         line: "Connect Claude Code or Codex to your server to deploy, debug, and change settings in Zeabur OSS.",
       },
     },

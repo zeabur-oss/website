@@ -34,12 +34,12 @@ export type HostsCopy = PageBase & {
 export const hostsCopy: Record<SiteLocale, HostsCopy> = {
   "zh-TW": {
     meta: {
-      title: "一台 4 GB 的主機，架好自己的部署面板：用 Claude Code 建立 Zeabur 開源版",
+      title: "用一台 4 GB 的主機架部署面板：請 Claude Code 安裝 Zeabur 開源版",
       description:
         "把指令貼給 Claude Code 或 Codex 後，它會先報價，等你同意才在你的雲端帳號建立主機並裝好 Zeabur 開源版。",
     },
-    title: "一台 4 GB 的主機，",
-    accent: "就能架好自己的部署面板",
+    title: "用一台 4 GB 的主機",
+    accent: "架自己的部署面板",
     lead: "告訴 Claude Code 或 Codex 主機商、台數和每月預算，它會先報價，等你同意才建立主機並裝好面板。Zeabur 開源版不收費，你只要付主機費給主機商。",
     prompt: `讀 ${promptUrl("zh-TW", "create-hosts")}，在我的雲端帳號建立主機、裝好 Zeabur 開源版。`,
     sizes: {
@@ -71,7 +71,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "帳號、付款方式和付款都在主機商自己的網站完成。",
     },
     cluster: {
-      title: "怕單機故障，用三台主機組成叢集",
+      title: "用三台主機組成叢集",
       accent: "",
       body: "其中一台壞掉時，上面的服務會移到另外兩台；如果是重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
@@ -90,19 +90,19 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       prompt: `讀 ${promptUrl("zh-TW", "mac-mini")}，在我的 Mac mini 上裝好 Zeabur 開源版。已經有叢集的話，把這台加入叢集。`,
     },
     others: {
-      title: "沒有面板，服務也照常執行",
+      title: "移除面板後，服務照常執行",
       accent: "",
       body: "Zeabur 開源版沒有自己的資料庫，畫面上的一切都從叢集讀取；拿掉 Zeabur 開源版，服務和資料都留著。",
     },
   },
   "zh-CN": {
     meta: {
-      title: "一台 4 GB 的服务器，搭好自己的部署面板：用 Claude Code 创建 Zeabur 开源版",
+      title: "用一台 4 GB 的服务器搭部署面板：让 Claude Code 安装 Zeabur 开源版",
       description:
         "把提示词粘贴给 Claude Code 或 Codex 后，Agent 会先报价，等你同意才在你的云账号创建服务器、装好 Zeabur 开源版。",
     },
-    title: "一台 4 GB 的服务器，",
-    accent: "就能搭好自己的部署面板",
+    title: "用一台 4 GB 的服务器",
+    accent: "搭自己的部署面板",
     lead: "告诉 Claude Code 或 Codex 云服务商、台数和每月预算，它会先报价，等你同意才创建服务器并装好面板。Zeabur 开源版不收费，你只需向云服务商支付服务器费用。",
     prompt: `读 ${promptUrl("zh-CN", "create-hosts")}，在我的云账号创建服务器、装好 Zeabur 开源版。`,
     sizes: {
@@ -134,7 +134,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "账号、付款方式和付款都在云服务商自己的网站完成。",
     },
     cluster: {
-      title: "怕单机故障，用三台服务器组成集群",
+      title: "用三台服务器组成集群",
       accent: "",
       body: "其中一台坏掉时，上面的服务会迁移到另外两台。重要的环境建议选大厂的服务器。",
       link: "三台服务器的做法",
@@ -153,7 +153,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       prompt: `读 ${promptUrl("zh-CN", "mac-mini")}，在我的 Mac mini 上装好 Zeabur 开源版。已经有集群的话，把这台加入集群。`,
     },
     others: {
-      title: "没有面板，服务也照常运行",
+      title: "卸载面板后，服务照常运行",
       accent: "",
       body: "Zeabur 开源版没有自己的数据库，界面上的一切都从集群读取；卸载 Zeabur 开源版，服务和数据都留着。",
     },
@@ -164,8 +164,8 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       description:
         "Paste the prompt into Claude Code or Codex. The agent quotes monthly costs first and only creates servers and installs Zeabur OSS after you approve.",
     },
-    title: "One 4 GB server",
-    accent: "runs your own deployment dashboard",
+    title: "Run Zeabur OSS",
+    accent: "on a 4 GB server",
     lead: "Give Claude Code or Codex your provider, server count, and monthly budget. It quotes the price first and sets up Zeabur OSS only after you approve. Zeabur OSS is free, so you pay only your provider for the servers.",
     prompt: `Read ${promptUrl("en", "create-hosts")}, create servers in my cloud account and install Zeabur OSS.`,
     sizes: {
@@ -178,7 +178,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       disk: "Each needs at least 30 GB of disk space.",
     },
     plan: {
-      title: "Nothing gets created without your approval",
+      title: "How the setup works",
       accent: "",
       steps: [
         {
@@ -197,7 +197,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "You set up your account and payment method directly on the provider's site.",
     },
     cluster: {
-      title: "Survive a server failure with three servers",
+      title: "Build a three-server cluster",
       accent: "",
       body: "If one server fails, its services move to the other two. Use servers from a major provider for production workloads.",
       link: "Set up a three-server cluster",

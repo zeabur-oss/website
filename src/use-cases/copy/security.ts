@@ -40,9 +40,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "面對 ARTEX 這類把找目標、試漏洞、猜密碼都自動化的工具，Zeabur 開源版的預設設定先擋下其中幾招，其餘用可選元件和你的設定補上。",
     },
-    title: "就算面板被攻破，",
-    accent: "也控制不了你的主機",
-    lead: "每個請求都用你自己的權杖執行，Zeabur 開源版的面板不存主機的 SSH 金鑰，本身也沒有叢集權限，部署的容器預設同樣碰不到主機。",
+    title: "面板不存 SSH 金鑰，",
+    accent: "本身也沒有叢集權限",
+    lead: "每個請求都用你自己的權杖執行，就算 Zeabur 開源版的面板被攻破也控制不了主機，部署的容器預設同樣碰不到主機。",
     stats: [
       {
         value: "2,900",
@@ -169,9 +169,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 这类工具把找目标、试漏洞、猜密码自动化。Zeabur 开源版的默认设置先挡住其中几招，其余用可选组件和你的设置补上。",
     },
-    title: "就算面板被攻破，",
-    accent: "也控制不了你的服务器",
-    lead: "每个请求都用你自己的令牌执行，Zeabur 开源版的面板不保存服务器的 SSH 密钥，本身也没有集群权限，部署的容器默认同样碰不到服务器。",
+    title: "面板不保存 SSH 密钥，",
+    accent: "本身也没有集群权限",
+    lead: "每个请求都用你自己的令牌执行，就算 Zeabur 开源版的面板被攻破也控制不了服务器，部署的容器默认同样碰不到服务器。",
     stats: [
       {
         value: "2,900",

@@ -18,12 +18,12 @@ const prompt = (locale: SiteLocale, lines: string[]) =>
 export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
   "zh-TW": {
     meta: {
-      title: "壞一台主機，不用半夜起來搬服務：三台主機組成 Zeabur 開源版叢集",
+      title: "主機故障時服務會移到其他主機：三台主機組成 Zeabur 開源版叢集",
       description:
         "把三台主機組成一個叢集後，只要其中一台斷網或當機，上面的服務約 6 分鐘後就會移到另外兩台。",
     },
-    title: "壞一台主機，",
-    accent: "不用半夜起來搬服務",
+    title: "一台主機故障時，",
+    accent: "服務會移到另外兩台",
     lead: "把三台主機組成一個叢集後，只要其中一台斷網或當機，它上面的服務約 6 分鐘後就會移到另外兩台。",
     nodes: {
       up: "五個服務分散跑在三台主機上。",
@@ -46,11 +46,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
           body: "用 RKE2 安裝，並把三台都設為控制節點，少了一台時剩下的兩台仍過半數，叢集就能照常運作。",
         },
         {
-          title: "壞了一台，等它自動移走",
+          title: "主機故障時，服務會自動移走",
           body: "在「叢集」→「通知」勾選「節點未就緒」，主機出問題時就會收到通知，上面的服務會自動移到另外兩台。",
         },
         {
-          title: "要維修，先停止排程",
+          title: "維修前先停止排程",
           body: "要維修前先在節點清單對該節點選「停止排程」再「移走副本」，修好之後恢復排程，這台主機就會回來分擔工作。",
         },
       ],
@@ -59,7 +59,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     shot: "節點清單：每台主機的狀態、記憶體和磁碟用量",
     notifyShot: "新增通知管道：送到 Slack，勾選三種事件",
     backup: {
-      title: "資料庫可以分散副本，也能從備份還原",
+      title: "資料庫的副本和備份",
       body: "資料庫可以同時開好幾個副本分散在不同主機，一個壞了就由其他副本接手，再搭配定期備份到 S3，資料被改錯時也能還原。",
       alt: "還原的檢查畫面：列出新專案和要改寫的服務位址",
       link: "備份與還原",
@@ -74,12 +74,12 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
   },
   "zh-CN": {
     meta: {
-      title: "坏一台服务器，不用半夜起来迁移服务：三台服务器组成 Zeabur 开源版集群",
+      title: "服务器故障时服务会迁移到其他服务器：三台服务器组成 Zeabur 开源版集群",
       description:
         "把三台服务器组成一个集群后，只要其中一台断网或宕机，上面的服务约 6 分钟后就会迁移到另外两台。",
     },
-    title: "坏一台服务器，",
-    accent: "不用半夜起来迁移服务",
+    title: "一台服务器故障时，",
+    accent: "服务会迁移到另外两台",
     lead: "把三台服务器组成一个集群后，只要其中一台断网或宕机，它上面的服务约 6 分钟后就会迁移到另外两台。",
     nodes: {
       up: "五个服务分散运行在三台服务器上。",
@@ -102,11 +102,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
           body: "让 AI 用 RKE2 安装并把三台都设为控制节点，少了一台时剩下两台仍占多数，集群就能照常运行。",
         },
         {
-          title: "坏了一台，等它自动迁移",
+          title: "服务器故障时，服务会自动迁移",
           body: "在“集群”→“通知”勾选“节点未就绪”，服务器出问题时就会收到通知，上面的服务会自动迁移到另外两台。",
         },
         {
-          title: "要维护，先停止调度",
+          title: "维护前先停止调度",
           body: "在节点列表选“停止调度”再“迁移副本”，修好后恢复调度，这台服务器就会重新分担负载。",
         },
       ],
@@ -115,7 +115,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     shot: "节点列表：每台服务器的状态、内存和磁盘用量",
     notifyShot: "添加通知渠道：发到 Slack，勾选三种事件",
     backup: {
-      title: "数据库可以分散副本，也能从备份恢复",
+      title: "数据库的副本和备份",
       body: "数据库可以同时开好几个副本分布在不同服务器，一个坏了就由其他副本接手，再搭配定期备份到 S3，数据被改错时也能恢复。",
       alt: "恢复的检查界面：列出新项目，以及要改写的服务地址",
       link: "备份与恢复",

@@ -32,7 +32,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
     prompt: prompt("zh-TW", "讀 {doc}，把我在 Railway 的服務搬到我自己伺服器上的 Zeabur 開源版。"),
     guide: "搬家指南",
     why: {
-      title: "資料歸你管，部署方式照舊",
+      title: "搬家後的資料、費用和部署方式",
       items: [
         {
           title: "資料在你自己的主機上",
@@ -63,7 +63,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       note: "因為 Fly.io 讀不出 secrets 的值，搬家時要由你提供；Railway 的資料庫則要先暫時開放公開連線才能匯出，搬完再關掉。",
     },
     steps: {
-      title: "四步完成搬家，測好再切換",
+      title: "AI 怎麼幫你搬",
       items: [
         {
           title: "列出要搬的東西",
@@ -122,7 +122,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
     prompt: prompt("zh-CN", "读 {doc}，把我在 Railway 的服务迁到我自己服务器上的 Zeabur 开源版。"),
     guide: "迁移指南",
     why: {
-      title: "数据归你管，部署方式照旧",
+      title: "迁移后的数据、费用和部署方式",
       items: [
         {
           title: "数据在你自己的服务器上",
@@ -153,7 +153,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       note: "因为 Fly.io 无法读取 secrets 的值，迁移时需要你手动提供；Railway 的数据库则要先临时开启公网访问才能导出，迁完再关掉。",
     },
     steps: {
-      title: "四步完成迁移，测通再切换",
+      title: "AI 怎么帮你迁移",
       items: [
         {
           title: "列出要迁的东西",
@@ -215,7 +215,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
     ),
     guide: "Read the migration guide",
     why: {
-      title: "Own your server without losing Git deploys",
+      title: "Data, costs, and deploys after the move",
       items: [
         {
           title: "Your data stays on your server",

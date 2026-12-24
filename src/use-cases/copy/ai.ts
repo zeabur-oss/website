@@ -26,14 +26,14 @@ const zhTW: AiCopy = {
     description:
       "Zeabur 開源版的服務都存成標準的 Kubernetes 設定，Claude Code 和 Codex 連上主機就能部署、查問題和改設定，要分權限時也能用只限單一專案的 API 權杖。",
   },
-  title: "Claude Code 會用 Kubernetes，",
-  accent: "就會管理 Zeabur 開源版",
+  title: "用 Claude Code 和 Codex",
+  accent: "管理 Zeabur 開源版",
   lead: "Zeabur 開源版的服務都存成標準的 Kubernetes 設定，Claude Code 和 Codex 本來就懂，連上主機就能部署、查問題和改設定。",
   prompt: "",
   promptNote: "貼到 Claude Code 或 Codex，把位址換成你的主機。",
   start: "選擇連線方式",
   paths: {
-    title: "可以開放整個叢集，也可以只開放一個專案",
+    title: "兩種連線方式",
     accent: "",
     computer: ["你的電腦", "Claude Code"],
     projects: ["shop", "blog", "billing"],
@@ -57,7 +57,7 @@ const zhTW: AiCopy = {
     alt: "web 的運算資源設定：副本數是 2",
   },
   asks: {
-    title: "部署、查問題和升級，用講的就可以",
+    title: "可以請 AI 做的事",
     rows: [
       ["部署", "「把這個 repo 部署到 shop 專案，網域用 shop.example.com。」"],
       ["查問題", "「worker 一直重開，幫我看 log 和事件，告訴我原因，先不要改。」"],
@@ -66,7 +66,7 @@ const zhTW: AiCopy = {
     ],
   },
   alerts: {
-    title: "節點、服務或備份出錯時，主動通知你",
+    title: "節點、服務或備份出錯時的通知",
     accent: "",
     body: "裝好 VictoriaMetrics 元件後，節點未就緒、服務反覆當機或備份失敗時，Zeabur 開源版會把通知送到 Slack、Telegram 或信箱。",
     alt: "新增通知管道：送到 Slack，勾選三種事件",
@@ -80,14 +80,14 @@ const zhCN: AiCopy = {
     description:
       "Zeabur 开源版的服务都存成标准的 Kubernetes 配置，Claude Code 和 Codex 连上服务器就能部署、排查问题和改配置，要分权限时也能用只限单个项目的 API 令牌。",
   },
-  title: "Claude Code 会用 Kubernetes，",
-  accent: "就会管理 Zeabur 开源版",
+  title: "用 Claude Code 和 Codex",
+  accent: "管理 Zeabur 开源版",
   lead: "Zeabur 开源版的服务都存成标准的 Kubernetes 配置，Claude Code 和 Codex 本来就懂，连上服务器就能部署、排查问题和改配置。",
   prompt: "",
   promptNote: "粘贴到 Claude Code 或 Codex，把地址换成你的服务器。",
   start: "选择连接方式",
   paths: {
-    title: "可以开放整个集群，也可以只开放一个项目",
+    title: "两种连接方式",
     accent: "",
     computer: ["你的电脑", "Claude Code"],
     projects: ["shop", "blog", "billing"],
@@ -111,7 +111,7 @@ const zhCN: AiCopy = {
     alt: "web 的计算资源设置：副本数是 2",
   },
   asks: {
-    title: "部署、排查和升级，直接说就可以",
+    title: "可以让 AI 做的事",
     rows: [
       ["部署", "“把这个 repo 部署到 shop 项目，域名用 shop.example.com。”"],
       ["排查问题", "“worker 一直重启，帮我看日志和事件，告诉我原因，先不要改。”"],
@@ -120,7 +120,7 @@ const zhCN: AiCopy = {
     ],
   },
   alerts: {
-    title: "节点、服务或备份出错时，主动通知你",
+    title: "节点、服务或备份出错时的通知",
     accent: "",
     body: "装好 VictoriaMetrics 组件后，节点未就绪、服务反复崩溃或备份失败时，Zeabur 开源版会把通知发到 Slack、Telegram 或邮箱。",
     alt: "添加通知渠道：发到 Slack，勾选三种事件",
@@ -134,14 +134,14 @@ const en: AiCopy = {
     description:
       "Zeabur OSS stores every service as standard Kubernetes configuration, so Claude Code and Codex can deploy, debug, and change settings on your server or through a single-project API token.",
   },
-  title: "Claude Code already knows",
-  accent: "how to manage Zeabur OSS",
+  title: "Manage Zeabur OSS",
+  accent: "with Claude Code and Codex",
   lead: "Zeabur OSS stores every service as standard Kubernetes configuration, so Claude Code and Codex can deploy, debug, and change settings as soon as they connect.",
   prompt: "",
   promptNote: "Paste into Claude Code or Codex with your server address.",
   start: "Choose how to connect",
   paths: {
-    title: "Open the whole cluster, or just one project",
+    title: "Two ways to connect",
     accent: "",
     computer: ["Your computer", "Claude Code"],
     projects: ["shop", "blog", "billing"],
@@ -165,7 +165,7 @@ const en: AiCopy = {
     alt: "Compute settings for web, with 2 replicas",
   },
   asks: {
-    title: "Deploy, debug, and upgrade in plain language",
+    title: "What you can ask",
     rows: [
       ["Deploy", "“Deploy this repo to the shop project and serve it at shop.example.com.”"],
       [
