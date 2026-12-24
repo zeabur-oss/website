@@ -49,11 +49,6 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
     <slot name="notice" />
     <Toc headings={toc} label={t.toc} variant="inline" />
   </header>
-  {Astro.slots.has("cover") && (
-    <div class="post-cover">
-      <slot name="cover" />
-    </div>
-  )}
   <div class="prose post-body">
     <slot />
   </div>
