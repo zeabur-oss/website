@@ -17,8 +17,6 @@ const blog = defineCollection({
     /** Left out of production builds; shown by `astro dev` and BLOG_DRAFTS=1. */
     draft: z.boolean().default(false),
     author: z.enum(["pan93412"]),
-    /** A cover under the title, from src/blog/covers. */
-    cover: z.enum(["open-source", "release-0-2-0", "release-0-3-0"]).optional(),
   }),
 })
 

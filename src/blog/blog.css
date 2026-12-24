@@ -193,10 +193,6 @@
   height: 1.75rem;
   border-radius: 50%;
 }
-.post-cover {
-  container-type: inline-size;
-  margin-top: 2.5rem;
-}
 .post-body {
   margin-top: 2.5rem;
 }
@@ -220,7 +216,7 @@
     position: sticky;
     top: calc(var(--header-height) + 2rem);
     grid-column: 1;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 3;
     align-self: start;
     max-height: calc(100dvh - var(--header-height) - 4rem);
     overflow-y: auto;
@@ -244,7 +240,6 @@
     padding: 0;
   }
   .post-back,
-  .post-cover,
   .post-more {
     display: none;
   }
