@@ -274,7 +274,7 @@ archive-index {
   flex-wrap: wrap;
 }
 .archive-switch {
-  gap: clamp(0.9rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
   border-bottom: 1px solid var(--site-line);
 }
 .archive-switch a {
@@ -422,14 +422,6 @@ archive-index {
   }
 }
 @media (max-width: 767px) {
-  .archive-switch {
-    justify-content: space-between;
-    gap: 0.3rem;
-  }
-  .archive-switch a {
-    font-size: clamp(0.82rem, 3.7vw, 1rem);
-    gap: 0.3rem;
-  }
   .archive-years a {
     min-height: 2.75rem;
     padding-inline: 0.75rem;
