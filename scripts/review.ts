@@ -36,7 +36,7 @@ const themes = (process.env.REVIEW_THEMES ?? "light,dark").split(",")
 const scale = Number(process.env.REVIEW_SCALE ?? 1)
 
 mkdirSync(out, { recursive: true })
-// Full Chromium, not the headless shell.
+// The flake provides full Chromium, not the headless shell.
 const browser = await chromium.launch({ channel: "chromium" })
 const problems: string[] = []
 for (const theme of themes) {

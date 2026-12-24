@@ -2,4 +2,5 @@
 # Checks formatting before a commit; CI runs the slower checks.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+[[ -n ${IN_NIX_SHELL:-} ]] || exec nix develop -c "$0" "$@"
 scripts/fmt.sh

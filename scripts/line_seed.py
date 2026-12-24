@@ -1,9 +1,6 @@
-# /// script
-# dependencies = ["fonttools==4.63.0", "brotli==1.2.0"]
-# ///
 """Cut LINE Seed TW into the unicode-range slices of Noto Sans TC, in src/fonts/line-seed.
 
-  uv run scripts/line_seed.py DIR   DIR holds 400.woff2, 700.woff2 and 800.woff2.
+  python3 scripts/line_seed.py DIR   DIR holds 400.woff2, 700.woff2 and 800.woff2.
 
 Run it only when the font changes, and commit the output.
 """
