@@ -239,18 +239,18 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    title: "Kubernetes 很適合\n交給 AI 操作",
-    lead: "AI 的權限可以只開放一個專案，格式寫錯的設定會直接被 Kubernetes 擋下，改壞了也能退回上一版。",
+    title: "讓 AI 部署，\n不用交出密碼",
+    lead: "Claude Code 或 Codex 用你的帳號登入後，就能部署服務、檢查狀態和日誌。Zeabur 開源版提供的 skill 會要求它先列出要改的地方，等你同意再動手。",
     list: [
       {
-        title: "請 Claude Code 幫你部署和升級",
-        body: "給 Claude Code 或 Codex 一把只限單一專案的 API 權杖，它就能幫你部署和查問題。要升級整個叢集時，再給它伺服器的 SSH 登入資訊。它改了什麼，面板上都看得到。",
-        link: "用 AI 工具操作叢集",
-        slug: "reference/api-tokens",
+        title: "在瀏覽器核准 AI 登入",
+        body: "AI 會給你一個網址，你登入並核准後，它就有和你帳號一樣的權限。想限制範圍，可以改用只能進一個專案的帳號核准。部署服務也不用讓它 SSH 進主機。",
+        link: "讓 AI 用你的身分登入",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "建立 API 權杖：deploy-shop 在 shop 是開發者，有效 30 天",
+          id: "release-compare",
+          alt: "部署紀錄比較兩個版本，映像檔從 1.3.9 換成 1.4.2",
         },
       },
       {
@@ -525,18 +525,18 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    title: "Kubernetes 很适合\n交给 AI 操作",
-    lead: "AI 的权限可以只开放一个项目，格式写错的配置会直接被 Kubernetes 拦下，改坏了也能退回上一版。",
+    title: "让 AI 部署，\n不用交出密码",
+    lead: "Claude Code 或 Codex 用你的账号登录后，就能部署服务、检查状态和日志。Zeabur 开源版提供的 skill 会要求它先列出要改的地方，等你同意再动手。",
     list: [
       {
-        title: "让 Claude Code 帮你部署和升级",
-        body: "给 Claude Code 或 Codex 一个只限单个项目的 API 令牌，它就能帮你部署和排查问题。要升级整个集群时，再给它服务器的 SSH 登录信息。它改了什么，面板上都能看到。",
-        link: "用 AI 工具操作集群",
-        slug: "reference/api-tokens",
+        title: "在浏览器批准 AI 登录",
+        body: "AI 会给你一个网址，你登录并批准后，它就有和你账号一样的权限。想限制范围，可以改用只能进一个项目的账号批准。部署服务也不用让它 SSH 进服务器。",
+        link: "让 AI 用你的身份登录",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "创建 API 令牌：deploy-shop 在 shop 是开发者，有效期 30 天",
+          id: "release-compare",
+          alt: "部署记录比较两个版本，镜像从 1.3.9 换成 1.4.2",
         },
       },
       {
@@ -822,18 +822,18 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
     ],
   },
   cases: {
-    title: "Kubernetes works well\nwith AI agents",
-    lead: "Limit an agent to one project. Kubernetes rejects malformed configuration, and you can roll back a bad change.",
+    title: "Deploy with AI,\nkeep your password",
+    lead: "Claude Code or Codex signs in with your account, deploys, and checks the status and logs. The Zeabur OSS skill tells it to list each change and wait for your approval.",
     list: [
       {
-        title: "Deploy from Claude Code or Codex",
-        body: "Give Claude Code or Codex an API token for one project to deploy and debug, or SSH access to upgrade the whole cluster. Every change shows up in the dashboard.",
-        link: "Run a cluster with AI tools",
-        slug: "reference/api-tokens",
+        title: "Approve AI in your browser",
+        body: "AI gives you a link. Once you sign in and approve it, AI has the same access as your account. To limit it, approve with an account that has only one project. Deploying needs no SSH access.",
+        link: "Let AI sign in as you",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "Create API token: deploy-shop is a developer in shop for 30 days",
+          id: "release-compare",
+          alt: "Two releases compared in the deploy history: the image changes from 1.3.9 to 1.4.2",
         },
       },
       {

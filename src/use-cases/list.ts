@@ -96,7 +96,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         title: "用 Claude Code 管理 Zeabur 開源版",
-        line: "連上主機後，就能讓 Claude Code 或 Codex 幫忙部署、查問題和改設定。",
+        line: "Claude Code 或 Codex 用你的帳號登入，就能幫你部署、查問題和改設定，不用交出密碼。",
       },
     },
   },
@@ -146,7 +146,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         title: "用 Claude Code 管理 Zeabur 开源版",
-        line: "连上服务器后，就能让 Claude Code 或 Codex 帮忙部署、排查问题和改配置。",
+        line: "Claude Code 或 Codex 用你的账号登录，就能帮你部署、排查问题和改配置，不用交出密码。",
       },
     },
   },
@@ -199,7 +199,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         title: "Manage Zeabur OSS with Claude Code",
-        line: "Connect Claude Code or Codex to your server to deploy, debug, and change settings in Zeabur OSS.",
+        line: "Claude Code or Codex signs in with your account to deploy, debug, and change settings. You never share a password.",
       },
     },
   },

@@ -17,8 +17,8 @@ const locale = siteLocale(Astro.currentLocale)
 const t = aiCopy[locale]
 const p = t.paths
 const access = [
-  { path: p.simple, prompt: t.prompt, note: t.promptNote, id: "ai-ssh-prompt", allowed: 3 },
-  { path: p.careful, prompt: p.careful.prompt, note: undefined, id: "ai-token-prompt", allowed: 1 },
+  { path: p.account, id: "ai-account-prompt" },
+  { path: p.ssh, id: "ai-ssh-prompt" },
 ]
 ---
 
@@ -56,20 +56,15 @@ const access = [
   <section class="wrap uc-section reveal" aria-labelledby="paths">
     <Heading id="paths" title={p.title} accent={p.accent} />
     <ul class="uc-access">
-      {access.map(({ path, prompt, note, id, allowed }) => (
+      {access.map(({ path, id }) => (
         <li>
           <h3>
             <HeadingText text={path.title} />
           </h3>
-          <ul>
-            {p.projects.map((project, i) => (
-              <li class:list={[i >= allowed && "is-off"]}>{project}</li>
-            ))}
-          </ul>
           <p>
             <HeadingText text={path.body} />
           </p>
-          <Prompt id={id} text={prompt} note={note} />
+          <Prompt id={id} text={path.prompt} />
         </li>
       ))}
     </ul>
