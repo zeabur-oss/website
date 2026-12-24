@@ -9,7 +9,7 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
-import { useCaseUrl } from "../use-cases/list.ts"
+import { hubCopy, useCasesUrl, useCaseUrl } from "../use-cases/list.ts"
 import CaseList from "./CaseList.astro"
 import AiEntry from "./AiEntry.astro"
 import CompareScenes from "./CompareScenes.astro"
@@ -205,6 +205,10 @@ const crops: Record<
         <Lines text={t.who.title} />
       </h2>
       <CaseList list={t.more} />
+      <a href={useCasesUrl(locale)} class="button cases-more">
+        {hubCopy[locale].all}
+        <Icon name="arrow_right" class="go" />
+      </a>
     </div>
   </section>
 

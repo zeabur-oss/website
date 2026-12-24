@@ -3,15 +3,23 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
 import { smallTeamCopy } from "../../../use-cases/copy/small-team.ts"
+import Crop from "../../../use-cases/Crop.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
-import Shot from "../../../use-cases/Shot.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = smallTeamCopy[locale]
-const shots = ["git-builds", "service-problem", "backup-restore-plan"] as const
+const shots: {
+  id: string
+  box: [number, number, number, number]
+  narrow: [number, number, number, number]
+}[] = [
+  { id: "git-builds", box: [272, 1330, 1240, 1160], narrow: [296, 1330, 900, 900] },
+  { id: "service-problem", box: [288, 376, 1520, 862], narrow: [288, 880, 840, 350] },
+  { id: "backup-restore-plan", box: [48, 48, 1100, 570], narrow: [48, 48, 900, 545] },
+]
 ---
 
 <UseCasePage
@@ -20,87 +28,108 @@ const shots = ["git-builds", "service-problem", "backup-restore-plan"] as const
   description={t.meta.description}
   related={["high-availability", "coolify-dokploy", "security"]}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-10">
+  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="violet" stage="over">
+    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large">
       {t.start}
       <Icon name="arrow_right" class="go" />
     </a>
+    <div slot="stage" class="uc-trio">
+      {shots.map((s, i) => (
+        <Crop id={s.id} alt={t.pillars[i]!.alt} box={s.box} narrow={s.narrow} eager />
+      ))}
+    </div>
   </Hero>
 
-  {t.pillars.map((p, i) => (
-    <section class="wrap uc-section reveal" aria-labelledby={`pillar-${i + 1}`}>
-      <div class="uc-split items-center">
-        <div>
-          <Heading id={`pillar-${i + 1}`} title={p.title} />
-          <p class="lead mt-6">
-            <HeadingText text={p.body} />
-          </p>
-        </div>
-        <Shot id={shots[i]!} alt={p.alt} />
-      </div>
-      <ul class="uc-cards">
-        {p.items.map((item) => (
-          <li class="uc-card">
-            <h3>
-              <HeadingText text={item.title} />
-            </h3>
-            <p>
-              <HeadingText text={item.body} />
+  <section class="wrap uc-section reveal">
+    <ol class="uc-jobs">
+      {t.pillars.map((p, i) => (
+        <li>
+          <div>
+            <Heading id={`pillar-${i + 1}`} title={p.title} />
+            <p class="body uc-lead">
+              <HeadingText text={p.body} />
             </p>
-            <a href={docsUrl(locale, "zeabur", item.slug)} class="more">
-              {item.link}
-              <Icon name="arrow_right" class="go" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
-
-  <section class="wrap uc-section reveal" aria-labelledby="size">
-    <Heading id="size" title={t.size.title} />
-    <div class="uc-compare">
-      <table>
-        <thead>
-          <tr>
-            {t.size.head.map((h) => (
-              <th scope="col">{h}</th>
+          </div>
+          <ul class="uc-index">
+            {p.items.map((item) => (
+              <li>
+                <a href={docsUrl(locale, "zeabur", item.slug)}>
+                  <b>
+                    <HeadingText text={item.title} />
+                  </b>
+                  <span>
+                    <HeadingText text={item.body} />
+                  </span>
+                  <Icon name="arrow_right" class="go" />
+                </a>
+              </li>
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          {t.size.rows.map(([who, servers, install]) => (
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="wrap uc-section uc-pair reveal">
+    <section aria-labelledby="size">
+      <Heading id="size" title={t.size.title} />
+      <div class="uc-table">
+        <table>
+          <thead>
             <tr>
-              <th scope="row">{who}</th>
-              <td>{servers}</td>
-              <td>{install}</td>
+              {t.size.head.map((h) => (
+                <th scope="col">
+                  <HeadingText text={h} />
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="fit">
-    <Heading id="fit" title={t.fit.title} />
-    <div class="uc-compare">
-      <table>
-        <thead>
-          <tr>
-            {t.fit.head.map((h) => (
-              <th scope="col">{h}</th>
+          </thead>
+          <tbody>
+            {t.size.rows.map(([name, ...cells]) => (
+              <tr>
+                <th scope="row">
+                  <HeadingText text={name} />
+                </th>
+                {cells.map((c) => (
+                  <td>
+                    <HeadingText text={c} />
+                  </td>
+                ))}
+              </tr>
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          {t.fit.rows.map(([want, use], i) => (
-            <tr class:list={[i === 1 && "is-ours"]}>
-              <th scope="row">{want}</th>
-              <td>{use}</td>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="fit">
+      <Heading id="fit" title={t.fit.title} />
+      <div class="uc-table">
+        <table>
+          <thead>
+            <tr>
+              {t.fit.head.map((h) => (
+                <th scope="col">
+                  <HeadingText text={h} />
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+          </thead>
+          <tbody>
+            {t.fit.rows.map(([name, ...cells], i) => (
+              <tr class:list={[i === 1 && "is-ours"]}>
+                <th scope="row">
+                  <HeadingText text={name} />
+                </th>
+                {cells.map((c) => (
+                  <td>
+                    <HeadingText text={c} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </UseCasePage>

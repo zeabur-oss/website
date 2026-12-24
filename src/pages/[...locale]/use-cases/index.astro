@@ -1,10 +1,12 @@
 ---
 import "../../../use-cases/use-cases.css"
 import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
 import Site from "../../../layouts/Site.astro"
-import Lines from "../../../landing/Lines.astro"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
-import { cardTone, hubCopy, useCaseUrl } from "../../../use-cases/list.ts"
+import CaseThumb from "../../../use-cases/CaseThumb.astro"
+import Heading from "../../../use-cases/Heading.astro"
+import { featured, hubCopy, moreUseCases, useCaseUrl } from "../../../use-cases/list.ts"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
@@ -17,32 +19,44 @@ const t = hubCopy[locale]
   section="use-cases"
   image={`/og/use-cases/${locale}.png`}
 >
-  <section class="wrap uc-hero">
-    <h1 class="heavy">
-      <Lines text={t.title} />
-    </h1>
-  </section>
-  <section class="wrap pb-[var(--section-space)] reveal">
-    {t.groups.map((g) => (
-      <div class="uc-group">
-        <h2>
-          <HeadingText text={g.title} />
-        </h2>
-        <div class="uc-hub-cards">
-          {g.cards.map((id) => (
-            <a href={useCaseUrl(locale, id)} class:list={["uc-hub-card", cardTone[id]]}>
-              <div>
-                <b>
-                  <HeadingText text={t.cards[id].title} />
-                </b>
-                <span>
-                  <HeadingText text={t.cards[id].line} />
-                </span>
-              </div>
+  <div class="uc-page">
+    <section class="wrap uc-hero">
+      <h1 class="heavy">
+        <HeadingText text={t.title} />
+      </h1>
+    </section>
+    <div class="wrap uc-posters">
+      {featured.map((item) => (
+        <a href={useCaseUrl(locale, item.page)} class:list={["uc-poster", `tone-${item.tone}`]}>
+          <div>
+            <b>
+              <HeadingText text={t.cards[item.page].title} />
+            </b>
+            <p>
+              <HeadingText text={t.cards[item.page].line} />
+            </p>
+          </div>
+          <CaseThumb case={item} bare />
+        </a>
+      ))}
+    </div>
+    <section class="wrap uc-section reveal" aria-labelledby="more">
+      <Heading id="more" title={t.all} />
+      <ul class="uc-index is-wide mt-8">
+        {moreUseCases.map((id) => (
+          <li>
+            <a href={useCaseUrl(locale, id)}>
+              <b>
+                <HeadingText text={t.cards[id].title} />
+              </b>
+              <span>
+                <HeadingText text={t.cards[id].line} />
+              </span>
+              <Icon name="arrow_right" class="go" />
             </a>
-          ))}
-        </div>
-      </div>
-    ))}
-  </section>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Site>

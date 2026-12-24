@@ -1,22 +1,24 @@
 ---
+import HeadingText from "../../../components/HeadingText.astro"
 import AiChat from "../../../landing/AiChat.astro"
 import { chats } from "../../../landing/ai-chat.ts"
-import HeadingText from "../../../components/HeadingText.astro"
-import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
-import AiPaths from "../../../use-cases/AiPaths.astro"
 import { aiCopy } from "../../../use-cases/copy/ai.ts"
+import Crop from "../../../use-cases/Crop.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
+import Plate from "../../../use-cases/Plate.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
-import SameConfig from "../../../use-cases/SameConfig.astro"
-import Shot from "../../../use-cases/Shot.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = aiCopy[locale]
 const p = t.paths
+const access = [
+  { path: p.simple, prompt: t.prompt, id: "ai-ssh-prompt", allowed: 3 },
+  { path: p.careful, prompt: p.careful.prompt, id: "ai-token-prompt", allowed: 1 },
+]
 ---
 
 <UseCasePage
@@ -25,79 +27,61 @@ const p = t.paths
   description={t.meta.description}
   related={["security", "existing-cluster", "hosts"]}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <div class="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-      <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} />
+  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="ink">
+    <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} />
+    <div slot="stage" class="uc-talk">
       <AiChat chat={chats[locale]} />
+      <div>
+        <h2 class="heavy">
+          <HeadingText text={t.asks.title} />
+        </h2>
+        <dl class="uc-asks">
+          {t.asks.rows.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>
+                <HeadingText text={v} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="paths">
     <Heading id="paths" title={p.title} accent={p.accent} />
-    <AiPaths
-      computer={p.computer}
-      projects={p.projects}
-      paths={[
-        { ...p.simple, allowed: p.projects.map(() => true) },
-        { ...p.careful, allowed: p.projects.map((_, i) => i === 0) },
-      ]}
-    />
-    <ul class="uc-cards uc-cards-2">
-      {[p.simple, p.careful].map((path, i) => (
-        <li class="uc-card">
+    <ul class="uc-access">
+      {access.map(({ path, prompt, id, allowed }) => (
+        <li>
+          <ul>
+            {p.projects.map((project, i) => (
+              <li class:list={[i >= allowed && "is-off"]}>{project}</li>
+            ))}
+          </ul>
           <h3>
             <HeadingText text={path.title} />
           </h3>
           <p>
             <HeadingText text={path.body} />
           </p>
-          <Prompt
-            id={i === 0 ? "ai-ssh-prompt" : "ai-token-prompt"}
-            text={i === 0 ? t.prompt : p.careful.prompt}
-            class="mt-6"
-          />
+          <Prompt id={id} text={prompt} />
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="same">
-    <Heading id="same" title={t.same.title} />
-    <p class="lead mt-6 max-w-[48rem]">
-      <HeadingText text={t.same.body} />
-    </p>
-    <SameConfig left={t.same.left} center={t.same.center} right={t.same.right} />
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="asks">
-    <Heading id="asks" title={t.asks.title} />
-    <dl class="uc-rows">
-      {t.asks.rows.map(([k, v]) => (
-        <div class="uc-row">
-          <dt>{k}</dt>
-          <dd>
-            <HeadingText text={v} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="alerts">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="alerts" title={t.alerts.title} accent={t.alerts.accent} />
-        <p class="lead mt-6">
-          <HeadingText text={t.alerts.body} />
-        </p>
-        <p class="mt-8">
-          <a href={docsUrl(locale, "zeabur", "cluster/notifications")} class="more">
-            {t.alerts.link}
-            <Icon name="arrow_right" class="go" />
-          </a>
-        </p>
-      </div>
-      <Shot id="notify-channel-add" alt={t.alerts.alt} />
-    </div>
-  </section>
+  <div class="wrap uc-section uc-plates reveal">
+    <Plate id="same" title={t.same.title} body={t.same.body} tone="violet">
+      <Crop id="service-compute" alt={t.same.alt} box={[48, 210, 960, 480]} />
+    </Plate>
+    <Plate
+      id="alerts"
+      title={t.alerts.title}
+      body={t.alerts.body}
+      link={{ href: docsUrl(locale, "zeabur", "cluster/notifications"), text: t.alerts.link }}
+    >
+      <Crop id="notify-channel-add" alt={t.alerts.alt} box={[60, 700, 1000, 300]} />
+    </Plate>
+  </div>
 </UseCasePage>

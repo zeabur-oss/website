@@ -1,12 +1,14 @@
 ---
-// A use-case page: the site frame, then the page, a link to the install prompts, then links to
-// three other use cases.
+// A use-case page: the site frame, then the page, the install prompt, and three other use cases.
 import "./use-cases.css"
 import Site from "../layouts/Site.astro"
+import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
+import AiEntry from "../landing/AiEntry.astro"
+import { landingCopy } from "../landing/copy.ts"
 import { productUrl, siteLocale } from "../lib/urls.ts"
 import Heading from "./Heading.astro"
-import { hubCopy, useCaseUrl, type UseCasePage } from "./list.ts"
+import { hubCopy, useCasesUrl, useCaseUrl, type UseCasePage } from "./list.ts"
 
 interface Props {
   page: UseCasePage
@@ -28,23 +30,47 @@ const hub = hubCopy[locale]
   image={`/og/use-cases/${page}/${locale}.png`}
   schema={schema}
 >
-  <slot />
-  <section class="wrap uc-section reveal" aria-labelledby="install-cta">
-    <Heading id="install-cta" title={hub.cta.title} />
-    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-8">
-      {hub.cta.link}
-      <Icon name="arrow_right" class="go" />
-    </a>
-  </section>
-  <section class="wrap uc-section reveal" aria-labelledby="related-title">
-    <Heading id="related-title" title={hub.related} />
-    <div class="uc-related">
-      {related.map((id) => (
-        <a href={useCaseUrl(locale, id)}>
-          <b>{hub.cards[id].title}</b>
-          <span>{hub.cards[id].line}</span>
+  <div class="uc-page">
+    <slot />
+    <section class="wrap uc-section uc-related reveal" aria-labelledby="related-title">
+      <Heading id="related-title" title={hub.related} />
+      <div>
+        <ul class="uc-index">
+          {related.map((id) => (
+            <li>
+              <a href={useCaseUrl(locale, id)}>
+                <b>
+                  <HeadingText text={hub.cards[id].title} />
+                </b>
+                <span>
+                  <HeadingText text={hub.cards[id].line} />
+                </span>
+                <Icon name="arrow_right" class="go" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={useCasesUrl(locale)} class="more">
+          {hub.all}
+          <Icon name="arrow_right" class="go" />
         </a>
-      ))}
-    </div>
-  </section>
+      </div>
+    </section>
+    <section class="uc-close tone-ink" aria-labelledby="install-cta">
+      <div class="wrap reveal">
+        <Heading id="install-cta" title={hub.cta.title} />
+        <AiEntry
+          id={`${page}-install`}
+          prompt={landingCopy[locale].hero.prompt}
+          kind="install"
+          primary
+        >
+          <a href={`${productUrl(locale, "zeabur")}#start`} class="button">
+            {hub.cta.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </AiEntry>
+      </div>
+    </section>
+  </div>
 </Site>

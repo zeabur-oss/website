@@ -87,11 +87,11 @@
   --gutter: 1rem;
   --section-space: 4rem;
 
-  --fs-mega: clamp(3rem, 1.4rem + 6.4vw, 7.5rem);
-  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
-  --fs-h2: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --fs-mega: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
   --fs-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
-  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
   --fs-label: 0.75rem;
   /* Posts and docs pages. */
   --measure: 44rem;
@@ -319,6 +319,79 @@
     padding-inline: 0.875rem;
     border-radius: 0.3125rem;
     font-size: var(--text-sm);
+  }
+
+  /* The colour behind a use case. */
+  .tone-violet {
+    --tone: var(--violet);
+  }
+  .tone-orange {
+    --tone: var(--orange);
+  }
+  .tone-blue {
+    --tone: #326ce5;
+  }
+  .tone-ink {
+    --tone: rgb(var(--zGray-900));
+  }
+  :root[data-theme="dark"] .tone-ink {
+    --tone: rgb(var(--zGray-950));
+  }
+
+  /* A use case's picture, cut off at the bottom of its block. */
+  .case-thumb {
+    display: block;
+    overflow: hidden;
+  }
+  .case-thumb.is-block {
+    height: 9rem;
+    padding: 1.25rem 0 0 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--tone);
+  }
+  .case-thumb > span {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: #fff;
+  }
+  .case-thumb.is-block > span {
+    border-radius: 0.5rem 0 0;
+  }
+  .case-thumb img {
+    display: block;
+    max-width: none;
+    height: auto;
+  }
+
+  /* The use-case menu: a picture, the problem, then what answers it. */
+  .case-menu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-panel .case-menu a {
+    display: block;
+    padding: 0;
+    font-weight: 400;
+  }
+  .menu-panel .case-menu a:hover {
+    background: none;
+    color: var(--site-accent);
+  }
+  .case-menu b {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .case-menu b + span {
+    display: block;
+    margin-top: 0.25rem;
+    line-height: 1.65;
+    color: var(--site-muted);
   }
 
   /* A product's icon on a small square. */

@@ -1,0 +1,34 @@
+---
+// Server sizes, one block per GB of memory.
+import HeadingText from "../components/HeadingText.astro"
+import type { HostsCopy } from "./copy/hosts.ts"
+
+interface Props {
+  t: HostsCopy["sizes"]
+}
+const { t } = Astro.props
+---
+
+<div class="uc-memory">
+  <div class="uc-memory-text">
+    <h2>
+      <HeadingText text={t.title} />
+    </h2>
+    <p>{t.disk}</p>
+  </div>
+  <ul>
+    {t.items.map((item, i) => (
+      <li class:list={[i === 1 && "is-pick"]}>
+        <div aria-hidden="true">
+          {Array.from({ length: Number.parseInt(item.size) }, () => (
+            <i />
+          ))}
+        </div>
+        <strong>{item.size}</strong>
+        <span>
+          <HeadingText text={item.use} />
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>

@@ -14,7 +14,7 @@ export type AiCopy = PageBase & {
     simple: AiPath
     careful: AiPath & { prompt: string }
   }
-  same: { title: string; body: string; left: string; center: [string, string]; right: string }
+  same: { title: string; body: string; alt: string }
   asks: { title: string; rows: [string, string][] }
   alerts: { title: string; accent: string; body: string; alt: string; link: string }
 }
@@ -52,9 +52,7 @@ const zhTW: AiCopy = {
   same: {
     title: "面板和 Claude Code 改的是同一份設定",
     body: "在面板改了環境變數，Claude Code 查得到；Claude Code 改了副本數，面板也會顯示，不用另外教它 Zeabur 怎麼用。",
-    left: "Zeabur 面板",
-    center: ["Kubernetes", "同一份設定"],
-    right: "Claude Code",
+    alt: "web 的運算資源設定：副本數是 2",
   },
   asks: {
     title: "部署、查錯和升級，用講的就可以",
@@ -107,9 +105,7 @@ const zhCN: AiCopy = {
   same: {
     title: "面板和 Claude Code 改的是同一份配置",
     body: "在面板改了环境变量，Claude Code 能查到；Claude Code 改了副本数，面板也会显示，不用另外教它 Zeabur 怎么用。",
-    left: "Zeabur 面板",
-    center: ["Kubernetes", "同一份配置"],
-    right: "Claude Code",
+    alt: "web 的计算资源设置：副本数是 2",
   },
   asks: {
     title: "部署、排查和升级，直接说就可以",
@@ -162,9 +158,7 @@ const en: AiCopy = {
   same: {
     title: "The dashboard and Claude Code edit the same config",
     body: "Change an environment variable in the dashboard and Claude Code sees it; change the replica count with Claude Code and the dashboard shows it.",
-    left: "Zeabur dashboard",
-    center: ["Kubernetes", "Same configuration"],
-    right: "Claude Code",
+    alt: "Compute settings for web, with 2 replicas",
   },
   asks: {
     title: "Ask in plain language",

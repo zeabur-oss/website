@@ -8,7 +8,6 @@ export type FromCloudCopy = PageBase & {
   guide: string
   why: {
     title: string
-    /** In the order of the drawings: your data, no fees, the same way of deploying, AI moves it. */
     items: [Item, Item, Item, Item]
   }
   /** What each thing on the old platform becomes. */

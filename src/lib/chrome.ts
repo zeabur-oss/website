@@ -33,8 +33,6 @@ type Chrome = {
     components: string
     allInstalls: string
     /** The use-case menu's two columns. */
-    scenarios: string
-    features: string
   }
   /** `short` fits the docs sidebar's product menu in two lines. */
   products: Record<ProductId, { short: string }>
@@ -68,8 +66,6 @@ const zhTW: Chrome = {
     install: "安裝",
     components: "元件",
     allInstalls: "所有安裝方式",
-    scenarios: "使用情境",
-    features: "功能",
   },
   products: {
     zeabur: {
@@ -124,8 +120,6 @@ const zhCN: Chrome = {
     install: "安装",
     components: "组件",
     allInstalls: "所有安装方式",
-    scenarios: "使用场景",
-    features: "功能",
   },
   products: {
     zeabur: {
@@ -180,8 +174,6 @@ const en: Chrome = {
     install: "Install",
     components: "Components",
     allInstalls: "All ways to install",
-    scenarios: "Use cases",
-    features: "Features",
   },
   products: {
     zeabur: {

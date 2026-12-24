@@ -457,8 +457,8 @@
   min-width: 0;
 }
 .case h3 {
-  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.875rem);
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  line-height: 1.3;
 }
 .case-shots {
   position: relative;
@@ -1101,4 +1101,8 @@
   .home-faq dl > div {
     grid-template-columns: 24rem minmax(0, 1fr);
   }
+}
+.cases-more {
+  justify-self: start;
+  margin-top: 2.5rem;
 }

@@ -1,13 +1,19 @@
 ---
+// The top of a use-case page: the title beside the lead and its action, then the page's own picture
+// in the `stage` slot, on a full-width colour.
 import HeadingText from "../components/HeadingText.astro"
+import type { Tone } from "./list.ts"
 
 interface Props {
   title: string
   /** The line after the title, in the accent colour. */
   accent: string
   lead: string
+  tone: Tone
+  /** `over` lets the picture start above the colour; `in` keeps it inside. */
+  stage?: "over" | "in"
 }
-const { title, accent, lead } = Astro.props
+const { title, accent, lead, tone, stage = "in" } = Astro.props
 ---
 
 <section class="wrap uc-hero">
@@ -17,22 +23,15 @@ const { title, accent, lead } = Astro.props
       <HeadingText text={accent} />
     </span>
   </h1>
-  {Astro.slots.has("aside") ? (
-    <div class="uc-hero-split">
-      <div>
-        <p class="lead">
-          <HeadingText text={lead} />
-        </p>
-        <slot />
-      </div>
-      <slot name="aside" />
-    </div>
-  ) : (
-    <>
-      <p class="lead">
-        <HeadingText text={lead} />
-      </p>
-      <slot />
-    </>
-  )}
+  <div class="uc-hero-side">
+    <p class="lead">
+      <HeadingText text={lead} />
+    </p>
+    <slot />
+  </div>
 </section>
+<div class:list={["uc-stage", `is-${stage}`, `tone-${tone}`]}>
+  <div class="wrap">
+    <slot name="stage" />
+  </div>
+</div>

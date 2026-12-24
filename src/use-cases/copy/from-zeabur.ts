@@ -3,15 +3,6 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 
 type Item = { title: string; body: string }
 
-/** The same three situations on each option. */
-export type ThreeWaysCopy = {
-  cols: {
-    name: string
-    how: string
-    rows: { what: string; state: "yes" | "no" | "also"; text: string }[]
-  }[]
-}
-
 /** The words inside the picture of a Nuphos chat. */
 export type NuphosMockCopy = {
   bot: string
@@ -30,9 +21,8 @@ export type FromZeaburCopy = PageBase & {
   prompt: string
   why: {
     title: string
-    /** In the order of the drawings: your data, no fees, the same way of working, AI moves it. */
     items: [Item, Item, Item, Item]
-    /** What works the same way, as tags under the third item. */
+    /** What works the same way. */
     same: string[]
   }
   compare: {
@@ -41,7 +31,6 @@ export type FromZeaburCopy = PageBase & {
     head: [string, string, string, string]
     rows: [string, string, string, string][]
     note: string
-    ways: ThreeWaysCopy
   }
   steps: { title: string; items: Item[]; you: string }
   nuphos: { title: string; body: string; link: string; mock: NuphosMockCopy }
@@ -113,45 +102,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Render、Railway、Fly.io", "平台的主機", "平台", "平台的面板和 CLI"],
       ],
       note: "Zeabur 開源版不另外存一份平台資料，面板、kubectl 和 AI 工具改的都是你主機上同一份設定，所以不用面板了，網站照樣開得起來。",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur 開源版",
-            how: "服務用業界通用的 Kubernetes 格式存在你的主機上，不綁在面板裡",
-            rows: [
-              { what: "不用面板了", state: "yes", text: "網站照樣開得起來" },
-              {
-                what: "出問題時",
-                state: "yes",
-                text: "底層是 Kubernetes，用的人多，網路上找得到解法",
-              },
-              {
-                what: "交給 AI",
-                state: "yes",
-                text: "Claude Code、Codex 和 Nuphos 都懂 Kubernetes，直接就能接手",
-              },
-            ],
-          },
-          {
-            name: "Coolify、Dokploy",
-            how: "服務的設定存在平台自己的資料裡",
-            rows: [
-              { what: "不用面板了", state: "also", text: "網址要另外設定才連得到" },
-              { what: "出問題時", state: "yes", text: "查平台的文件和社群" },
-              { what: "交給 AI", state: "also", text: "AI 要先弄懂這個平台怎麼操作" },
-            ],
-          },
-          {
-            name: "Render、Railway、Fly.io",
-            how: "服務放在平台的主機上",
-            rows: [
-              { what: "不用平台了", state: "no", text: "要整個搬家，重新部署" },
-              { what: "出問題時", state: "yes", text: "主機的問題由平台處理" },
-              { what: "交給 AI", state: "also", text: "只能做平台開放的事" },
-            ],
-          },
-        ],
-      },
     },
     steps: {
       title: "AI 怎麼幫你搬",
@@ -288,41 +238,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Render、Railway、Fly.io", "平台的服务器", "平台", "平台的面板和 CLI"],
       ],
       note: "Zeabur 开源版不另外存一份平台数据，面板、kubectl 和 AI 工具改的都是你服务器上同一份配置，所以不用面板了，网站照样打得开。",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur 开源版",
-            how: "服务用业界通用的 Kubernetes 格式存在你的服务器上，不绑在面板里",
-            rows: [
-              { what: "不用面板了", state: "yes", text: "网站照样打得开" },
-              { what: "出问题时", state: "yes", text: "用的人多，网上能找到解决办法" },
-              {
-                what: "交给 AI",
-                state: "yes",
-                text: "Claude Code、Codex 和 Nuphos 都懂，直接就能接手",
-              },
-            ],
-          },
-          {
-            name: "Coolify、Dokploy",
-            how: "服务的配置存在平台自己的数据里",
-            rows: [
-              { what: "不用面板了", state: "also", text: "网址要另外配置才能访问" },
-              { what: "出问题时", state: "yes", text: "查平台的文档和社区" },
-              { what: "交给 AI", state: "also", text: "AI 要先搞懂这个平台怎么操作" },
-            ],
-          },
-          {
-            name: "Render、Railway、Fly.io",
-            how: "服务放在平台的服务器上",
-            rows: [
-              { what: "不用平台了", state: "no", text: "要整个迁走，重新部署" },
-              { what: "出问题时", state: "yes", text: "服务器的问题由平台处理" },
-              { what: "交给 AI", state: "also", text: "只能做平台开放的事" },
-            ],
-          },
-        ],
-      },
     },
     steps: {
       title: "AI 怎么帮你迁移",
@@ -469,57 +384,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ],
       ],
       note: "Zeabur OSS keeps no separate platform data. The dashboard, kubectl, and AI tools all edit the same settings on your server, so your site stays online even without the dashboard.",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur OSS",
-            how: "Your services sit on your server in Kubernetes, a format the whole industry uses, not inside the dashboard",
-            rows: [
-              { what: "Without the dashboard", state: "yes", text: "Your site stays online" },
-              {
-                what: "Troubleshooting",
-                state: "yes",
-                text: "Widely used standard, so answers are easy to find",
-              },
-              {
-                what: "AI tooling",
-                state: "yes",
-                text: "Claude Code, Codex, and Nuphos already know Kubernetes and can step in",
-              },
-            ],
-          },
-          {
-            name: "Coolify, Dokploy",
-            how: "Service settings live in the platform's own storage",
-            rows: [
-              {
-                what: "Without the panel",
-                state: "also",
-                text: "Domains need to be set up again",
-              },
-              {
-                what: "Troubleshooting",
-                state: "yes",
-                text: "Check the platform's docs and community",
-              },
-              {
-                what: "AI tooling",
-                state: "also",
-                text: "AI tools need context on how the platform works first",
-              },
-            ],
-          },
-          {
-            name: "Render, Railway, Fly.io",
-            how: "Your services sit on the platform's servers",
-            rows: [
-              { what: "If the platform closes", state: "no", text: "Move everything and redeploy" },
-              { what: "Troubleshooting", state: "yes", text: "The platform handles server issues" },
-              { what: "AI tooling", state: "also", text: "Limited to what the platform allows" },
-            ],
-          },
-        ],
-      },
     },
     steps: {
       title: "How the migration works",

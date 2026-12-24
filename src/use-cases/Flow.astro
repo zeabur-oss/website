@@ -1,0 +1,25 @@
+---
+// Steps in a row, joined by a line.
+import HeadingText from "../components/HeadingText.astro"
+
+interface Props {
+  steps: { title: string; body: string }[]
+}
+const { steps } = Astro.props
+---
+
+<ol class="uc-flow" style={`--steps: ${steps.length}`}>
+  {steps.map((s, i) => (
+    <li>
+      <span class="uc-flow-n" aria-hidden="true">
+        {i + 1}
+      </span>
+      <h3>
+        <HeadingText text={s.title} />
+      </h3>
+      <p>
+        <HeadingText text={s.body} />
+      </p>
+    </li>
+  ))}
+</ol>

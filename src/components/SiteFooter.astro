@@ -14,7 +14,7 @@ const columns = [
   { title: t.nav.product, links: nav.product.flatMap((g) => g.items).filter((i) => i.line) },
   {
     title: t.nav.useCases,
-    links: [...nav.useCases.scenarios.items, ...nav.useCases.features.items, nav.useCases.all],
+    links: [...nav.useCases.items, nav.useCases.all],
   },
   {
     title: t.footer.resources,

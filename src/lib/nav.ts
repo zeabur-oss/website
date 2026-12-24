@@ -1,7 +1,7 @@
 // The site's navigation, shared by the header, its small-screen menu and the footer.
 import { chrome } from "./chrome.ts"
 import { sitePages, type NavGroup, type SitePage } from "./site-pages.ts"
-import { hubCopy, useCaseUrl, useCasesUrl, type UseCasePage } from "../use-cases/list.ts"
+import { featured, hubCopy, useCaseUrl, useCasesUrl, type UseCasePage } from "../use-cases/list.ts"
 import { blogUrl, docsUrl, homeUrl, type SiteLocale } from "./urls.ts"
 
 type NavItem = {
@@ -48,23 +48,8 @@ export async function siteNav(locale: SiteLocale) {
     line: hub.cards[id].line,
     href: useCaseUrl(locale, id),
   })
-  // What a reader gets done, and the features that work in any of them.
   const useCases = {
-    scenarios: {
-      title: t.groups.scenarios,
-      items: [
-        card("small-team"),
-        card("coolify-dokploy"),
-        card("existing-cluster"),
-        card("from-cloud"),
-        card("from-zeabur"),
-        card("hosts"),
-      ] satisfies NavItem[],
-    },
-    features: {
-      title: t.groups.features,
-      items: [card("security"), card("high-availability"), card("ai")] satisfies NavItem[],
-    },
+    items: featured.map(({ page }) => card(page)),
     all: { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" } satisfies NavItem,
   }
   return {

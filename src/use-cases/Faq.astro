@@ -1,0 +1,26 @@
+---
+import HeadingText from "../components/HeadingText.astro"
+import Heading from "./Heading.astro"
+
+interface Props {
+  title: string
+  items: { q: string; a: string }[]
+}
+const { title, items } = Astro.props
+---
+
+<section class="wrap uc-section uc-faq reveal" aria-labelledby="faq">
+  <Heading id="faq" title={title} />
+  <dl>
+    {items.map((item) => (
+      <div>
+        <dt>
+          <HeadingText text={item.q} />
+        </dt>
+        <dd>
+          <HeadingText text={item.a} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

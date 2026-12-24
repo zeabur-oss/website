@@ -1,0 +1,36 @@
+---
+// Two replicas replaced one at a time: each new one takes traffic after its check passes, and only
+// then does an old one stop.
+interface Props {
+  t: { old: string; next: string; check: string; serving: string; result: string }
+}
+const { t } = Astro.props
+// From and to, in percent of the update.
+const rows: { name: string; check?: [number, number]; serving: [number, number]; isNew?: true }[] =
+  [
+    { name: `${t.old} 1`, serving: [0, 36] },
+    { name: `${t.old} 2`, serving: [0, 74] },
+    { name: `${t.next} 1`, check: [10, 32], serving: [32, 100], isNew: true },
+    { name: `${t.next} 2`, check: [48, 70], serving: [70, 100], isNew: true },
+  ]
+const span = ([from, to]: [number, number]) => `left: ${from}%; width: ${to - from}%`
+---
+
+<figure class="uc-rollout">
+  <div class="uc-rollout-rows" aria-hidden="true">
+    {rows.map((r) => (
+      <div class:list={["uc-rollout-row", r.isNew && "is-new"]}>
+        <span>{r.name}</span>
+        <div>
+          {r.check && (
+            <i class="is-check" style={span(r.check)}>
+              {t.check}
+            </i>
+          )}
+          <i style={span(r.serving)}>{t.serving}</i>
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption>{t.result}</figcaption>
+</figure>

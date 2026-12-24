@@ -3,22 +3,20 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
 import { coolifyDokployCopy } from "../../../use-cases/copy/coolify-dokploy.ts"
+import { useCaseUrl } from "../../../use-cases/list.ts"
+import Crop from "../../../use-cases/Crop.astro"
+import Faq from "../../../use-cases/Faq.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
-import Shot from "../../../use-cases/Shot.astro"
+import Plate from "../../../use-cases/Plate.astro"
+import Rollout from "../../../use-cases/Rollout.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
-import { useCaseUrl } from "../../../use-cases/list.ts"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = coolifyDokployCopy[locale]
+const [update, server, access, debug] = t.pains
 const ours = { en: "Zeabur OSS", "zh-TW": "Zeabur 開源版", "zh-CN": "Zeabur 开源版" }[locale]
-const fixes = [
-  { shot: "restart-review", href: docsUrl(locale, "zeabur", "configure/service-settings") },
-  { shot: "cluster-nodes", href: useCaseUrl(locale, "high-availability") },
-  { shot: "members-list", href: useCaseUrl(locale, "security") },
-  { shot: "service-problem", href: docsUrl(locale, "zeabur", "cluster/diagnosis") },
-]
 const schema = {
   "@type": "FAQPage",
   name: t.meta.title,
@@ -38,34 +36,82 @@ const schema = {
   related={["small-team", "high-availability", "security"]}
   schema={schema}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-10">
+  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="orange">
+    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large">
       {t.start}
       <Icon name="arrow_right" class="go" />
     </a>
+    <div slot="stage" class="uc-update">
+      <Rollout t={t.rollout} />
+      <Crop id="restart-review" alt={update.alt} box={[48, 48, 1024, 424]} eager />
+    </div>
   </Hero>
 
-  {t.pains.map((p, i) => (
-    <section class="wrap uc-section reveal" aria-labelledby={`pain-${i + 1}`}>
-      <div class:list={["uc-split items-center", i % 2 === 1 && "is-flipped"]}>
-        <div>
-          <Heading id={`pain-${i + 1}`} title={p.title} />
-          <p class="lead mt-6">
-            <HeadingText text={p.body} />
-          </p>
-          <a href={fixes[i]!.href} class="button mt-8">
-            {p.link}
+  <section class="wrap uc-section reveal" aria-labelledby="pain-1">
+    <div class="uc-split">
+      <Heading id="pain-1" title={update.title} />
+      <div>
+        <p class="lead">
+          <HeadingText text={update.body} />
+        </p>
+        <p class="mt-6">
+          <a href={docsUrl(locale, "zeabur", "configure/service-settings")} class="more">
+            {update.link}
             <Icon name="arrow_right" class="go" />
           </a>
-        </div>
-        <Shot id={fixes[i]!.shot} alt={p.alt} />
+        </p>
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
+
+  <div class="wrap uc-section uc-plates reveal">
+    <Plate
+      id="pain-2"
+      title={server.title}
+      body={server.body}
+      link={{ href: useCaseUrl(locale, "high-availability"), text: server.link }}
+      tone="ink"
+    >
+      <Crop
+        id="cluster-nodes"
+        alt={server.alt}
+        box={[40, 510, 1160, 520]}
+        narrow={[40, 510, 780, 520]}
+      />
+    </Plate>
+    <Plate
+      id="pain-3"
+      title={access.title}
+      body={access.body}
+      link={{ href: useCaseUrl(locale, "security"), text: access.link }}
+    >
+      <Crop
+        id="members-list"
+        alt={access.alt}
+        box={[108, 260, 1420, 540]}
+        narrow={[108, 260, 1120, 540]}
+      />
+    </Plate>
+    <Plate
+      id="pain-4"
+      title={debug.title}
+      body={debug.body}
+      link={{ href: docsUrl(locale, "zeabur", "cluster/diagnosis"), text: debug.link }}
+      tone="violet"
+      wide
+    >
+      <Crop
+        id="service-problem"
+        alt={debug.alt}
+        box={[288, 376, 1500, 862]}
+        narrow={[288, 880, 840, 350]}
+      />
+    </Plate>
+  </div>
 
   <section class="wrap uc-section reveal" aria-labelledby="compare">
     <Heading id="compare" title={t.compare.title} />
-    <div class="uc-compare uc-three">
+    <div class="uc-table is-last-ours">
       <table>
         <thead>
           <tr>
@@ -79,32 +125,20 @@ const schema = {
           {t.compare.rows.map((row) => (
             <tr>
               <th scope="row">{row.what}</th>
-              {row.facts.map((f) => (
-                <td>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</td>
+              {row.facts.map((f, i) => (
+                <td data-name={["Coolify", "Dokploy", ours][i]}>
+                  {f.href ? <a href={f.href}>{f.text}</a> : f.text}
+                </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="mt-6 text-sm text-site-faint">
+    <p class="uc-note">
       <HeadingText text={t.compare.checked} />
     </p>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="faq">
-    <Heading id="faq" title={t.faq.title} />
-    <dl class="uc-rows">
-      {t.faq.items.map((item) => (
-        <div class="uc-row">
-          <dt>
-            <HeadingText text={item.q} />
-          </dt>
-          <dd>
-            <HeadingText text={item.a} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </section>
+  <Faq title={t.faq.title} items={t.faq.items} />
 </UseCasePage>

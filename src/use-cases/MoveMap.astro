@@ -1,0 +1,34 @@
+---
+// What each thing on the old platform becomes, one line per thing.
+import HeadingText from "../components/HeadingText.astro"
+
+interface Props {
+  head: [string, string]
+  rows: [string, string][]
+}
+const { head, rows } = Astro.props
+---
+
+<div class="uc-map">
+  <table>
+    <thead>
+      <tr>
+        {head.map((h) => (
+          <th scope="col">{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([from, to]) => (
+        <tr>
+          <th scope="row">
+            <HeadingText text={from} />
+          </th>
+          <td>
+            <HeadingText text={to} />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,37 @@
+---
+// A point with the part of the product that proves it. The picture runs off the plate's edge.
+import HeadingText from "../components/HeadingText.astro"
+import Icon from "../components/Icon.astro"
+import Heading from "./Heading.astro"
+import type { Tone } from "./list.ts"
+
+interface Props {
+  id: string
+  title: string
+  body: string
+  link?: { href: string; text: string }
+  tone?: Tone
+  /** The text beside the picture instead of above it. */
+  wide?: boolean
+}
+const { id, title, body, link, tone, wide } = Astro.props
+---
+
+<section class:list={["uc-plate", tone && `tone-${tone}`, wide && "is-wide"]} aria-labelledby={id}>
+  <div class="uc-plate-text">
+    <Heading id={id} title={title} />
+    <p>
+      <HeadingText text={body} />
+    </p>
+    {link && (
+      <a href={link.href} class="more">
+        {link.text}
+        <Icon name="arrow_right" class="go" />
+      </a>
+    )}
+    <slot name="text" />
+  </div>
+  <div class="uc-plate-shot">
+    <slot />
+  </div>
+</section>

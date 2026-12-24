@@ -19,12 +19,14 @@ interface Props {
 const { list } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const t = landingCopy[locale]
-// The tile on each case's screenshot, by doc page.
+// The tile on each case's screenshot, by use case or doc page.
 const icons: Record<string, [string, string]> = {
+  "small-team": ["group", "#6300FF"],
+  "coolify-dokploy": ["refresh_2", "#EE430E"],
+  "high-availability": ["server", "#19181B"],
+  "existing-cluster": ["layers", "#326CE5"],
   "configure/service-settings": ["refresh_2", "#6300FF"],
   "cluster/diagnosis": ["first_aid_kit", "#EE430E"],
-  "cluster/nodes": ["server", "#19181B"],
-  "install/existing-cluster": ["layers", "#326CE5"],
 }
 // The AI case shows the tools that run it instead of one tile.
 const tools = [
@@ -37,7 +39,7 @@ const tools = [
 {list.map((x) => {
   const main = x.main && shot(locale, x.main.id)
   const detail = shot(locale, x.detail.id)
-  const [icon, tile] = icons[x.slug] ?? ["arrow_right", "#6300FF"]
+  const [icon, tile] = icons[x.page ?? x.slug] ?? ["arrow_right", "#6300FF"]
   const href = x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)
   return (
     <article class="case">
