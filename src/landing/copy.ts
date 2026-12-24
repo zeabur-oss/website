@@ -53,7 +53,7 @@ export type LandingCopy = {
   }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; rows: [string[], string[], string[]] }
-  cases: { title: string; list: Case[] }
+  cases: { title: string; lead: string; list: Case[] }
   /** Who it is for, by what they run today. */
   who: { title: string }
   more: Case[]
@@ -110,10 +110,10 @@ export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][
 const zhTW: LandingCopy = {
   title: "Zeabur 開源版：給小型團隊的自架部署平台",
   description:
-    "接上 GitHub 專案或挑一個範本，就能把網站和服務部署到自己的主機，網域、HTTPS、資料庫和備份都在同一個面板上處理。Zeabur 開源版的原始碼採 Apache-2.0 授權。",
+    "用 Claude Code 或 Codex 把服務部署到自己的主機，再從面板看它改了什麼、服務為什麼出錯，網域、資料庫和備份也在同一個面板上處理。Zeabur 開源版的原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["把網站和服務\n部署到", "自己的主機", ""],
-    lead: "接上 GitHub 專案，或從範本挑 n8n 這類服務就能部署，加上網域後會自動設好 HTTPS。一台主機就能開始，也不用先學 Kubernetes。",
+    title: ["讓 AI 部署，\n", "你看得懂也管得動", ""],
+    lead: "用 Claude Code 或 Codex 把服務部署到你的主機，它改了什麼，在 Zeabur 開源版的面板上都看得到。服務出錯時，面板會寫出原因和處理方式。一台主機就能開始，也不用先學 Kubernetes。",
     install: "自己動手安裝",
     source: "GitHub",
     prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，把 Zeabur 開源版裝到我的主機上。
@@ -239,7 +239,8 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    title: "用 AI 工具部署、\n查問題和升級",
+    title: "Kubernetes 很適合\n交給 AI 操作",
+    lead: "AI 的權限可以只開放一個專案，格式寫錯的設定會直接被 Kubernetes 擋下，改壞了也能退回上一版。",
     list: [
       {
         title: "請 Claude Code 幫你部署和升級",
@@ -398,10 +399,10 @@ const zhTW: LandingCopy = {
 const zhCN: LandingCopy = {
   title: "Zeabur 开源版：给小型团队的自建部署平台",
   description:
-    "连接 GitHub 项目或选一个模板，就能把网站和服务部署到自己的服务器，域名、HTTPS、数据库和备份都在同一个面板上处理。Zeabur 开源版的源代码采用 Apache-2.0 许可。",
+    "用 Claude Code 或 Codex 把服务部署到自己的服务器，再从面板看它改了什么、服务为什么出错，域名、数据库和备份也在同一个面板上处理。Zeabur 开源版的源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["把网站和服务\n部署到", "自己的服务器", ""],
-    lead: "连接 GitHub 项目，或从模板里选 n8n 这类服务就能部署，绑定域名后会自动配好 HTTPS。一台服务器就能开始，也不用先学 Kubernetes。",
+    title: ["让 AI 部署，\n", "你看得懂也管得住", ""],
+    lead: "用 Claude Code 或 Codex 把服务部署到你的服务器，它改了什么，在 Zeabur 开源版的面板上都能看到。服务出错时，面板会写出原因和处理方式。一台服务器就能开始，也不用先学 Kubernetes。",
     install: "自己动手安装",
     source: "GitHub",
     prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，把 Zeabur 开源版装到我的服务器上。
@@ -524,7 +525,8 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    title: "用 AI 工具部署、\n排查问题和升级",
+    title: "Kubernetes 很适合\n交给 AI 操作",
+    lead: "AI 的权限可以只开放一个项目，格式写错的配置会直接被 Kubernetes 拦下，改坏了也能退回上一版。",
     list: [
       {
         title: "让 Claude Code 帮你部署和升级",
@@ -683,10 +685,10 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur OSS: self-hosted deployment on your own servers",
   description:
-    "Deploy from GitHub or a template to your own servers, with domains, HTTPS, databases, and backups in one dashboard. Zeabur OSS is Apache-2.0 licensed, with no license fee.",
+    "Deploy to your own servers with Claude Code or Codex, then see what changed and why a service failed. Domains, databases, and backups sit in the same dashboard. Zeabur OSS is Apache-2.0 licensed.",
   hero: {
-    title: ["Deploy apps to\n", "your own servers", ""],
-    lead: "Connect a GitHub repo or pick a template such as n8n. Add a domain, and HTTPS is set up for you. Start with one server, no Kubernetes experience needed.",
+    title: ["Let AI deploy,\n", "and see what it changed", ""],
+    lead: "Deploy to your own server with Claude Code or Codex, and see every change in the Zeabur OSS dashboard. When a service fails, the dashboard shows the cause and the fix. Start with one server, no Kubernetes experience needed.",
     install: "Read the install guide",
     source: "View on GitHub",
     prompt: `Read ${promptUrl("en", "vps-cluster")} and install Zeabur OSS on my server.
@@ -820,7 +822,8 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
     ],
   },
   cases: {
-    title: "Deploy, debug, and upgrade\nwith AI tools",
+    title: "Kubernetes works well\nwith AI agents",
+    lead: "Limit an agent to one project. Kubernetes rejects malformed configuration, and you can roll back a bad change.",
     list: [
       {
         title: "Deploy from Claude Code or Codex",

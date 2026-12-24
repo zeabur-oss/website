@@ -122,6 +122,18 @@ const crops: Record<
     </div>
   </div>
 
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="wrap cases-grid reveal">
+      <h2 id="cases-title" class="heavy cases-title">
+        <Lines text={t.cases.title} />
+      </h2>
+      <p class="lead cases-lead">
+        <HeadingText text={t.cases.lead} />
+      </p>
+      <CaseList list={t.cases.list} />
+    </div>
+  </section>
+
   <section class="wrap intro reveal" aria-labelledby="intro-title">
     <h2 id="intro-title" class="heavy">
       <Lines text={t.intro.title} />
@@ -228,15 +240,6 @@ const crops: Record<
       </ul>
     </div>
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
-  </section>
-
-  <section class="cases" aria-labelledby="cases-title">
-    <div class="wrap cases-grid reveal">
-      <h2 id="cases-title" class="heavy cases-title">
-        <Lines text={t.cases.title} />
-      </h2>
-      <CaseList list={t.cases.list} />
-    </div>
   </section>
 
   <section class="wrap home-section home-faq reveal" aria-labelledby="faq-title">

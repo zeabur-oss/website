@@ -465,6 +465,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0 3.5rem;
 }
+.cases-lead {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+}
 .case {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
