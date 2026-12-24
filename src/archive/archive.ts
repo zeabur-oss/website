@@ -13,11 +13,22 @@ export const archiveUrl = (locale: SiteLocale) => `${localePrefix(locale)}/archi
 
 export const entrySlug = (entry: ArchiveEntry) => entry.id.split("/").slice(2).join("/")
 
+export const entrySection = (entry: ArchiveEntry) => entry.id.split("/")[0] as Section
+
 /** The calendar date in the front matter, such as 2026-09-22. */
 export const entryDate = (entry: ArchiveEntry) => entry.data.date.toISOString().slice(0, 10)
+
+const newestFirst = (a: ArchiveEntry, b: ArchiveEntry) =>
+  b.data.date.valueOf() - a.data.date.valueOf()
 
 /** A section's entries in one language, newest first. */
 export async function entriesOf(section: Section, locale: SiteLocale) {
   const entries = await getCollection("archive", ({ id }) => id.startsWith(`${section}/${locale}/`))
-  return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  return entries.sort(newestFirst)
+}
+
+/** Every entry in one language by year, newest first in each. */
+export async function entriesByYear(locale: SiteLocale) {
+  const all = await Promise.all(sectionIds.map((id) => entriesOf(id, locale)))
+  return Map.groupBy(all.flat().sort(newestFirst), (entry) => entryDate(entry).slice(0, 4))
 }

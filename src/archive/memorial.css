@@ -3,45 +3,37 @@
 
 /* ---------- contact ---------- */
 
+/* The last row of the timeline: the same line and columns as a year. */
 .archive-contact {
   display: grid;
-  gap: 0.75rem 4rem;
-  padding-block: clamp(3.5rem, 8vw, 7rem);
+  gap: 0.25rem clamp(3rem, 5vw, 5rem);
+  align-items: baseline;
+  padding-top: 2rem;
+  border-top: 1px solid var(--site-line-strong);
   scroll-margin-top: var(--header-height);
 }
-.archive-contact h2 {
-  max-width: 22em;
-  font-size: var(--fs-h3);
-  line-height: 1.5;
+.memorial .archive-contact h2 {
+  font-size: 1.0625rem;
+  line-height: 1.6;
   font-weight: 700;
 }
 .archive-contact a {
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 0.2em;
   min-height: 2.75rem;
-  font-size: clamp(1.375rem, 6.4vw, 3rem);
-  line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-.archive-contact a .icon {
   color: var(--site-accent);
-  font-size: 0.8em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.archive-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 @media (min-width: 1024px) {
   .archive-contact {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: center;
   }
-  .archive-contact a {
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
-  }
-}
-.archive-contact a:hover,
-.archive-contact a:focus-visible {
-  color: var(--site-accent);
 }
 
 /* ---------- memorial and timeline ---------- */
@@ -261,191 +253,82 @@
   }
 }
 
-/* ---------- article index ---------- */
+/* ---------- a year's full list ---------- */
 
-archive-index {
-  display: block;
-  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+.archive-year {
+  margin-bottom: 3rem;
+  border-block: 1px solid var(--site-line);
 }
-.archive-switch,
-.archive-years {
+.memorial .chapter:has(+ .archive-year) {
+  padding-bottom: 2rem;
+}
+.archive-year summary {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-}
-.archive-switch {
-  gap: clamp(1.5rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--site-line);
-}
-.archive-switch a {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  font-size: 1.0625rem;
   font-weight: 700;
-  font-size: clamp(1rem, 2vw, 1.4rem);
-  color: var(--site-muted);
-  padding-block: 0.875rem;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  list-style: none;
+  cursor: pointer;
 }
-.archive-switch small {
-  font-size: 0.7em;
+.archive-year summary::-webkit-details-marker {
+  display: none;
+}
+.archive-year summary small {
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-.archive-switch a[aria-current="true"] {
-  color: var(--site-accent);
-  border-color: currentColor;
-}
-.archive-switch a:hover,
-.archive-years a:not([aria-current="true"]):hover {
-  color: var(--site-accent);
-}
-/* Below the two-column layout the years sit under the collection tabs. */
-@media (max-width: 1023.98px) {
-  /* Year links land below both the header and the two rows of filters. */
-  .memorial .archive-group ul[id] {
-    scroll-margin-top: calc(var(--header-height) + 10rem);
-  }
-  .archive-years {
-    margin-top: 1.25rem;
-  }
-}
-.archive-years {
-  gap: 0.25rem;
-  margin-bottom: 1.25rem;
-}
-.archive-years a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.25rem;
-  padding-inline: 0.875rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
   color: var(--site-muted);
 }
-.archive-years a[aria-current="true"] {
-  background: var(--site-text);
-  color: var(--site-bg);
+.archive-year summary .icon {
+  margin-left: auto;
+  color: var(--site-faint);
+}
+.archive-year[open] summary .icon {
+  rotate: 180deg;
+}
+.archive-year summary:hover,
+.archive-year summary:hover .icon,
+.archive-entry:hover .entry-title,
+.archive-year li:target .entry-title {
+  color: var(--site-accent);
+}
+.archive-year ul {
+  padding-bottom: 1rem;
+}
+.archive-year li {
+  break-inside: avoid;
 }
 .archive-entry {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(6rem, auto) 1.25rem;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 1.25rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--site-line);
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
-.archive-group li:last-child .archive-entry {
-  border-bottom: 1px solid var(--site-line);
-}
-.archive-entry time,
-.entry-author {
+.archive-entry :is(time, .entry-section) {
+  font-size: 0.8125rem;
   color: var(--site-muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
 }
 .entry-title {
-  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
   font-weight: 600;
-  line-height: 1.45;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
-.entry-title:nth-last-child(2) {
-  grid-column: 2/4;
-}
-.entry-author {
-  text-align: right;
-}
-.archive-entry .icon {
-  grid-column: 4;
-  align-self: center;
-  color: var(--site-faint);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .archive-entry .icon {
-    transition: translate var(--transition-duration-fast) var(--ease-site);
-  }
-  .archive-entry:hover .icon {
-    translate: 3px 0;
-  }
-}
-.archive-entry:hover,
-.archive-entry:hover .icon {
-  color: var(--site-accent);
-}
-.memorial .archive-group,
-.memorial .archive-group :is(ul, li) {
-  scroll-margin-top: 10rem;
-}
-.memorial .archive-group li:target {
-  outline: none;
-}
-.memorial .archive-group li:target :is(.entry-title, time) {
-  color: var(--site-accent);
-}
-/* Wide screens keep the three collections beside the list, like the contents of a book. */
+/* Two columns, read down the first and then the second. */
 @media (min-width: 1024px) {
-  archive-index {
-    display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
-    column-gap: clamp(3rem, 6vw, 7rem);
-  }
-  .archive-switch {
-    grid-area: 1 / 1 / span 3;
-    align-self: start;
-    position: sticky;
-    top: calc(var(--header-height) + 2rem);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    border-bottom: 0;
-  }
-  .archive-switch a {
-    margin-bottom: 0;
-    padding-block: 0.25rem;
-    border-bottom: 0;
-    font-size: 1.75rem;
-    line-height: 1.3;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  .archive-switch small {
-    font-size: 0.875rem;
-    letter-spacing: 0;
-  }
-  archive-index > .archive-group {
-    grid-column: 2;
+  .archive-year ul {
+    columns: 2;
+    column-gap: clamp(3rem, 5vw, 5rem);
   }
 }
 @media (max-width: 767px) {
-  .archive-years a {
-    min-height: 2.75rem;
-    padding-inline: 0.75rem;
-  }
   .archive-entry {
-    grid-template-columns: auto 1fr auto;
-    gap: 0.375rem 1rem;
-    padding-block: 1.125rem;
-  }
-  .archive-entry time,
-  .entry-author {
-    font-size: 0.8125rem;
-    text-align: left;
-    grid-row: 1;
-  }
-  .entry-author {
-    grid-column: 2;
-  }
-  .archive-entry .icon {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .archive-entry .entry-title {
-    grid-column: 1/-1;
-    grid-row: 2;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0.25rem;
   }
 }

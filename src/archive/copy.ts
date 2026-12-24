@@ -3,6 +3,8 @@ import type { SiteLocale } from "../lib/urls.ts"
 type ArchiveCopy = {
   thanks: string
   contact: string
+  /** Opens the full list under a year. */
+  all: (year: string) => string
   /** Follows a section's name in the link back to the archive. */
   archive: string
   notice: { title: string; body: string; blog: string }
@@ -14,6 +16,7 @@ export const archiveCopy: Record<SiteLocale, ArchiveCopy> = {
   "zh-TW": {
     thanks: "謝謝你曾把專案交給 Zeabur。",
     contact: "對於原本的 Zeabur，有任何聯絡事項嗎？",
+    all: (year) => `${year} 年的所有文章`,
     archive: "封存",
     notice: {
       title: "Zeabur 託管版時期的文章",
@@ -25,6 +28,7 @@ export const archiveCopy: Record<SiteLocale, ArchiveCopy> = {
   "zh-CN": {
     thanks: "谢谢你曾把项目交给 Zeabur。",
     contact: "有关原来的 Zeabur，需要联系我们吗？",
+    all: (year) => `${year} 年的所有文章`,
     archive: "归档",
     notice: {
       title: "Zeabur 托管版时期的文章",
@@ -36,6 +40,7 @@ export const archiveCopy: Record<SiteLocale, ArchiveCopy> = {
   en: {
     thanks: "Thank you for giving your projects a home here.",
     contact: "Questions about the original Zeabur?",
+    all: (year) => `Everything from ${year}`,
     archive: "archive",
     notice: {
       title: "From Zeabur’s hosted edition",
