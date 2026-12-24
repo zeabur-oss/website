@@ -1,22 +1,21 @@
 ---
-// A sentence to paste into Claude Code or Codex.
+// A prompt behind a button, with an optional note under it.
 import HeadingText from "../components/HeadingText.astro"
-import CommandBlock from "../landing/CommandBlock.astro"
-import { landingCopy } from "../landing/copy.ts"
-import { siteLocale } from "../lib/urls.ts"
+import PromptToggle from "../landing/PromptToggle.astro"
 
 interface Props {
   id: string
   text: string
   note?: string
+  install?: boolean
+  primary?: boolean
   class?: string
 }
-const { id, text, note, class: className } = Astro.props
-const locale = siteLocale(Astro.currentLocale)
+const { id, text, note, install, primary, class: className } = Astro.props
 ---
 
 <div class:list={["uc-prompt", className]}>
-  <CommandBlock id={id} code={text} copy={landingCopy[locale].copy} wrap />
+  <PromptToggle id={id} text={text} install={install} primary={primary} />
   {note && (
     <p class="mt-3 text-sm text-site-faint">
       <HeadingText text={note} />

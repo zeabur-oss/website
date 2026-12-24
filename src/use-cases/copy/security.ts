@@ -40,9 +40,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "面對 ARTEX 這類把找目標、試漏洞、猜密碼都自動化的工具，Zeabur 開源版的預設設定先擋下其中幾招，其餘用可選元件和你的設定補上。",
     },
-    title: "每個請求都用你自己的權杖，",
-    accent: "面板被攻破也拿不到更多權限",
-    lead: "Zeabur 開源版的面板不存主機的 SSH 金鑰，本身也沒有叢集權限，就算面板被攻破也控制不了主機，部署的容器預設同樣碰不到主機。",
+    title: "面板不存 SSH 金鑰，",
+    accent: "本身也沒有叢集權限",
+    lead: "每個請求都用你自己的權杖執行，就算 Zeabur 開源版的面板被攻破也控制不了主機，部署的容器預設同樣碰不到主機。",
     stats: [
       {
         value: "2,900",
@@ -117,7 +117,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "攻破面板，拿它的權限",
-          "每個請求都帶你自己的權杖，由 Kubernetes 決定你能做什麼。Zeabur 的 ServiceAccount 沒有綁任何角色，面板被攻破，也拿不到你沒有的權限。",
+          "每個請求都帶你自己的權杖，由 Kubernetes 決定你能做什麼。Zeabur 開源版的 ServiceAccount 沒有綁任何角色，面板被攻破，也拿不到你沒有的權限。",
           "設計如此",
         ],
         [
@@ -157,7 +157,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "讓 AI 工具照安全文件檢查一遍",
       accent: "",
-      body: "把這段貼給 Claude Code 或 Codex，它會先列出要改的地方，等你同意才動手。",
+      body: "把提示詞貼給 Claude Code 或 Codex，它會先列出要改的地方，等你同意才動手。",
       prompt:
         "讀 {doc}，幫我加固我的主機和 Zeabur 開源版。\n先列出要改的地方和原因，等我說好再改。",
     },
@@ -169,9 +169,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 这类工具把找目标、试漏洞、猜密码自动化。Zeabur 开源版的默认设置先挡住其中几招，其余用可选组件和你的设置补上。",
     },
-    title: "每个请求都用你自己的令牌，",
-    accent: "面板被攻破也拿不到更多权限",
-    lead: "Zeabur 开源版的面板不保存服务器的 SSH 密钥，也没有自己的权限，就算面板被攻破也拿不到服务器，部署的容器默认也碰不到服务器。",
+    title: "面板不保存 SSH 密钥，",
+    accent: "本身也没有集群权限",
+    lead: "每个请求都用你自己的令牌执行，就算 Zeabur 开源版的面板被攻破也控制不了服务器，部署的容器默认同样碰不到服务器。",
     stats: [
       {
         value: "2,900",
@@ -246,7 +246,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "攻破面板，拿它的权限",
-          "每个请求都带着你自己的令牌，由 Kubernetes 决定你能做什么。Zeabur 的 ServiceAccount 没有绑定任何角色，面板被攻破，也拿不到你没有的权限。",
+          "每个请求都带着你自己的令牌，由 Kubernetes 决定你能做什么。Zeabur 开源版的 ServiceAccount 没有绑定任何角色，面板被攻破，也拿不到你没有的权限。",
           "设计如此",
         ],
         [
@@ -286,7 +286,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "让 AI 工具按安全文档检查一遍",
       accent: "",
-      body: "把这段粘贴给 Claude Code 或 Codex，它会先列出要改的地方，等你同意才动手。",
+      body: "把提示词粘贴给 Claude Code 或 Codex，它会先列出要改的地方，等你同意才动手。",
       prompt:
         "读 {doc}，帮我加固我的服务器和 Zeabur 开源版。\n先列出要改的地方和原因，等我同意再改。",
     },
@@ -300,7 +300,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     },
     title: "A compromised dashboard",
     accent: "can't reach your servers",
-    lead: "Every request uses your own token. Zeabur OSS holds no SSH keys or permissions of its own, and deployed containers can't reach your servers by default.",
+    lead: "Every request uses your own token. Zeabur OSS holds no SSH keys or permissions of its own, and deployed containers can't access the host by default.",
     stats: [
       {
         value: "2,900",
@@ -365,7 +365,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       ],
     },
     table: {
-      title: "Common attacks and default defenses",
+      title: "Common attacks",
       accent: "Most are blocked on install",
       rows: [
         [
@@ -419,7 +419,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "Audit your setup with AI",
       accent: "",
-      body: "Paste this into Claude Code or Codex to check your servers and cluster against the security docs. It lists what to change and waits for your approval.",
+      body: "Paste the prompt into Claude Code or Codex to check your servers and cluster against the security docs. It lists what to change and waits for your approval.",
       prompt:
         "Read {doc} and help me harden my servers and Zeabur OSS.\nList what to change and why first. Wait for my OK before you change anything.",
     },

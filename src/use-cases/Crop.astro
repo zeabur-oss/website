@@ -1,0 +1,32 @@
+---
+// Part of a product screenshot at its own size or smaller. A box is [x, y, width, height] in image
+// pixels; screenshots are taken at twice the pixel density, so half the pixels is full size.
+import { anyShot } from "../landing/shots.ts"
+import { siteLocale } from "../lib/urls.ts"
+
+type Box = [number, number, number, number]
+interface Props {
+  id: string
+  alt: string
+  box: Box
+  /** The part to show on small screens, where the whole box would be too small to read. */
+  narrow?: Box
+  eager?: boolean
+  class?: string
+}
+const { id, alt, box, narrow = box, eager, class: className } = Astro.props
+const img = anyShot(siteLocale(Astro.currentLocale), id)
+const vars = (prefix: string, [x, y, w, h]: Box) =>
+  `--${prefix}-width: ${w / 2}px; --${prefix}-ratio: ${w} / ${h}; --${prefix}-img: ${(img.width / w) * 100}%; --${prefix}-left: ${(-x / w) * 100}%; --${prefix}-top: ${(-y / h) * 100}%`
+---
+
+<div class:list={["uc-crop", className]} style={`${vars("wide", box)}; ${vars("narrow", narrow)}`}>
+  <img
+    src={img.src}
+    alt={alt}
+    width={img.width / 2}
+    height={img.height / 2}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</div>

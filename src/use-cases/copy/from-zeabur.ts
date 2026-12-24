@@ -3,15 +3,6 @@ import { docsMarkdown, type PageBase } from "../page-copy.ts"
 
 type Item = { title: string; body: string }
 
-/** The same three situations on each option. */
-export type ThreeWaysCopy = {
-  cols: {
-    name: string
-    how: string
-    rows: { what: string; state: "yes" | "no" | "also"; text: string }[]
-  }[]
-}
-
 /** The words inside the picture of a Nuphos chat. */
 export type NuphosMockCopy = {
   bot: string
@@ -30,9 +21,8 @@ export type FromZeaburCopy = PageBase & {
   prompt: string
   why: {
     title: string
-    /** In the order of the drawings: your data, no fees, the same way of working, AI moves it. */
-    items: [Item, Item, Item, Item]
-    /** What works the same way, as tags under the third item. */
+    items: Item[]
+    /** What works the same way. */
     same: string[]
   }
   compare: {
@@ -41,7 +31,6 @@ export type FromZeaburCopy = PageBase & {
     head: [string, string, string, string]
     rows: [string, string, string, string][]
     note: string
-    ways: ThreeWaysCopy
   }
   steps: { title: string; items: Item[]; you: string }
   nuphos: { title: string; body: string; link: string; mock: NuphosMockCopy }
@@ -67,7 +56,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "讀 {doc}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。",
     ),
     why: {
-      title: "操作和以前一樣，主機和資料歸你管",
+      title: "搬家後的資料和費用",
       items: [
         {
           title: "資料在你自己的主機上",
@@ -76,14 +65,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         {
           title: "不收平台費，也不照用量計費",
           body: "Zeabur 開源版免費使用，你只需要直接付主機和備份儲存空間的費用給選好的服務商。",
-        },
-        {
-          title: "用法和以前一樣",
-          body: "一樣用專案管理服務，搬家時會在新主機上把服務重建起來。",
-        },
-        {
-          title: "交給 AI 搬家，動手前都會先問你",
-          body: "把上面那段話貼給 Claude Code 或 Codex，它會照搬家指南一步步處理，主機付款由你在服務商頁面親自完成，每次改動新主機前也會先問你。",
         },
       ],
       same: [
@@ -112,46 +93,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Coolify、Dokploy", "Docker", "平台自己的資料", "平台的面板和 API"],
         ["Render、Railway、Fly.io", "平台的主機", "平台", "平台的面板和 CLI"],
       ],
-      note: "Zeabur 開源版不另外存一份平台資料，面板、kubectl 和 AI 工具改的都是你主機上同一份設定，所以不用面板了，網站照樣開得起來。",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur 開源版",
-            how: "服務用業界通用的 Kubernetes 格式存在你的主機上，不綁在面板裡",
-            rows: [
-              { what: "不用面板了", state: "yes", text: "網站照樣開得起來" },
-              {
-                what: "出問題時",
-                state: "yes",
-                text: "底層是 Kubernetes，用的人多，網路上找得到解法",
-              },
-              {
-                what: "交給 AI",
-                state: "yes",
-                text: "Claude Code、Codex 和 Nuphos 都懂 Kubernetes，直接就能接手",
-              },
-            ],
-          },
-          {
-            name: "Coolify、Dokploy",
-            how: "服務的設定存在平台自己的資料裡",
-            rows: [
-              { what: "不用面板了", state: "also", text: "網址要另外設定才連得到" },
-              { what: "出問題時", state: "yes", text: "查平台的文件和社群" },
-              { what: "交給 AI", state: "also", text: "AI 要先弄懂這個平台怎麼操作" },
-            ],
-          },
-          {
-            name: "Render、Railway、Fly.io",
-            how: "服務放在平台的主機上",
-            rows: [
-              { what: "不用平台了", state: "no", text: "要整個搬家，重新部署" },
-              { what: "出問題時", state: "yes", text: "主機的問題由平台處理" },
-              { what: "交給 AI", state: "also", text: "只能做平台開放的事" },
-            ],
-          },
-        ],
-      },
+      note: "就算不用面板，網站照樣開得起來。面板、kubectl 和 AI 工具改的都是你主機上同一份設定，Zeabur 開源版不另外存一份平台資料。",
     },
     steps: {
       title: "AI 怎麼幫你搬",
@@ -174,7 +116,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     nuphos: {
       title: "不想自己維護主機？",
-      body: "Nuphos 原生支援 Zeabur 開源版，綁定雲端帳號後會由 AI SRE 處理主機問題並回報經過；每次改動主機前都會先等你核准，團隊成員也能加入共用同一個 AI SRE。",
+      body: "綁定雲端帳號後，Nuphos 的 AI SRE 會處理 Zeabur 開源版的主機問題並回報經過，每次改動前都先等你核准，整個團隊也能共用。",
       link: "認識 Nuphos",
       mock: {
         bot: "Server Manager",
@@ -193,6 +135,14 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常見問題",
       items: [
         {
+          q: "搬家時網站會暫停嗎？",
+          a: "會短暫中斷。等新主機上的服務都測試好才開始切換，中斷的時間就是最後一次資料同步，再加上 DNS 生效的時間。",
+        },
+        {
+          q: "資料庫和磁碟的資料會一起搬嗎？",
+          a: "會，你選好要搬的服務後，AI 就會匯出這些服務的資料庫和磁碟資料並在新主機上還原，等測試過、你也確認後才切換。",
+        },
+        {
           q: "Zeabur 開源版只能用來搬以前的 Zeabur 專案嗎？",
           a: "不只如此，Zeabur 開源版是一般的部署面板，新專案可以直接從 Git、映像檔或範本部署，從其他平台搬來的服務也一樣適用。",
         },
@@ -202,7 +152,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "自架和雲端平台，長期用哪個划算？",
-          a: "因為 Zeabur 開源版不收平台費也沒有用量計費，自架的花費主要是主機、備份儲存空間和你自己維護主機的時間，雲端平台則是把主機維護一起算進費用裡。",
+          a: "自架只要付主機和備份儲存空間的錢，外加自己維護的時間；雲端平台則是把維護成本一起算進費用裡。",
         },
         {
           q: "Zeabur 開源版可以裝在哪些主機商？",
@@ -210,19 +160,11 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "主機要多大？",
-          a: "新主機的記憶體要夠放服務在以前的 Zeabur 上的用量，再多留一些給 K3s 和 Zeabur 開源版，如果要從 Git 建置則至少要 4 GiB；磁碟空間除了要搬過來的資料外，至少再空出 30 GiB 並留些餘裕。",
+          a: "新主機的記憶體要夠應付原本的服務用量，再多留一些給 K3s 和 Zeabur 開源版，如果要從 Git 建置則至少要 4 GiB；磁碟空間除了要搬過來的資料外，至少再空出 30 GiB 並留些餘裕。",
         },
         {
           q: "自架要自己負責哪些維護？",
           a: "主要有新版本升級和在面板上設定備份這兩件事，升級可以交給 Claude Code 或 Codex 照文件做，遇到像硬碟快滿這類主機問題也能交給 Nuphos，而且它處理前都會先問你。",
-        },
-        {
-          q: "搬家時網站會暫停嗎？",
-          a: "會暫停一下，但要等新主機上的服務都測試好才開始切換，實際暫停的時間就是停掉舊服務後做最後一次資料同步，再加上 DNS 生效的時間。",
-        },
-        {
-          q: "資料庫和磁碟的資料會一起搬嗎？",
-          a: "會，你選好要搬的服務後，AI 就會匯出這些服務的資料庫和磁碟資料並在新主機上還原，等測試過、你也確認後才切換。",
         },
       ],
     },
@@ -242,7 +184,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "读 {doc}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。",
     ),
     why: {
-      title: "操作和以前一样，服务器和数据归你管",
+      title: "迁移后的数据和费用",
       items: [
         {
           title: "数据在你自己的服务器上",
@@ -251,14 +193,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         {
           title: "不收平台费，也不按用量计费",
           body: "Zeabur 开源版免费使用，你只需直接向所选的云服务商支付服务器和备份存储费用。",
-        },
-        {
-          title: "用法和以前一样",
-          body: "一样用项目管理服务，迁移时会在新服务器上把服务重建起来。",
-        },
-        {
-          title: "交给 AI 迁移，动手前都会先问你",
-          body: "把上面那段话粘贴给 Claude Code 或 Codex，它会按迁移指南一步步处理，服务器付款由你在云服务商页面亲自完成，每次改动新服务器前也会先问你。",
         },
       ],
       same: [
@@ -287,42 +221,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         ["Coolify、Dokploy", "Docker", "平台自己的数据", "平台的面板和 API"],
         ["Render、Railway、Fly.io", "平台的服务器", "平台", "平台的面板和 CLI"],
       ],
-      note: "Zeabur 开源版不另外存一份平台数据，面板、kubectl 和 AI 工具改的都是你服务器上同一份配置，所以不用面板了，网站照样打得开。",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur 开源版",
-            how: "服务用业界通用的 Kubernetes 格式存在你的服务器上，不绑在面板里",
-            rows: [
-              { what: "不用面板了", state: "yes", text: "网站照样打得开" },
-              { what: "出问题时", state: "yes", text: "用的人多，网上能找到解决办法" },
-              {
-                what: "交给 AI",
-                state: "yes",
-                text: "Claude Code、Codex 和 Nuphos 都懂，直接就能接手",
-              },
-            ],
-          },
-          {
-            name: "Coolify、Dokploy",
-            how: "服务的配置存在平台自己的数据里",
-            rows: [
-              { what: "不用面板了", state: "also", text: "网址要另外配置才能访问" },
-              { what: "出问题时", state: "yes", text: "查平台的文档和社区" },
-              { what: "交给 AI", state: "also", text: "AI 要先搞懂这个平台怎么操作" },
-            ],
-          },
-          {
-            name: "Render、Railway、Fly.io",
-            how: "服务放在平台的服务器上",
-            rows: [
-              { what: "不用平台了", state: "no", text: "要整个迁走，重新部署" },
-              { what: "出问题时", state: "yes", text: "服务器的问题由平台处理" },
-              { what: "交给 AI", state: "also", text: "只能做平台开放的事" },
-            ],
-          },
-        ],
-      },
+      note: "就算不用面板，网站照样打得开。面板、kubectl 和 AI 工具改的都是你服务器上同一份配置，Zeabur 开源版不另外存一份平台数据。",
     },
     steps: {
       title: "AI 怎么帮你迁移",
@@ -345,7 +244,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     nuphos: {
       title: "不想自己维护服务器？",
-      body: "Nuphos 原生支持 Zeabur 开源版。绑定云账号后，由 AI SRE 处理服务器问题并汇报经过，改动服务器前都会先等你批准，团队成员也能共用同一个 AI SRE。",
+      body: "绑定云账号后，Nuphos 的 AI SRE 会处理 Zeabur 开源版的服务器问题并汇报经过，每次改动前都先等你批准，整个团队也能共用。",
       link: "了解 Nuphos",
       mock: {
         bot: "Server Manager",
@@ -364,6 +263,14 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       title: "常见问题",
       items: [
         {
+          q: "迁移时网站会中断吗？",
+          a: "会短暂中断。等新服务器上的服务都测试好才开始切换，中断的时间就是最后一次数据同步，再加上 DNS 生效的时间。",
+        },
+        {
+          q: "数据库和磁盘的数据会一起迁移吗？",
+          a: "会。你选好要迁移的服务，AI 就导出这些服务的数据库和磁盘数据，在新服务器上恢复，测试通过、你也确认后才切换。",
+        },
+        {
           q: "Zeabur 开源版只能用来迁移以前的 Zeabur 项目吗？",
           a: "不只如此，Zeabur 开源版是通用的部署面板，新项目可以直接从 Git、镜像或模板部署，从其他平台迁来的服务也一样适用。",
         },
@@ -373,7 +280,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         },
         {
           q: "自建和云平台，长期用哪个更划算？",
-          a: "因为 Zeabur 开源版不收平台费也不按用量计费，自建的花费主要是服务器、备份存储和你自己维护服务器的时间，云平台则是把服务器维护一起算进费用里。",
+          a: "自建只需支付服务器和备份存储费用，外加自己的运维时间；云平台则是把运维成本一起算进费用里。",
         },
         {
           q: "Zeabur 开源版可以装在哪些云服务商？",
@@ -386,14 +293,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         {
           q: "自建要自己负责哪些运维？",
           a: "主要有新版本升级和在面板上配置备份这两件事，升级可以交给 Claude Code 或 Codex 按文档做，遇到像硬盘快满这类服务器问题也能交给 Nuphos，而且它处理前都会先问你。",
-        },
-        {
-          q: "迁移时网站会中断吗？",
-          a: "会中断一会儿，但要等新服务器上的服务都测试好才开始切换，实际中断的时间就是停掉旧服务后做最后一次数据同步，再加上 DNS 生效的时间。",
-        },
-        {
-          q: "数据库和磁盘的数据会一起迁移吗？",
-          a: "会。你选好要迁移的服务，AI 就导出这些服务的数据库和磁盘数据，在新服务器上恢复，测试通过、你也确认后才切换。",
         },
       ],
     },
@@ -413,7 +312,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
       "Read {doc} and move my services from the old Zeabur to Zeabur OSS on my own server.",
     ),
     why: {
-      title: "Same workflow, your own server",
+      title: "Data and costs after the move",
       items: [
         {
           title: "Your data stays on your server",
@@ -422,14 +321,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         {
           title: "No platform fee or usage billing",
           body: "Pay only your provider for the server and backup storage.",
-        },
-        {
-          title: "Keep the workflow you know",
-          body: "Use the same projects and services as before. The move rebuilds them on your new server.",
-        },
-        {
-          title: "Migrate with Claude Code or Codex",
-          body: "Paste the prompt above into Claude Code or Codex to follow the migration guide step by step. You pay on your provider's page and approve every change to the new server.",
         },
       ],
       same: [
@@ -468,58 +359,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
           "The platform's panel and CLI",
         ],
       ],
-      note: "Zeabur OSS keeps no separate platform data. The dashboard, kubectl, and AI tools all edit the same settings on your server, so your site stays online even without the dashboard.",
-      ways: {
-        cols: [
-          {
-            name: "Zeabur OSS",
-            how: "Your services sit on your server in Kubernetes, a format the whole industry uses, not inside the dashboard",
-            rows: [
-              { what: "Without the dashboard", state: "yes", text: "Your site stays online" },
-              {
-                what: "Troubleshooting",
-                state: "yes",
-                text: "Widely used standard, so answers are easy to find",
-              },
-              {
-                what: "AI tooling",
-                state: "yes",
-                text: "Claude Code, Codex, and Nuphos already know Kubernetes and can step in",
-              },
-            ],
-          },
-          {
-            name: "Coolify, Dokploy",
-            how: "Service settings live in the platform's own storage",
-            rows: [
-              {
-                what: "Without the panel",
-                state: "also",
-                text: "Domains need to be set up again",
-              },
-              {
-                what: "Troubleshooting",
-                state: "yes",
-                text: "Check the platform's docs and community",
-              },
-              {
-                what: "AI tooling",
-                state: "also",
-                text: "AI tools need context on how the platform works first",
-              },
-            ],
-          },
-          {
-            name: "Render, Railway, Fly.io",
-            how: "Your services sit on the platform's servers",
-            rows: [
-              { what: "If the platform closes", state: "no", text: "Move everything and redeploy" },
-              { what: "Troubleshooting", state: "yes", text: "The platform handles server issues" },
-              { what: "AI tooling", state: "also", text: "Limited to what the platform allows" },
-            ],
-          },
-        ],
-      },
+      note: "Your site stays online even without the dashboard. Zeabur OSS keeps no separate platform data: the dashboard, kubectl, and AI tools all edit the same settings on your server.",
     },
     steps: {
       title: "How the migration works",
@@ -545,7 +385,7 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     },
     nuphos: {
       title: "Don't want to manage a server?",
-      body: "Nuphos supports Zeabur OSS out of the box. Connect your cloud account and invite your team to share an AI SRE that resolves server issues, waits for your approval before making changes, and reports what it did.",
+      body: "Connect your cloud account and share Nuphos's AI SRE with your team to resolve Zeabur OSS server issues. It asks for approval before every change and reports what it did.",
       link: "Learn about Nuphos",
       mock: {
         bot: "Server Manager",
@@ -564,6 +404,14 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
     faq: {
       title: "Questions",
       items: [
+        {
+          q: "Will my site have downtime during the migration?",
+          a: "Briefly. You cut over only after the new services pass tests: stop the old services, run one final data sync, and update DNS. Downtime lasts for that final sync plus DNS propagation.",
+        },
+        {
+          q: "Do databases and disks move too?",
+          a: "Yes. The AI exports database and disk data for your selected services, restores it on the new server, and switches over only after tests pass and you approve.",
+        },
         {
           q: "Is Zeabur OSS only for migrating from the old Zeabur?",
           a: "No. It is a general-purpose deployment platform for new projects from Git, images, or templates, as well as services moved from other platforms.",
@@ -587,14 +435,6 @@ export const fromZeaburCopy: Record<SiteLocale, FromZeaburCopy> = {
         {
           q: "What maintenance does self-hosting require?",
           a: "Two main tasks: upgrading when new versions come out and setting up backups in the dashboard. Claude Code or Codex can run upgrades using the docs, and Nuphos can handle server issues like a nearly full disk after asking for your approval.",
-        },
-        {
-          q: "Will my site have downtime during the migration?",
-          a: "Briefly. You cut over only after the new services pass tests: stop the old services, run one final data sync, and update DNS. Downtime lasts for that final sync plus DNS propagation.",
-        },
-        {
-          q: "Do databases and disks move too?",
-          a: "Yes. The AI exports database and disk data for your selected services, restores it on the new server, and switches over only after tests pass and you approve.",
         },
       ],
     },

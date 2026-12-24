@@ -24,13 +24,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       description:
         "給沒有專職維運的小型技術團隊：從 Git 部署、自動申請 HTTPS，出錯時看得到原因，成員只碰得到自己的專案，資料庫每天備份、可以還原。",
     },
-    title: "沒有專職維運，",
-    accent: "也能管好正式環境",
-    lead: "服務已經有客戶在用，團隊裡卻沒有人專門顧主機時，在自己的主機上裝 Zeabur 開源版，就能用同一個面板管好部署、監控、權限和備份。",
+    title: "沒有專職維運的團隊，",
+    accent: "怎麼管正式環境",
+    lead: "在自己的主機裝上 Zeabur 開源版，就能用同一個面板管好部署、監控、權限和備份。",
     start: "開始安裝",
     pillars: [
       {
-        title: "推上 Git，服務就上線",
+        title: "從 Git 部署",
         body: "接上 GitHub 或任何 Git 儲存庫後，每次推送都會重新建置並部署，套用設定前畫面也會先列出要改哪些內容。",
         alt: "建置紀錄：每次推送的 commit、狀態和時間",
         items: [
@@ -55,7 +55,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "出錯時，先看到原因和處理方式",
+        title: "查看出錯的原因和處理方式",
         body: "碰到記憶體不夠、映像檔拉不下來或健康檢查失敗，服務頁都會寫出原因和處理方式，同一個原因造成的問題也會合成一組。",
         alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
         items: [
@@ -80,7 +80,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "改壞或刪錯了都能救回來",
+        title: "從備份還原或退回上一版",
         body: "整個專案的備份會還原成一個新專案，原本的專案不會變動，確認資料沒問題後再把網域接過去。",
         alt: "從備份還原 analytics 之前，先列出要新增的專案和不會變動的部分",
         items: [
@@ -92,12 +92,12 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
           },
           {
             title: "新版有問題就退回上一版",
-            body: "新版有問題時，從部署紀錄選一個舊版本就能退回去。",
+            body: "從部署紀錄選一個舊版本就能退回去。",
             link: "退回版本",
             slug: "configure/restart-rollback",
           },
           {
-            title: "壞一台主機，服務會移到別台",
+            title: "一台主機故障時，服務會移到別台",
             body: "三台主機組成叢集時，其中一台壞掉約 6 分鐘後，上面的服務就會移到另外兩台。",
             link: "加入節點",
             slug: "cluster/nodes",
@@ -130,13 +130,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       description:
         "给没有专职运维的小型技术团队：从 Git 部署、自动申请 HTTPS，出错时能看到原因，成员只能访问自己的项目，数据库每天备份、可以恢复。",
     },
-    title: "没有专职运维，",
-    accent: "也能管好生产环境",
-    lead: "服务已经有客户在用，团队里却没有人专门管服务器时，在自己的服务器上装 Zeabur 开源版，就能用同一个面板管好部署、监控、权限和备份。",
+    title: "没有专职运维的团队，",
+    accent: "怎么管理生产环境",
+    lead: "在自己的服务器上装好 Zeabur 开源版，就能用同一个面板管好部署、监控、权限和备份。",
     start: "开始安装",
     pillars: [
       {
-        title: "推送到 Git，服务就上线",
+        title: "从 Git 部署",
         body: "接入 GitHub 或任何 Git 仓库后，每次推送都会重新构建并部署，应用配置前界面也会先列出要改哪些内容。",
         alt: "构建记录：每次推送的提交、状态和时间",
         items: [
@@ -161,7 +161,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "出错时，先看到原因和处理办法",
+        title: "查看出错的原因和处理办法",
         body: "碰到内存不够、镜像拉不下来或健康检查失败，服务页都会提示原因和处理办法，同一个原因造成的问题也会归为一组。",
         alt: "服务概览提示 worker 反复崩溃，并附上处理办法",
         items: [
@@ -186,7 +186,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "改坏或删错了都能救回来",
+        title: "从备份恢复或退回上一版",
         body: "整个项目的备份会恢复成一个新项目，原来的项目不会变动，确认数据没问题后再把域名接过去。",
         alt: "从备份恢复 analytics 之前，先列出要新增的项目和不会变动的部分",
         items: [
@@ -203,8 +203,8 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
             slug: "configure/restart-rollback",
           },
           {
-            title: "坏一台服务器，服务会迁到其他服务器",
-            body: "三台服务器组成集群时，其中一台坏掉约 6 分钟后，上面的服务就会迁移到另外两台。",
+            title: "一台服务器宕机，服务会迁到其他节点",
+            body: "三台服务器组成集群，其中一台宕机约 6 分钟后，上面的服务就会迁移到另外两台。",
             link: "添加节点",
             slug: "cluster/nodes",
           },
@@ -242,12 +242,12 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
     start: "Install Zeabur OSS",
     pillars: [
       {
-        title: "Push to Git and it's live",
+        title: "Deploy from Git",
         body: "Build from GitHub or any Git repo and redeploy on every push. Review what will change before the dashboard applies a setting.",
         alt: "Build history with each push's commit, status and time",
         items: [
           {
-            title: "Domains and HTTPS",
+            title: "Add a domain, get HTTPS",
             body: "Enter a domain to see the DNS records to add. The dashboard issues and renews certificates automatically.",
             link: "Add a domain",
             slug: "configure/domains",
@@ -272,13 +272,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         alt: "The service overview says worker keeps crashing and what to do",
         items: [
           {
-            title: "Alerts",
+            title: "Get alerted when a node or backup fails",
             body: "Send offline-node and failed-backup notifications to Slack, Discord, Telegram, or email.",
             link: "Set up alerts",
             slug: "cluster/notifications",
           },
           {
-            title: "Member permissions",
+            title: "Limit members to their own projects",
             body: "Assign developer or viewer roles per project. If you host for clients, each client sees only their own project.",
             link: "Invite members",
             slug: "cluster/members",
@@ -292,24 +292,24 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         ],
       },
       {
-        title: "Undo bad changes or accidental deletes",
+        title: "Restore a backup or roll back",
         body: "Restore a project backup as a new project while leaving the original untouched. Verify the data, then point your domain at the new one.",
         alt: "Before restoring analytics from a backup, a list of what will be added and what stays the same",
         items: [
           {
-            title: "Database backups",
+            title: "Back up databases to your own S3 every day",
             body: "Run daily backups to your S3 storage and choose how long to keep each copy.",
             link: "Back up a database",
             slug: "deploy/databases",
           },
           {
-            title: "Release rollbacks",
+            title: "Roll back a bad deploy",
             body: "Pick an earlier release from deploy history to undo a bad deploy.",
             link: "Roll back a release",
             slug: "configure/restart-rollback",
           },
           {
-            title: "Survive a server failure",
+            title: "Move services off a failed server",
             body: "In a three-server cluster, services move off a failed server to the other two in about 6 minutes.",
             link: "Add nodes",
             slug: "cluster/nodes",

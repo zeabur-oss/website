@@ -9,9 +9,9 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
-import { useCaseUrl } from "../use-cases/list.ts"
+import { hubCopy, useCasesUrl, useCaseUrl } from "../use-cases/list.ts"
 import CaseList from "./CaseList.astro"
-import AiEntry from "./AiEntry.astro"
+import PromptToggle from "./PromptToggle.astro"
 import CompareScenes from "./CompareScenes.astro"
 import { heroTitle, hostName, hosts, landingCopy } from "./copy.ts"
 import Lines from "./Lines.astro"
@@ -82,12 +82,12 @@ const crops: Record<
       <div class="hero-install">
         <h2 class="hero-install-title">{t.ai.title}</h2>
         <p class="body mt-2">{t.ai.line}</p>
-        <AiEntry id="hero-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-5">
+        <PromptToggle id="hero-prompt" text={t.hero.prompt} primary install class="mt-5">
           <a href={zeaburDocs("install/one-command")} class="button">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
           </a>
-        </AiEntry>
+        </PromptToggle>
       </div>
       <div class="hero-more">
         <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -121,6 +121,18 @@ const crops: Record<
       />
     </div>
   </div>
+
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="wrap cases-grid reveal">
+      <h2 id="cases-title" class="heavy cases-title">
+        <Lines text={t.cases.title} />
+      </h2>
+      <p class="lead cases-lead">
+        <HeadingText text={t.cases.lead} />
+      </p>
+      <CaseList list={t.cases.list} />
+    </div>
+  </section>
 
   <section class="wrap intro reveal" aria-labelledby="intro-title">
     <h2 id="intro-title" class="heavy">
@@ -205,6 +217,10 @@ const crops: Record<
         <Lines text={t.who.title} />
       </h2>
       <CaseList list={t.more} />
+      <a href={useCasesUrl(locale)} class="button cases-more">
+        {hubCopy[locale].all}
+        <Icon name="arrow_right" class="go" />
+      </a>
     </div>
   </section>
 
@@ -224,15 +240,6 @@ const crops: Record<
       </ul>
     </div>
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
-  </section>
-
-  <section class="cases" aria-labelledby="cases-title">
-    <div class="wrap cases-grid reveal">
-      <h2 id="cases-title" class="heavy cases-title">
-        <Lines text={t.cases.title} />
-      </h2>
-      <CaseList list={t.cases.list} />
-    </div>
   </section>
 
   <section class="wrap home-section home-faq reveal" aria-labelledby="faq-title">
@@ -350,7 +357,7 @@ const crops: Record<
       </h2>
       <div class="final-body">
         <p class="lead">{t.ai.line}</p>
-        <AiEntry id="final-prompt" prompt={t.hero.prompt} kind="install" primary class="mt-8">
+        <PromptToggle id="final-prompt" text={t.hero.prompt} primary install class="mt-8">
           <a href={zeaburDocs("install/one-command")} class="button">
             {t.hero.install}
             <Icon name="arrow_right" class="go" />
@@ -359,7 +366,7 @@ const crops: Record<
             <Icon name="si:github" />
             {t.hero.source}
           </a>
-        </AiEntry>
+        </PromptToggle>
       </div>
     </div>
   </section>

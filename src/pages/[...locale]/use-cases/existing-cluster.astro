@@ -3,11 +3,11 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
 import { existingClusterCopy } from "../../../use-cases/copy/existing-cluster.ts"
+import Crop from "../../../use-cases/Crop.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
+import Plate from "../../../use-cases/Plate.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
-import Shot from "../../../use-cases/Shot.astro"
-import ToolsCluster from "../../../use-cases/ToolsCluster.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
 export const getStaticPaths = localePaths
@@ -22,124 +22,147 @@ const t = existingClusterCopy[locale]
   related={["security", "ai", "high-availability"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <a href={productUrl(locale, "desktop")} class="button primary large mt-10">
+    <a href={productUrl(locale, "desktop")} class="button primary large">
       {t.desktop.link}
       <Icon name="arrow_right" class="go" />
     </a>
-    <p class="mt-3 text-sm text-site-faint">
+    <p class="mt-3! text-sm text-site-faint">
       <HeadingText text={t.desktop.note} />
     </p>
-    <Shot id="desktop:list" alt={t.desktop.alt} class="uc-wide-shot" />
+    <Crop
+      slot="stage"
+      id="desktop:list"
+      alt={t.desktop.alt}
+      box={[0, 0, 2200, 960]}
+      narrow={[510, 0, 760, 620]}
+      class="mx-auto"
+      eager
+    />
   </Hero>
 
-  <section class="wrap uc-section reveal" aria-labelledby="tools">
-    <Heading id="tools" title={t.tools.title} />
-    <p class="lead mt-6 max-w-[48rem]">
-      <HeadingText text={t.tools.body} />
-    </p>
-    <ToolsCluster
-      tools={["Argo CD", "Helm", "kubectl"]}
-      zeabur={t.tools.zeabur}
-      cluster={t.tools.cluster}
-    />
-  </section>
-
   <section class="wrap uc-section reveal" aria-labelledby="review">
-    <div class="uc-split items-center">
+    <div class="uc-split">
       <div>
         <Heading id="review" title={t.review.title} />
-        <p class="lead mt-6">
+        <p class="body uc-lead">
           <HeadingText text={t.review.body} />
         </p>
       </div>
-      <Shot id="change-review" alt={t.review.alt} />
+      <Crop
+        id="change-review"
+        alt={t.review.alt}
+        box={[48, 48, 1180, 610]}
+        narrow={[88, 280, 900, 360]}
+      />
     </div>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="problem">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="problem" title={t.problem.title} />
-        <p class="lead mt-6">
-          <HeadingText text={t.problem.body} />
-        </p>
-        <p class="mt-6">
-          <a href={docsUrl(locale, "zeabur", "cluster/diagnosis")} class="more">
-            {t.problem.link}
-            <Icon name="arrow_right" class="go" />
-          </a>
-        </p>
-      </div>
-      <Shot id="service-problem" alt={t.problem.alt} />
+  <section class="wrap uc-section reveal" aria-labelledby="tools">
+    <div class="uc-split">
+      <Heading id="tools" title={t.tools.title} />
+      <p class="lead">
+        <HeadingText text={t.tools.body} />
+      </p>
     </div>
+    <ul class="uc-tools">
+      {["Helm", "Argo CD", "kubectl"].map((tool) => (
+        <li>{tool}</li>
+      ))}
+      <li class="is-ours">{t.tools.zeabur}</li>
+      <li class="is-cluster">{t.tools.cluster[0]}</li>
+    </ul>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="attention">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="attention" title={t.attention.title} />
-        <p class="lead mt-6">
-          <HeadingText text={t.attention.body} />
-        </p>
-      </div>
-      <Shot id="cluster-attention" alt={t.attention.alt} />
-    </div>
-  </section>
+  <div class="wrap uc-section uc-plates reveal">
+    <Plate
+      id="problem"
+      title={t.problem.title}
+      body={t.problem.body}
+      link={{ href: docsUrl(locale, "zeabur", "cluster/diagnosis"), text: t.problem.link }}
+    >
+      <Crop
+        id="service-problem"
+        alt={t.problem.alt}
+        box={[288, 880, 1240, 350]}
+        narrow={[288, 880, 840, 350]}
+      />
+    </Plate>
+    <Plate id="attention" title={t.attention.title} body={t.attention.body}>
+      <Crop
+        id="cluster-attention"
+        alt={t.attention.alt}
+        box={[50, 50, 1420, 560]}
+        narrow={[50, 50, 760, 480]}
+      />
+    </Plate>
+  </div>
 
   <section class="wrap uc-section reveal" aria-labelledby="team">
-    <div class="uc-split items-center">
+    <div class="uc-split items-center!">
       <div>
         <Heading id="team" title={t.team.title} />
-        <p class="lead mt-6">
+        <p class="lead uc-lead">
           <HeadingText text={t.team.body} />
         </p>
-        <Prompt id="cluster-prompt" text={t.team.prompt} note={t.team.promptNote} class="mt-8" />
+        <Prompt
+          id="cluster-prompt"
+          install
+          text={t.team.prompt}
+          note={t.team.promptNote}
+          class="mt-8"
+        />
       </div>
-      <Shot id="members-invite-review" alt={t.team.alt} />
+      <Crop
+        id="members-invite-review"
+        alt={t.team.alt}
+        box={[48, 48, 1240, 700]}
+        narrow={[48, 48, 820, 700]}
+      />
     </div>
   </section>
 
-  <section class="wrap uc-section reveal" aria-labelledby="leave">
-    <Heading id="leave" title={t.leave.title} />
-    <div class="uc-choose">
-      {[
-        { title: t.leave.stays, items: t.leave.stay },
-        { title: t.leave.goes, items: t.leave.go },
-      ].map((side, i) => (
-        <section class:list={["uc-card", i === 0 && "is-ours"]}>
-          <h3>{side.title}</h3>
-          <ul>
-            {side.items.map((item) => (
-              <li>
-                <HeadingText text={item} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-    <p class="mt-10">
-      <a href={docsUrl(locale, "zeabur", "leave/uninstall")} class="more">
-        {t.leave.link}
-        <Icon name="arrow_right" class="go" />
-      </a>
-    </p>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="needs">
-    <Heading id="needs" title={t.needs.title} />
-    <div class="uc-notes">
-      {t.needs.items.map((n) => (
-        <p class="uc-note">
-          <HeadingText text={n} />
-        </p>
-      ))}
-    </div>
-    <p class="mt-10">
-      <a href={docsUrl(locale, "zeabur", "install/existing-cluster")} class="more">
-        {t.needs.link}
-        <Icon name="arrow_right" class="go" />
-      </a>
-    </p>
-  </section>
+  <div class="wrap uc-section uc-pair reveal">
+    <section aria-labelledby="needs">
+      <Heading id="needs" title={t.needs.title} />
+      <ul class="uc-aside is-pair">
+        {t.needs.items.map((n) => (
+          <li>
+            <HeadingText text={n} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a href={docsUrl(locale, "zeabur", "install/existing-cluster")} class="more">
+          {t.needs.link}
+          <Icon name="arrow_right" class="go" />
+        </a>
+      </p>
+    </section>
+    <section aria-labelledby="leave">
+      <Heading id="leave" title={t.leave.title} />
+      <div class="uc-leave">
+        {[
+          { title: t.leave.stays, items: t.leave.stay },
+          { title: t.leave.goes, items: t.leave.go },
+        ].map((side) => (
+          <section>
+            <h3>{side.title}</h3>
+            <ul>
+              {side.items.map((item) => (
+                <li>
+                  <HeadingText text={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p class="mt-6">
+        <a href={docsUrl(locale, "zeabur", "leave/uninstall")} class="more">
+          {t.leave.link}
+          <Icon name="arrow_right" class="go" />
+        </a>
+      </p>
+    </section>
+  </div>
 </UseCasePage>

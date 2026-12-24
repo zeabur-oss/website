@@ -1,0 +1,30 @@
+---
+// A featured use case's picture: the top of a screenshot, running off a block of its colour.
+import { shot } from "../landing/shots.ts"
+import { siteLocale } from "../lib/urls.ts"
+import type { featured } from "./list.ts"
+
+interface Props {
+  case: (typeof featured)[number]
+  /** Without a block, for a card that already has the colour. */
+  bare?: boolean
+}
+const { case: item, bare } = Astro.props
+const img = shot(siteLocale(Astro.currentLocale), item.shot)
+const [x, y, w] = item.box
+const style = `width: ${(img.width / w) * 100}%; margin: ${(-y / w) * 100}% 0 0 ${(-x / w) * 100}%`
+---
+
+<span class:list={["case-thumb", !bare && "is-block"]}>
+  <span>
+    <img
+      src={img.src}
+      alt=""
+      width={img.width / 2}
+      height={img.height / 2}
+      loading="lazy"
+      decoding="async"
+      style={style}
+    />
+  </span>
+</span>

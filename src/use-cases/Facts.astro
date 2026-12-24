@@ -1,0 +1,21 @@
+---
+import HeadingText from "../components/HeadingText.astro"
+
+interface Props {
+  items: { title: string; body: string }[]
+}
+const { items } = Astro.props
+---
+
+<ul class="uc-facts">
+  {items.map((item) => (
+    <li>
+      <h3>
+        <HeadingText text={item.title} />
+      </h3>
+      <p>
+        <HeadingText text={item.body} />
+      </p>
+    </li>
+  ))}
+</ul>

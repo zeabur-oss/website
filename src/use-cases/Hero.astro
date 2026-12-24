@@ -1,4 +1,6 @@
 ---
+// The top of a use-case page: the title beside the lead and its action, then the page's own picture
+// in the `stage` slot.
 import HeadingText from "../components/HeadingText.astro"
 
 interface Props {
@@ -17,22 +19,15 @@ const { title, accent, lead } = Astro.props
       <HeadingText text={accent} />
     </span>
   </h1>
-  {Astro.slots.has("aside") ? (
-    <div class="uc-hero-split">
-      <div>
-        <p class="lead">
-          <HeadingText text={lead} />
-        </p>
-        <slot />
-      </div>
-      <slot name="aside" />
-    </div>
-  ) : (
-    <>
-      <p class="lead">
-        <HeadingText text={lead} />
-      </p>
-      <slot />
-    </>
-  )}
+  <div class="uc-hero-side">
+    <p class="lead">
+      <HeadingText text={lead} />
+    </p>
+    <slot />
+  </div>
 </section>
+<div class="wrap">
+  <div class="uc-stage">
+    <slot name="stage" />
+  </div>
+</div>

@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro"
 import { docsUrl, siteLocale } from "../lib/urls.ts"
 import { hostsCopy } from "../use-cases/copy/hosts.ts"
 import { useCaseUrl } from "../use-cases/list.ts"
-import AiEntry from "./AiEntry.astro"
+import PromptToggle from "./PromptToggle.astro"
 import { landingCopy } from "./copy.ts"
 import { productCopy } from "./product-copy.ts"
 
@@ -51,7 +51,7 @@ const manual = [
           <Icon name="arrow_right" class="size-4" />
         </a>
       </h3>
-      <AiEntry id={`start-${way.id}-prompt`} prompt={way.prompt} kind="install" />
+      <PromptToggle id={`start-${way.id}-prompt`} text={way.prompt} install />
     </li>
   ))}
 </ul>

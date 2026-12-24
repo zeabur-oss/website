@@ -1,0 +1,45 @@
+---
+// Each attack runs through the layers until the one that stops it.
+import HeadingText from "../components/HeadingText.astro"
+import type { SecurityCopy } from "./copy/security.ts"
+
+interface Props {
+  t: SecurityCopy["cheese"]
+}
+const { t } = Astro.props
+---
+
+<div class="uc-gates">
+  <div class="uc-gates-head" aria-hidden="true">
+    <div>
+      {t.layers.map((l) => (
+        <span>{l}</span>
+      ))}
+    </div>
+  </div>
+  <ol>
+    {t.lanes.map((lane) => (
+      <li style={`--stop: ${lane.stop}`}>
+        <div class="uc-gates-attack">
+          <h3>
+            <HeadingText text={lane.title} />
+          </h3>
+          <a href={lane.href}>{lane.source}</a>
+        </div>
+        <div class="uc-gates-track" aria-hidden="true">
+          {t.layers.map((l, i) => (
+            <span class:list={[i < lane.stop && "is-passed", i === lane.stop && "is-stop"]}>
+              <em>{l}</em>
+            </span>
+          ))}
+        </div>
+        <div class="uc-gates-why">
+          <b>{t.stopped.replace("{layer}", t.layers[lane.stop]!)}</b>
+          <p>
+            <HeadingText text={lane.why} />
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

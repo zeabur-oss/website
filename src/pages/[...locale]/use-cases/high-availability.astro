@@ -3,11 +3,12 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
+import Crop from "../../../use-cases/Crop.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Nodes from "../../../use-cases/Nodes.astro"
+import Plate from "../../../use-cases/Plate.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
-import Shot from "../../../use-cases/Shot.astro"
 import Steps from "../../../use-cases/Steps.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
@@ -23,49 +24,49 @@ const t = highAvailabilityCopy[locale]
   related={["hosts", "ai", "security"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Nodes t={t.nodes} />
+    <a href="#how" class="button primary large">
+      {t.how.title}
+      <Icon name="arrow_down" />
+    </a>
+    <Nodes slot="stage" t={t.nodes} />
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="how">
     <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
-      <Prompt slot="step-2" id="ha-prompt" text={t.prompt} />
-      <Shot slot="step-3" id="notify-channel-add" alt={t.notifyShot} />
-      <Shot slot="step-4" id="cluster-nodes" alt={t.shot} />
+      <ul slot="step-1" class="uc-notes">
+        {t.rules.notes.map((n) => (
+          <li>
+            <HeadingText text={n} />
+          </li>
+        ))}
+      </ul>
+      <Prompt slot="step-2" id="ha-prompt" install text={t.prompt} />
+      <Crop slot="step-3" id="notify-channel-add" alt={t.notifyShot} box={[60, 700, 1000, 300]} />
+      <Crop slot="step-4" id="cluster-nodes" alt={t.shot} box={[1600, 510, 760, 610]} />
     </Steps>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="backup">
-    <div class="uc-split items-center">
-      <div>
-        <Heading id="backup" title={t.backup.title} />
-        <p class="lead mt-6">
-          <HeadingText text={t.backup.body} />
-        </p>
-        <p class="mt-8">
-          <a href={docsUrl(locale, "zeabur", "cluster/backups")} class="more">
-            {t.backup.link}
-            <Icon name="arrow_right" class="go" />
-          </a>
-        </p>
-      </div>
-      <Shot id="backup-restore-plan" alt={t.backup.alt} />
-    </div>
-  </section>
-
-  <aside class="wrap uc-fine reveal">
-    <ul>
-      {t.rules.notes.map((n) => (
-        <li>
-          <HeadingText text={n} />
-        </li>
-      ))}
-    </ul>
     <p class="mt-6">
       <a href={docsUrl(locale, "zeabur", "cluster/nodes")} class="more">
         {t.nodesDoc}
         <Icon name="arrow_right" class="go" />
       </a>
     </p>
-  </aside>
+  </section>
+
+  <div class="wrap uc-section uc-plates reveal">
+    <Plate
+      id="backup"
+      title={t.backup.title}
+      body={t.backup.body}
+      link={{ href: docsUrl(locale, "zeabur", "cluster/backups"), text: t.backup.link }}
+      wide
+    >
+      <Crop
+        id="backup-restore-plan"
+        alt={t.backup.alt}
+        box={[48, 48, 1300, 760]}
+        narrow={[48, 48, 900, 760]}
+      />
+    </Plate>
+  </div>
 </UseCasePage>

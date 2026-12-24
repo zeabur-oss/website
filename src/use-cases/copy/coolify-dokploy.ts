@@ -6,6 +6,8 @@ type Pain = { title: string; body: string; alt: string; link: string }
 
 export type CoolifyDokployCopy = PageBase & {
   start: string
+  /** The picture of an update, replica by replica. */
+  rollout: { old: string; next: string; check: string; serving: string; result: string }
   /** Updates, a failed server, a breached panel, a failed deploy; the page pairs each with a shot. */
   pains: [Pain, Pain, Pain, Pain]
   /** Coolify, Dokploy and Zeabur OSS side by side; each fact links to the page it came from. */
@@ -35,38 +37,45 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       description:
         "用 Coolify 或 Dokploy 跑正式環境時，更新會斷線、主機壞掉服務就停、面板握有主機權限，這些問題 Zeabur 開源版怎麼解決，附三個平台的對照。",
     },
-    title: "更新不用挑半夜，",
-    accent: "主機壞了也會自己恢復",
+    title: "更新時網站不中斷，",
+    accent: "主機故障後會自己恢復",
     lead: "Zeabur 開源版操作起來和 Coolify、Dokploy 一樣直覺，但底層跑在 Kubernetes 上，所以更新、故障恢復和權限控管都能交給叢集。",
     start: "用 AI 安裝",
+    rollout: {
+      old: "舊版",
+      next: "新版",
+      check: "檢查中",
+      serving: "接流量",
+      result: "新版通過檢查並接上流量後，才逐一停掉舊版。",
+    },
     pains: [
       {
-        title: "每次更新，\n網站就斷線一下",
+        title: "兩個副本逐一更新",
         body: "把副本數設成 2，更新時就會等新版本準備好接流量，才停掉舊版本。用 Compose 匯入的網站和 API 也是這樣更新，而且套用之前就會告訴你服務會不會中斷。",
         alt: "重新啟動 web 的檢查畫面：2 個副本會逐一替換，服務不會中斷",
         link: "設定副本和健康檢查",
       },
       {
-        title: "一台主機壞掉，\n上面的服務全停",
+        title: "主機故障時，服務會移到另外兩台",
         body: "用三台主機組成叢集，任何一台斷網或當機，約 6 分鐘後服務就會移到另外兩台。資料庫也能在不同主機各放一個副本，一個壞了就由其他副本接手。",
         alt: "叢集的節點清單：三台主機的狀態、記憶體和磁碟用量",
         link: "三台主機怎麼組成叢集",
       },
       {
-        title: "面板被攻破，\n主機也跟著失守",
+        title: "面板被攻破也控制不了主機",
         body: "Zeabur 開源版不存主機的 SSH 金鑰，面板本身也沒有叢集權限。每個請求都用登入者自己的權限執行，成員也只碰得到你給的專案。",
         alt: "成員清單：每個人在各專案的角色，以及會到期的 API 權杖",
         link: "看安全設計",
       },
       {
-        title: "部署失敗，\n又要翻一輪日誌",
+        title: "部署失敗時直接看到原因",
         body: "服務頁會直接寫出哪裡出錯、該怎麼處理，旁邊就有按鈕能打開日誌或調整設定。想讓 AI 接著查，按「複製診斷」貼過去就好，變數的值會先隱藏。",
         alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式",
         link: "看能診斷哪些問題",
       },
     ],
     compare: {
-      title: "Coolify、Dokploy 和\nZeabur 開源版的差別",
+      title: "Coolify、Dokploy 和 Zeabur 開源版的差別",
       rows: [
         {
           what: "執行環境",
@@ -151,38 +160,45 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       description:
         "用 Coolify 或 Dokploy 跑生产环境时，更新会断线、服务器坏掉服务就停、面板握有服务器权限，这些问题 Zeabur 开源版怎么解决，附三个平台的对比。",
     },
-    title: "更新不用等到半夜，",
-    accent: "服务器坏了也会自己恢复",
+    title: "更新时网站不中断，",
+    accent: "服务器故障后会自己恢复",
     lead: "Zeabur 开源版操作起来和 Coolify、Dokploy 一样直观，但底层跑在 Kubernetes 上，所以更新、故障恢复和权限控制都能交给集群。",
     start: "用 AI 安装",
+    rollout: {
+      old: "旧版",
+      next: "新版",
+      check: "检查中",
+      serving: "接流量",
+      result: "新版通过检查并接上流量后，再逐个停掉旧版。",
+    },
     pains: [
       {
-        title: "每次发布，\n网站都要断一下",
+        title: "两个副本逐一更新",
         body: "把副本数设成 2，更新时就会等新版本准备好接收流量，才停掉旧版本。用 Compose 导入的网站和 API 也是这样更新，而且应用之前就会告诉你服务会不会中断。",
         alt: "重启 web 的检查界面：2 个副本会逐一替换，服务不会中断",
         link: "设置副本和健康检查",
       },
       {
-        title: "一台服务器坏掉，\n上面的服务全停",
+        title: "服务器故障时，服务会移到另外两台",
         body: "用三台服务器组成集群，任何一台断网或宕机，约 6 分钟后服务就会移到另外两台。数据库也能在不同服务器各放一个副本，一个坏了就由其他副本接手。",
         alt: "集群的节点列表：三台服务器的状态、内存和磁盘用量",
         link: "三台服务器怎么组成集群",
       },
       {
-        title: "面板被攻破，\n服务器也跟着失守",
-        body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只碰得到你给的项目。",
+        title: "面板被攻破也控制不了服务器",
+        body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只能访问你授权的项目。",
         alt: "成员列表：每个人在各项目的角色，以及会到期的 API 令牌",
         link: "看安全设计",
       },
       {
-        title: "部署失败，\n又要翻一遍日志",
-        body: "服务页会直接写出哪里出错、该怎么处理，旁边就有按钮能打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就好，变量的值会先隐藏。",
+        title: "部署失败时直接看到原因",
+        body: "服务页会直接说明哪里出错、该怎么处理，旁边就有按钮可打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就行，变量值会先隐藏。",
         alt: "worker 反复崩溃，服务概览写出原因和处理方式",
         link: "看能诊断哪些问题",
       },
     ],
     compare: {
-      title: "Coolify、Dokploy 和\nZeabur 开源版的区别",
+      title: "Coolify、Dokploy 和 Zeabur 开源版的区别",
       rows: [
         {
           what: "运行环境",
@@ -267,38 +283,45 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       description:
         "Update without downtime, recover from a failed server, and keep root keys out of the dashboard. See how Zeabur OSS compares with Coolify and Dokploy.",
     },
-    title: "Ship at noon,",
-    accent: "sleep through a server failure",
+    title: "Update without downtime",
+    accent: "and recover from server failures",
     lead: "Zeabur OSS keeps the simplicity of Coolify and Dokploy, with Kubernetes underneath for rolling updates, failover, and permissions.",
     start: "Install with AI",
+    rollout: {
+      old: "Old",
+      next: "New",
+      check: "Check",
+      serving: "Serving",
+      result: "New replicas pass checks and take traffic before old ones stop.",
+    },
     pains: [
       {
-        title: "Deploys that take\nyour site down",
+        title: "Replicas update one at a time",
         body: "With two replicas, the new version takes traffic before the old one stops, including sites and APIs imported from Compose. You see whether a change interrupts the service before you apply it.",
         alt: "Review before restarting web: its two replicas are replaced one at a time and the service stays available",
         link: "Set replicas and health checks",
       },
       {
-        title: "One dead server,\nevery service offline",
+        title: "Services move when a server fails",
         body: "Join three servers into a cluster. If one crashes or loses its network, its services move to the other two in about 6 minutes. Keep a database replica on each server so another takes over.",
         alt: "The cluster's nodes: status, memory, and disk use of three servers",
         link: "Set up three servers",
       },
       {
-        title: "A panel breach that\nreaches every server",
+        title: "A breached dashboard can't control your servers",
         body: "Zeabur OSS stores no SSH keys and has no cluster access of its own. Every request runs with the signed-in user's permissions, and teammates reach only the projects you give them.",
         alt: "Members list: each person's role per project, and API tokens that expire",
         link: "See the security design",
       },
       {
-        title: "Failed deploys that\nkeep you digging in logs",
-        body: "The service page tells you what went wrong and what to do, next to buttons that open the logs or the right setting. Copy the diagnosis into your AI chat to keep digging, with variable values hidden.",
+        title: "See why a deploy failed",
+        body: "The service page shows what went wrong and how to fix it, with buttons to open the logs or the right setting. Copy the diagnosis into your AI chat to dig deeper, with variable values hidden.",
         alt: "The worker service keeps crashing, and its overview states the cause and what to do",
         link: "See what it can diagnose",
       },
     ],
     compare: {
-      title: "Coolify, Dokploy,\nand Zeabur OSS",
+      title: "Coolify, Dokploy, and Zeabur OSS",
       rows: [
         {
           what: "Services run on",
@@ -377,7 +400,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
         },
         {
           q: "Does it work on a single server?",
-          a: "Yes. Updates without downtime, permissions, and diagnosis all work on one server. Grow to three to recover from a failed server on its own.",
+          a: "Yes. Updates without downtime, permissions, and diagnosis all work on one server. Add two more servers for automatic failover.",
         },
         {
           q: "What if I stop using it?",

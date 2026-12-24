@@ -20,32 +20,34 @@ export const useCasesUrl = (locale: string) => `${localePrefix(locale)}/use-case
 export const useCaseUrl = (locale: string, page: UseCasePage) => `${useCasesUrl(locale)}/${page}`
 
 type Card = { title: string; line: string }
-type Group = { title: string; cards: UseCasePage[] }
 
 export type HubCopy = {
   meta: { title: string; description: string }
   label: string
   title: string
-  /** The menu's link to the hub. */
+  /** The link to the hub, and the hub's list of the use cases that are not featured. */
   all: string
   /** The heading above the links to other use cases. */
   related: string
-  /** The closing call to action of every use-case page, linking to the install prompts. */
+  /** The closing call to action of every use-case page. */
   cta: { title: string; link: string }
-  groups: Group[]
   cards: Record<UseCasePage, Card>
 }
 
-const groups = (titles: string[]): Group[] =>
-  (
-    [
-      ["small-team", "coolify-dokploy", "high-availability", "hosts", "security"],
-      ["from-cloud", "from-zeabur"],
-      ["existing-cluster", "ai"],
-    ] as UseCasePage[][]
-  ).map((cards, i) => {
-    return { title: titles[i] ?? "", cards }
-  })
+/** The problems the home page, the menu and the hub lead with, each with the part of the product
+ *  that answers it. */
+export const featured: {
+  page: UseCasePage
+  shot: string
+  box: [number, number, number, number]
+}[] = [
+  { page: "small-team", shot: "git-builds", box: [296, 1300, 1100, 600] },
+  { page: "coolify-dokploy", shot: "restart-review", box: [48, 48, 1024, 560] },
+  { page: "high-availability", shot: "cluster-nodes", box: [40, 510, 800, 600] },
+  { page: "existing-cluster", shot: "service-problem", box: [300, 880, 1230, 600] },
+]
+
+export const moreUseCases = useCasePages.filter((page) => !featured.some((f) => f.page === page))
 
 export const hubCopy: Record<SiteLocale, HubCopy> = {
   "zh-TW": {
@@ -55,27 +57,26 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "沒有專職維運的小團隊、用 Coolify 或 Dokploy 遇到瓶頸的人，以及已經有 Kubernetes 叢集的團隊，各自怎麼開始用 Zeabur 開源版。",
     },
     label: "使用情境",
-    title: "從你現在的環境\n開始用 Zeabur 開源版",
-    all: "所有使用情境",
+    title: "使用情境",
+    all: "更多使用情境",
     related: "其他使用情境",
-    cta: { title: "把安裝提示詞貼給 Claude Code 或 Codex 就能開始", link: "所有安裝提示詞" },
-    groups: groups(["沒有專職維運的團隊", "從其他平台搬過來", "已經在用 Kubernetes"]),
+    cta: { title: "用 AI 安裝 Zeabur 開源版", link: "所有安裝方式" },
     cards: {
       "small-team": {
-        title: "沒有專職維運，也能管好正式環境",
-        line: "在自己的主機上，用同一個面板管好部署、監控、權限和備份。",
+        title: "沒有專職維運的團隊",
+        line: "部署、查問題、權限和備份，都在同一個面板處理。",
       },
       "coolify-dokploy": {
-        title: "用 Coolify、Dokploy 遇到瓶頸",
-        line: "更新時服務不中斷，主機壞掉會自己恢復，面板也不握有主機的權限。",
+        title: "更新時網站不中斷",
+        line: "新版準備好之後才會停掉舊版，也整理了和 Coolify、Dokploy 的差別。",
       },
       "existing-cluster": {
-        title: "面板配合你的 Kubernetes 叢集",
-        line: "用 Zeabur Desktop 讀 kubeconfig 就能開始，原本的 Helm、Argo CD 和 kubectl 照樣能用。",
+        title: "找出現有叢集的 Pod 為什麼起不來",
+        line: "用 Zeabur Desktop 接上現有的 Kubernetes 叢集，直接看到原因和處理方式。",
       },
       security: {
-        title: "面板沒有萬能鑰匙",
-        line: "面板不存主機的 SSH 金鑰，也沒有自己的叢集權限，每個請求都用登入者自己的權限執行。",
+        title: "限制面板的權限範圍",
+        line: "每個請求都用登入者自己的權限執行，面板既不存主機的 SSH 金鑰，也沒有自己的叢集權限。",
       },
       "from-zeabur": {
         title: "從以前的 Zeabur 搬家",
@@ -86,16 +87,16 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "從 Heroku 和 Fly.io 搬過來也可以，服務、變數和資料庫都能交給 Claude Code 或 Codex 搬。",
       },
       hosts: {
-        title: "一台 4 GB 的主機，架好自己的部署面板",
+        title: "用一台 4 GB 的主機架部署面板",
         line: "由 Claude Code 或 Codex 先報價，等你同意後，才在你的雲端帳號建立主機並裝好 Zeabur 開源版。",
       },
       "high-availability": {
-        title: "壞一台主機，不用半夜起來搬服務",
-        line: "三台主機組成叢集後，其中一台斷網或當機，約 6 分鐘後上面的服務就會移到另外兩台。",
+        title: "主機故障後服務會自動恢復",
+        line: "三台主機組成叢集後，壞掉那台的服務約 6 分鐘後會移到另外兩台。",
       },
       ai: {
-        title: "Claude Code 會用 Kubernetes，就會管理 Zeabur 開源版",
-        line: "連上主機後，就能讓 Claude Code 或 Codex 幫忙部署、查問題和改設定。",
+        title: "用 Claude Code 管理 Zeabur 開源版",
+        line: "Claude Code 或 Codex 用你的帳號登入，就能幫你部署、查問題和改設定，不用交出密碼。",
       },
     },
   },
@@ -106,27 +107,26 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "没有专职运维的小团队、用 Coolify 或 Dokploy 遇到瓶颈的人，以及已经有 Kubernetes 集群的团队，各自怎么开始用 Zeabur 开源版。",
     },
     label: "使用场景",
-    title: "从你现在的环境\n开始用 Zeabur 开源版",
-    all: "所有使用场景",
+    title: "使用场景",
+    all: "更多使用场景",
     related: "其他使用场景",
-    cta: { title: "把安装提示词粘贴给 Claude Code 或 Codex 就能开始", link: "所有安装提示词" },
-    groups: groups(["没有专职运维的团队", "从其他平台迁过来", "已经在用 Kubernetes"]),
+    cta: { title: "用 AI 安装 Zeabur 开源版", link: "所有安装方式" },
     cards: {
       "small-team": {
-        title: "没有专职运维，也能管好生产环境",
-        line: "在自己的服务器上，用同一个面板管好部署、监控、权限和备份。",
+        title: "没有专职运维的团队",
+        line: "部署、排错、权限和备份，都在同一个面板处理。",
       },
       "coolify-dokploy": {
-        title: "用 Coolify、Dokploy 遇到瓶颈",
-        line: "更新时服务不中断，服务器坏掉会自己恢复，面板也不握有服务器的权限。",
+        title: "更新时网站不中断",
+        line: "新版准备好之后才会停掉旧版，也整理了和 Coolify、Dokploy 的区别。",
       },
       "existing-cluster": {
-        title: "面板配合你的 Kubernetes 集群",
-        line: "用 Zeabur Desktop 读取 kubeconfig 就能开始，原来的 Helm、Argo CD 和 kubectl 照样能用。",
+        title: "找出现有集群的 Pod 为什么起不来",
+        line: "用 Zeabur Desktop 连接现有的 Kubernetes 集群，直接看到原因和处理方式。",
       },
       security: {
-        title: "面板没有万能钥匙",
-        line: "面板不保存服务器的 SSH 密钥，也没有自己的集群权限，每个请求都用登录者自己的权限执行。",
+        title: "限制面板的权限范围",
+        line: "每个请求都用登录者自己的权限执行，面板既不保存服务器的 SSH 密钥，也没有自己的集群权限。",
       },
       "from-zeabur": {
         title: "从以前的 Zeabur 迁移",
@@ -137,16 +137,16 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "从 Heroku 和 Fly.io 迁过来也可以，服务、变量和数据库都能交给 Claude Code 或 Codex 迁移。",
       },
       hosts: {
-        title: "一台 4 GB 的服务器，搭好自己的部署面板",
+        title: "用一台 4 GB 的服务器搭部署面板",
         line: "由 Claude Code 或 Codex 先报价，等你同意后，才在你的云账号创建服务器并装好 Zeabur 开源版。",
       },
       "high-availability": {
-        title: "坏一台服务器，不用半夜起来迁移服务",
-        line: "三台服务器组成集群后，其中一台断网或宕机，约 6 分钟后上面的服务就会迁移到另外两台。",
+        title: "服务器故障后服务会自动恢复",
+        line: "三台服务器组成集群，宕机那台的服务约 6 分钟后会迁移到另外两台。",
       },
       ai: {
-        title: "Claude Code 会用 Kubernetes，就会管理 Zeabur 开源版",
-        line: "连上服务器后，就能让 Claude Code 或 Codex 帮忙部署、排查问题和改配置。",
+        title: "用 Claude Code 管理 Zeabur 开源版",
+        line: "Claude Code 或 Codex 用你的账号登录，就能帮你部署、排查问题和改配置，不用交出密码。",
       },
     },
   },
@@ -157,33 +157,28 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         "Start with Zeabur OSS as a small team without a DevOps engineer, get past the limits of Coolify or Dokploy, or connect an existing Kubernetes cluster.",
     },
     label: "Use cases",
-    title: "Start from your\ncurrent setup",
-    all: "All use cases",
+    title: "Use cases",
+    all: "More use cases",
     related: "Other use cases",
     cta: {
-      title: "Install with Claude Code or Codex",
-      link: "All install prompts",
+      title: "Install Zeabur OSS with AI",
+      link: "All ways to install",
     },
-    groups: groups([
-      "Teams without a DevOps engineer",
-      "Moving from another platform",
-      "Existing Kubernetes clusters",
-    ]),
     cards: {
       "small-team": {
-        title: "Run production without a DevOps hire",
-        line: "Deploy, monitor, manage permissions, and run backups from one dashboard on your own servers.",
+        title: "Teams without a DevOps engineer",
+        line: "Deploy, debug, manage access, and run backups from one dashboard.",
       },
       "coolify-dokploy": {
-        title: "Hitting the limits of Coolify or Dokploy",
-        line: "Update without downtime, recover from a failed server, and keep server keys out of the dashboard.",
+        title: "Updates without downtime",
+        line: "The old version stops only after the new one is ready. See how this compares with Coolify and Dokploy.",
       },
       "existing-cluster": {
-        title: "Manage your existing Kubernetes cluster",
-        line: "Start with Zeabur Desktop and your kubeconfig. Keep using Helm, Argo CD, and kubectl.",
+        title: "Find out why Pods won't start",
+        line: "Open your Kubernetes cluster in Zeabur Desktop and see the cause and the fix.",
       },
       security: {
-        title: "The dashboard has no master key",
+        title: "Limit what the dashboard can access",
         line: "Every request uses the signed-in user's permissions. The dashboard stores no SSH keys and has no cluster access of its own.",
       },
       "from-zeabur": {
@@ -196,29 +191,16 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         title: "Run your dashboard on one 4 GB server",
-        line: "Claude Code or Codex quotes the price first, then creates servers in your cloud account and installs Zeabur OSS after you agree.",
+        line: "Claude Code or Codex quotes the price first. Once you approve, it creates servers in your cloud account and installs Zeabur OSS.",
       },
       "high-availability": {
-        title: "Keep running when a server fails",
-        line: "Run three servers as one cluster. If one crashes or loses network access, its services move to the other two in about 6 minutes.",
+        title: "Automatic recovery when a server fails",
+        line: "Run three servers as one cluster. Services on a failed server move to the other two in about 6 minutes.",
       },
       ai: {
-        title: "Claude Code already knows Kubernetes",
-        line: "Once Claude Code or Codex reaches your server, it can deploy, debug, and change settings in Zeabur OSS.",
+        title: "Manage Zeabur OSS with Claude Code",
+        line: "Claude Code or Codex signs in with your account to deploy, debug, and change settings. You never share a password.",
       },
     },
   },
-}
-
-/** The hub card's colour. */
-export const cardTone: Record<UseCasePage, "violet" | "ink" | "paper" | "orange"> = {
-  "small-team": "violet",
-  "high-availability": "ink",
-  "coolify-dokploy": "ink",
-  "from-cloud": "paper",
-  "from-zeabur": "paper",
-  hosts: "ink",
-  "existing-cluster": "violet",
-  ai: "ink",
-  security: "orange",
 }

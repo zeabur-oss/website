@@ -1,4 +1,4 @@
-import { docsUrl, markdownPath, siteOrigin, type SiteLocale } from "../lib/urls.ts"
+import { docsUrl, markdownPath, promptUrl, siteOrigin, type SiteLocale } from "../lib/urls.ts"
 import type { UseCasePage } from "../use-cases/list.ts"
 
 // The home page's words, one key per string. All three locales say the same things.
@@ -18,10 +18,8 @@ export type Case = {
   /** The docs page the link opens, unless `page` names a use-case page. */
   slug: string
   page?: UseCasePage
-  /** A prompt to copy, shown above the link. */
+  /** A prompt to copy, behind a button beside the link. */
   prompt?: string
-  /** What the prompt does, for the words on its button. */
-  kind?: AiKind
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
   detail: Shot
@@ -51,11 +49,11 @@ export type LandingCopy = {
   /** Deploy, operate and recover. */
   intro: {
     title: string
-    pillars: { name: string; cells: [IntroCell, IntroCell] }[]
+    pillars: { name: string; cells: IntroCell[] }[]
   }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; rows: [string[], string[], string[]] }
-  cases: { title: string; list: Case[] }
+  cases: { title: string; lead: string; list: Case[] }
   /** Who it is for, by what they run today. */
   who: { title: string }
   more: Case[]
@@ -73,22 +71,18 @@ export type LandingCopy = {
   }
   final: { title: string; install: string }
   copy: { label: string; done: string; failed: string }
-  /** A prompt behind a button (AiEntry): the hero's heading and line, then the buttons. */
+  /** The heading and line above the install prompt. */
   ai: {
     title: string
     line: string
-    full: string
-    claude: string
-    codex: string
-  } & Record<AiKind, { label: string; copy: string }>
+    install: string
+    show: string
+  }
   /** The tooltip on the Nuphos tile among the AI tools. */
   nuphos: string
   members: { title: string; lead: string; community: string }
   discord: { link: string }
 }
-
-/** Install and migration prompts name the task on their button; any other prompt is `hand`. */
-export type AiKind = "install" | "hand"
 
 type Row = { who: string; where: string; ai: string; leave: string }
 
@@ -116,16 +110,15 @@ export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][
 const zhTW: LandingCopy = {
   title: "Zeabur 開源版：給小型團隊的自架部署平台",
   description:
-    "Zeabur 開源版把部署、監控、權限和備份放在同一個面板，裝在你自己的伺服器上就能用。適合沒有專職維運的小型技術團隊，也能接上現有的 Kubernetes 叢集，原始碼採 Apache-2.0 授權。",
+    "用 Claude Code 或 Codex 把服務部署到自己的主機，再從面板看它改了什麼、服務為什麼出錯，網域、資料庫和備份也在同一個面板上處理。Zeabur 開源版的原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["小團隊也能管好\n", "伺服器", "上的服務"],
-    lead: "就算沒有專職維運，在自己的主機裝上 Zeabur 開源版，也能用同一個面板部署服務、查問題、分權限和做備份。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
+    title: ["沒有 DevOps，\n", "也能放心讓 AI 部署", ""],
+    lead: "用 Claude Code 或 Codex 把服務部署到你的主機，它改了什麼，在 Zeabur 開源版的面板上都看得到。服務出錯時，面板會寫出原因和處理方式，也能回滾到先前的部署。一台主機就能開始，也不用先學 Kubernetes。",
     install: "自己動手安裝",
     source: "GitHub",
-    prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
-如果我還沒有伺服器，先問我預算和想用的主機商，再比較 2 vCPU、4 GiB 記憶體以上的方案。列出方案、地區和月費，等我同意後，再用主機商自己的 CLI 建立伺服器。付款方式我自己在主機商網站設定。
-如果伺服器已經裝好 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
-每次改動伺服器之前，先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
+    prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，把 Zeabur 開源版裝到我的主機上。
+如果我還沒有主機，先照 ${promptUrl("zh-TW", "create-hosts")} 報價給我；如果主機已經裝好 Kubernetes，改照 ${docsMarkdown("zh-TW", "install/existing-cluster")} 安裝。
+每次改動之前先告訴我要做什麼，等我同意。建立管理員帳號的連結交給我，不要自己開啟。`,
   },
   stage: {
     main: {
@@ -140,6 +133,12 @@ const zhTW: LandingCopy = {
       {
         name: "部署",
         cells: [
+          {
+            id: "template-list",
+            alt: "範本清單：搜尋 n8n，列出每個範本需要的 CPU 和記憶體",
+            title: "從範本部署 n8n",
+            body: "範本已經寫好設定和需要的資源，不用自己研究 Docker Compose。",
+          },
           {
             id: "git-github",
             alt: "從 GitHub 部署：用搜尋選儲存庫",
@@ -160,7 +159,7 @@ const zhTW: LandingCopy = {
           {
             id: "service-problem",
             alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
-            title: "出錯時不用從日誌找原因",
+            title: "查看服務出錯的原因",
             body: "服務頁會用一句話寫出哪裡出錯，以及該怎麼處理。",
           },
           {
@@ -192,7 +191,7 @@ const zhTW: LandingCopy = {
     ],
   },
   features: {
-    title: "除了部署\n這些功能也都有",
+    title: "其他功能",
     rows: [
       [
         "從 Git 部署",
@@ -240,17 +239,18 @@ const zhTW: LandingCopy = {
     ],
   },
   cases: {
-    title: "部署、查問題和升級\n也能交給 AI 工具",
+    title: "讓 AI 部署，\n不用交出密碼",
+    lead: "Claude Code 或 Codex 用你的帳號登入後，就能部署服務、檢查狀態和日誌。Zeabur 開源版提供的 skill 會要求它先列出要改的地方，等你同意再動手。",
     list: [
       {
-        title: "請 Claude Code 幫你部署和升級",
-        body: "給 Claude Code 或 Codex 一把只限單一專案的 API 權杖，它就能幫你部署和查問題。要升級整個叢集時，再給它伺服器的 SSH 登入資訊。它改了什麼，面板上都看得到。",
-        link: "用 AI 工具操作叢集",
-        slug: "reference/api-tokens",
+        title: "在瀏覽器核准 AI 登入",
+        body: "AI 會給你一個網址，你登入並核准後，它就有和你帳號一樣的權限。想限制範圍，可以改用只能進一個專案的帳號核准。部署服務也不用讓它 SSH 進主機。",
+        link: "讓 AI 用你的身分登入",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "建立 API 權杖：deploy-shop 在 shop 是開發者，有效 30 天",
+          id: "release-compare",
+          alt: "部署紀錄比較兩個版本，映像檔從 1.3.9 換成 1.4.2",
         },
       },
       {
@@ -269,24 +269,21 @@ const zhTW: LandingCopy = {
       },
     ],
   },
-  who: { title: "從你現在的環境開始" },
+  who: { title: "常見的使用情境" },
   more: [
     {
       title: "沒有專職維運的團隊",
-      body: "服務已經有客戶在用的話，先從一台主機開始就好。想在主機壞掉時也能自動恢復，再加到三台組成叢集，壞掉那台上的服務約 6 分鐘後會移到另外兩台。",
-      link: "小團隊怎麼開始",
-      slug: "cluster/nodes",
+      body: "部署、查問題、成員權限和備份都在同一個面板上處理，先從一台主機開始就好，不用另外請人顧叢集。",
+      link: "小團隊怎麼管",
+      slug: "cluster/members",
       page: "small-team",
-      main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
-      detail: {
-        id: "backup-list",
-        alt: "備份紀錄列出每次備份的狀態、項目數和保留期限",
-      },
+      main: { id: "project-services", alt: "shop 專案的服務清單：狀態、副本、用量和網域" },
+      detail: { id: "backup-list", alt: "備份紀錄列出每次備份的狀態、項目數和保留期限" },
     },
     {
-      title: "正在用 Coolify 或 Dokploy",
-      body: "如果更新時網站會斷線，或是一台主機壞掉服務就全停，可以把這些交給叢集處理。更新時會先等新版本準備好，主機壞了服務會移到別台，面板也不存主機的 SSH 金鑰。",
-      link: "看怎麼解決",
+      title: "更新時網站不中斷",
+      body: "更新時會等新版本準備好接流量，才停掉舊版本。如果你現在用 Coolify 或 Dokploy，也可以看看兩邊差在哪裡。",
+      link: "看更新怎麼不中斷",
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "web 的運算資源設定：副本數是 2" },
@@ -296,18 +293,23 @@ const zhTW: LandingCopy = {
       },
     },
     {
-      title: "已經有 Kubernetes 叢集",
-      body: "用 Zeabur Desktop 選好 kubeconfig context 就能打開，不用在叢集裡裝任何東西，Helm、Argo CD 和 kubectl 也都照常使用。套用變更前會先列出要改哪幾行 YAML，等整個團隊都要用，再裝 Helm chart 就好。",
+      title: "主機故障後服務會自動恢復",
+      body: "把三台主機組成叢集後，其中一台斷網或當機約 6 分鐘，上面的服務就會移到另外兩台，節點離線時也會通知你。",
+      link: "三台主機怎麼組",
+      slug: "cluster/nodes",
+      page: "high-availability",
+      main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
+      detail: { id: "notify-channel-add", alt: "新增通知管道：送到 Slack，勾選三種事件" },
+    },
+    {
+      title: "找出現有叢集的 Pod 為什麼起不來",
+      body: "用 Zeabur Desktop 接上現有的 Kubernetes 叢集，不用在叢集裡裝任何東西，就能直接看到原因和處理方式，Helm、Argo CD 和 kubectl 也都照常使用。",
       link: "接上現有叢集",
       prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立或修改什麼，等我同意。`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
-      main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
-      detail: {
-        id: "change-review",
-        alt: "儲存 web 的變更：列出 YAML 的前後差異",
-      },
+      main: { id: "service-problem", alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式" },
+      detail: { id: "change-review", alt: "儲存 web 的變更：列出 YAML 的前後差異" },
     },
   ],
   faq: {
@@ -339,15 +341,15 @@ const zhTW: LandingCopy = {
         link: { text: "安裝需求", slug: "install/one-command" },
       },
       {
-        q: "會傳資料出去嗎？",
-        a: "預設會傳版本、每天的使用人數和用過哪些功能，不會傳專案名稱、網域、日誌和機密變數，也可以整個關掉。",
-        link: { text: "傳送的完整清單", slug: "reference/telemetry" },
+        q: "Zeabur 團隊看得到我的程式碼和資料嗎？",
+        a: "看不到，程式碼、資料庫內容、日誌和機密變數都不會傳給 Zeabur 團隊，專案名稱和網域也不會。Zeabur 開源版預設只傳自己的版本、每天的使用人數和用過哪些功能這類統計，用來了解該先改進哪裡。",
+        link: { text: "傳送的項目和關閉方式", slug: "reference/telemetry" },
       },
     ],
   },
   compare: {
-    title: "面板壞了或拿掉\n網站都還在",
-    body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費也不照用量計費，主機直接向你選的主機商租。主機和 Zeabur 開源版什麼時候升級也由你決定，可以照文件自己做，或交給 AI 處理。",
+    title: "面板停掉或移除後\n服務照常執行",
+    body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費也不照用量計費，主機直接向你選的主機商租。主機和 Zeabur 開源版什麼時候升級也由你決定，可以照文件自己做，或交給 AI 處理。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
     hosts: "還沒有主機的話，AI 可以幫你在這些主機商開",
     heads: ["做法", "部署設定存在哪裡", "AI 怎麼操作", "不用了的時候"],
     rows: [
@@ -379,12 +381,9 @@ const zhTW: LandingCopy = {
   copy: { label: "複製", done: "已複製", failed: "無法複製" },
   ai: {
     title: "用 AI 安裝 Zeabur 開源版",
-    line: "AI 先列出安裝計畫，你同意後才動手。",
-    full: "查看完整指令",
-    claude: "在 Claude Code 開啟",
-    codex: "在 Codex 開啟",
-    install: { label: "用 AI 安裝", copy: "複製安裝指令" },
-    hand: { label: "交給 AI", copy: "複製指令" },
+    line: "把提示詞貼到 Claude Code 或 Codex，AI 會先列出安裝計畫，等你同意才動手。",
+    install: "用 AI 安裝",
+    show: "顯示提示詞",
   },
   nuphos: "把工作交給 Nuphos 的 Bot 吧",
   members: {
@@ -400,16 +399,15 @@ const zhTW: LandingCopy = {
 const zhCN: LandingCopy = {
   title: "Zeabur 开源版：给小型团队的自建部署平台",
   description:
-    "Zeabur 开源版把部署、监控、权限和备份放在同一个面板，装在你自己的服务器上就能用。适合没有专职运维的小型技术团队，也能接入现有的 Kubernetes 集群，源代码采用 Apache-2.0 许可。",
+    "用 Claude Code 或 Codex 把服务部署到自己的服务器，再从面板看它改了什么、服务为什么出错，域名、数据库和备份也在同一个面板上处理。Zeabur 开源版的源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["小团队也能管好\n", "服务器", "上的服务"],
-    lead: "就算没有专职运维，在自己的服务器上装 Zeabur 开源版，也能用同一个面板部署服务、排查问题、分配权限和做备份。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
+    title: ["没有 DevOps，\n", "也能放心让 AI 部署", ""],
+    lead: "用 Claude Code 或 Codex 把服务部署到你的服务器，它改了什么，在 Zeabur 开源版的面板上都能看到。服务出错时，面板会写出原因和处理方式，也能回滚到之前的部署。一台服务器就能开始，也不用先学 Kubernetes。",
     install: "自己动手安装",
     source: "GitHub",
-    prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
-如果我还没有服务器，先问我预算和想用的云服务商，再比较 2 vCPU、4 GiB 内存以上的方案。列出方案、地域和月费，等我同意后，再用服务商自己的 CLI 创建服务器。付款方式我自己在服务商网站设置。
-如果服务器上已经在运行 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
-每次改动服务器之前，先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
+    prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，把 Zeabur 开源版装到我的服务器上。
+如果我还没有服务器，先按 ${promptUrl("zh-CN", "create-hosts")} 给我报价；如果服务器上已经有 Kubernetes，改按 ${docsMarkdown("zh-CN", "install/existing-cluster")} 安装。
+每次改动之前先告诉我要做什么，等我同意。创建管理员账号的链接交给我，不要自己打开。`,
   },
   stage: {
     main: { id: "project-services", alt: "shop 项目的服务列表，右侧是域名、存储和备份" },
@@ -421,6 +419,12 @@ const zhCN: LandingCopy = {
       {
         name: "部署",
         cells: [
+          {
+            id: "template-list",
+            alt: "模板列表：搜索 n8n，列出每个模板需要的 CPU 和内存",
+            title: "从模板部署 n8n",
+            body: "模板已经写好配置和需要的资源，不用自己研究 Docker Compose。",
+          },
           {
             id: "git-github",
             alt: "从 GitHub 部署：搜索选择仓库",
@@ -441,7 +445,7 @@ const zhCN: LandingCopy = {
           {
             id: "service-problem",
             alt: "服务概览提示 worker 反复崩溃，并附上处理办法",
-            title: "出错时不用翻日志找原因",
+            title: "查看服务出错的原因",
             body: "服务页会用一句话说明哪里出错，以及该怎么处理。",
           },
           {
@@ -473,7 +477,7 @@ const zhCN: LandingCopy = {
     ],
   },
   features: {
-    title: "除了部署\n这些功能也都有",
+    title: "其他功能",
     rows: [
       [
         "从 Git 部署",
@@ -521,17 +525,18 @@ const zhCN: LandingCopy = {
     ],
   },
   cases: {
-    title: "部署、排查问题和升级\n也能交给 AI 工具",
+    title: "让 AI 部署，\n不用交出密码",
+    lead: "Claude Code 或 Codex 用你的账号登录后，就能部署服务、检查状态和日志。Zeabur 开源版提供的 skill 会要求它先列出要改的地方，等你同意再动手。",
     list: [
       {
-        title: "让 Claude Code 帮你部署和升级",
-        body: "给 Claude Code 或 Codex 一个只限单个项目的 API 令牌，它就能帮你部署和排查问题。要升级整个集群时，再给它服务器的 SSH 登录信息。它改了什么，面板上都能看到。",
-        link: "用 AI 工具操作集群",
-        slug: "reference/api-tokens",
+        title: "在浏览器批准 AI 登录",
+        body: "AI 会给你一个网址，你登录并批准后，它就有和你账号一样的权限。想限制范围，可以改用只能进一个项目的账号批准。部署服务也不用让它 SSH 进服务器。",
+        link: "让 AI 用你的身份登录",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "创建 API 令牌：deploy-shop 在 shop 是开发者，有效期 30 天",
+          id: "release-compare",
+          alt: "部署记录比较两个版本，镜像从 1.3.9 换成 1.4.2",
         },
       },
       {
@@ -550,45 +555,47 @@ const zhCN: LandingCopy = {
       },
     ],
   },
-  who: { title: "从你现在的环境开始" },
+  who: { title: "常见的使用场景" },
   more: [
     {
       title: "没有专职运维的团队",
-      body: "服务已经有客户在用的话，先从一台服务器开始就好。想在服务器坏掉时也能自动恢复，再加到三台组成集群，坏掉那台上的服务约 6 分钟后会迁移到另外两台。",
-      link: "小团队怎么开始",
-      slug: "cluster/nodes",
+      body: "部署、排错、成员权限和备份都在同一个面板上处理，先从一台服务器开始就好，不用另外请人管集群。",
+      link: "小团队怎么管",
+      slug: "cluster/members",
       page: "small-team",
-      main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
-      detail: {
-        id: "backup-list",
-        alt: "备份记录列出每次备份的状态、条目数和保留期限",
-      },
+      main: { id: "project-services", alt: "shop 项目的服务列表：状态、副本、用量和域名" },
+      detail: { id: "backup-list", alt: "备份记录列出每次备份的状态、条目数和保留期限" },
     },
     {
-      title: "正在用 Coolify 或 Dokploy",
-      body: "如果更新时网站会断线，或是一台服务器坏掉服务就全停，可以把这些交给集群处理。更新时会先等新版本准备好，服务器坏了服务会移到别的服务器，面板也不保存 SSH 密钥。",
-      link: "看怎么解决",
+      title: "更新时网站不中断",
+      body: "更新时会等新版本准备好接流量，才停掉旧版本。如果你现在用 Coolify 或 Dokploy，也可以看看有什么区别。",
+      link: "看更新怎么不中断",
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "web 的计算资源设置：副本数是 2" },
       detail: {
         id: "restart-review",
-        alt: "重启 web 的检查界面：2 个副本会逐一替换，服务不会中断",
+        alt: "重新启动 web 的检查画面：2 个副本会逐一替换，服务不会中断",
       },
     },
     {
-      title: "已经有 Kubernetes 集群",
-      body: "用 Zeabur Desktop 选好 kubeconfig context 就能打开，不用在集群里装任何东西，Helm、Argo CD 和 kubectl 也都照常使用。应用变更前会先列出要改哪几行 YAML，等整个团队都要用，再装 Helm chart 就好。",
-      link: "接入现有集群",
+      title: "服务器故障后服务会自动恢复",
+      body: "把三台服务器组成集群后，其中一台断网或宕机约 6 分钟，上面的服务就会迁移到另外两台，节点离线时也会通知你。",
+      link: "三台服务器怎么组",
+      slug: "cluster/nodes",
+      page: "high-availability",
+      main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
+      detail: { id: "notify-channel-add", alt: "添加通知渠道：发到 Slack，勾选三种事件" },
+    },
+    {
+      title: "找出现有集群的 Pod 为什么起不来",
+      body: "用 Zeabur Desktop 连接现有的 Kubernetes 集群，不用在集群里装任何东西，就能直接看到原因和处理方式，Helm、Argo CD 和 kubectl 也都照常使用。",
+      link: "连接现有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
-      main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
-      detail: {
-        id: "change-review",
-        alt: "保存 web 的变更：列出 YAML 的前后差异",
-      },
+      main: { id: "service-problem", alt: "worker 反复崩溃，服务概览写出原因和处理方式" },
+      detail: { id: "change-review", alt: "保存 web 的更改：列出 YAML 的前后差异" },
     },
   ],
   faq: {
@@ -620,15 +627,15 @@ const zhCN: LandingCopy = {
         link: { text: "安装要求", slug: "install/one-command" },
       },
       {
-        q: "会往外传数据吗？",
-        a: "默认会传版本、每天的使用人数和用过哪些功能，不会传项目名称、域名、日志和机密变量，也可以完全关闭。",
-        link: { text: "发送的完整清单", slug: "reference/telemetry" },
+        q: "Zeabur 团队能看到我的代码和数据吗？",
+        a: "看不到，代码、数据库内容、日志和机密变量都不会发给 Zeabur 团队，项目名称和域名也不会。Zeabur 开源版默认只发送自身的版本、每天的使用人数和用过哪些功能这类统计，用来了解该先改进哪里。",
+        link: { text: "发送的内容和关闭方式", slug: "reference/telemetry" },
       },
     ],
   },
   compare: {
-    title: "面板坏了或卸载\n网站都还在",
-    body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费也不按用量计费，服务器直接向你选的云服务商租。服务器和 Zeabur 开源版什么时候升级也由你决定，可以按文档自己做，或交给 AI 处理。",
+    title: "面板停掉或卸载后\n服务照常运行",
+    body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费也不按用量计费，服务器直接向你选的云服务商租。服务器和 Zeabur 开源版什么时候升级也由你决定，可以按文档自己做，或交给 AI 处理。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
     hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存放在", "AI 怎么操作", "不用了的时候"],
     rows: [
@@ -660,12 +667,9 @@ const zhCN: LandingCopy = {
   copy: { label: "复制", done: "已复制", failed: "无法复制" },
   ai: {
     title: "用 AI 安装 Zeabur 开源版",
-    line: "AI 会先列出安装计划，等你同意才动手。",
-    full: "查看完整指令",
-    claude: "在 Claude Code 中打开",
-    codex: "在 Codex 中打开",
-    install: { label: "用 AI 安装", copy: "复制安装指令" },
-    hand: { label: "交给 AI", copy: "复制指令" },
+    line: "把提示词粘贴到 Claude Code 或 Codex，AI 会先列出安装计划，等你同意才动手。",
+    install: "用 AI 安装",
+    show: "显示提示词",
   },
   nuphos: "把工作交给 Nuphos 的 Bot 吧",
   members: {
@@ -681,16 +685,15 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur OSS: self-hosted deployment on your own servers",
   description:
-    "Deploy, monitor, set permissions, and back up production on your own servers or existing Kubernetes clusters. Apache-2.0 licensed, with no license fee.",
+    "Deploy to your own servers with Claude Code or Codex, then see what changed and why a service failed. Domains, databases, and backups sit in the same dashboard. Zeabur OSS is Apache-2.0 licensed.",
   hero: {
-    title: ["Run production\non ", "servers you own", ""],
-    lead: "One open-source dashboard for deploys, monitoring, permissions, and backups, for small teams running production on their own servers. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
+    title: ["Let AI deploy.\n", "No DevOps team required.", ""],
+    lead: "Deploy to your own server with Claude Code or Codex, and see every change in the Zeabur OSS dashboard. When a service fails, the dashboard shows the cause and the fix, and you can roll back to an earlier deployment. Start with one server, no Kubernetes experience needed.",
     install: "Read the install guide",
     source: "View on GitHub",
-    prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
-If I don't have a server yet, ask me for my budget and preferred provider, then compare plans with at least 2 vCPUs and 4 GiB of memory. List the plan, region and monthly price, and wait for my OK before you create it with the provider's own CLI. I set up payment on the provider's site myself.
-If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
-Before each change to the server, tell me what you will do and wait for my OK. Give me the link for setting up the admin account; don't open it yourself.`,
+    prompt: `Read ${promptUrl("en", "vps-cluster")} and install Zeabur OSS on my server.
+If I don't have a server yet, follow ${promptUrl("en", "create-hosts")} and quote me a price first. If the server already runs Kubernetes, follow ${docsMarkdown("en", "install/existing-cluster")} instead.
+Before each change, tell me what you will do and wait for my OK. Give me the link that creates the admin account, and don't open it yourself.`,
   },
   stage: {
     main: {
@@ -708,6 +711,12 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       {
         name: "Deploy",
         cells: [
+          {
+            id: "template-list",
+            alt: "The template list for n8n, with the CPU and memory each one needs",
+            title: "Deploy n8n from a template",
+            body: "Settings and resources come filled in, with no Docker Compose file to figure out.",
+          },
           {
             id: "git-github",
             alt: "Deploy from GitHub: pick a repository by search",
@@ -765,7 +774,7 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   features: {
-    title: "Everything else\nyou need",
+    title: "Other features",
     rows: [
       [
         "Deploy from Git",
@@ -813,17 +822,18 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     ],
   },
   cases: {
-    title: "Let AI handle deploys,\ndebugging, and upgrades",
+    title: "Deploy with AI,\nkeep your password",
+    lead: "Claude Code or Codex signs in with your account, deploys, and checks the status and logs. The Zeabur OSS skill tells it to list each change and wait for your approval.",
     list: [
       {
-        title: "Deploy from Claude Code or Codex",
-        body: "Give Claude Code or Codex an API token for one project to deploy and debug, or SSH access to upgrade the whole cluster. Every change shows up in the dashboard.",
-        link: "Run a cluster with AI tools",
-        slug: "reference/api-tokens",
+        title: "Approve AI in your browser",
+        body: "AI gives you a link. Once you sign in and approve it, AI has the same access as your account. To limit it, approve with an account that has only one project. Deploying needs no SSH access.",
+        link: "Let AI sign in as you",
+        slug: "deploy/from-outside",
         page: "ai",
         detail: {
-          id: "api-token-create",
-          alt: "Create API token: deploy-shop is a developer in shop for 30 days",
+          id: "release-compare",
+          alt: "Two releases compared in the deploy history: the image changes from 1.3.9 to 1.4.2",
         },
       },
       {
@@ -842,17 +852,17 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     ],
   },
-  who: { title: "Start from\nwhat you run today" },
+  who: { title: "Common use cases" },
   more: [
     {
-      title: "Small teams without a DevOps engineer",
-      body: "Start on one server, then grow to a three-server cluster: if one server fails, its services move to the other two in about 6 minutes.",
-      link: "How small teams start",
-      slug: "cluster/nodes",
+      title: "Teams without a DevOps engineer",
+      body: "Deploy, debug, manage access, and run backups from one dashboard. Start on a single server, with no DevOps hire.",
+      link: "How small teams run it",
+      slug: "cluster/members",
       page: "small-team",
       main: {
-        id: "cluster-nodes",
-        alt: "The cluster's nodes: each server's status, memory and disk use",
+        id: "project-services",
+        alt: "Services in the shop project with their status, replicas, usage and domains",
       },
       detail: {
         id: "backup-list",
@@ -860,9 +870,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "On Coolify or Dokploy today",
-      body: "Stop scheduling updates around downtime. New versions take traffic before old ones stop, services move when a server fails, and the dashboard stores no SSH keys.",
-      link: "See how it works",
+      title: "Updates without downtime",
+      body: "The old version stops only after the new one is ready for traffic. If you use Coolify or Dokploy today, see how this compares.",
+      link: "How updates stay online",
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "Compute settings for web, with 2 replicas" },
@@ -872,18 +882,32 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "Already running Kubernetes",
-      body: "Open a kubeconfig context in Zeabur Desktop without installing anything in your cluster. Keep using Helm, Argo CD, and kubectl, review the YAML diff before you apply, and install the Helm chart only when your team needs it.",
+      title: "Automatic recovery when a server fails",
+      body: "Run three servers as one cluster. If one loses its network or crashes, its services move to the other two in about 6 minutes, and you get an alert.",
+      link: "Build a three-server cluster",
+      slug: "cluster/nodes",
+      page: "high-availability",
+      main: {
+        id: "cluster-nodes",
+        alt: "The cluster's nodes: each server's status, memory and disk use",
+      },
+      detail: {
+        id: "notify-channel-add",
+        alt: "Add a notification channel: send three selected events to Slack",
+      },
+    },
+    {
+      title: "Find out why Pods won't start",
+      body: "Open your Kubernetes cluster in Zeabur Desktop to see the cause and the fix, with nothing to install in the cluster. Helm, Argo CD, and kubectl keep working.",
       link: "Open an existing cluster",
       prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,
       slug: "install/existing-cluster",
       page: "existing-cluster",
-      kind: "install",
-      main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
-      detail: {
-        id: "change-review",
-        alt: "Saving changes to web, with the YAML diff",
+      main: {
+        id: "service-problem",
+        alt: "worker is crash-looping; the overview shows the cause and the fix",
       },
+      detail: { id: "change-review", alt: "Saving changes to web, with the YAML diff" },
     },
   ],
   faq: {
@@ -915,15 +939,15 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         link: { text: "Install requirements", slug: "install/one-command" },
       },
       {
-        q: "Does it send data anywhere?",
-        a: "By default, it sends your version, daily active user count, and feature usage. It never sends project names, domains, logs, or secrets, and you can turn it off.",
-        link: { text: "Everything it sends", slug: "reference/telemetry" },
+        q: "Can the Zeabur team see my code and data?",
+        a: "No. Your code, database contents, logs, secrets, project names, and domains are never sent to the Zeabur team. By default, Zeabur OSS sends only usage statistics such as its version, daily active users, and features used, to help decide what to improve first.",
+        link: { text: "What it sends and how to turn it off", slug: "reference/telemetry" },
       },
     ],
   },
   compare: {
     title: "Your services keep running\neven if the dashboard breaks",
-    body: "Zeabur OSS is Apache-2.0 licensed with no license fee or usage billing. You pay your server provider directly and upgrade servers or Zeabur OSS on your own schedule, manually or with AI.",
+    body: "Zeabur OSS is Apache-2.0 licensed with no license fee or usage billing. You pay your server provider directly and upgrade servers or Zeabur OSS on your own schedule, manually or with AI. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
     hosts: "No server yet? AI can create one on any of these",
     heads: ["Approach", "Deployments live in", "How AI changes it", "When you leave"],
     rows: [
@@ -955,12 +979,9 @@ Before each change to the server, tell me what you will do and wait for my OK. G
   copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },
   ai: {
     title: "Install Zeabur OSS with AI",
-    line: "AI shows the install plan first and waits for your approval.",
-    full: "View full prompt",
-    claude: "Open in Claude Code",
-    codex: "Open in Codex",
-    install: { label: "Install with AI", copy: "Copy install prompt" },
-    hand: { label: "Set up with AI", copy: "Copy prompt" },
+    line: "Paste the prompt into Claude Code or Codex. It shows the install plan first and waits for your approval.",
+    install: "Install with AI",
+    show: "Show prompt",
   },
   nuphos: "Hand your to-dos to a little Nuphos bot",
   members: {

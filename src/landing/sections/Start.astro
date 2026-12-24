@@ -4,8 +4,8 @@ import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl, siteLocale } from "../../lib/urls.ts"
 import SectionHead from "../blocks/SectionHead.astro"
-import AiEntry from "../AiEntry.astro"
 import CommandBlock from "../CommandBlock.astro"
+import PromptToggle from "../PromptToggle.astro"
 import { landingCopy } from "../copy.ts"
 import { productCopy } from "../product-copy.ts"
 import StartWays from "../StartWays.astro"
@@ -57,9 +57,13 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
               <Icon name="arrow_right" class="size-4" />
             </a>
           </h3>
-          <div class="uc-prompt prompt max-w-[57.5rem]">
-            <AiEntry id="start-prompt" prompt={home.hero.prompt} kind="install" primary />
-          </div>
+          <PromptToggle
+            id="start-prompt"
+            text={home.hero.prompt}
+            install
+            primary
+            class="max-w-[57.5rem]"
+          />
           <div class="mt-14">
             <StartWays />
           </div>
