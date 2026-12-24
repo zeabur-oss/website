@@ -305,8 +305,8 @@
     top: 100%;
     max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
-    border-top: 3px solid var(--violet);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    border-top: 0;
+    border-radius: 0;
   }
   .site-sep {
     width: 1px;

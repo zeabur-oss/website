@@ -24,9 +24,16 @@ const langHref = (l: SiteLocale) => alternates[l] ?? pathInLocale(here, l)
 const current = (on: boolean) => (on ? "true" : undefined)
 const isHere = (href: string) => (href === here ? "page" : undefined)
 const useCases = [nav.useCases.scenarios, nav.useCases.features]
+// `columns` is how many columns each group's links take.
 const menus = [
-  { name: t.nav.product, on: section === "products", groups: nav.product },
-  { name: t.nav.useCases, on: section === "use-cases", groups: useCases, all: nav.useCases.all },
+  { name: t.nav.product, on: section === "products", groups: nav.product, columns: [1, 1, 1] },
+  {
+    name: t.nav.useCases,
+    on: section === "use-cases",
+    groups: useCases,
+    columns: [3, 2],
+    all: nav.useCases.all,
+  },
 ]
 const links = [
   { href: browseUrl(locale), text: t.nav.templates, on: section === "templates" },
@@ -49,37 +56,45 @@ const links = [
       </span>
     </a>
     <nav class="site-nav hidden items-center nav:flex" aria-label={`Zeabur ${t.nav.openSource}`}>
-      {menus.map(({ name, on, groups, all }) => (
-        <details class="menu" data-menu>
+      {menus.map(({ name, on, groups, columns, all }) => (
+        <details class="menu static" data-menu>
           <summary class="nav-item" aria-current={current(on)}>
             {name}
             <Icon name="down" class="size-3" />
           </summary>
-          <div class="menu-panel site-menu left-0 p-4">
-            <div class="grid auto-cols-[17rem] grid-flow-col gap-2">
-              {groups.map((group) => (
+          <div class="menu-panel site-menu inset-x-0 border-x-0 px-0 py-5">
+            <div
+              class="wrap grid gap-x-8"
+              style={`grid-template-columns: ${columns.map((n) => `minmax(0, ${n}fr)`).join(" ")}`}
+            >
+              {groups.map((group, i) => (
                 <div>
-                  <p class="label px-3 pb-2 text-site-faint">{group.title}</p>
-                  {group.items.map((item) => (
-                    <a href={item.href} aria-current={isHere(item.href)}>
-                      <span class="grid min-w-0 gap-0.5">
-                        <span class="flex flex-wrap items-center gap-2 font-semibold">
-                          {item.name}
-                          {item.soon && <span class="soon">{t.nav.soon}</span>}
+                  <p class="label pb-2 text-site-faint">{group.title}</p>
+                  <div
+                    class="-mx-3 grid items-start gap-x-2"
+                    style={`grid-template-columns: repeat(${columns[i]}, minmax(0, 1fr))`}
+                  >
+                    {group.items.map((item) => (
+                      <a href={item.href} aria-current={isHere(item.href)}>
+                        <span class="grid min-w-0 gap-0.5">
+                          <span class="flex flex-wrap items-center gap-2 font-semibold">
+                            {item.name}
+                            {item.soon && <span class="soon">{t.nav.soon}</span>}
+                          </span>
+                          {item.line && <span class="type-body opacity-75">{item.line}</span>}
                         </span>
-                        {item.line && <span class="type-body opacity-75">{item.line}</span>}
-                      </span>
-                    </a>
-                  ))}
+                      </a>
+                    ))}
+                    {i === 0 && all && (
+                      <a href={all.href} class="font-semibold">
+                        {all.name}
+                        <Icon name="arrow_right" class="size-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
-            {all && (
-              <a href={all.href} class="mt-2 w-fit font-semibold">
-                {all.name}
-                <Icon name="arrow_right" class="size-4" />
-              </a>
-            )}
           </div>
         </details>
       ))}
