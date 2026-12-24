@@ -11,6 +11,7 @@ type CaseItem = {
   tab?: string
   title: string
   body: string
+  icon?: string
   main?: { id: string; alt: string }
   detail?: { id: string; alt: string; label: string }
   prompt?: { text: string; note?: string }
@@ -23,6 +24,7 @@ interface Props {
 }
 const { id, items } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
+const tiles = ["#6300FF", "#EE430E", "#326CE5"]
 // Terminal screens are shown whole, not cropped.
 const whole = (shotId: string) => shotId.includes(":")
 const withDocs = (text: string) =>
@@ -54,6 +56,11 @@ const withDocs = (text: string) =>
       </div>
       {main && x.main ? (
         <div class="case-shots">
+          {x.icon && (
+            <span class="case-icon" style={`background:${tiles[i % tiles.length]}`}>
+              <Icon name={x.icon} weight="fill" />
+            </span>
+          )}
           <img
             class:list={["case-main", whole(x.main.id) && "whole"]}
             src={main.src}

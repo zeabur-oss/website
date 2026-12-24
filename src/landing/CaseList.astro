@@ -19,7 +19,15 @@ interface Props {
 const { list } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const t = landingCopy[locale]
-// The AI case shows the tools that run it.
+// The tile on each case's screenshot, by doc page.
+const icons: Record<string, [string, string]> = {
+  "deploy/compose": ["git_branch", "#6300FF"],
+  "cluster/diagnosis": ["first_aid_kit", "#EE430E"],
+  "cluster/nodes": ["server", "#19181B"],
+  "get-started/from-zeabur-com": ["transfer_horizontal", "#6300FF"],
+  "install/existing-cluster": ["layers", "#326CE5"],
+}
+// The AI case shows the tools that run it instead of one tile.
 const tools = [
   ["Claude Code", claude],
   ["Codex", codex],
@@ -30,6 +38,7 @@ const tools = [
 {list.map((x) => {
   const main = x.main && shot(locale, x.main.id)
   const detail = shot(locale, x.detail.id)
+  const [icon, tile] = icons[x.slug] ?? ["arrow_right", "#6300FF"]
   const href = x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)
   return (
     <article class="case">
@@ -61,7 +70,7 @@ const tools = [
         )}
       </div>
       <div class="case-shots">
-        {x.slug === "reference/api-tokens" && (
+        {x.slug === "reference/api-tokens" ? (
           <ul class="case-tools">
             {tools.map(([name, svg]) => (
               <li title={name}>
@@ -84,6 +93,10 @@ const tools = [
               </span>
             </li>
           </ul>
+        ) : (
+          <span class="case-icon" style={`background:${tile}`}>
+            <Icon name={icon} weight="fill" />
+          </span>
         )}
         {main && x.main ? (
           <img

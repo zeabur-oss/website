@@ -25,6 +25,7 @@
 .home-hero h1 {
   font-size: var(--fs-mega);
   line-height: 1.16;
+  font-weight: 900;
 }
 :lang(zh) .home-hero h1 {
   line-height: 1.12;
@@ -284,7 +285,7 @@
   }
 }
 
-/* ---------- the product, two screenshots over a grey band ---------- */
+/* ---------- the product, two screenshots over a violet band ---------- */
 
 .stage {
   position: relative;
@@ -294,8 +295,7 @@
 .stage-bg {
   position: absolute;
   inset: 35% 0 0;
-  border-block: 1px solid var(--site-line);
-  background: var(--site-bg-soft);
+  background: var(--violet);
 }
 .stage-in {
   position: relative;
@@ -314,7 +314,7 @@
   background: var(--site-card);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
-    0 16px 40px -24px rgb(25 24 27 / 0.3);
+    0 40px 80px -30px rgb(25 24 27 / 0.55);
 }
 .tag {
   position: absolute;
@@ -325,12 +325,12 @@
   height: 2.25rem;
   padding-inline: 0.875rem;
   border-radius: 999px;
-  background: var(--site-card);
-  color: var(--site-text);
+  background: rgb(var(--zGray-900));
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 0 0 1px var(--site-line-strong);
+  box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.5);
 }
 .tag i {
   width: 0.625rem;
@@ -392,7 +392,7 @@
     z-index: 1;
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.06),
-      0 16px 40px -20px rgb(25 24 27 / 0.35);
+      0 50px 90px -30px rgb(25 24 27 / 0.7);
   }
   .tag {
     gap: 0.625rem;
@@ -413,9 +413,12 @@
 /* ---------- features, three rows that scroll sideways ---------- */
 
 .features {
-  padding-block: var(--section-space);
-  border-block: 1px solid var(--site-line);
-  background: var(--site-bg-soft);
+  padding-block: 7.5rem 8rem;
+  background: rgb(var(--zGray-900));
+  color: #fff;
+}
+:root[data-theme="dark"] .features {
+  background: rgb(var(--zGray-950));
 }
 .features-head {
   display: flex;
@@ -429,7 +432,7 @@
   max-width: 22.5rem;
   font-size: 1.125rem;
   line-height: 1.7;
-  color: var(--site-muted);
+  color: rgb(var(--zGray-300));
 }
 .marquee {
   overflow: hidden;
@@ -449,11 +452,19 @@
   height: 3.25rem;
   padding-inline: 1.375rem;
   border-radius: 999px;
-  background: var(--site-card);
-  box-shadow: inset 0 0 0 1px var(--site-line);
+  background: rgb(var(--zGray-850));
+  box-shadow: inset 0 0 0 1px rgb(var(--zGray-750));
   font-size: 1.125rem;
   font-weight: 500;
   white-space: nowrap;
+}
+.track li.violet {
+  background: var(--violet);
+  box-shadow: none;
+}
+.track li.orange {
+  background: #ee430e;
+  box-shadow: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .track {
@@ -531,7 +542,7 @@
   border-radius: 1rem;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
-    0 16px 40px -24px rgb(25 24 27 / 0.3);
+    0 50px 100px -40px rgb(25 24 27 / 0.55);
 }
 .case-detail {
   display: none;
@@ -543,9 +554,8 @@
   margin-bottom: 0.75rem;
   padding-inline: 1rem;
   border-radius: 999px;
-  background: var(--site-card);
-  box-shadow: 0 0 0 1px var(--site-line-strong);
-  color: var(--site-text);
+  background: rgb(var(--zGray-900));
+  color: #fff;
   font-size: 0.9375rem;
   font-weight: 600;
   white-space: nowrap;
@@ -557,7 +567,7 @@
   border-radius: 0.875rem;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
-    0 16px 40px -20px rgb(25 24 27 / 0.35);
+    0 40px 80px -24px rgb(25 24 27 / 0.6);
 }
 /* The AI case crops the chat like a screenshot, below the tool icons. */
 .case .ai-chat.case-main {
@@ -568,6 +578,10 @@
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.08),
     0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+.case-icon {
+  display: none;
 }
 
 .case-tools {
@@ -586,9 +600,11 @@
   border-radius: 0.875rem;
   background: #fff;
   color: #19181b;
-  box-shadow:
-    0 0 0 1px var(--site-line),
-    0 8px 20px -12px rgb(0 0 0 / 0.3);
+  box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.45);
+  rotate: -6deg;
+}
+.case-tools li:nth-child(even) {
+  rotate: 5deg;
 }
 .case-tools svg {
   width: 1.75rem;
@@ -627,6 +643,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.4;
+  rotate: -5deg;
   box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
   opacity: 0;
   translate: 0 -0.25rem;
@@ -687,6 +704,7 @@
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 1.25rem;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.45);
   }
   .case-tools svg {
     width: 2.5rem;
@@ -709,6 +727,21 @@
     margin-top: 1rem;
     padding-bottom: 3.5rem;
   }
+  .case-icon {
+    position: absolute;
+    left: -0.5rem;
+    top: -1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.875rem;
+    color: #fff;
+    font-size: 1.625rem;
+    box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.45);
+    rotate: -8deg;
+  }
   .case-detail {
     display: flex;
     flex-direction: column;
@@ -718,6 +751,7 @@
     bottom: 0;
     z-index: 3;
     width: 58%;
+    rotate: 3deg;
   }
   .case-main {
     aspect-ratio: 4 / 3;
@@ -754,6 +788,9 @@
     grid-column: 2;
     grid-row: 1;
   }
+  .case:nth-of-type(even) .case-icon {
+    left: -1rem;
+  }
   .case-shots {
     padding-bottom: 4rem;
   }
@@ -767,6 +804,21 @@
     height: 34rem;
     padding-top: 4rem;
   }
+  .case-icon {
+    position: absolute;
+    left: -2rem;
+    top: -2rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1.5rem;
+    color: #fff;
+    font-size: 2.75rem;
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.45);
+    rotate: -8deg;
+  }
   /* Right-aligned, so a long label grows into the screenshot instead of off the page. */
   .case-detail {
     display: flex;
@@ -777,6 +829,7 @@
     bottom: 0;
     z-index: 3;
     width: 45%;
+    rotate: 3deg;
   }
 }
 
@@ -797,12 +850,12 @@
   display: flex;
   flex-direction: column;
   padding: 1.25rem 1.25rem 1.75rem;
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   background: var(--site-bg-soft);
 }
 .scene-card.ours {
-  background: var(--site-accent-soft);
-  box-shadow: inset 0 0 0 1px var(--site-accent);
+  background: var(--violet);
+  color: #fff;
 }
 .scene-who {
   margin: 1.75rem 0 0;
@@ -830,7 +883,11 @@
   line-height: 1.6;
   color: var(--site-muted);
 }
+.scene-card.ours :is(.scene-who, dt, dd) {
+  color: rgb(255 255 255 / 0.85);
+}
 .scene-card.ours a {
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -878,6 +935,7 @@
 }
 .scene .agent {
   background: #ee430e;
+  rotate: -8deg;
 }
 /* A dashed line from the agent to what it changes, with the way it connects on top. */
 .scene .wire {
@@ -896,6 +954,7 @@
   background: rgb(var(--zGray-900));
   color: #fff;
   font: 600 0.75rem/1.5 var(--font-stack-mono);
+  rotate: -6deg;
 }
 .scene .box {
   position: relative;
@@ -908,6 +967,7 @@
   box-shadow:
     0 0 0 1px var(--site-line),
     0 16px 32px -20px rgb(0 0 0 / 0.4);
+  rotate: 2deg;
 }
 .scene .box > p {
   display: flex;
@@ -954,6 +1014,7 @@
   opacity: 0.45;
   outline: 2px dashed var(--site-line-strong);
   outline-offset: 3px;
+  rotate: -2deg;
 }
 .scene .mark {
   position: absolute;
@@ -973,9 +1034,11 @@
 }
 .scene .mark.ok {
   background: #2bc46b;
+  rotate: 8deg;
 }
 .scene .panel-off {
   background: rgb(var(--zGray-500));
+  rotate: 6deg;
 }
 
 /* Servers: changes left on each, with no record of what. */
@@ -987,6 +1050,7 @@
 }
 .servers .server {
   padding: 0.35rem 0.6rem;
+  rotate: var(--r);
 }
 .servers .server > p {
   flex-wrap: nowrap;
@@ -1005,6 +1069,12 @@
   background: #f5b83d;
   color: #19181b;
   font-weight: 800;
+}
+.scene-card.ours .frame {
+  background: rgb(255 255 255 / 0.12);
+}
+.scene-card.ours .frame-label {
+  color: rgb(255 255 255 / 0.85);
 }
 
 @media (max-width: 29.99rem) {
@@ -1071,10 +1141,26 @@
 /* ---------- start ---------- */
 
 .final {
-  padding-block: var(--section-space);
-  border-top: 1px solid var(--site-line);
+  padding-block: 8.75rem;
+  background: rgb(var(--zGray-900));
+  color: #fff;
+}
+:root[data-theme="dark"] .final {
+  background: rgb(var(--zGray-950));
 }
 .final-body {
   max-width: 57.5rem;
   margin-top: 2.5rem;
+}
+.final .lead {
+  color: rgb(var(--zGray-300));
+}
+.final .ai-entry .ai-entry-panel {
+  border-color: rgb(var(--zGray-750));
+  background: rgb(var(--zGray-850));
+}
+.final .prompt pre {
+  border-color: rgb(var(--zGray-750));
+  background: rgb(var(--zGray-850));
+  color: #fff;
 }

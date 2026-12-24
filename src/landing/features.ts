@@ -1052,6 +1052,7 @@ export const features: Feature[] = [
 
 type Chapter = {
   group: GroupId
+  icon: string
   /** Screenshot ids for `anyShot` in shots.ts: the main one and the detail over it. */
   shot: string
   detail?: string
@@ -1065,6 +1066,7 @@ type Chapter = {
 export const chapters: Chapter[] = [
   {
     group: "deploy",
+    icon: "rocket",
     shot: "change-review",
     detail: "compose-services",
     words: {
@@ -1099,6 +1101,7 @@ export const chapters: Chapter[] = [
   },
   {
     group: "network",
+    icon: "globe",
     shot: "service-networking",
     detail: "domain-add",
     words: {
@@ -1133,6 +1136,7 @@ export const chapters: Chapter[] = [
   },
   {
     group: "data",
+    icon: "storage",
     shot: "database",
     detail: "backup-list",
     words: {
@@ -1167,6 +1171,7 @@ export const chapters: Chapter[] = [
   },
   {
     group: "diagnose",
+    icon: "first_aid_kit",
     shot: "diagnosis",
     detail: "home-problems",
     words: {
@@ -1192,6 +1197,7 @@ export const chapters: Chapter[] = [
   },
   {
     group: "team",
+    icon: "group",
     shot: "members-invite-review",
     detail: "identity:sign-in",
     words: {
@@ -1220,6 +1226,7 @@ export const chapters: Chapter[] = [
   },
   {
     group: "cluster",
+    icon: "server",
     shot: "cluster",
     words: {
       "zh-TW": {

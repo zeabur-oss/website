@@ -20,6 +20,7 @@ const items = chapters.map((c) => {
     tab: groupNames[locale][c.group],
     title: w.title,
     body: w.body,
+    icon: c.icon,
     main: { id: c.shot, alt: captions[c.shot] ?? w.alt },
     detail: c.detail && w.detail ? { id: c.detail, ...w.detail } : undefined,
     link: {

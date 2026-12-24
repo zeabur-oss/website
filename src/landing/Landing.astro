@@ -29,6 +29,12 @@ const members = (await sitePages(locale)).map((p) => ({
   soon: !p.released,
 }))
 const number = (i: number) => String(i + 1).padStart(2, "0")
+const feature = (text: string) =>
+  text.startsWith("*")
+    ? { text: text.slice(1), tone: "violet" }
+    : text.startsWith("!")
+      ? { text: text.slice(1), tone: "orange" }
+      : { text, tone: "" }
 const img = (id: string) => shot(locale, id)
 const [hero1, heroAccent, hero2] = t.hero.title
 // Each bento screenshot's crop, in image pixels. "bleed" runs off the card's bottom edge; "inset"
@@ -238,11 +244,16 @@ const crops: Record<
     </div>
     <div class="marquees">
       {t.features.rows.map((row, r) => {
+        const items = row.map(feature)
         return (
           <div class={cn("marquee", r % 2 === 1 && "reverse")} style={`--d:${[80, 95, 75][r]}s`}>
             <ul class="track">
               {[0, 1].map((copy) =>
-                row.map((text) => <li aria-hidden={copy === 1 ? "true" : undefined}>{text}</li>),
+                items.map((f) => (
+                  <li class={f.tone} aria-hidden={copy === 1 ? "true" : undefined}>
+                    {f.text}
+                  </li>
+                )),
               )}
             </ul>
           </div>

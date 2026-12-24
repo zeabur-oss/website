@@ -82,6 +82,41 @@
   padding-top: 1.25rem;
 }
 
+/* The newest post leads the index, in the violet of the first use-case card. */
+@media (min-width: 768px) {
+  .blog-index > li:first-child {
+    grid-column: span 2;
+  }
+}
+.blog-index > li:first-child .blog-card {
+  padding: 1.5rem;
+  background: var(--violet);
+  box-shadow: none;
+  color: #fff;
+}
+.blog-index > li:first-child .blog-card:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.blog-index > li:first-child h3 {
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+:lang(zh) .blog-index > li:first-child h3 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.blog-index > li:first-child p {
+  max-width: 38rem;
+  font-size: var(--fs-lead);
+}
+.blog-index > li:first-child :is(p, .blog-meta) {
+  color: rgb(255 255 255 / 0.88);
+}
+
 .blog-meta {
   display: flex;
   flex-wrap: wrap;
@@ -166,14 +201,14 @@
   margin-top: 2.5rem;
 }
 
-/* The text stays in the middle of the page, with its contents on the right. */
+/* Contents on the left from the first line, like the docs sidebar, then the post. */
 .post-rail {
   display: none;
 }
 @media screen and (min-width: 75rem) {
   .post {
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
-    column-gap: 3rem;
+    grid-template-columns: 18rem minmax(0, 48rem);
+    column-gap: 5rem;
     max-width: calc(var(--container) + 2 * var(--gutter));
   }
   .post > * {
@@ -183,10 +218,9 @@
     display: block;
     position: sticky;
     top: calc(var(--header-height) + 2rem);
-    grid-column: 3;
+    grid-column: 1;
     grid-row: 1 / span 4;
     align-self: start;
-    max-width: 15rem;
     max-height: calc(100dvh - var(--header-height) - 4rem);
     overflow-y: auto;
     scrollbar-width: thin;

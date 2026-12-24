@@ -47,8 +47,8 @@ const servers = [
             )}
             {i === 1 && (
               <div class="servers">
-                {servers.map(([host]) => (
-                  <div class="box server">
+                {servers.map(([host], n) => (
+                  <div class="box server" style={`--r:${[-3, 2, -2][n]}deg`}>
                     <p>
                       <Icon name="server" />
                       {host}
@@ -98,8 +98,8 @@ const servers = [
             )}
             {i === 1 && (
               <div class="servers">
-                {servers.map(([host, file]) => (
-                  <div class="box server">
+                {servers.map(([host, file], n) => (
+                  <div class="box server" style={`--r:${[-3, 2, -2][n]}deg`}>
                     <p>
                       <Icon name="server" />
                       {host}

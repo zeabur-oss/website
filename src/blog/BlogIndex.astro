@@ -38,7 +38,7 @@ const posts = await postsFor(locale)
       {t.title}
     </h2>
     {posts.length > 0 ? (
-      <ul class="blog-cards">
+      <ul class="blog-cards blog-index">
         {posts.map((post) => (
           <li>
             <PostCard post={post} />
