@@ -202,10 +202,11 @@
   display: none;
 }
 @media screen and (min-width: 75rem) {
-  /* A post without contents stays one centred column. */
+  /* The text is centred and its contents take the right margin. A post without contents stays one
+     centred column. */
   .post:has(.toc-side) {
-    grid-template-columns: 18rem minmax(0, 48rem);
-    column-gap: 5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 48rem) minmax(15rem, 1fr);
+    column-gap: 3.5rem;
     max-width: calc(var(--container) + 2 * var(--gutter));
   }
   .post:has(.toc-side) > * {
@@ -215,7 +216,7 @@
     display: block;
     position: sticky;
     top: calc(var(--header-height) + 2rem);
-    grid-column: 1;
+    grid-column: 3;
     grid-row: 1 / span 3;
     align-self: start;
     max-height: calc(100dvh - var(--header-height) - 4rem);
