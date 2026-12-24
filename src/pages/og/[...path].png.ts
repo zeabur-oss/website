@@ -17,7 +17,7 @@ import { summary } from "../../lib/seo.ts"
 import { aiCopy } from "../../use-cases/copy/ai.ts"
 import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
 import { fromCloudCopy } from "../../use-cases/copy/from-cloud.ts"
-import { fromPanelsCopy } from "../../use-cases/copy/from-panels.ts"
+import { coolifyDokployCopy } from "../../use-cases/copy/coolify-dokploy.ts"
 import { fromZeaburCopy } from "../../use-cases/copy/from-zeabur.ts"
 import { highAvailabilityCopy } from "../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../use-cases/copy/hosts.ts"
@@ -154,7 +154,7 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
 
 const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
   "small-team": smallTeamCopy,
-  "from-panels": fromPanelsCopy,
+  "coolify-dokploy": coolifyDokployCopy,
   "from-zeabur": fromZeaburCopy,
   "from-cloud": fromCloudCopy,
   hosts: hostsCopy,

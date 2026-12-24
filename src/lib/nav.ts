@@ -54,7 +54,7 @@ export async function siteNav(locale: SiteLocale) {
       title: t.groups.scenarios,
       items: [
         card("small-team"),
-        card("from-panels"),
+        card("coolify-dokploy"),
         card("existing-cluster"),
         card("from-cloud"),
         card("from-zeabur"),

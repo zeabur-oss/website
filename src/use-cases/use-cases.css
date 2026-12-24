@@ -938,7 +938,13 @@
   }
 }
 
-/* ---------- small-team and from-panels ---------- */
+/* ---------- small-team and coolify-dokploy ---------- */
+
+@media (min-width: 1024px) {
+  .uc-split.is-flipped > :first-child {
+    order: 1;
+  }
+}
 
 .uc-card .more {
   margin-top: 1.25rem;
@@ -997,9 +1003,4 @@
 }
 .uc-hub-cards > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
-}
-@media (max-width: 767px) {
-  .uc-two table {
-    min-width: 0;
-  }
 }

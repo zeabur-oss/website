@@ -88,7 +88,7 @@ export type LandingCopy = {
 }
 
 /** Install and migration prompts name the task on their button; any other prompt is `hand`. */
-export type AiKind = "install" | "migrate" | "hand"
+export type AiKind = "install" | "hand"
 
 type Row = { who: string; where: string; ai: string; leave: string }
 
@@ -119,7 +119,7 @@ const zhTW: LandingCopy = {
     "Zeabur 開源版把部署、監控、權限和備份放在同一個面板，裝在你自己的伺服器上就能用。適合沒有專職維運的小型技術團隊，也能接上現有的 Kubernetes 叢集，原始碼採 Apache-2.0 授權。",
   hero: {
     title: ["小團隊也能管好\n", "伺服器", "上的服務"],
-    lead: "就算沒有專職維運，在自己的主機裝上 Zeabur 開源版，也能用同一個面板部署服務、查問題、分權限和做備份。哪天不想用了，把面板移除，服務還是照常執行。",
+    lead: "就算沒有專職維運，在自己的主機裝上 Zeabur 開源版，也能用同一個面板部署服務、查問題、分權限和做備份。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
     install: "自己動手安裝",
     source: "GitHub",
     prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
@@ -269,7 +269,7 @@ const zhTW: LandingCopy = {
       },
     ],
   },
-  who: { title: "不管服務現在放在哪裡\n都能接過來" },
+  who: { title: "從你現在的環境開始" },
   more: [
     {
       title: "沒有專職維運的團隊",
@@ -284,20 +284,15 @@ const zhTW: LandingCopy = {
       },
     },
     {
-      title: "從 Coolify 或 Dokploy 搬過來",
-      body: "先搬一個服務到新主機試用，原本的面板照常執行。服務在叢集裡是標準的 Kubernetes 物件，日後想換工具也不用再搬一次。",
-      prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到裝了 Zeabur 開源版的新伺服器，資料庫的資料也一起搬。切換之前不要停掉原本的服務。動手前先列出要建立的服務和要搬的資料，等我確認。`,
-      link: "三個平台的差別",
-      slug: "deploy/compose",
-      page: "from-panels",
-      kind: "migrate",
-      main: {
-        id: "compose-services",
-        alt: "讀取後的服務清單：db 換成 Zeabur 開源版管理的 PostgreSQL，下方列出和原本不同的地方",
-      },
+      title: "正在用 Coolify 或 Dokploy",
+      body: "如果更新時網站會斷線，或是一台主機壞掉服務就全停，可以把這些交給叢集處理。更新時會先等新版本準備好，主機壞了服務會移到別台，面板也不存主機的 SSH 金鑰。",
+      link: "看怎麼解決",
+      slug: "configure/service-settings",
+      page: "coolify-dokploy",
+      main: { id: "service-compute", alt: "web 的運算資源設定：副本數是 2" },
       detail: {
-        id: "database-overview",
-        alt: "PostgreSQL 資料庫 orders 的概覽與連線資訊",
+        id: "restart-review",
+        alt: "重新啟動 web 的檢查畫面：2 個副本會逐一替換，服務不會中斷",
       },
     },
     {
@@ -313,16 +308,6 @@ const zhTW: LandingCopy = {
         id: "change-review",
         alt: "儲存 web 的變更：列出 YAML 的前後差異",
       },
-    },
-    {
-      title: "從以前的 Zeabur 搬過來",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉，AI 會先列出你的服務、資料庫和網域，再到新主機上重建並還原資料。",
-      link: "搬家指南",
-      kind: "migrate",
-      prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。`,
-      slug: "get-started/from-zeabur-com",
-      main: { id: "project-services", alt: "shop 專案的服務清單" },
-      detail: { id: "template-list", alt: "範本清單" },
     },
   ],
   faq: {
@@ -399,7 +384,6 @@ const zhTW: LandingCopy = {
     claude: "在 Claude Code 開啟",
     codex: "在 Codex 開啟",
     install: { label: "用 AI 安裝", copy: "複製安裝指令" },
-    migrate: { label: "用 AI 搬家", copy: "複製搬家指令" },
     hand: { label: "交給 AI", copy: "複製指令" },
   },
   nuphos: "把工作交給 Nuphos 的 Bot 吧",
@@ -419,7 +403,7 @@ const zhCN: LandingCopy = {
     "Zeabur 开源版把部署、监控、权限和备份放在同一个面板，装在你自己的服务器上就能用。适合没有专职运维的小型技术团队，也能接入现有的 Kubernetes 集群，源代码采用 Apache-2.0 许可。",
   hero: {
     title: ["小团队也能管好\n", "服务器", "上的服务"],
-    lead: "就算没有专职运维，在自己的服务器上装 Zeabur 开源版，也能用同一个面板部署服务、排查问题、分配权限和做备份。哪天不想用了，把面板卸载，服务还是照常运行。",
+    lead: "就算没有专职运维，在自己的服务器上装 Zeabur 开源版，也能用同一个面板部署服务、排查问题、分配权限和做备份。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
     install: "自己动手安装",
     source: "GitHub",
     prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
@@ -566,7 +550,7 @@ const zhCN: LandingCopy = {
       },
     ],
   },
-  who: { title: "不管服务现在放在哪里\n都能接过来" },
+  who: { title: "从你现在的环境开始" },
   more: [
     {
       title: "没有专职运维的团队",
@@ -581,20 +565,15 @@ const zhCN: LandingCopy = {
       },
     },
     {
-      title: "从 Coolify 或 Dokploy 迁过来",
-      body: "先迁一个服务到新服务器试用，原来的面板照常运行。服务在集群里是标准的 Kubernetes 对象，以后想换工具也不用再迁一次。",
-      prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到装了 Zeabur 开源版的新服务器，数据库的数据也一起迁。切换之前不要停掉原来的服务。动手前先列出要创建的服务和要迁的数据，等我确认。`,
-      link: "三个平台的区别",
-      slug: "deploy/compose",
-      page: "from-panels",
-      kind: "migrate",
-      main: {
-        id: "compose-services",
-        alt: "读取后的服务列表：db 换成 Zeabur 开源版管理的 PostgreSQL，下方列出与原服务的差异",
-      },
+      title: "正在用 Coolify 或 Dokploy",
+      body: "如果更新时网站会断线，或是一台服务器坏掉服务就全停，可以把这些交给集群处理。更新时会先等新版本准备好，服务器坏了服务会移到别的服务器，面板也不保存 SSH 密钥。",
+      link: "看怎么解决",
+      slug: "configure/service-settings",
+      page: "coolify-dokploy",
+      main: { id: "service-compute", alt: "web 的计算资源设置：副本数是 2" },
       detail: {
-        id: "database-overview",
-        alt: "PostgreSQL 数据库 orders 的概览和连接信息",
+        id: "restart-review",
+        alt: "重启 web 的检查界面：2 个副本会逐一替换，服务不会中断",
       },
     },
     {
@@ -610,16 +589,6 @@ const zhCN: LandingCopy = {
         id: "change-review",
         alt: "保存 web 的变更：列出 YAML 的前后差异",
       },
-    },
-    {
-      title: "从以前的 Zeabur 迁过来",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭，AI 会先列出你的服务、数据库和域名，再到新服务器上重建并恢复数据。",
-      link: "迁移指南",
-      kind: "migrate",
-      prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。`,
-      slug: "get-started/from-zeabur-com",
-      main: { id: "project-services", alt: "shop 项目的服务列表" },
-      detail: { id: "template-list", alt: "模板列表" },
     },
   ],
   faq: {
@@ -696,7 +665,6 @@ const zhCN: LandingCopy = {
     claude: "在 Claude Code 中打开",
     codex: "在 Codex 中打开",
     install: { label: "用 AI 安装", copy: "复制安装指令" },
-    migrate: { label: "用 AI 迁移", copy: "复制迁移指令" },
     hand: { label: "交给 AI", copy: "复制指令" },
   },
   nuphos: "把工作交给 Nuphos 的 Bot 吧",
@@ -716,7 +684,7 @@ const en: LandingCopy = {
     "Deploy, monitor, set permissions, and back up production on your own servers or existing Kubernetes clusters. Apache-2.0 licensed, with no license fee.",
   hero: {
     title: ["Run production\non ", "servers you own", ""],
-    lead: "One open-source dashboard for deploys, monitoring, permissions, and backups, built for teams running production on their own servers or existing Kubernetes clusters.",
+    lead: "One open-source dashboard for deploys, monitoring, permissions, and backups, for small teams running production on their own servers. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
     install: "Read the install guide",
     source: "View on GitHub",
     prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
@@ -892,20 +860,15 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       },
     },
     {
-      title: "Coming from Coolify or Dokploy",
-      body: "Test one service on a new server while your current panel stays online. Because services run as standard Kubernetes objects, switching tools later won't force another migration.",
-      prompt: `Move the services this VPS runs with Docker Compose to the new server running Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Don't stop the old services before we switch. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
-      link: "Compare Zeabur OSS, Coolify, and Dokploy",
-      slug: "deploy/compose",
-      page: "from-panels",
-      kind: "migrate",
-      main: {
-        id: "compose-services",
-        alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
-      },
+      title: "On Coolify or Dokploy today",
+      body: "Stop scheduling updates around downtime. New versions take traffic before old ones stop, services move when a server fails, and the dashboard stores no SSH keys.",
+      link: "See how it works",
+      slug: "configure/service-settings",
+      page: "coolify-dokploy",
+      main: { id: "service-compute", alt: "Compute settings for web, with 2 replicas" },
       detail: {
-        id: "database-overview",
-        alt: "Overview and connection details for the orders PostgreSQL database",
+        id: "restart-review",
+        alt: "Review before restarting web: its two replicas are replaced one at a time and the service stays available",
       },
     },
     {
@@ -920,19 +883,6 @@ Before each change to the server, tell me what you will do and wait for my OK. G
       detail: {
         id: "change-review",
         alt: "Saving changes to web, with the YAML diff",
-      },
-    },
-    {
-      title: "Migrate from the old Zeabur",
-      body: "The old Zeabur shuts down on December 31, 2026. AI lists your services, databases and domains, rebuilds them on a new server, and restores the data.",
-      link: "Migration guide",
-      kind: "migrate",
-      prompt: `Read ${docsMarkdown("en", "get-started/from-zeabur-com")} and move my services from the old Zeabur to Zeabur OSS on my own server.`,
-      slug: "get-started/from-zeabur-com",
-      main: { id: "project-services", alt: "The shop project's services" },
-      detail: {
-        id: "template-list",
-        alt: "Template list",
       },
     },
   ],
@@ -1010,7 +960,6 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     claude: "Open in Claude Code",
     codex: "Open in Codex",
     install: { label: "Install with AI", copy: "Copy install prompt" },
-    migrate: { label: "Migrate with AI", copy: "Copy migration prompt" },
     hand: { label: "Set up with AI", copy: "Copy prompt" },
   },
   nuphos: "Hand your to-dos to a little Nuphos bot",

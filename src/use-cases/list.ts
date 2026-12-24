@@ -5,7 +5,7 @@ import { localePrefix, type SiteLocale } from "../lib/urls.ts"
 /** The use cases with a page of their own, in the order the menu lists them. */
 export const useCasePages = [
   "small-team",
-  "from-panels",
+  "coolify-dokploy",
   "existing-cluster",
   "from-cloud",
   "from-zeabur",
@@ -39,8 +39,8 @@ export type HubCopy = {
 const groups = (titles: string[]): Group[] =>
   (
     [
-      ["small-team", "high-availability", "hosts", "security"],
-      ["from-panels", "from-cloud", "from-zeabur"],
+      ["small-team", "coolify-dokploy", "high-availability", "hosts", "security"],
+      ["from-cloud", "from-zeabur"],
       ["existing-cluster", "ai"],
     ] as UseCasePage[][]
   ).map((cards, i) => {
@@ -52,7 +52,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "使用情境：小團隊、Coolify 和 Dokploy、現有的 Kubernetes 叢集",
       description:
-        "沒有專職維運的小團隊、想從 Coolify 或 Dokploy 換過來的人，以及已經有 Kubernetes 叢集的團隊，各自怎麼開始用 Zeabur 開源版。",
+        "沒有專職維運的小團隊、用 Coolify 或 Dokploy 遇到瓶頸的人，以及已經有 Kubernetes 叢集的團隊，各自怎麼開始用 Zeabur 開源版。",
     },
     label: "使用情境",
     title: "從你現在的環境\n開始用 Zeabur 開源版",
@@ -65,9 +65,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         title: "沒有專職維運，也能管好正式環境",
         line: "在自己的主機上，用同一個面板管好部署、監控、權限和備份。",
       },
-      "from-panels": {
-        title: "從 Coolify、Dokploy 搬過來",
-        line: "原本的面板照常執行，先搬一個服務試用，頁面裡也整理了三個平台的差別。",
+      "coolify-dokploy": {
+        title: "用 Coolify、Dokploy 遇到瓶頸",
+        line: "更新時服務不中斷，主機壞掉會自己恢復，面板也不握有主機的權限。",
       },
       "existing-cluster": {
         title: "面板配合你的 Kubernetes 叢集",
@@ -103,7 +103,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "使用场景：小团队、Coolify 和 Dokploy、现有的 Kubernetes 集群",
       description:
-        "没有专职运维的小团队、想从 Coolify 或 Dokploy 换过来的人，以及已经有 Kubernetes 集群的团队，各自怎么开始用 Zeabur 开源版。",
+        "没有专职运维的小团队、用 Coolify 或 Dokploy 遇到瓶颈的人，以及已经有 Kubernetes 集群的团队，各自怎么开始用 Zeabur 开源版。",
     },
     label: "使用场景",
     title: "从你现在的环境\n开始用 Zeabur 开源版",
@@ -116,9 +116,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         title: "没有专职运维，也能管好生产环境",
         line: "在自己的服务器上，用同一个面板管好部署、监控、权限和备份。",
       },
-      "from-panels": {
-        title: "从 Coolify、Dokploy 迁过来",
-        line: "原来的面板照常运行，先迁一个服务试用，页面里也整理了三个平台的区别。",
+      "coolify-dokploy": {
+        title: "用 Coolify、Dokploy 遇到瓶颈",
+        line: "更新时服务不中断，服务器坏掉会自己恢复，面板也不握有服务器的权限。",
       },
       "existing-cluster": {
         title: "面板配合你的 Kubernetes 集群",
@@ -154,7 +154,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
     meta: {
       title: "Use cases: small teams, Coolify and Dokploy, existing Kubernetes",
       description:
-        "Start with Zeabur OSS as a small team without a DevOps engineer, migrate from Coolify or Dokploy, or connect an existing Kubernetes cluster.",
+        "Start with Zeabur OSS as a small team without a DevOps engineer, get past the limits of Coolify or Dokploy, or connect an existing Kubernetes cluster.",
     },
     label: "Use cases",
     title: "Start from your\ncurrent setup",
@@ -174,9 +174,9 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         title: "Run production without a DevOps hire",
         line: "Deploy, monitor, manage permissions, and run backups from one dashboard on your own servers.",
       },
-      "from-panels": {
-        title: "Move from Coolify or Dokploy",
-        line: "Test one service without stopping your current panel, and compare all three side by side.",
+      "coolify-dokploy": {
+        title: "Hitting the limits of Coolify or Dokploy",
+        line: "Update without downtime, recover from a failed server, and keep server keys out of the dashboard.",
       },
       "existing-cluster": {
         title: "Manage your existing Kubernetes cluster",
@@ -214,7 +214,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
 export const cardTone: Record<UseCasePage, "violet" | "ink" | "paper" | "orange"> = {
   "small-team": "violet",
   "high-availability": "ink",
-  "from-panels": "ink",
+  "coolify-dokploy": "ink",
   "from-cloud": "paper",
   "from-zeabur": "paper",
   hosts: "ink",
