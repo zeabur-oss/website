@@ -544,7 +544,10 @@
 }
 /* The last column is Zeabur OSS. */
 @media (max-width: 63.99rem) {
-  /* One block per row, each cell under its platform's name. */
+  /* One block per row, each cell beside its platform's name. */
+  .uc-table.is-last-ours {
+    overflow: visible;
+  }
   .uc-table.is-last-ours :is(table, tbody, tr, th, td) {
     display: block;
   }
@@ -564,7 +567,7 @@
   }
   .uc-table.is-last-ours td {
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     margin-top: 0.75rem;
   }
   .uc-table.is-last-ours td::before {
@@ -581,9 +584,6 @@
 .uc-table.is-last-ours table {
   table-layout: fixed;
 }
-.uc-table.is-last-ours tr > :first-child {
-  width: 10rem;
-}
 .uc-table.is-last-ours tr > :last-child {
   background: var(--violet);
   color: #fff;
@@ -598,6 +598,9 @@
   border-radius: 1rem 1rem 0 0;
 }
 @media (min-width: 64rem) {
+  .uc-table.is-last-ours tr > :first-child {
+    width: 10rem;
+  }
   .uc-table.is-last-ours tbody tr:last-child > :last-child {
     border-radius: 0 0 1rem 1rem;
   }

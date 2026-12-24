@@ -44,7 +44,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     rollout: {
       old: "舊版",
       next: "新版",
-      check: "流量檢查",
+      check: "檢查中",
       serving: "接流量",
       result: "新版通過檢查才開始接流量，接著才停掉一個舊版。",
     },
@@ -167,7 +167,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     rollout: {
       old: "旧版",
       next: "新版",
-      check: "流量检查",
+      check: "检查中",
       serving: "接流量",
       result: "新版通过检查才开始接流量，接着才停掉一个旧版。",
     },
@@ -290,7 +290,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     rollout: {
       old: "Old",
       next: "New",
-      check: "Traffic check",
+      check: "Check",
       serving: "Serving",
       result:
         "A new replica takes traffic once it passes its check. Only then does an old one stop.",
