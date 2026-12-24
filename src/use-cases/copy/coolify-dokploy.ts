@@ -50,25 +50,25 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     },
     pains: [
       {
-        title: "更新時網站會中斷",
+        title: "兩個副本逐一更新",
         body: "把副本數設成 2，更新時就會等新版本準備好接流量，才停掉舊版本。用 Compose 匯入的網站和 API 也是這樣更新，而且套用之前就會告訴你服務會不會中斷。",
         alt: "重新啟動 web 的檢查畫面：2 個副本會逐一替換，服務不會中斷",
         link: "設定副本和健康檢查",
       },
       {
-        title: "主機故障時，上面的服務會停",
+        title: "主機故障時，服務會移到另外兩台",
         body: "用三台主機組成叢集，任何一台斷網或當機，約 6 分鐘後服務就會移到另外兩台。資料庫也能在不同主機各放一個副本，一個壞了就由其他副本接手。",
         alt: "叢集的節點清單：三台主機的狀態、記憶體和磁碟用量",
         link: "三台主機怎麼組成叢集",
       },
       {
-        title: "面板被攻破時，主機也有風險",
+        title: "面板被攻破也控制不了主機",
         body: "Zeabur 開源版不存主機的 SSH 金鑰，面板本身也沒有叢集權限。每個請求都用登入者自己的權限執行，成員也只碰得到你給的專案。",
         alt: "成員清單：每個人在各專案的角色，以及會到期的 API 權杖",
         link: "看安全設計",
       },
       {
-        title: "部署失敗時要翻日誌找原因",
+        title: "部署失敗時直接看到原因",
         body: "服務頁會直接寫出哪裡出錯、該怎麼處理，旁邊就有按鈕能打開日誌或調整設定。想讓 AI 接著查，按「複製診斷」貼過去就好，變數的值會先隱藏。",
         alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式",
         link: "看能診斷哪些問題",
@@ -173,25 +173,25 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     },
     pains: [
       {
-        title: "更新时网站会中断",
+        title: "两个副本逐一更新",
         body: "把副本数设成 2，更新时就会等新版本准备好接收流量，才停掉旧版本。用 Compose 导入的网站和 API 也是这样更新，而且应用之前就会告诉你服务会不会中断。",
         alt: "重启 web 的检查界面：2 个副本会逐一替换，服务不会中断",
         link: "设置副本和健康检查",
       },
       {
-        title: "服务器故障时，上面的服务会停",
+        title: "服务器故障时，服务会移到另外两台",
         body: "用三台服务器组成集群，任何一台断网或宕机，约 6 分钟后服务就会移到另外两台。数据库也能在不同服务器各放一个副本，一个坏了就由其他副本接手。",
         alt: "集群的节点列表：三台服务器的状态、内存和磁盘用量",
         link: "三台服务器怎么组成集群",
       },
       {
-        title: "面板被攻破时，服务器也有风险",
+        title: "面板被攻破也控制不了服务器",
         body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只能访问你授权的项目。",
         alt: "成员列表：每个人在各项目的角色，以及会到期的 API 令牌",
         link: "看安全设计",
       },
       {
-        title: "部署失败时要翻日志找原因",
+        title: "部署失败时直接看到原因",
         body: "服务页会直接说明哪里出错、该怎么处理，旁边就有按钮可打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就行，变量值会先隐藏。",
         alt: "worker 反复崩溃，服务概览写出原因和处理方式",
         link: "看能诊断哪些问题",
@@ -296,25 +296,25 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
     },
     pains: [
       {
-        title: "Sites go down during updates",
+        title: "Replicas update one at a time",
         body: "With two replicas, the new version takes traffic before the old one stops, including sites and APIs imported from Compose. You see whether a change interrupts the service before you apply it.",
         alt: "Review before restarting web: its two replicas are replaced one at a time and the service stays available",
         link: "Set replicas and health checks",
       },
       {
-        title: "Services stop when a server fails",
+        title: "Services move when a server fails",
         body: "Join three servers into a cluster. If one crashes or loses its network, its services move to the other two in about 6 minutes. Keep a database replica on each server so another takes over.",
         alt: "The cluster's nodes: status, memory, and disk use of three servers",
         link: "Set up three servers",
       },
       {
-        title: "A panel breach puts servers at risk",
+        title: "A breached dashboard can't control your servers",
         body: "Zeabur OSS stores no SSH keys and has no cluster access of its own. Every request runs with the signed-in user's permissions, and teammates reach only the projects you give them.",
         alt: "Members list: each person's role per project, and API tokens that expire",
         link: "See the security design",
       },
       {
-        title: "Failed deploys mean searching logs",
+        title: "See why a deploy failed",
         body: "The service page shows what went wrong and how to fix it, with buttons to open the logs or the right setting. Copy the diagnosis into your AI chat to dig deeper, with variable values hidden.",
         alt: "The worker service keeps crashing, and its overview states the cause and what to do",
         link: "See what it can diagnose",
