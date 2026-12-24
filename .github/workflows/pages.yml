@@ -1,7 +1,7 @@
 name: Pages
 
-# Builds the site and, on main, deploys it to Cloudflare Workers (cloudflare.config.ts). Pull
-# requests only build. Bun runs the scripts; astro and cf run on Node.js.
+# Builds the site in the repository's Nix dev shell and, on main, deploys it to Cloudflare
+# Workers (cloudflare.config.ts). Pull requests only build.
 # The schedule picks up each repository's newest release every 6 hours.
 on:
   push:
@@ -14,35 +14,34 @@ on:
 permissions:
   contents: read
 
+# One deploy at a time on main, never cancelled halfway; a newer push to a pull request replaces
+# the older build.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    # A newer push replaces the older build.
-    concurrency:
-      group: build-${{ github.ref }}
-      cancel-in-progress: true
+    defaults:
+      run:
+        shell: nix develop --command bash -eo pipefail {0}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: .bun-version
-          no-cache: true
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Sync documentation
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bun run sync
+      - name: Generate Astro types
+        run: bun run astro sync
       - parallel:
           - name: ShellCheck
             run: shellcheck scripts/*.sh scripts/hooks/pre-commit
@@ -56,19 +55,17 @@ jobs:
             env:
               GITHUB_TOKEN: ${{ github.token }}
             run: bun scripts/gen-catalog-api.ts --check
-          - name: Build Astro site
-            env:
-              # Only deployed builds send analytics.
-              PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
-            run: bun run astro build
-      # These read what the build writes: dist/ and the content and route types.
-      - parallel:
           - name: Typecheck
             run: bun run typecheck
-          - name: Test
-            run: bun run test
-          - name: Check the deployment
-            run: bun cf deploy ./dist --dry-run
+      - name: Build Astro site
+        env:
+          # Only deployed builds send analytics.
+          PUBLIC_POSTHOG_KEY: ${{ github.event_name != 'pull_request' && vars.POSTHOG_KEY || '' }}
+        run: bun run astro build
+      - name: Test
+        run: bun run test
+      - name: Check the deployment
+        run: bun cf deploy ./dist --dry-run
       - name: Upload build artifacts
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -82,10 +79,6 @@ jobs:
     needs: build
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    # One deploy at a time, never cancelled halfway.
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
     environment:
       name: cloudflare
       url: https://oss.zeabur.com
@@ -100,11 +93,6 @@ jobs:
         with:
           bun-version-file: .bun-version
           no-cache: true
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
       - name: Download site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -116,6 +104,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           DO_NOT_TRACK: "1"
         # The built dist/ as static files. Without the path cf runs astro build, without the docs sync.
+        # cf runs on the runner's Node.js, not Bun.
         run: |
           bun install --frozen-lockfile
           bun cf deploy ./dist

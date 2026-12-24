@@ -64,10 +64,6 @@ matters, note it in internal docs or an issue.
 in it (`nix develop`, or `nix develop -c <command>`). `playwright-core` in `package.json` must match
 the `playwright-driver` version of the flake's Nixpkgs.
 
-CI does not use Nix. It installs the versions in `.bun-version` and `.node-version`, and takes
-ShellCheck from the runner image. The flake reads `.bun-version` too. When `.node-version` moves to
-a new major version, change `nodejs_26` in `flake.nix` with it.
-
 The dev shell installs a pre-commit hook that runs the format checks (`scripts/fmt.sh`).
 
 ## Lints and formatting

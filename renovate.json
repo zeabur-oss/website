@@ -1,8 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "The shared preset of zeabur-oss, plus packages (bun.lock), the versions of Bun and Node.js in CI, and flake.lock (lock file maintenance).",
+  "description": "The shared preset of zeabur-oss, plus packages (bun.lock), the Bun of the deploy job (.bun-version) and flake.lock (lock file maintenance).",
   "extends": ["github>zeabur-oss/.github"],
-  "enabledManagers": ["bun", "bun-version", "github-actions", "nix", "nodenv"],
+  "enabledManagers": ["bun", "bun-version", "github-actions", "nix"],
   "packageRules": [
     {
       "description": "One pull request for compatible package updates; majors stay separate.",

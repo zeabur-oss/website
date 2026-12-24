@@ -1,5 +1,4 @@
 {
-  # Local development only: CI installs Bun and Node.js itself (.github/workflows/pages.yml).
   description = "Zeabur OSS website development environment";
 
   inputs = {
@@ -33,16 +32,11 @@
     {
       devShells = forEachSupportedSystem (
         { pkgs, system }:
-        let
-          bunPackages = inputs.oss.inputs.nix-bun.packages.${system};
-        in
         {
           default = pkgs.mkShell {
             inputsFrom = [ inputs.oss.devShells.${system}.base ];
             packages = with pkgs; [
-              # The version CI uses, or the newest one when flake.lock does not have it yet.
-              (bunPackages.${pkgs.lib.trim (builtins.readFile ./.bun-version)} or bunPackages.default)
-              nodejs_26
+              nodejs
               git
 
               # fontTools, for scripts/line_seed.py.
@@ -68,6 +62,14 @@
               PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers-chromium}";
               PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
             };
+          };
+
+          # .github/actions/docs-check, in the CI of the repositories whose docs the site publishes.
+          docs-check = pkgs.mkShellNoCC {
+            packages = [
+              inputs.oss.inputs.nix-bun.packages.${system}.default
+              pkgs.git
+            ];
           };
         }
       );

@@ -3,10 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Only the dev shell has nixfmt.
-if command -v nixfmt >/dev/null; then
-  nixfmt --check flake.nix
-fi
+nixfmt --check flake.nix
 if [[ -x node_modules/.bin/oxfmt ]]; then
   bun run fmt:check
 else
