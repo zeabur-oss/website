@@ -36,7 +36,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     meta: {
       title: "用一台 4 GB 的主機架部署面板：請 Claude Code 安裝 Zeabur 開源版",
       description:
-        "把指令貼給 Claude Code 或 Codex 後，它會先報價，等你同意才在你的雲端帳號建立主機並裝好 Zeabur 開源版。",
+        "把提示詞貼給 Claude Code 或 Codex 後，它會先報價，等你同意才在你的雲端帳號建立主機並裝好 Zeabur 開源版。",
     },
     title: "用一台 4 GB 的主機",
     accent: "架自己的部署面板",

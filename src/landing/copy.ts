@@ -18,7 +18,7 @@ export type Case = {
   /** The docs page the link opens, unless `page` names a use-case page. */
   slug: string
   page?: UseCasePage
-  /** A prompt to copy, shown above the link. */
+  /** A prompt to copy, behind a button beside the link. */
   prompt?: string
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
@@ -75,6 +75,8 @@ export type LandingCopy = {
   ai: {
     title: string
     line: string
+    install: string
+    show: string
   }
   /** The tooltip on the Nuphos tile among the AI tools. */
   nuphos: string
@@ -372,7 +374,9 @@ const zhTW: LandingCopy = {
   copy: { label: "複製", done: "已複製", failed: "無法複製" },
   ai: {
     title: "用 AI 安裝 Zeabur 開源版",
-    line: "貼到 Claude Code 或 Codex，AI 會先列出安裝計畫，等你同意才動手。",
+    line: "把提示詞貼到 Claude Code 或 Codex，AI 會先列出安裝計畫，等你同意才動手。",
+    install: "用 AI 安裝",
+    show: "顯示提示詞",
   },
   nuphos: "把工作交給 Nuphos 的 Bot 吧",
   members: {
@@ -649,7 +653,9 @@ const zhCN: LandingCopy = {
   copy: { label: "复制", done: "已复制", failed: "无法复制" },
   ai: {
     title: "用 AI 安装 Zeabur 开源版",
-    line: "粘贴到 Claude Code 或 Codex，AI 会先列出安装计划，等你同意才动手。",
+    line: "把提示词粘贴到 Claude Code 或 Codex，AI 会先列出安装计划，等你同意才动手。",
+    install: "用 AI 安装",
+    show: "显示提示词",
   },
   nuphos: "把工作交给 Nuphos 的 Bot 吧",
   members: {
@@ -952,7 +958,9 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
   copy: { label: "Copy", done: "Copied", failed: "Couldn't copy" },
   ai: {
     title: "Install Zeabur OSS with AI",
-    line: "Paste this into Claude Code or Codex. It shows the install plan first and waits for your approval.",
+    line: "Paste the prompt into Claude Code or Codex. It shows the install plan first and waits for your approval.",
+    install: "Install with AI",
+    show: "Show prompt",
   },
   nuphos: "Hand your to-dos to a little Nuphos bot",
   members: {

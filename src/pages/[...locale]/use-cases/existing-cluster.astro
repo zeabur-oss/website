@@ -104,7 +104,13 @@ const t = existingClusterCopy[locale]
         <p class="lead uc-lead">
           <HeadingText text={t.team.body} />
         </p>
-        <Prompt id="cluster-prompt" text={t.team.prompt} note={t.team.promptNote} class="mt-8" />
+        <Prompt
+          id="cluster-prompt"
+          install
+          text={t.team.prompt}
+          note={t.team.promptNote}
+          class="mt-8"
+        />
       </div>
       <Crop
         id="members-invite-review"

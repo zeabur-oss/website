@@ -1,0 +1,67 @@
+---
+// A button that shows and hides a prompt to copy. The slot holds the links beside the button.
+import Icon from "../components/Icon.astro"
+import { siteLocale } from "../lib/urls.ts"
+import CommandBlock from "./CommandBlock.astro"
+import { landingCopy } from "./copy.ts"
+
+interface Props {
+  id: string
+  text: string
+  /** Says "Install with AI" on the button. */
+  install?: boolean
+  primary?: boolean
+  class?: string
+}
+const { id, text, install, primary, class: className } = Astro.props
+const { copy, ai } = landingCopy[siteLocale(Astro.currentLocale)]
+---
+
+<div class:list={["prompt-toggle", className]}>
+  <button
+    type="button"
+    class:list={["button", primary && "primary"]}
+    aria-expanded="false"
+    aria-controls={`${id}-panel`}
+  >
+    {install ? ai.install : ai.show}
+    <Icon name="down" class="prompt-chevron" />
+  </button>
+  <slot />
+  <div id={`${id}-panel`} class="prompt-panel" hidden>
+    <CommandBlock id={id} code={text} copy={copy} wrap class="prompt" />
+  </div>
+</div>
+
+<style>
+  .prompt-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .prompt-toggle :global(.prompt-chevron) {
+    transition: rotate var(--transition-duration-quick) var(--ease-site);
+  }
+  [aria-expanded="true"] > :global(.prompt-chevron) {
+    rotate: 180deg;
+  }
+  .prompt-panel {
+    flex-basis: 100%;
+    min-width: 0;
+    margin-top: 0.25rem;
+  }
+</style>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest(".prompt-toggle > button[aria-controls]")
+        : null
+    const panel = document.getElementById(button?.getAttribute("aria-controls") ?? "")
+    if (!button || !panel) return
+    panel.hidden = !panel.hidden
+    button.setAttribute("aria-expanded", String(!panel.hidden))
+  })
+</script>

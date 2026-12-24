@@ -157,7 +157,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "讓 AI 工具照安全文件檢查一遍",
       accent: "",
-      body: "把這段貼給 Claude Code 或 Codex，它會先列出要改的地方，等你同意才動手。",
+      body: "把提示詞貼給 Claude Code 或 Codex，它會先列出要改的地方，等你同意才動手。",
       prompt:
         "讀 {doc}，幫我加固我的主機和 Zeabur 開源版。\n先列出要改的地方和原因，等我說好再改。",
     },
@@ -286,7 +286,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "让 AI 工具按安全文档检查一遍",
       accent: "",
-      body: "把这段粘贴给 Claude Code 或 Codex，它会先列出要改的地方，等你同意才动手。",
+      body: "把提示词粘贴给 Claude Code 或 Codex，它会先列出要改的地方，等你同意才动手。",
       prompt:
         "读 {doc}，帮我加固我的服务器和 Zeabur 开源版。\n先列出要改的地方和原因，等我同意再改。",
     },
@@ -419,7 +419,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
     check: {
       title: "Audit your setup with AI",
       accent: "",
-      body: "Paste this into Claude Code or Codex to check your servers and cluster against the security docs. It lists what to change and waits for your approval.",
+      body: "Paste the prompt into Claude Code or Codex to check your servers and cluster against the security docs. It lists what to change and waits for your approval.",
       prompt:
         "Read {doc} and help me harden my servers and Zeabur OSS.\nList what to change and why first. Wait for my OK before you change anything.",
     },

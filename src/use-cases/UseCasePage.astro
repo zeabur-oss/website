@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro"
 import { landingCopy } from "../landing/copy.ts"
 import { productUrl, siteLocale } from "../lib/urls.ts"
 import Heading from "./Heading.astro"
-import Prompt from "./Prompt.astro"
+import PromptToggle from "../landing/PromptToggle.astro"
 import { hubCopy, useCasesUrl, useCaseUrl, type UseCasePage } from "./list.ts"
 
 interface Props {
@@ -40,15 +40,12 @@ const hub = hubCopy[locale]
             <HeadingText text={landingCopy[locale].ai.line} />
           </p>
         </div>
-        <div>
-          <Prompt id={`${page}-install`} text={landingCopy[locale].hero.prompt} />
-          <p class="mt-5">
-            <a href={`${productUrl(locale, "zeabur")}#start`} class="more">
-              {hub.cta.link}
-              <Icon name="arrow_right" class="go" />
-            </a>
-          </p>
-        </div>
+        <PromptToggle id={`${page}-install`} text={landingCopy[locale].hero.prompt} primary install>
+          <a href={`${productUrl(locale, "zeabur")}#start`} class="button">
+            {hub.cta.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </PromptToggle>
       </div>
     </section>
     <section class="wrap uc-section uc-related reveal" aria-labelledby="related-title">

@@ -65,15 +65,12 @@
   }
 }
 .prompt pre {
-  max-height: 15rem;
-  overflow-y: auto;
   background: var(--site-card);
   font-size: 0.8125rem;
   line-height: 1.8;
 }
 @media (min-width: 1024px) {
   .prompt pre {
-    max-height: none;
     font-size: 0.875rem;
   }
 }

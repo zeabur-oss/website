@@ -24,7 +24,7 @@ const t = hostsCopy[locale]
   related={["high-availability", "from-cloud", "security"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="hosts-prompt" text={t.prompt} />
+    <Prompt id="hosts-prompt" install text={t.prompt} primary />
     <Memory slot="stage" t={t.sizes} />
   </Hero>
 
@@ -49,8 +49,8 @@ const t = hostsCopy[locale]
             <Icon name="arrow_right" class="go" />
           </a>
         </p>
+        <Prompt id="cluster-prompt" install text={t.cluster.prompt} class="mt-8" />
       </div>
-      <Prompt id="cluster-prompt" text={t.cluster.prompt} />
     </div>
   </section>
 
@@ -61,7 +61,7 @@ const t = hostsCopy[locale]
         <p class="lead uc-lead">
           <HeadingText text={t.remote.body} />
         </p>
-        <Prompt id="remote-prompt" text={t.remote.prompt} class="mt-8" />
+        <Prompt id="remote-prompt" install text={t.remote.prompt} class="mt-8" />
       </div>
       <Minis sites={t.remote.sites} via={t.remote.via} traffic={t.remote.traffic} />
     </div>
