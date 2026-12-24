@@ -36,3 +36,9 @@ test("each language has a page for missing addresses", () => {
   ] as const)
     expect(readFileSync(join(dist, path), "utf8")).toContain(title)
 })
+
+test("plain text files are sent with their encoding", () => {
+  const headers = readFileSync(join(dist, "_headers"), "utf8")
+  for (const ext of ["md", "txt"])
+    expect(headers).toMatch(new RegExp(`^/\\*\\.${ext}\\n  Content-Type: .*charset=utf-8$`, "m"))
+})
