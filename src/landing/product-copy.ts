@@ -78,7 +78,7 @@ const en: ProductCopy = {
   start: {
     one: "One server, or none yet",
     vps: "Several VPSes",
-    mac: "A Mac mini at home or in the office",
+    mac: "A Mac mini at home or work",
     cluster: "You already run Kubernetes",
     manual: {
       title: "Install it yourself",
