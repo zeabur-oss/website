@@ -94,10 +94,11 @@
   box-shadow: none;
   color: #fff;
 }
-.blog-index > li:first-child .blog-card:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+/* The other cards' violet edge, set off by a gap because this card is violet itself. */
+.blog-index > li:first-child .blog-card:hover {
+  box-shadow:
+    0 0 0 2px var(--site-bg),
+    0 0 0 3px var(--site-accent);
 }
 .blog-index > li:first-child h3 {
   font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
