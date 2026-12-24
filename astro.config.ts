@@ -44,6 +44,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   build: { format: "directory", concurrency: 8 },
   redirects,
+  experimental: { parallelPrerender: true },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDocs, remarkTerms],

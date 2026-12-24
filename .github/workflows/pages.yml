@@ -1,6 +1,6 @@
 name: Pages
 
-# Builds the site in the repository's Nix dev shell and, on main, deploys it to Cloudflare
+# Builds the site in the ci shell of flake.nix and, on main, deploys it to Cloudflare
 # Workers (cloudflare.config.ts). Pull requests only build.
 # The schedule picks up each repository's newest release every 6 hours.
 on:
@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        shell: nix develop --command bash -eo pipefail {0}
+        shell: nix develop .#ci --command bash -eo pipefail {0}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -87,12 +87,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The job holds the Cloudflare token, so it restores no cache.
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      # The job holds the Cloudflare token, so it takes Nix packages only from signed caches.
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
         with:
-          bun-version-file: .bun-version
-          no-cache: true
+          nix-cache: "false"
       - name: Download site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -104,7 +103,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           DO_NOT_TRACK: "1"
         # The built dist/ as static files. Without the path cf runs astro build, without the docs sync.
-        # cf runs on the runner's Node.js, not Bun.
+        shell: nix develop .#deploy --command bash -eo pipefail {0}
         run: |
           bun install --frozen-lockfile
           bun cf deploy ./dist
