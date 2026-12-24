@@ -23,7 +23,7 @@ const t = highAvailabilityCopy[locale]
   description={t.meta.description}
   related={["hosts", "ai", "security"]}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="ink">
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <a href="#how" class="button primary large">
       {t.how.title}
       <Icon name="arrow_down" />
@@ -59,7 +59,6 @@ const t = highAvailabilityCopy[locale]
       title={t.backup.title}
       body={t.backup.body}
       link={{ href: docsUrl(locale, "zeabur", "cluster/backups"), text: t.backup.link }}
-      tone="violet"
       wide
     >
       <Crop

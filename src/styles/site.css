@@ -321,23 +321,6 @@
     font-size: var(--text-sm);
   }
 
-  /* The colour behind a use case. */
-  .tone-violet {
-    --tone: var(--violet);
-  }
-  .tone-orange {
-    --tone: var(--orange);
-  }
-  .tone-blue {
-    --tone: #326ce5;
-  }
-  .tone-ink {
-    --tone: rgb(var(--zGray-900));
-  }
-  :root[data-theme="dark"] .tone-ink {
-    --tone: rgb(var(--zGray-950));
-  }
-
   /* A use case's picture, cut off at the bottom of its block. */
   .case-thumb {
     display: block;
@@ -347,7 +330,8 @@
     height: 9rem;
     padding: 1.25rem 0 0 1.25rem;
     border-radius: 0.75rem;
-    background: var(--tone);
+    background: var(--site-bg-soft);
+    box-shadow: inset 0 0 0 1px var(--site-line);
   }
   .case-thumb > span {
     display: block;

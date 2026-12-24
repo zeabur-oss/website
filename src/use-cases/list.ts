@@ -34,20 +34,17 @@ export type HubCopy = {
   cards: Record<UseCasePage, Card>
 }
 
-export type Tone = "violet" | "orange" | "blue" | "ink"
-
 /** The problems the home page, the menu and the hub lead with, each with the part of the product
  *  that answers it. */
 export const featured: {
   page: UseCasePage
-  tone: Tone
   shot: string
   box: [number, number, number, number]
 }[] = [
-  { page: "small-team", tone: "violet", shot: "git-builds", box: [296, 1300, 1100, 600] },
-  { page: "coolify-dokploy", tone: "orange", shot: "restart-review", box: [48, 48, 1024, 560] },
-  { page: "high-availability", tone: "ink", shot: "cluster-nodes", box: [40, 510, 800, 600] },
-  { page: "existing-cluster", tone: "blue", shot: "service-problem", box: [300, 880, 1230, 600] },
+  { page: "small-team", shot: "git-builds", box: [296, 1300, 1100, 600] },
+  { page: "coolify-dokploy", shot: "restart-review", box: [48, 48, 1024, 560] },
+  { page: "high-availability", shot: "cluster-nodes", box: [40, 510, 800, 600] },
+  { page: "existing-cluster", shot: "service-problem", box: [300, 880, 1230, 600] },
 ]
 
 export const moreUseCases = useCasePages.filter((page) => !featured.some((f) => f.page === page))

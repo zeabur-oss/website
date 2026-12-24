@@ -27,7 +27,7 @@ const access = [
   description={t.meta.description}
   related={["security", "existing-cluster", "hosts"]}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="ink">
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} />
     <div slot="stage" class="uc-talk">
       <AiChat chat={chats[locale]} />
@@ -72,7 +72,7 @@ const access = [
   </section>
 
   <div class="wrap uc-section uc-plates reveal">
-    <Plate id="same" title={t.same.title} body={t.same.body} tone="violet">
+    <Plate id="same" title={t.same.title} body={t.same.body}>
       <Crop id="service-compute" alt={t.same.alt} box={[48, 210, 960, 480]} />
     </Plate>
     <Plate

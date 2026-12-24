@@ -27,7 +27,7 @@ const t = hubCopy[locale]
     </section>
     <div class="wrap uc-posters">
       {featured.map((item) => (
-        <a href={useCaseUrl(locale, item.page)} class:list={["uc-poster", `tone-${item.tone}`]}>
+        <a href={useCaseUrl(locale, item.page)} class="uc-poster">
           <div>
             <b>
               <HeadingText text={t.cards[item.page].title} />

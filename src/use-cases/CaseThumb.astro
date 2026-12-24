@@ -15,7 +15,7 @@ const [x, y, w] = item.box
 const style = `width: ${(img.width / w) * 100}%; margin: ${(-y / w) * 100}% 0 0 ${(-x / w) * 100}%`
 ---
 
-<span class:list={["case-thumb", !bare && "is-block", `tone-${item.tone}`]}>
+<span class:list={["case-thumb", !bare && "is-block"]}>
   <span>
     <img
       src={img.src}

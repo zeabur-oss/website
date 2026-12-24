@@ -25,7 +25,7 @@ const t = hostsCopy[locale]
   description={t.meta.description}
   related={["high-availability", "from-cloud", "security"]}
 >
-  <Hero title={t.title} accent={t.accent} lead={t.lead} tone="violet">
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
     <Prompt id="hosts-prompt" text={t.prompt} />
     <Memory slot="stage" t={t.sizes} />
   </Hero>
@@ -38,7 +38,7 @@ const t = hostsCopy[locale]
     </p>
   </section>
 
-  <section class="uc-band tone-ink" aria-labelledby="cluster">
+  <section class="uc-band" aria-labelledby="cluster">
     <div class="wrap reveal">
       <div class="uc-split mb-12">
         <div>
