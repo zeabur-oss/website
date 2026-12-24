@@ -49,7 +49,7 @@ export type LandingCopy = {
   /** Deploy, operate and recover. */
   intro: {
     title: string
-    pillars: { name: string; cells: [IntroCell, IntroCell] }[]
+    pillars: { name: string; cells: IntroCell[] }[]
   }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; rows: [string[], string[], string[]] }
@@ -110,10 +110,10 @@ export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][
 const zhTW: LandingCopy = {
   title: "Zeabur 開源版：給小型團隊的自架部署平台",
   description:
-    "Zeabur 開源版把部署、監控、權限和備份放在同一個面板，裝在你自己的伺服器上就能用。適合沒有專職維運的小型技術團隊，也能接上現有的 Kubernetes 叢集，原始碼採 Apache-2.0 授權。",
+    "接上 GitHub 專案或挑一個範本，就能把網站和服務部署到自己的主機，網域、HTTPS、資料庫和備份都在同一個面板上處理。Zeabur 開源版的原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["小團隊也能管好\n", "伺服器", "上的服務"],
-    lead: "就算沒有專職維運，在自己的主機裝上 Zeabur 開源版，也能用同一個面板部署服務、查問題、分權限和做備份。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
+    title: ["把網站和服務\n部署到", "自己的主機", ""],
+    lead: "接上 GitHub 專案，或從範本挑 n8n 這類服務就能部署，加上網域後會自動設好 HTTPS。一台主機就能開始，也不用先學 Kubernetes。",
     install: "自己動手安裝",
     source: "GitHub",
     prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，把 Zeabur 開源版裝到我的主機上。
@@ -133,6 +133,12 @@ const zhTW: LandingCopy = {
       {
         name: "部署",
         cells: [
+          {
+            id: "template-list",
+            alt: "範本清單：搜尋 n8n，列出每個範本需要的 CPU 和記憶體",
+            title: "從範本部署 n8n",
+            body: "範本已經寫好設定和需要的資源，不用自己研究 Docker Compose。",
+          },
           {
             id: "git-github",
             alt: "從 GitHub 部署：用搜尋選儲存庫",
@@ -342,7 +348,7 @@ const zhTW: LandingCopy = {
   },
   compare: {
     title: "面板停掉或移除後\n服務照常執行",
-    body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費也不照用量計費，主機直接向你選的主機商租。主機和 Zeabur 開源版什麼時候升級也由你決定，可以照文件自己做，或交給 AI 處理。",
+    body: "Zeabur 開源版採 Apache-2.0 授權，不收授權費也不照用量計費，主機直接向你選的主機商租。主機和 Zeabur 開源版什麼時候升級也由你決定，可以照文件自己做，或交給 AI 處理。之後請了 DevOps，對方用熟悉的 kubectl 和 Helm 就能直接接手。",
     hosts: "還沒有主機的話，AI 可以幫你在這些主機商開",
     heads: ["做法", "部署設定存在哪裡", "AI 怎麼操作", "不用了的時候"],
     rows: [
@@ -392,10 +398,10 @@ const zhTW: LandingCopy = {
 const zhCN: LandingCopy = {
   title: "Zeabur 开源版：给小型团队的自建部署平台",
   description:
-    "Zeabur 开源版把部署、监控、权限和备份放在同一个面板，装在你自己的服务器上就能用。适合没有专职运维的小型技术团队，也能接入现有的 Kubernetes 集群，源代码采用 Apache-2.0 许可。",
+    "连接 GitHub 项目或选一个模板，就能把网站和服务部署到自己的服务器，域名、HTTPS、数据库和备份都在同一个面板上处理。Zeabur 开源版的源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["小团队也能管好\n", "服务器", "上的服务"],
-    lead: "就算没有专职运维，在自己的服务器上装 Zeabur 开源版，也能用同一个面板部署服务、排查问题、分配权限和做备份。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
+    title: ["把网站和服务\n部署到", "自己的服务器", ""],
+    lead: "连接 GitHub 项目，或从模板里选 n8n 这类服务就能部署，绑定域名后会自动配好 HTTPS。一台服务器就能开始，也不用先学 Kubernetes。",
     install: "自己动手安装",
     source: "GitHub",
     prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，把 Zeabur 开源版装到我的服务器上。
@@ -412,6 +418,12 @@ const zhCN: LandingCopy = {
       {
         name: "部署",
         cells: [
+          {
+            id: "template-list",
+            alt: "模板列表：搜索 n8n，列出每个模板需要的 CPU 和内存",
+            title: "从模板部署 n8n",
+            body: "模板已经写好配置和需要的资源，不用自己研究 Docker Compose。",
+          },
           {
             id: "git-github",
             alt: "从 GitHub 部署：搜索选择仓库",
@@ -621,7 +633,7 @@ const zhCN: LandingCopy = {
   },
   compare: {
     title: "面板停掉或卸载后\n服务照常运行",
-    body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费也不按用量计费，服务器直接向你选的云服务商租。服务器和 Zeabur 开源版什么时候升级也由你决定，可以按文档自己做，或交给 AI 处理。",
+    body: "Zeabur 开源版采用 Apache-2.0 许可，不收许可费也不按用量计费，服务器直接向你选的云服务商租。服务器和 Zeabur 开源版什么时候升级也由你决定，可以按文档自己做，或交给 AI 处理。以后请了 DevOps，对方用熟悉的 kubectl 和 Helm 就能直接接手。",
     hosts: "没有服务器？AI 可以帮你在这些服务商创建",
     heads: ["做法", "部署配置存放在", "AI 怎么操作", "不用了的时候"],
     rows: [
@@ -671,10 +683,10 @@ const zhCN: LandingCopy = {
 const en: LandingCopy = {
   title: "Zeabur OSS: self-hosted deployment on your own servers",
   description:
-    "Deploy, monitor, set permissions, and back up production on your own servers or existing Kubernetes clusters. Apache-2.0 licensed, with no license fee.",
+    "Deploy from GitHub or a template to your own servers, with domains, HTTPS, databases, and backups in one dashboard. Zeabur OSS is Apache-2.0 licensed, with no license fee.",
   hero: {
-    title: ["Run production\non ", "servers you own", ""],
-    lead: "One open-source dashboard for deploys, monitoring, permissions, and backups, for small teams running production on their own servers. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
+    title: ["Deploy apps to\n", "your own servers", ""],
+    lead: "Connect a GitHub repo or pick a template such as n8n. Add a domain, and HTTPS is set up for you. Start with one server, no Kubernetes experience needed.",
     install: "Read the install guide",
     source: "View on GitHub",
     prompt: `Read ${promptUrl("en", "vps-cluster")} and install Zeabur OSS on my server.
@@ -697,6 +709,12 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
       {
         name: "Deploy",
         cells: [
+          {
+            id: "template-list",
+            alt: "The template list for n8n, with the CPU and memory each one needs",
+            title: "Deploy n8n from a template",
+            body: "Settings and resources come filled in, with no Docker Compose file to figure out.",
+          },
           {
             id: "git-github",
             alt: "Deploy from GitHub: pick a repository by search",
@@ -926,7 +944,7 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
   },
   compare: {
     title: "Your services keep running\neven if the dashboard breaks",
-    body: "Zeabur OSS is Apache-2.0 licensed with no license fee or usage billing. You pay your server provider directly and upgrade servers or Zeabur OSS on your own schedule, manually or with AI.",
+    body: "Zeabur OSS is Apache-2.0 licensed with no license fee or usage billing. You pay your server provider directly and upgrade servers or Zeabur OSS on your own schedule, manually or with AI. When you hire a DevOps engineer, they can take over with kubectl and Helm.",
     hosts: "No server yet? AI can create one on any of these",
     heads: ["Approach", "Deployments live in", "How AI changes it", "When you leave"],
     rows: [
