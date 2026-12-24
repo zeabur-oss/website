@@ -112,8 +112,8 @@ const zhTW: LandingCopy = {
   description:
     "用 Claude Code 或 Codex 把服務部署到自己的主機，再從面板看它改了什麼、服務為什麼出錯，網域、資料庫和備份也在同一個面板上處理。Zeabur 開源版的原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["讓 AI 部署，\n", "你看得懂也管得動", ""],
-    lead: "用 Claude Code 或 Codex 把服務部署到你的主機，它改了什麼，在 Zeabur 開源版的面板上都看得到。服務出錯時，面板會寫出原因和處理方式。一台主機就能開始，也不用先學 Kubernetes。",
+    title: ["沒有 DevOps，\n", "也能放心讓 AI 部署", ""],
+    lead: "用 Claude Code 或 Codex 把服務部署到你的主機，它改了什麼，在 Zeabur 開源版的面板上都看得到。服務出錯時，面板會寫出原因和處理方式，也能回滾到先前的部署。一台主機就能開始，也不用先學 Kubernetes。",
     install: "自己動手安裝",
     source: "GitHub",
     prompt: `讀 ${promptUrl("zh-TW", "vps-cluster")}，把 Zeabur 開源版裝到我的主機上。
@@ -401,8 +401,8 @@ const zhCN: LandingCopy = {
   description:
     "用 Claude Code 或 Codex 把服务部署到自己的服务器，再从面板看它改了什么、服务为什么出错，域名、数据库和备份也在同一个面板上处理。Zeabur 开源版的源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["让 AI 部署，\n", "你看得懂也管得住", ""],
-    lead: "用 Claude Code 或 Codex 把服务部署到你的服务器，它改了什么，在 Zeabur 开源版的面板上都能看到。服务出错时，面板会写出原因和处理方式。一台服务器就能开始，也不用先学 Kubernetes。",
+    title: ["没有 DevOps，\n", "也能放心让 AI 部署", ""],
+    lead: "用 Claude Code 或 Codex 把服务部署到你的服务器，它改了什么，在 Zeabur 开源版的面板上都能看到。服务出错时，面板会写出原因和处理方式，也能回滚到之前的部署。一台服务器就能开始，也不用先学 Kubernetes。",
     install: "自己动手安装",
     source: "GitHub",
     prompt: `读 ${promptUrl("zh-CN", "vps-cluster")}，把 Zeabur 开源版装到我的服务器上。
@@ -687,8 +687,8 @@ const en: LandingCopy = {
   description:
     "Deploy to your own servers with Claude Code or Codex, then see what changed and why a service failed. Domains, databases, and backups sit in the same dashboard. Zeabur OSS is Apache-2.0 licensed.",
   hero: {
-    title: ["Let AI deploy,\n", "and see what it changed", ""],
-    lead: "Deploy to your own server with Claude Code or Codex, and see every change in the Zeabur OSS dashboard. When a service fails, the dashboard shows the cause and the fix. Start with one server, no Kubernetes experience needed.",
+    title: ["Let AI deploy.\n", "No DevOps team required.", ""],
+    lead: "Deploy to your own server with Claude Code or Codex, and see every change in the Zeabur OSS dashboard. When a service fails, the dashboard shows the cause and the fix, and you can roll back to an earlier deployment. Start with one server, no Kubernetes experience needed.",
     install: "Read the install guide",
     source: "View on GitHub",
     prompt: `Read ${promptUrl("en", "vps-cluster")} and install Zeabur OSS on my server.
