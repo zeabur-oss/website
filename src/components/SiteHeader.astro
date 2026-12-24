@@ -85,13 +85,13 @@ const links = [
             <div class="case-menu">
               {nav.useCases.items.map((item, i) => (
                 <a href={item.href} aria-current={isHere(item.href)}>
-                  <CaseThumb case={featured[i]!} />
                   <b>
                     <HeadingText text={item.name} />
                   </b>
                   <span>
                     <HeadingText text={item.line ?? ""} />
                   </span>
+                  <CaseThumb case={featured[i]!} />
                 </a>
               ))}
             </div>

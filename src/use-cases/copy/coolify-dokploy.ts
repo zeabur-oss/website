@@ -46,7 +46,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       next: "新版",
       check: "檢查中",
       serving: "接流量",
-      result: "新版通過檢查才開始接流量，接著才停掉一個舊版。",
+      result: "新版通過檢查並接上流量後，才逐一停掉舊版。",
     },
     pains: [
       {
@@ -169,7 +169,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       next: "新版",
       check: "检查中",
       serving: "接流量",
-      result: "新版通过检查才开始接流量，接着才停掉一个旧版。",
+      result: "新版通过检查并接上流量后，再逐个停掉旧版。",
     },
     pains: [
       {
@@ -186,13 +186,13 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       },
       {
         title: "面板被攻破，服务器也跟着失守",
-        body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只碰得到你给的项目。",
+        body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只能访问你授权的项目。",
         alt: "成员列表：每个人在各项目的角色，以及会到期的 API 令牌",
         link: "看安全设计",
       },
       {
         title: "部署失败，又要翻一遍日志",
-        body: "服务页会直接写出哪里出错、该怎么处理，旁边就有按钮能打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就好，变量的值会先隐藏。",
+        body: "服务页会直接说明哪里出错、该怎么处理，旁边就有按钮可打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就行，变量值会先隐藏。",
         alt: "worker 反复崩溃，服务概览写出原因和处理方式",
         link: "看能诊断哪些问题",
       },
@@ -292,8 +292,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       next: "New",
       check: "Check",
       serving: "Serving",
-      result:
-        "A new replica takes traffic once it passes its check. Only then does an old one stop.",
+      result: "New replicas pass checks and take traffic before old ones stop.",
     },
     pains: [
       {
@@ -316,7 +315,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       },
       {
         title: "Failed deploys that keep you digging in logs",
-        body: "The service page tells you what went wrong and what to do, next to buttons that open the logs or the right setting. Copy the diagnosis into your AI chat to keep digging, with variable values hidden.",
+        body: "The service page shows what went wrong and how to fix it, with buttons to open the logs or the right setting. Copy the diagnosis into your AI chat to dig deeper, with variable values hidden.",
         alt: "The worker service keeps crashing, and its overview states the cause and what to do",
         link: "See what it can diagnose",
       },
@@ -401,7 +400,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
         },
         {
           q: "Does it work on a single server?",
-          a: "Yes. Updates without downtime, permissions, and diagnosis all work on one server. Grow to three to recover from a failed server on its own.",
+          a: "Yes. Updates without downtime, permissions, and diagnosis all work on one server. Add two more servers for automatic failover.",
         },
         {
           q: "What if I stop using it?",

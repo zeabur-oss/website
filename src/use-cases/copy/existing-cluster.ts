@@ -31,9 +31,9 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "用 Zeabur Desktop 讀 kubeconfig，不用在叢集裡裝任何東西，就能看服務、查 Pod 起不來的原因、檢查每一行 YAML 變更。要給團隊用，再裝 Helm chart。",
     },
-    title: "面板配合你的叢集，",
+    title: "幫現有叢集加上面板，",
     accent: "原本的工具照樣用",
-    lead: "不用在叢集裡裝任何東西，不管是 EKS、GKE、AKS 或自架叢集，用 Zeabur Desktop 選一個 kubeconfig context 就能看服務、查問題和改設定。",
+    lead: "用 Zeabur Desktop 選一個 kubeconfig context，就能看服務、查問題和改設定，叢集裡什麼都不用裝，EKS、GKE、AKS 和自架叢集都適用。",
     desktop: {
       link: "下載 Zeabur Desktop",
       note: "支援 Apple 晶片的 Mac、x64 的 Windows 和 Linux。",
@@ -41,7 +41,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     tools: {
       title: "Helm、Argo CD 和 Flux 管的服務，還是歸它們管",
-      body: "面板沒有自己的資料庫，直接讀寫 Kubernetes 物件，所以用 kubectl 或 Git 改的設定，在面板上馬上看得到。遇到 Helm、Argo CD 或 Flux 管理的服務，面板會標出來，也不讓你改到下次同步就會被蓋掉的設定。",
+      body: "用 kubectl 或 Git 改的設定在面板上馬上看得到，因為面板沒有自己的資料庫，直接讀寫 Kubernetes 物件。遇到 Helm、Argo CD 或 Flux 管理的服務，面板會標出來，也不讓你改到下次同步就會被蓋掉的設定。",
       zeabur: "Zeabur 開源版",
       cluster: ["你的叢集", "Kubernetes"],
     },
@@ -97,9 +97,9 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
       description:
         "用 Zeabur Desktop 读取 kubeconfig，不用在集群里装任何东西，就能看服务、查 Pod 起不来的原因、检查每一行 YAML 变更。要给团队用，再装 Helm chart。",
     },
-    title: "面板配合你的集群，",
+    title: "给现有集群加上面板，",
     accent: "原来的工具照样用",
-    lead: "不用在集群里装任何东西，不管是 EKS、GKE、AKS 还是自建集群，用 Zeabur Desktop 选一个 kubeconfig context 就能看服务、排查问题和改配置。",
+    lead: "用 Zeabur Desktop 选一个 kubeconfig context，就能看服务、排查问题和改配置，集群里什么都不用装，EKS、GKE、AKS 和自建集群都适用。",
     desktop: {
       link: "下载 Zeabur Desktop",
       note: "支持 Apple 芯片的 Mac、x64 的 Windows 和 Linux。",
@@ -107,7 +107,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     tools: {
       title: "Helm、Argo CD 和 Flux 管的服务，还是归它们管",
-      body: "面板没有自己的数据库，直接读写 Kubernetes 对象，所以用 kubectl 或 Git 改的配置，在面板上马上就能看到。遇到 Helm、Argo CD 或 Flux 管理的服务，面板会标出来，也不会让你修改下次同步就会被覆盖的配置。",
+      body: "用 kubectl 或 Git 改的配置在面板上马上就能看到，因为面板没有自己的数据库，直接读写 Kubernetes 对象。遇到 Helm、Argo CD 或 Flux 管理的服务，面板会标出来，也不会让你修改下次同步就会被覆盖的配置。",
       zeabur: "Zeabur 开源版",
       cluster: ["你的集群", "Kubernetes"],
     },
@@ -165,7 +165,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     title: "A dashboard for your cluster",
     accent: "without replacing your tools",
-    lead: "Open a kubeconfig context in Zeabur Desktop to view services, debug problems, and change settings, with nothing installed in the cluster. Works with EKS, GKE, AKS, and self-hosted clusters.",
+    lead: "View services, debug problems, and change settings from your kubeconfig in Zeabur Desktop, with nothing installed in the cluster. Works with EKS, GKE, AKS, and self-hosted clusters.",
     desktop: {
       link: "Get Zeabur Desktop",
       note: "macOS (Apple silicon), Windows (x64), and Linux.",
@@ -173,7 +173,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
     },
     tools: {
       title: "Helm, Argo CD, and Flux stay in charge",
-      body: "Zeabur OSS reads and writes Kubernetes objects directly with no separate database, so kubectl and Git changes show up immediately. When Helm, Argo CD, or Flux manages a service, Zeabur OSS labels the owner and blocks edits that the next sync would overwrite.",
+      body: "Changes from kubectl and Git show up immediately because Zeabur OSS reads and writes Kubernetes objects directly, with no separate database. For services managed by Helm, Argo CD, or Flux, it labels the owner and blocks edits the next sync would overwrite.",
       zeabur: "Zeabur OSS",
       cluster: ["Your cluster", "Kubernetes"],
     },
@@ -197,7 +197,7 @@ export const existingClusterCopy: Record<SiteLocale, ExistingClusterCopy> = {
         "Paste into Claude Code or Codex, or install manually with the requirements below.",
     },
     attention: {
-      title: "Catch cluster risks early",
+      title: "Catch full disks and expiring versions early",
       body: "Cluster overview flags Kubernetes versions near end of support, filling disks, and nodes that aren't ready. Project pages flag services missing readiness checks, memory limits, backups, or connection rules.",
       alt: "Needs attention on the cluster overview",
     },

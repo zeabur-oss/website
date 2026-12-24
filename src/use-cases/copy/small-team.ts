@@ -26,7 +26,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
     },
     title: "沒有專職維運，",
     accent: "也能管好正式環境",
-    lead: "服務已經有客戶在用，團隊裡卻沒有人專門顧主機時，在自己的主機上裝 Zeabur 開源版，就能用同一個面板管好部署、監控、權限和備份。",
+    lead: "在自己的主機裝上 Zeabur 開源版，就能用同一個面板管好部署、監控、權限和備份。",
     start: "開始安裝",
     pillars: [
       {
@@ -92,7 +92,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
           },
           {
             title: "新版有問題就退回上一版",
-            body: "新版有問題時，從部署紀錄選一個舊版本就能退回去。",
+            body: "從部署紀錄選一個舊版本就能退回去。",
             link: "退回版本",
             slug: "configure/restart-rollback",
           },
@@ -132,7 +132,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
     },
     title: "没有专职运维，",
     accent: "也能管好生产环境",
-    lead: "服务已经有客户在用，团队里却没有人专门管服务器时，在自己的服务器上装 Zeabur 开源版，就能用同一个面板管好部署、监控、权限和备份。",
+    lead: "在自己的服务器上装好 Zeabur 开源版，就能用同一个面板管好部署、监控、权限和备份。",
     start: "开始安装",
     pillars: [
       {
@@ -203,8 +203,8 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
             slug: "configure/restart-rollback",
           },
           {
-            title: "坏一台服务器，服务会迁到其他服务器",
-            body: "三台服务器组成集群时，其中一台坏掉约 6 分钟后，上面的服务就会迁移到另外两台。",
+            title: "一台服务器宕机，服务会迁到其他节点",
+            body: "三台服务器组成集群，其中一台宕机约 6 分钟后，上面的服务就会迁移到另外两台。",
             link: "添加节点",
             slug: "cluster/nodes",
           },
@@ -247,7 +247,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         alt: "Build history with each push's commit, status and time",
         items: [
           {
-            title: "Domains and HTTPS",
+            title: "Add a domain, get HTTPS",
             body: "Enter a domain to see the DNS records to add. The dashboard issues and renews certificates automatically.",
             link: "Add a domain",
             slug: "configure/domains",
@@ -272,13 +272,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         alt: "The service overview says worker keeps crashing and what to do",
         items: [
           {
-            title: "Alerts",
+            title: "Get alerted when a node or backup fails",
             body: "Send offline-node and failed-backup notifications to Slack, Discord, Telegram, or email.",
             link: "Set up alerts",
             slug: "cluster/notifications",
           },
           {
-            title: "Member permissions",
+            title: "Limit members to their own projects",
             body: "Assign developer or viewer roles per project. If you host for clients, each client sees only their own project.",
             link: "Invite members",
             slug: "cluster/members",
@@ -297,13 +297,13 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
         alt: "Before restoring analytics from a backup, a list of what will be added and what stays the same",
         items: [
           {
-            title: "Database backups",
+            title: "Back up databases to your own S3 every day",
             body: "Run daily backups to your S3 storage and choose how long to keep each copy.",
             link: "Back up a database",
             slug: "deploy/databases",
           },
           {
-            title: "Release rollbacks",
+            title: "Roll back a bad deploy",
             body: "Pick an earlier release from deploy history to undo a bad deploy.",
             link: "Roll back a release",
             slug: "configure/restart-rollback",

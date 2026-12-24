@@ -43,26 +43,21 @@ const schema = {
     </a>
     <div slot="stage" class="uc-update">
       <Rollout t={t.rollout} />
-      <Crop id="restart-review" alt={update.alt} box={[48, 48, 1024, 424]} eager />
-    </div>
-  </Hero>
-
-  <section class="wrap uc-section reveal" aria-labelledby="pain-1">
-    <div class="uc-split">
-      <Heading id="pain-1" title={update.title} />
-      <div>
-        <p class="lead">
+      <section aria-labelledby="pain-1">
+        <Heading id="pain-1" title={update.title} />
+        <p class="body mt-4">
           <HeadingText text={update.body} />
         </p>
-        <p class="mt-6">
+        <p class="mt-4">
           <a href={docsUrl(locale, "zeabur", "configure/service-settings")} class="more">
             {update.link}
             <Icon name="arrow_right" class="go" />
           </a>
         </p>
-      </div>
+        <Crop id="restart-review" alt={update.alt} box={[48, 48, 1024, 424]} class="mt-6" eager />
+      </section>
     </div>
-  </section>
+  </Hero>
 
   <div class="wrap uc-section uc-plates reveal">
     <Plate
@@ -109,7 +104,7 @@ const schema = {
 
   <section class="wrap uc-section reveal" aria-labelledby="compare">
     <Heading id="compare" title={t.compare.title} />
-    <div class="uc-table is-last-ours">
+    <div class="uc-table is-stacked is-last-ours">
       <table>
         <thead>
           <tr>

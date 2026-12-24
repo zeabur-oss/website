@@ -6,6 +6,7 @@ export type AiPath = { via: string; caption: string; title: string; body: string
 export type AiCopy = PageBase & {
   prompt: string
   promptNote: string
+  start: string
   paths: {
     title: string
     accent: string
@@ -30,6 +31,7 @@ const zhTW: AiCopy = {
   lead: "Zeabur 開源版的服務都存成標準的 Kubernetes 設定，Claude Code 和 Codex 本來就懂，連上主機就能部署、查問題和改設定。",
   prompt: "",
   promptNote: "貼到 Claude Code 或 Codex，把位址換成你的主機。",
+  start: "選擇連線方式",
   paths: {
     title: "可以開放整個叢集，也可以只開放一個專案",
     accent: "",
@@ -51,11 +53,11 @@ const zhTW: AiCopy = {
   },
   same: {
     title: "面板和 Claude Code 改的是同一份設定",
-    body: "在面板改了環境變數，Claude Code 查得到；Claude Code 改了副本數，面板也會顯示，不用另外教它 Zeabur 怎麼用。",
+    body: "在面板改了環境變數，Claude Code 查得到；Claude Code 改了副本數，面板也會顯示。",
     alt: "web 的運算資源設定：副本數是 2",
   },
   asks: {
-    title: "部署、查錯和升級，用講的就可以",
+    title: "部署、查問題和升級，用講的就可以",
     rows: [
       ["部署", "「把這個 repo 部署到 shop 專案，網域用 shop.example.com。」"],
       ["查問題", "「worker 一直重開，幫我看 log 和事件，告訴我原因，先不要改。」"],
@@ -83,6 +85,7 @@ const zhCN: AiCopy = {
   lead: "Zeabur 开源版的服务都存成标准的 Kubernetes 配置，Claude Code 和 Codex 本来就懂，连上服务器就能部署、排查问题和改配置。",
   prompt: "",
   promptNote: "粘贴到 Claude Code 或 Codex，把地址换成你的服务器。",
+  start: "选择连接方式",
   paths: {
     title: "可以开放整个集群，也可以只开放一个项目",
     accent: "",
@@ -104,7 +107,7 @@ const zhCN: AiCopy = {
   },
   same: {
     title: "面板和 Claude Code 改的是同一份配置",
-    body: "在面板改了环境变量，Claude Code 能查到；Claude Code 改了副本数，面板也会显示，不用另外教它 Zeabur 怎么用。",
+    body: "在面板改了环境变量，Claude Code 能查到；Claude Code 改了副本数，面板也会显示。",
     alt: "web 的计算资源设置：副本数是 2",
   },
   asks: {
@@ -133,11 +136,12 @@ const en: AiCopy = {
   },
   title: "Claude Code already knows",
   accent: "how to manage Zeabur OSS",
-  lead: "Because Zeabur OSS stores every service as standard Kubernetes configuration, Claude Code and Codex can connect to your server to deploy, debug, and change settings right away.",
+  lead: "Zeabur OSS stores every service as standard Kubernetes configuration, so Claude Code and Codex can deploy, debug, and change settings as soon as they connect.",
   prompt: "",
   promptNote: "Paste into Claude Code or Codex with your server address.",
+  start: "Choose how to connect",
   paths: {
-    title: "Two ways to connect",
+    title: "Open the whole cluster, or just one project",
     accent: "",
     computer: ["Your computer", "Claude Code"],
     projects: ["shop", "blog", "billing"],
@@ -145,13 +149,13 @@ const en: AiCopy = {
       via: "SSH",
       caption: "The whole cluster",
       title: "Connect over SSH",
-      body: "Runs Kubernetes commands across the whole cluster, best for a server you manage alone. To skip SSH, have Claude Code create a kubeconfig from the docs and sign in through Zeabur Identity with your own permissions.",
+      body: "Run Kubernetes commands across the whole cluster on servers you manage alone. To skip SSH, have Claude Code create a kubeconfig from the docs and sign in via Zeabur Identity with your own permissions.",
     },
     careful: {
       via: "API token",
       caption: "Only shop",
       title: "Scope access with an API token",
-      body: "Under Members → API tokens, create an expiring token that can only manage shop, then give its kubeconfig to Claude Code. This suits a shared cluster.",
+      body: "For shared clusters, lock Claude Code to one project: create an expiring token for shop under Members → API tokens and hand over its kubeconfig.",
       prompt: "",
     },
   },
@@ -161,7 +165,7 @@ const en: AiCopy = {
     alt: "Compute settings for web, with 2 replicas",
   },
   asks: {
-    title: "Ask in plain language",
+    title: "Deploy, debug, and upgrade in plain language",
     rows: [
       ["Deploy", "“Deploy this repo to the shop project and serve it at shop.example.com.”"],
       [

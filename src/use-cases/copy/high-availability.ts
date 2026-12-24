@@ -39,15 +39,15 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       steps: [
         {
           title: "準備三台主機",
-          body: "為了避免跨區域的延遲拖慢叢集，三台主機要放在同一家主機商的同一個區域。",
+          body: "三台主機要放在同一家主機商的同一個區域，避免跨區域延遲拖慢叢集。",
         },
         {
           title: "交給 AI 安裝",
-          body: "交給 AI 用 RKE2 安裝，並把三台都設為控制節點；就算少了一台，剩下的兩台仍過半數，叢集就能照常運作。",
+          body: "用 RKE2 安裝，並把三台都設為控制節點，少了一台時剩下的兩台仍過半數，叢集就能照常運作。",
         },
         {
           title: "壞了一台，等它自動移走",
-          body: "主機出問題約 6 分鐘後，上面的服務會移到另外兩台；先在「叢集」→「通知」勾選「節點未就緒」，就會收到通知。",
+          body: "在「叢集」→「通知」勾選「節點未就緒」，主機出問題時就會收到通知，上面的服務會自動移到另外兩台。",
         },
         {
           title: "要維修，先停止排程",
@@ -95,7 +95,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       steps: [
         {
           title: "准备三台服务器",
-          body: "为了避免跨地域的延迟拖慢集群，三台服务器要放在同一家云服务商的同一个地域。",
+          body: "三台服务器要放在同一家云服务商的同一个地域，避免跨地域延迟拖慢集群。",
         },
         {
           title: "交给 AI 安装",
@@ -103,11 +103,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
         },
         {
           title: "坏了一台，等它自动迁移",
-          body: "服务器出问题约 6 分钟后，上面的服务会迁移到另外两台；先在“集群”→“通知”勾选“节点未就绪”，就会收到通知。",
+          body: "在“集群”→“通知”勾选“节点未就绪”，服务器出问题时就会收到通知，上面的服务会自动迁移到另外两台。",
         },
         {
           title: "要维护，先停止调度",
-          body: "要维护前先在节点列表选“停止调度”再“迁移副本”，修好之后恢复调度，它就会回来分担工作。",
+          body: "在节点列表选“停止调度”再“迁移副本”，修好后恢复调度，这台服务器就会重新分担负载。",
         },
       ],
     },
@@ -147,7 +147,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
       isolated: "offline · isolated",
     },
     how: {
-      title: "How it works",
+      title: "Set up a three-server cluster",
       steps: [
         {
           title: "Get three servers",
@@ -159,7 +159,7 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
         },
         {
           title: "Let the cluster fail over",
-          body: "When a server fails, its services move to the other two in about 6 minutes. Enable Node not ready under Cluster → Notifications for alerts.",
+          body: "Enable Node not ready under Cluster → Notifications to get an alert when a server fails. Its services move to the other two on their own.",
         },
         {
           title: "Pause scheduling for maintenance",

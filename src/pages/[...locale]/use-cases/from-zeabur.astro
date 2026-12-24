@@ -49,6 +49,14 @@ const schema = {
     </ul>
   </Hero>
 
+  <section class="wrap uc-section reveal" aria-labelledby="steps">
+    <Heading id="steps" title={t.steps.title} />
+    <Flow steps={t.steps.items} />
+    <p class="uc-note">
+      <HeadingText text={t.steps.you} />
+    </p>
+  </section>
+
   <section class="wrap uc-section reveal" aria-labelledby="why">
     <Heading id="why" title={t.why.title} />
     <Facts items={t.why.items} />
@@ -56,7 +64,7 @@ const schema = {
 
   <section class="wrap uc-section reveal" aria-labelledby="compare">
     <Heading id="compare" title={t.compare.title} />
-    <div class="uc-table">
+    <div class="uc-table is-stacked">
       <table>
         <thead>
           <tr>
@@ -73,8 +81,8 @@ const schema = {
               <th scope="row">
                 <HeadingText text={name} />
               </th>
-              {cells.map((c) => (
-                <td>
+              {cells.map((c, col) => (
+                <td data-name={t.compare.head[col + 1]}>
                   <HeadingText text={c} />
                 </td>
               ))}
@@ -85,14 +93,6 @@ const schema = {
     </div>
     <p class="uc-note">
       <HeadingText text={t.compare.note} />
-    </p>
-  </section>
-
-  <section class="wrap uc-section reveal" aria-labelledby="steps">
-    <Heading id="steps" title={t.steps.title} />
-    <Flow steps={t.steps.items} />
-    <p class="uc-note">
-      <HeadingText text={t.steps.you} />
     </p>
   </section>
 

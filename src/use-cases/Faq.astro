@@ -1,5 +1,6 @@
 ---
 import HeadingText from "../components/HeadingText.astro"
+import Icon from "../components/Icon.astro"
 import Heading from "./Heading.astro"
 
 interface Props {
@@ -11,16 +12,17 @@ const { title, items } = Astro.props
 
 <section class="wrap uc-section uc-faq reveal" aria-labelledby="faq">
   <Heading id="faq" title={title} />
-  <dl>
-    {items.map((item) => (
-      <div>
-        <dt>
+  <div>
+    {items.map((item, i) => (
+      <details name="faq" open={i === 0}>
+        <summary>
           <HeadingText text={item.q} />
-        </dt>
-        <dd>
+          <Icon name="down" />
+        </summary>
+        <p>
           <HeadingText text={item.a} />
-        </dd>
-      </div>
+        </p>
+      </details>
     ))}
-  </dl>
+  </div>
 </section>

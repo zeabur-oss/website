@@ -29,30 +29,31 @@ const t = existingClusterCopy[locale]
     <p class="mt-3! text-sm text-site-faint">
       <HeadingText text={t.desktop.note} />
     </p>
-    <div slot="stage" class="uc-picker">
-      <Crop
-        id="desktop:list"
-        alt={t.desktop.alt}
-        box={[0, 0, 2200, 960]}
-        narrow={[510, 0, 760, 620]}
-        eager
-      />
+    <Crop
+      slot="stage"
+      id="desktop:list"
+      alt={t.desktop.alt}
+      box={[0, 0, 2200, 960]}
+      narrow={[510, 0, 760, 620]}
+      class="mx-auto"
+      eager
+    />
+  </Hero>
+
+  <section class="wrap uc-section reveal" aria-labelledby="review">
+    <div class="uc-split">
+      <div>
+        <Heading id="review" title={t.review.title} />
+        <p class="body uc-lead">
+          <HeadingText text={t.review.body} />
+        </p>
+      </div>
       <Crop
         id="change-review"
         alt={t.review.alt}
         box={[48, 48, 1180, 610]}
         narrow={[88, 280, 900, 360]}
-        eager
       />
-    </div>
-  </Hero>
-
-  <section class="wrap uc-section reveal" aria-labelledby="review">
-    <div class="uc-split">
-      <Heading id="review" title={t.review.title} />
-      <p class="lead">
-        <HeadingText text={t.review.body} />
-      </p>
     </div>
   </section>
 

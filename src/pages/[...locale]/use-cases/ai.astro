@@ -4,6 +4,7 @@ import AiChat from "../../../landing/AiChat.astro"
 import { chats } from "../../../landing/ai-chat.ts"
 import { docsUrl, localePaths, siteLocale } from "../../../lib/urls.ts"
 import { aiCopy } from "../../../use-cases/copy/ai.ts"
+import Icon from "../../../components/Icon.astro"
 import Crop from "../../../use-cases/Crop.astro"
 import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
@@ -16,8 +17,8 @@ const locale = siteLocale(Astro.currentLocale)
 const t = aiCopy[locale]
 const p = t.paths
 const access = [
-  { path: p.simple, prompt: t.prompt, id: "ai-ssh-prompt", allowed: 3 },
-  { path: p.careful, prompt: p.careful.prompt, id: "ai-token-prompt", allowed: 1 },
+  { path: p.simple, prompt: t.prompt, note: t.promptNote, id: "ai-ssh-prompt", allowed: 3 },
+  { path: p.careful, prompt: p.careful.prompt, note: undefined, id: "ai-token-prompt", allowed: 1 },
 ]
 ---
 
@@ -28,9 +29,11 @@ const access = [
   related={["security", "existing-cluster", "hosts"]}
 >
   <Hero title={t.title} accent={t.accent} lead={t.lead}>
-    <Prompt id="ai-prompt" text={t.prompt} note={t.promptNote} />
+    <a href="#paths" class="button primary large">
+      {t.start}
+      <Icon name="arrow_down" />
+    </a>
     <div slot="stage" class="uc-talk">
-      <AiChat chat={chats[locale]} />
       <div>
         <h2 class="heavy">
           <HeadingText text={t.asks.title} />
@@ -46,26 +49,27 @@ const access = [
           ))}
         </dl>
       </div>
+      <AiChat chat={chats[locale]} />
     </div>
   </Hero>
 
   <section class="wrap uc-section reveal" aria-labelledby="paths">
     <Heading id="paths" title={p.title} accent={p.accent} />
     <ul class="uc-access">
-      {access.map(({ path, prompt, id, allowed }) => (
+      {access.map(({ path, prompt, note, id, allowed }) => (
         <li>
+          <h3>
+            <HeadingText text={path.title} />
+          </h3>
           <ul>
             {p.projects.map((project, i) => (
               <li class:list={[i >= allowed && "is-off"]}>{project}</li>
             ))}
           </ul>
-          <h3>
-            <HeadingText text={path.title} />
-          </h3>
           <p>
             <HeadingText text={path.body} />
           </p>
-          <Prompt id={id} text={prompt} />
+          <Prompt id={id} text={prompt} note={note} />
         </li>
       ))}
     </ul>

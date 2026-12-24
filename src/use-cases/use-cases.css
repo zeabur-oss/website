@@ -107,6 +107,20 @@
 .uc-page .uc-split {
   align-items: start;
 }
+@media (min-width: 1024px) {
+  .uc-page .uc-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.uc-page .uc-step {
+  padding-block: 2rem;
+}
+.uc-notes {
+  display: grid;
+  gap: 1rem;
+  line-height: 1.75;
+  color: var(--site-muted);
+}
 .uc-page .uc-section + .uc-section {
   padding-top: 0;
 }
@@ -144,19 +158,6 @@
   padding: clamp(1.25rem, 0.25rem + 3.5vw, 4rem);
   border-radius: 1.25rem;
   background: var(--tint);
-}
-
-.uc-band {
-  margin-top: var(--section-space);
-  padding-block: var(--section-space);
-  background: var(--site-bg-soft);
-}
-.uc-band h2 {
-  font-size: var(--fs-h2);
-  line-height: 1.25;
-}
-.uc-band + .uc-section {
-  padding-top: var(--section-space);
 }
 
 .uc-lead {
@@ -338,30 +339,56 @@
   display: grid;
   gap: 2rem 4rem;
 }
+.uc-related .uc-index a {
+  padding-block: 1rem;
+}
+.uc-related .uc-index b {
+  font-size: 1.125rem;
+}
 .uc-related > div > .more {
   margin-top: 1.5rem;
 }
 @media (min-width: 1024px) {
   .uc-related,
   .uc-faq {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
-.uc-faq dl {
+.uc-faq > div {
   border-bottom: var(--stroke) solid var(--site-line-strong);
 }
-.uc-faq dl > div {
-  padding-block: 1.5rem;
+.uc-faq details {
   border-top: var(--stroke) solid var(--site-line-strong);
 }
-.uc-faq dt {
-  font-size: 1.25rem;
-  line-height: 1.4;
+.uc-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.125rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
   font-weight: 700;
+  list-style: none;
+  cursor: pointer;
 }
-.uc-faq dd {
-  margin: 0.5rem 0 0;
+.uc-faq summary::-webkit-details-marker {
+  display: none;
+}
+.uc-faq summary:hover {
+  color: var(--site-accent);
+}
+.uc-faq summary .icon {
+  flex: none;
+  font-size: 1.25rem;
+  transition: rotate var(--transition-duration-quick) var(--ease-site);
+}
+.uc-faq details[open] summary .icon {
+  rotate: 180deg;
+}
+.uc-faq details p {
   max-width: 48rem;
+  padding-bottom: 1.5rem;
   line-height: 1.75;
   color: var(--site-muted);
 }
@@ -387,7 +414,7 @@
 }
 @media (min-width: 768px) {
   .uc-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   }
 }
 
@@ -511,38 +538,52 @@
 .uc-table .is-ours > :last-child {
   border-radius: 0 0.75rem 0.75rem 0;
 }
-/* The last column is Zeabur OSS. */
 @media (max-width: 63.99rem) {
   /* One block per row, each cell beside its platform's name. */
-  .uc-table.is-last-ours {
+  .uc-table.is-stacked {
     overflow: visible;
   }
-  .uc-table.is-last-ours :is(table, tbody, tr, th, td) {
+  .uc-table.is-stacked :is(table, tbody, tr, th, td) {
     display: block;
   }
-  .uc-table.is-last-ours thead {
+  .uc-table.is-stacked thead {
     display: none;
   }
-  .uc-table.is-last-ours tr {
+  .uc-table.is-stacked tr {
     padding-block: 1.5rem;
     border-top: var(--stroke) solid var(--site-line-strong);
   }
-  .uc-table.is-last-ours tr > * {
+  .uc-table.is-stacked tr > * {
     padding: 0;
     border: 0;
   }
-  .uc-table.is-last-ours tr > th {
+  .uc-table.is-stacked tr > th {
     font-size: 1.25rem;
   }
-  .uc-table.is-last-ours td {
+  .uc-table.is-stacked td {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
     margin-top: 0.75rem;
   }
-  .uc-table.is-last-ours td::before {
+  .uc-table.is-stacked td::before {
     content: attr(data-name);
     font-size: var(--text-sm);
     font-weight: 700;
+  }
+  .uc-table.is-stacked .is-ours {
+    margin-inline: -0.75rem;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--tint);
+  }
+  .uc-table.is-stacked .is-ours > :is(th, td) {
+    padding: 0;
+    background: none;
+  }
+  .uc-table.is-stacked .is-ours + tr {
+    border: 0;
   }
   .uc-table.is-last-ours tr > :last-child {
     margin-inline: -0.75rem;
@@ -550,6 +591,7 @@
     border-radius: 0.75rem;
   }
 }
+/* The last column is Zeabur OSS. */
 .uc-table.is-last-ours table {
   table-layout: fixed;
 }
@@ -590,29 +632,27 @@
 /* ---------- close ---------- */
 
 .uc-close {
-  padding-block: clamp(4rem, 2.5rem + 4vw, 7rem);
-  background: rgb(var(--zGray-900));
-  color: #fff;
-}
-:root[data-theme="dark"] .uc-close {
-  background: rgb(var(--zGray-950));
+  display: grid;
+  gap: 1.5rem 4rem;
+  margin-top: var(--section-space);
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  border-radius: 1.25rem;
+  background: var(--site-card);
+  box-shadow: inset 0 0 0 1px var(--site-line);
 }
 .uc-close h2 {
   max-width: 22em;
-  font-size: var(--fs-h2);
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.3;
 }
-.uc-close .ai-entry {
-  margin-top: 2rem;
+@media (min-width: 1024px) {
+  .uc-close {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
 }
-.uc-close .ai-entry .ai-entry-panel {
-  border-color: rgb(var(--zGray-750));
-  background: rgb(var(--zGray-850));
-}
-.uc-close .prompt pre {
-  border-color: rgb(var(--zGray-750));
-  background: rgb(var(--zGray-850));
-  color: #fff;
+.uc-page .uc-section + .reveal > .uc-close {
+  margin-top: 0;
 }
 
 /* ---------- the hub ---------- */
@@ -660,45 +700,38 @@
   translate: 0 -0.5rem;
 }
 
+/* One row each on phones, so all four are in view. */
+@media (max-width: 47.99rem) {
+  .uc-posters {
+    gap: 0;
+    border-bottom: var(--stroke) solid var(--site-line-strong);
+  }
+  .uc-poster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: var(--stroke) solid var(--site-line-strong);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .uc-poster b {
+    font-size: 1.25rem;
+  }
+  .uc-poster p {
+    margin-top: 0.375rem;
+  }
+  .uc-poster .case-thumb {
+    height: 5rem;
+    margin: 0.25rem 0 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px var(--site-line-strong);
+  }
+}
+
 /* ---------- small-team: build, diagnose, restore ---------- */
 
-.uc-trio {
-  display: grid;
-}
-.uc-trio > .uc-crop:nth-child(2) {
-  z-index: 1;
-  margin: -3rem 0 0 auto;
-}
-.uc-trio > .uc-crop:nth-child(3) {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .uc-trio {
-    position: relative;
-    height: clamp(32rem, 41vw, 37rem);
-  }
-  .uc-trio > .uc-crop {
-    position: absolute;
-  }
-  .uc-trio > .uc-crop:nth-child(1) {
-    top: 0;
-    left: 0;
-    width: 46%;
-  }
-  .uc-trio > .uc-crop:nth-child(2) {
-    top: 14%;
-    right: 0;
-    margin: 0;
-    width: 56%;
-  }
-  .uc-trio > .uc-crop:nth-child(3) {
-    display: block;
-    z-index: 2;
-    bottom: 0;
-    left: 2%;
-    width: 42%;
-  }
-}
 .uc-jobs > li {
   display: grid;
   gap: 1.5rem 4rem;
@@ -726,10 +759,14 @@
 }
 @media (min-width: 1024px) {
   .uc-update {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
     gap: 3rem;
   }
+}
+.uc-update h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.3;
 }
 .uc-rollout-rows {
   display: grid;
@@ -847,6 +884,29 @@
   font-family: var(--font-stack-mono);
   font-weight: 500;
 }
+@media (max-width: 47.99rem) {
+  .uc-nodes ol {
+    gap: 0.75rem;
+  }
+  .uc-node {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+    padding: 1rem;
+  }
+  .uc-node ul {
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 0.5rem;
+    margin-top: 0;
+  }
+  .uc-node-role {
+    font-size: var(--text-sm);
+  }
+  .uc-node .uc-node-off {
+    display: none;
+  }
+}
 .uc-node .moved {
   display: none;
   background: var(--violet);
@@ -950,9 +1010,9 @@
 .uc-gates-track em {
   font-style: normal;
 }
-@media (max-width: 30rem) {
-  .uc-gates-track span {
-    font-size: 0.75rem;
+@media (max-width: 47.99rem) {
+  .uc-gates-track {
+    display: none;
   }
 }
 .uc-gates-track .is-passed {
@@ -1098,26 +1158,6 @@
 
 /* ---------- existing-cluster ---------- */
 
-.uc-picker {
-  display: grid;
-}
-.uc-picker > :last-child {
-  z-index: 1;
-  margin: -3rem 0 0 auto;
-}
-@media (min-width: 1024px) {
-  .uc-picker {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .uc-picker > :first-child {
-    grid-area: 1 / 1 / 2 / 11;
-  }
-  .uc-picker > :last-child {
-    grid-area: 1 / 7 / 2 / 13;
-    align-self: end;
-    margin: 14rem 0 -1.5rem;
-  }
-}
 .uc-tools {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1339,7 +1379,7 @@
 }
 @media (min-width: 1024px) {
   .uc-talk {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 .uc-access {
@@ -1356,13 +1396,12 @@
   box-shadow: inset 0 0 0 1px var(--site-line);
 }
 .uc-access h3 {
-  margin-top: 1.5rem;
   font-size: 1.5rem;
   line-height: 1.4;
   font-weight: 700;
 }
 .uc-access > li > p {
-  margin-block: 0.5rem 1.5rem;
+  margin-block: 1rem 1.5rem;
   line-height: 1.75;
   color: var(--site-muted);
 }
@@ -1374,6 +1413,7 @@
 }
 .uc-access ul {
   display: grid;
+  margin-top: 1rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
 }

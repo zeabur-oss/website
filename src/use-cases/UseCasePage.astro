@@ -32,32 +32,8 @@ const hub = hubCopy[locale]
 >
   <div class="uc-page">
     <slot />
-    <section class="wrap uc-section uc-related reveal" aria-labelledby="related-title">
-      <Heading id="related-title" title={hub.related} />
-      <div>
-        <ul class="uc-index">
-          {related.map((id) => (
-            <li>
-              <a href={useCaseUrl(locale, id)}>
-                <b>
-                  <HeadingText text={hub.cards[id].title} />
-                </b>
-                <span>
-                  <HeadingText text={hub.cards[id].line} />
-                </span>
-                <Icon name="arrow_right" class="go" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href={useCasesUrl(locale)} class="more">
-          {hub.all}
-          <Icon name="arrow_right" class="go" />
-        </a>
-      </div>
-    </section>
-    <section class="uc-close" aria-labelledby="install-cta">
-      <div class="wrap reveal">
+    <section class="wrap reveal" aria-labelledby="install-cta">
+      <div class="uc-close">
         <Heading id="install-cta" title={hub.cta.title} />
         <AiEntry
           id={`${page}-install`}
@@ -70,6 +46,27 @@ const hub = hubCopy[locale]
             <Icon name="arrow_right" class="go" />
           </a>
         </AiEntry>
+      </div>
+    </section>
+    <section class="wrap uc-section uc-related reveal" aria-labelledby="related-title">
+      <Heading id="related-title" title={hub.related} />
+      <div>
+        <ul class="uc-index">
+          {related.map((id) => (
+            <li>
+              <a href={useCaseUrl(locale, id)}>
+                <b>
+                  <HeadingText text={hub.cards[id].title} />
+                </b>
+                <Icon name="arrow_right" class="go" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={useCasesUrl(locale)} class="more">
+          {hub.all}
+          <Icon name="arrow_right" class="go" />
+        </a>
       </div>
     </section>
   </div>

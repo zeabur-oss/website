@@ -34,17 +34,17 @@ const t = highAvailabilityCopy[locale]
   <section class="wrap uc-section reveal" aria-labelledby="how">
     <Heading id="how" title={t.how.title} />
     <Steps steps={t.how.steps}>
+      <ul slot="step-1" class="uc-notes">
+        {t.rules.notes.map((n) => (
+          <li>
+            <HeadingText text={n} />
+          </li>
+        ))}
+      </ul>
       <Prompt slot="step-2" id="ha-prompt" text={t.prompt} />
       <Crop slot="step-3" id="notify-channel-add" alt={t.notifyShot} box={[60, 700, 1000, 300]} />
       <Crop slot="step-4" id="cluster-nodes" alt={t.shot} box={[1600, 510, 760, 610]} />
     </Steps>
-    <ul class="uc-aside">
-      {t.rules.notes.map((n) => (
-        <li>
-          <HeadingText text={n} />
-        </li>
-      ))}
-    </ul>
     <p class="mt-6">
       <a href={docsUrl(locale, "zeabur", "cluster/nodes")} class="more">
         {t.nodesDoc}

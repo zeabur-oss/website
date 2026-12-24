@@ -40,7 +40,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     title: "一台 4 GB 的主機，",
     accent: "就能架好自己的部署面板",
-    lead: "告訴 Claude Code 或 Codex 主機商、台數和每月預算，它會先列出方案、地區和月費，等你同意才建立主機並裝好 Zeabur 開源版。Zeabur 開源版不收費，你只要付主機費給主機商。",
+    lead: "告訴 Claude Code 或 Codex 主機商、台數和每月預算，它會先報價，等你同意才建立主機並裝好面板。Zeabur 開源版不收費，你只要付主機費給主機商。",
     prompt: `讀 ${promptUrl("zh-TW", "create-hosts")}，在我的雲端帳號建立主機、裝好 Zeabur 開源版。`,
     sizes: {
       title: "依部署方式選主機大小",
@@ -71,7 +71,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "帳號、付款方式和付款都在主機商自己的網站完成。",
     },
     cluster: {
-      title: "用三台主機組成叢集",
+      title: "怕單機故障，用三台主機組成叢集",
       accent: "",
       body: "其中一台壞掉時，上面的服務會移到另外兩台；如果是重要的環境，建議選大廠的主機。",
       link: "三台主機的做法",
@@ -103,7 +103,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
     },
     title: "一台 4 GB 的服务器，",
     accent: "就能搭好自己的部署面板",
-    lead: "告诉 Claude Code 或 Codex 云服务商、台数和每月预算，它会先列出套餐、地域和月费，等你同意才创建服务器并装好 Zeabur 开源版。Zeabur 开源版不收费，你只需向云服务商支付服务器费用。",
+    lead: "告诉 Claude Code 或 Codex 云服务商、台数和每月预算，它会先报价，等你同意才创建服务器并装好面板。Zeabur 开源版不收费，你只需向云服务商支付服务器费用。",
     prompt: `读 ${promptUrl("zh-CN", "create-hosts")}，在我的云账号创建服务器、装好 Zeabur 开源版。`,
     sizes: {
       title: "按部署方式选服务器大小",
@@ -124,7 +124,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "你同意才创建服务器",
-          body: "等你回复 OK 才创建服务器并装好 Zeabur 开源版，如果中途失败，它会列出已经在计费的服务器，问你要删除还是重试。",
+          body: "确认后才创建服务器并装好 Zeabur 开源版；若中途失败，会列出已在计费的服务器，问你要删除还是重试。",
         },
         {
           title: "交给你",
@@ -134,7 +134,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "账号、付款方式和付款都在云服务商自己的网站完成。",
     },
     cluster: {
-      title: "用三台服务器组成集群",
+      title: "怕单机故障，用三台服务器组成集群",
       accent: "",
       body: "其中一台坏掉时，上面的服务会迁移到另外两台。重要的环境建议选大厂的服务器。",
       link: "三台服务器的做法",
@@ -187,7 +187,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
         },
         {
           title: "Approve",
-          body: "Servers are created and Zeabur OSS is installed only after you confirm. If setup fails partway through, the agent lists any servers already costing money and asks whether to delete them or retry.",
+          body: "Once you confirm, the agent creates the servers and installs Zeabur OSS. If setup fails partway, it lists any billable servers and asks whether to delete or retry.",
         },
         {
           title: "Hand off access",
@@ -197,7 +197,7 @@ export const hostsCopy: Record<SiteLocale, HostsCopy> = {
       you: "You set up your account and payment method directly on the provider's site.",
     },
     cluster: {
-      title: "Build a three-server cluster",
+      title: "Survive a server failure with three servers",
       accent: "",
       body: "If one server fails, its services move to the other two. Use servers from a major provider for production workloads.",
       link: "Set up a three-server cluster",

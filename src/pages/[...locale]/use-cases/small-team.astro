@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from "astro/types"
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
@@ -11,12 +12,8 @@ import UseCasePage from "../../../use-cases/UseCasePage.astro"
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
 const t = smallTeamCopy[locale]
-const shots: {
-  id: string
-  box: [number, number, number, number]
-  narrow: [number, number, number, number]
-}[] = [
-  { id: "git-builds", box: [272, 1330, 1240, 1160], narrow: [296, 1330, 900, 900] },
+const shots: (Pick<ComponentProps<typeof Crop>, "id" | "box" | "narrow"> | undefined)[] = [
+  undefined,
   { id: "service-problem", box: [288, 376, 1520, 862], narrow: [288, 880, 840, 350] },
   { id: "backup-restore-plan", box: [48, 48, 1100, 570], narrow: [48, 48, 900, 545] },
 ]
@@ -33,11 +30,15 @@ const shots: {
       {t.start}
       <Icon name="arrow_right" class="go" />
     </a>
-    <div slot="stage" class="uc-trio">
-      {shots.map((s, i) => (
-        <Crop id={s.id} alt={t.pillars[i]!.alt} box={s.box} narrow={s.narrow} eager />
-      ))}
-    </div>
+    <Crop
+      slot="stage"
+      id="git-builds"
+      alt={t.pillars[0].alt}
+      box={[272, 1330, 2100, 1000]}
+      narrow={[296, 1330, 900, 900]}
+      class="mx-auto"
+      eager
+    />
   </Hero>
 
   <section class="wrap uc-section reveal">
@@ -50,21 +51,24 @@ const shots: {
               <HeadingText text={p.body} />
             </p>
           </div>
-          <ul class="uc-index">
-            {p.items.map((item) => (
-              <li>
-                <a href={docsUrl(locale, "zeabur", item.slug)}>
-                  <b>
-                    <HeadingText text={item.title} />
-                  </b>
-                  <span>
-                    <HeadingText text={item.body} />
-                  </span>
-                  <Icon name="arrow_right" class="go" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div>
+            {shots[i] && <Crop alt={p.alt} {...shots[i]} class="mb-8" />}
+            <ul class="uc-index">
+              {p.items.map((item) => (
+                <li>
+                  <a href={docsUrl(locale, "zeabur", item.slug)}>
+                    <b>
+                      <HeadingText text={item.title} />
+                    </b>
+                    <span>
+                      <HeadingText text={item.body} />
+                    </span>
+                    <Icon name="arrow_right" class="go" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </li>
       ))}
     </ol>

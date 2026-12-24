@@ -75,8 +75,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "用 Zeabur Desktop 接上現有的 Kubernetes 叢集，直接看到原因和處理方式。",
       },
       security: {
-        title: "面板沒有萬能鑰匙",
-        line: "面板不存主機的 SSH 金鑰，也沒有自己的叢集權限，每個請求都用登入者自己的權限執行。",
+        title: "不想把主機權限全交給面板",
+        line: "每個請求都用登入者自己的權限執行，面板既不存主機的 SSH 金鑰，也沒有自己的叢集權限。",
       },
       "from-zeabur": {
         title: "從以前的 Zeabur 搬家",
@@ -125,8 +125,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "用 Zeabur Desktop 连接现有的 Kubernetes 集群，直接看到原因和处理方式。",
       },
       security: {
-        title: "面板没有万能钥匙",
-        line: "面板不保存服务器的 SSH 密钥，也没有自己的集群权限，每个请求都用登录者自己的权限执行。",
+        title: "不想把服务器权限全交给面板",
+        line: "每个请求都用登录者自己的权限执行，面板既不保存服务器的 SSH 密钥，也没有自己的集群权限。",
       },
       "from-zeabur": {
         title: "从以前的 Zeabur 迁移",
@@ -141,8 +141,8 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "由 Claude Code 或 Codex 先报价，等你同意后，才在你的云账号创建服务器并装好 Zeabur 开源版。",
       },
       "high-availability": {
-        title: "一台服务器坏掉，服务全停",
-        line: "三台服务器组成集群后，坏掉那台的服务约 6 分钟后会迁移到另外两台。",
+        title: "一台服务器宕机，服务全停",
+        line: "三台服务器组成集群，宕机那台的服务约 6 分钟后会迁移到另外两台。",
       },
       ai: {
         title: "Claude Code 会用 Kubernetes，就会管理 Zeabur 开源版",
@@ -178,7 +178,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
         line: "Open your Kubernetes cluster in Zeabur Desktop and see the cause and the fix.",
       },
       security: {
-        title: "The dashboard has no master key",
+        title: "Don't hand your server keys to a dashboard",
         line: "Every request uses the signed-in user's permissions. The dashboard stores no SSH keys and has no cluster access of its own.",
       },
       "from-zeabur": {
@@ -191,7 +191,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       hosts: {
         title: "Run your dashboard on one 4 GB server",
-        line: "Claude Code or Codex quotes the price first, then creates servers in your cloud account and installs Zeabur OSS after you agree.",
+        line: "Claude Code or Codex quotes the price first. Once you approve, it creates servers in your cloud account and installs Zeabur OSS.",
       },
       "high-availability": {
         title: "One dead server stops everything",
@@ -199,7 +199,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       ai: {
         title: "Claude Code already knows Kubernetes",
-        line: "Once Claude Code or Codex reaches your server, it can deploy, debug, and change settings in Zeabur OSS.",
+        line: "Connect Claude Code or Codex to your server to deploy, debug, and change settings in Zeabur OSS.",
       },
     },
   },

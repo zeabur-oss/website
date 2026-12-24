@@ -8,7 +8,7 @@ export type FromCloudCopy = PageBase & {
   guide: string
   why: {
     title: string
-    items: [Item, Item, Item, Item]
+    items: Item[]
   }
   /** What each thing on the old platform becomes. */
   map: { title: string; head: [string, string]; rows: [string, string][]; note: string }
@@ -46,10 +46,6 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
           title: "一樣從 Git 部署",
           body: "推上新的 commit 就會重新建置並上線，你可以沿用 repo 裡的 Dockerfile，或交給 Railpack 判斷語言來建置。",
         },
-        {
-          title: "交給 AI 搬家，動手前都會先問你",
-          body: "把上面那段話貼給 Claude Code 或 Codex，它會照搬家指南一步步處理，主機付款由你在服務商頁面親自完成，每次改動新主機前也會先問你。",
-        },
       ],
     },
     map: {
@@ -67,7 +63,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       note: "因為 Fly.io 讀不出 secrets 的值，搬家時要由你提供；Railway 的資料庫則要先暫時開放公開連線才能匯出，搬完再關掉。",
     },
     steps: {
-      title: "AI 會怎麼搬",
+      title: "四步完成搬家，測好再切換",
       items: [
         {
           title: "列出要搬的東西",
@@ -92,20 +88,20 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       title: "常見問題",
       items: [
         {
-          q: "可以從哪些平台搬？",
-          a: "除了搬家指南裡寫好指令的 Railway、Render、Heroku 和 Fly.io，其他平台只要能匯出程式碼、變數和資料庫，也都能照同樣的步驟搬。",
-        },
-        {
           q: "搬家時網站會暫停嗎？",
-          a: "會暫停一下，但要等新主機上的服務都測試好才開始切換，實際暫停的時間就是停掉舊服務後做最後一次資料同步，再加上 DNS 生效的時間。",
+          a: "會短暫中斷。等新主機上的服務都測試好才開始切換，中斷的時間就是最後一次資料同步，再加上 DNS 生效的時間。",
         },
         {
           q: "資料庫會一起搬嗎？",
           a: "會，AI 會用原本平台支援的方式匯出資料庫，例如 Heroku 的備份或 pg_dump，搬到新主機還原並測試過，等你確認後才切換。",
         },
         {
+          q: "可以從哪些平台搬？",
+          a: "除了搬家指南裡寫好指令的 Railway、Render、Heroku 和 Fly.io，其他平台只要能匯出程式碼、變數和資料庫，也都能照同樣的步驟搬。",
+        },
+        {
           q: "主機要多大？",
-          a: "記憶體要夠放原本服務的用量，再留一些給 K3s 和 Zeabur 開源版，如果要從 Git 建置則至少要 4 GiB；磁碟除了要搬過來的資料外，至少再空出 30 GiB。",
+          a: "記憶體要夠原本的服務使用，再留一些給 K3s 和 Zeabur 開源版，如果要從 Git 建置則至少要 4 GiB；磁碟除了要搬過來的資料外，至少再空出 30 GiB。",
         },
         {
           q: "不會 Kubernetes，可以用嗎？",
@@ -140,10 +136,6 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
           title: "一样从 Git 部署",
           body: "推送新的提交就会重新构建并上线，你可以沿用仓库里的 Dockerfile，或交给 Railpack 识别语言来构建。",
         },
-        {
-          title: "交给 AI 迁移，动手前都会先问你",
-          body: "把上面那段话粘贴给 Claude Code 或 Codex，它会按迁移指南一步步处理，服务器付款由你在云服务商页面亲自完成，每次改动新服务器前也会先问你。",
-        },
       ],
     },
     map: {
@@ -161,7 +153,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       note: "因为 Fly.io 无法读取 secrets 的值，迁移时需要你手动提供；Railway 的数据库则要先临时开启公网访问才能导出，迁完再关掉。",
     },
     steps: {
-      title: "AI 会怎么迁移",
+      title: "四步完成迁移，测通再切换",
       items: [
         {
           title: "列出要迁的东西",
@@ -186,16 +178,16 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       title: "常见问题",
       items: [
         {
-          q: "可以从哪些平台迁移？",
-          a: "除了迁移指南里写好命令的 Railway、Render、Heroku 和 Fly.io，其他平台只要能导出代码、变量和数据库，也都能按同样的步骤迁移。",
-        },
-        {
           q: "迁移时网站会中断吗？",
-          a: "会中断一会儿，但要等新服务器上的服务都测试好才开始切换，实际中断的时间就是停掉旧服务后做最后一次数据同步，再加上 DNS 生效的时间。",
+          a: "会短暂中断。等新服务器上的服务都测试好才开始切换，中断的时间就是最后一次数据同步，再加上 DNS 生效的时间。",
         },
         {
           q: "数据库会一起迁移吗？",
           a: "会，AI 会用原来平台支持的方式导出数据库，比如 Heroku 的备份或 pg_dump，在新服务器上恢复并测试过、等你确认后才切换。",
+        },
+        {
+          q: "可以从哪些平台迁移？",
+          a: "除了迁移指南里写好命令的 Railway、Render、Heroku 和 Fly.io，其他平台只要能导出代码、变量和数据库，也都能按同样的步骤迁移。",
         },
         {
           q: "服务器需要什么配置？",
@@ -216,14 +208,14 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
     },
     title: "Move from Railway or Render",
     accent: "to your own server",
-    lead: "Move your services, variables, and databases from Railway, Render, Heroku, or Fly.io to Zeabur OSS on your own server while keeping Git deploys and owning your data.",
+    lead: "Move your services, variables, and databases from Railway, Render, Heroku, or Fly.io to Zeabur OSS on your own server. Keep Git deploys and own your data.",
     prompt: prompt(
       "en",
       "Read {doc} and move my services from Railway to Zeabur OSS on my own server.",
     ),
     guide: "Read the migration guide",
     why: {
-      title: "Keep Git deploys and own your data",
+      title: "Own your server without losing Git deploys",
       items: [
         {
           title: "Your data stays on your server",
@@ -236,10 +228,6 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
         {
           title: "Keep deploying from Git",
           body: "Push a commit to build and deploy with your repository's Dockerfile or Railpack language detection.",
-        },
-        {
-          title: "Migrate with Claude Code or Codex",
-          body: "Paste the prompt above into Claude Code or Codex to follow the migration guide step by step. You pay on your provider's page and approve every change to the new server.",
         },
       ],
     },
@@ -283,16 +271,16 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
       title: "Questions",
       items: [
         {
-          q: "Which platforms can I move from?",
-          a: "The migration guide includes commands for Railway, Render, Heroku, and Fly.io. You can follow the same steps for any platform that lets you export your code, variables, and databases.",
-        },
-        {
           q: "Will my site have downtime during the migration?",
           a: "Briefly. You cut over only after the new services pass tests: stop the old services, run one final data sync, and update DNS. Downtime lasts for that final sync plus DNS propagation.",
         },
         {
           q: "Do databases move too?",
           a: "Yes. The AI uses each platform's supported export method, such as a Heroku backup or pg_dump, restores it on the new server, and switches over only after tests pass and you approve.",
+        },
+        {
+          q: "Which platforms can I move from?",
+          a: "The migration guide includes commands for Railway, Render, Heroku, and Fly.io. You can follow the same steps for any platform that lets you export your code, variables, and databases.",
         },
         {
           q: "How big a server do I need?",

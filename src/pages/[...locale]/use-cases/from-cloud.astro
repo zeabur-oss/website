@@ -53,17 +53,17 @@ const schema = {
     </section>
   </Hero>
 
-  <section class="wrap uc-section reveal" aria-labelledby="why">
-    <Heading id="why" title={t.why.title} />
-    <Facts items={t.why.items} />
-  </section>
-
   <section class="wrap uc-section reveal" aria-labelledby="steps">
     <Heading id="steps" title={t.steps.title} />
     <Flow steps={t.steps.items} />
     <p class="uc-note">
       <HeadingText text={t.steps.you} />
     </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="why">
+    <Heading id="why" title={t.why.title} />
+    <Facts items={t.why.items} />
   </section>
 
   <Faq title={t.faq.title} items={t.faq.items} />

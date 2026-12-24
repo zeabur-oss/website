@@ -2,7 +2,6 @@
 import HeadingText from "../../../components/HeadingText.astro"
 import Icon from "../../../components/Icon.astro"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
-import { highAvailabilityCopy } from "../../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../../use-cases/copy/hosts.ts"
 import { useCaseUrl } from "../../../use-cases/list.ts"
 import Flow from "../../../use-cases/Flow.astro"
@@ -10,7 +9,6 @@ import Heading from "../../../use-cases/Heading.astro"
 import Hero from "../../../use-cases/Hero.astro"
 import Memory from "../../../use-cases/Memory.astro"
 import Minis from "../../../use-cases/Minis.astro"
-import Nodes from "../../../use-cases/Nodes.astro"
 import Prompt from "../../../use-cases/Prompt.astro"
 import UseCasePage from "../../../use-cases/UseCasePage.astro"
 
@@ -38,24 +36,21 @@ const t = hostsCopy[locale]
     </p>
   </section>
 
-  <section class="uc-band" aria-labelledby="cluster">
-    <div class="wrap reveal">
-      <div class="uc-split mb-12">
-        <div>
-          <Heading id="cluster" title={t.cluster.title} accent={t.cluster.accent} />
-          <p class="lead uc-lead">
-            <HeadingText text={t.cluster.body} />
-          </p>
-          <p class="mt-6">
-            <a href={useCaseUrl(locale, "high-availability")} class="more">
-              {t.cluster.link}
-              <Icon name="arrow_right" class="go" />
-            </a>
-          </p>
-        </div>
-        <Prompt id="cluster-prompt" text={t.cluster.prompt} />
+  <section class="wrap uc-section reveal" aria-labelledby="cluster">
+    <div class="uc-split">
+      <div>
+        <Heading id="cluster" title={t.cluster.title} accent={t.cluster.accent} />
+        <p class="lead uc-lead">
+          <HeadingText text={t.cluster.body} />
+        </p>
+        <p class="mt-6">
+          <a href={useCaseUrl(locale, "high-availability")} class="more">
+            {t.cluster.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </p>
       </div>
-      <Nodes t={highAvailabilityCopy[locale].nodes} />
+      <Prompt id="cluster-prompt" text={t.cluster.prompt} />
     </div>
   </section>
 
