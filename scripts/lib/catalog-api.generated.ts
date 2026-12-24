@@ -224,16 +224,28 @@ const ComponentTarget = z.object({
 
 const ComponentPatch = z.object({
   "patch": z.array(ComponentOperation),
-  "target": ComponentTarget,
+  "target": ComponentTarget.optional(),
 })
 
 const ComponentScalar = z.union([z.boolean(), z.number().int(), z.string()])
 
-const ComponentValueType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean")])
+const ComponentInputValue = z.union([ComponentScalar, z.array(ComponentScalar)])
+
+const ComponentItemFormat = z.literal("namespace")
+
+const ComponentItemType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean")])
+
+const ComponentItemSchema = z.object({
+  "format": ComponentItemFormat.optional(),
+  "type": ComponentItemType,
+})
+
+const ComponentValueType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean"), z.literal("array")])
 
 const ComponentValueSchema = z.object({
-  "default": ComponentScalar.optional(),
+  "default": ComponentInputValue.optional(),
   "enum": z.array(ComponentScalar).optional(),
+  "items": ComponentItemSchema.optional(),
   "maxLength": z.number().int().optional(),
   "maximum": z.number().int().optional(),
   "minimum": z.number().int().optional(),
@@ -258,6 +270,7 @@ const ComponentRelease = z.union([z.object({
   "chart": z.string(),
   "chartDigest": z.string(),
   "generated": z.array(ComponentGenerated).optional(),
+  "inputs": z.array(ComponentInput).optional(),
   "name": z.string(),
   "namespace": z.string(),
   "releaseName": z.string().optional(),
@@ -310,6 +323,8 @@ const ComponentResources = z.object({
 const ComponentSecret = z.object({
   "description": z.string(),
   "generate": ComponentGenerate.optional(),
+  "label": z.string(),
+  "locales": z.record(z.string(), ComponentInputLocale),
   "required": z.boolean().optional(),
   "secretRef": ComponentSecretRef,
 })
@@ -527,16 +542,28 @@ const TemplateFileTarget = z.object({
 
 const TemplateFilePatch = z.object({
   "patch": z.array(TemplateFileOperation),
-  "target": TemplateFileTarget,
+  "target": TemplateFileTarget.optional(),
 })
 
 const TemplateFileScalar = z.union([z.boolean(), z.number().int(), z.string()])
 
-const TemplateFileValueType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean")])
+const TemplateFileInputValue = z.union([TemplateFileScalar, z.array(TemplateFileScalar)])
+
+const TemplateFileItemFormat = z.literal("namespace")
+
+const TemplateFileItemType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean")])
+
+const TemplateFileItemSchema = z.object({
+  "format": TemplateFileItemFormat.optional(),
+  "type": TemplateFileItemType,
+})
+
+const TemplateFileValueType = z.union([z.literal("string"), z.literal("integer"), z.literal("boolean"), z.literal("array")])
 
 const TemplateFileValueSchema = z.object({
-  "default": TemplateFileScalar.optional(),
+  "default": TemplateFileInputValue.optional(),
   "enum": z.array(TemplateFileScalar).optional(),
+  "items": TemplateFileItemSchema.optional(),
   "maxLength": z.number().int().optional(),
   "maximum": z.number().int().optional(),
   "minimum": z.number().int().optional(),
