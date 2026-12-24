@@ -206,15 +206,16 @@
   display: none;
 }
 @media screen and (min-width: 75rem) {
-  .post {
+  /* A post without contents stays one centred column. */
+  .post:has(.toc-side) {
     grid-template-columns: 18rem minmax(0, 48rem);
     column-gap: 5rem;
     max-width: calc(var(--container) + 2 * var(--gutter));
   }
-  .post > * {
+  .post:has(.toc-side) > * {
     grid-column: 2;
   }
-  .post-rail {
+  .post:has(.toc-side) > .post-rail {
     display: block;
     position: sticky;
     top: calc(var(--header-height) + 2rem);
