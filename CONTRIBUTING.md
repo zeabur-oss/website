@@ -21,7 +21,7 @@ against its base with:
 
 ## Before you open a pull request
 
-Run every check inside `nix develop`:
+Run every check:
 
 ```sh
 bun ci
@@ -42,6 +42,7 @@ checks the built pages: a link between docs pages must stay on the site, not poi
 To look at the built site in a real browser:
 
 ```sh
+bunx playwright-core install chromium               # once for each playwright-core version
 bun run preview --background                        # http://localhost:4321
 bun scripts/review.ts http://localhost:4321 /tmp/review
 bun run preview stop
@@ -60,11 +61,12 @@ matters, note it in internal docs or an issue.
 
 ## Toolchain
 
-`flake.nix` has Bun, Node.js, Chromium for `review.ts`, nixfmt and shellcheck. Run every command
-in it (`nix develop`, or `nix develop -c <command>`). `playwright-core` in `package.json` must match
-the `playwright-driver` version of the flake's Nixpkgs.
+Bun installs the packages and runs the scripts; `astro` and `cf` run on Node.js. CI uses the
+versions in `.bun-version` and `.node-version`, so use the same ones. ShellCheck comes from your
+system's packages, in CI from the runner image.
 
-The dev shell installs a pre-commit hook that runs the format checks (`scripts/fmt.sh`).
+`git config core.hooksPath scripts/hooks` turns on a pre-commit hook that runs the format checks
+(`scripts/fmt.sh`).
 
 ## Lints and formatting
 
@@ -99,10 +101,10 @@ OSI-approved.
 Every page uses LINE Seed TW (SIL Open Font License, `src/fonts/line-seed/`), DM Mono for code.
 The font is committed as unicode-range slices, cut along the ranges of Noto Sans TC. When LINE
 releases a new version, download it, convert the three weights to `400.woff2`, `700.woff2` and
-`800.woff2` in one directory, and cut new slices with fontTools from the flake:
+`800.woff2` in one directory, and cut new slices with [uv](https://docs.astral.sh/uv/), which gets fontTools:
 
 ```sh
-python3 scripts/line_seed.py DIR
+uv run scripts/line_seed.py DIR
 ```
 
 zh-CN pages take only the Latin letters: LINE Seed TW has no Simplified Han.

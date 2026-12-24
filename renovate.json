@@ -1,14 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "The shared preset of zeabur-oss, plus packages (bun.lock) and flake.lock (lock file maintenance).",
+  "description": "The shared preset of zeabur-oss, plus packages (bun.lock), the versions of Bun and Node.js, and the packages of scripts/line_seed.py.",
   "extends": ["github>zeabur-oss/.github"],
-  "enabledManagers": ["bun", "github-actions", "nix"],
+  "enabledManagers": ["bun", "bun-version", "github-actions", "nodenv", "pep723"],
+  "pep723": { "managerFilePatterns": ["/^scripts/line_seed\\.py$/"] },
   "packageRules": [
     {
       "description": "One pull request for compatible package updates; majors stay separate.",
       "matchManagers": ["bun"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "packages (non-major)"
+    },
+    {
+      "description": "The shared preset holds playwright-core at the version of a flake, which this repository does not have.",
+      "matchPackageNames": ["playwright-core"],
+      "enabled": true
     }
   ]
 }

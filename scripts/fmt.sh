@@ -3,7 +3,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-nixfmt --check flake.nix
 if [[ -x node_modules/.bin/oxfmt ]]; then
   bun run fmt:check
 else

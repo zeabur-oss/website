@@ -8,10 +8,10 @@ Product documentation lives in each project's own repository (`docs/`), next to 
 repository has the landing page, the site frame, the script that brings those `docs/` folders in,
 and `docs-check`, which each repository runs on its own docs.
 
-Run every command in the development shell (`nix develop`, or `nix develop -c <command>`).
+Install Bun and Node.js at the versions in `.bun-version` and `.node-version`.
 
 ```sh
-nix develop -c sh -c 'bun install && bun run build && bun run preview'   # http://localhost:4321
+bun install && bun run build && bun run preview   # http://localhost:4321
 ```
 
 Bun installs with its hoisted linker (`bunfig.toml`), so the packages are files under
