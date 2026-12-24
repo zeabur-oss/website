@@ -1,0 +1,57 @@
+---
+import Icon from "../components/Icon.astro"
+import type { SiteLocale } from "../lib/urls.ts"
+import {
+  archiveUrl,
+  entryDate,
+  entrySection,
+  entrySlug,
+  sections,
+  type ArchiveEntry,
+} from "./archive.ts"
+import { archiveCopy } from "./copy.ts"
+
+// Everything archived from one year, under that year's milestones.
+interface Props {
+  locale: SiteLocale
+  year: string
+  entries: ArchiveEntry[]
+}
+const { locale, year, entries } = Astro.props
+---
+
+<details class="archive-year">
+  <summary>
+    {archiveCopy[locale].all(year)}
+    <small>{entries.length}</small>
+    <Icon name="down" />
+  </summary>
+  <ul>
+    {entries.map((entry) => {
+      const section = entrySection(entry)
+      return (
+        <li id={`${section}-${entrySlug(entry)}`}>
+          <a class="archive-entry" href={`${archiveUrl(locale)}/${section}/${entrySlug(entry)}`}>
+            <time class="font-mono" datetime={entryDate(entry)}>
+              {entryDate(entry).slice(5).replace("-", ".")}
+            </time>
+            <span class="entry-title">{entry.data.title}</span>
+            <span class="entry-section">{sections[section]}</span>
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+</details>
+
+<script>
+  // An archived page links back to its own line, which a closed year hides.
+  function reveal() {
+    const line = document.getElementById(location.hash.slice(1))
+    const year = line?.closest<HTMLDetailsElement>(".archive-year")
+    if (!year) return
+    year.open = true
+    line?.scrollIntoView({ block: "center" })
+  }
+  document.addEventListener("astro:page-load", reveal)
+</script>

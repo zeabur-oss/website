@@ -2,16 +2,16 @@
 
 /** 301. A `:name` in the source matches one path segment. */
 export const moved: Record<string, string> = {
-  "/blogs": "/archive#blog",
+  "/blogs": "/archive",
   "/blogs/zeabur-cli": "/archive/changelog/zeabur-cli",
   "/blogs/clawdbot-with-zeabur-ai": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai",
   "/blogs/moltbot-with-zeabur-ai": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai",
   "/blogs/clawdbot-with-zeabur-ai.md": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai.md",
   "/blogs/moltbot-with-zeabur-ai.md": "/archive/blog/openclaw-moltbot-clawdbot-with-zeabur-ai.md",
   "/blogs/:slug": "/archive/blog/:slug",
-  "/changelog": "/archive#changelog",
+  "/changelog": "/archive",
   "/changelog/:slug": "/archive/changelog/:slug",
-  "/changelogs": "/archive#changelog",
+  "/changelogs": "/archive",
   "/changelogs/:slug": "/archive/changelog/:slug",
   "/models": "/archive/changelog/aihub-shutdown",
   "/models/:model": "/archive/changelog/aihub-shutdown",
