@@ -64,19 +64,6 @@
             };
           };
 
-          # The build job of .github/workflows/pages.yml: only what its steps run, because every run
-          # downloads it. Git comes from the runner.
-          ci = pkgs.mkShellNoCC {
-            packages = [
-              inputs.oss.inputs.nix-bun.packages.${system}.default
-              pkgs.nodejs
-              pkgs.shellcheck
-              pkgs.nixfmt
-            ];
-            # For sharp and @resvg/resvg-js, as in the default shell.
-            env.LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.stdenv.cc.cc.lib ];
-          };
-
           # The deploy job of .github/workflows/pages.yml: cf (package.json) runs on Node, not Bun.
           deploy = pkgs.mkShellNoCC {
             packages = [
