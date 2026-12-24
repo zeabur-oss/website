@@ -24,7 +24,7 @@ const blog = defineCollection({
   }),
 })
 
-// The hosted edition's posts, newsletters and changelog: <section>/<locale>/<slug>.md. The bodies
+// The hosted edition's posts and changelog: <section>/<locale>/<slug>.md. The bodies
 // are kept as they were published.
 const archive = defineCollection({
   loader: glob({

@@ -35,7 +35,7 @@ const localized404: AstroIntegration = {
 }
 
 /** Of the hosted edition's archive only the blog posts belong in search. */
-const noindex = /\/(?:404|archive|archive\/(?:changelog|newsletter)\/[^/]+)$/
+const noindex = /\/(?:404|archive|archive\/changelog\/[^/]+)$/
 
 export default defineConfig({
   site: siteOrigin,
