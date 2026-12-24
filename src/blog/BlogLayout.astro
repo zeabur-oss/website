@@ -5,9 +5,9 @@ import "./blog.css"
 import "./prose.css"
 import Icon from "../components/Icon.astro"
 import HeadingText from "../components/HeadingText.astro"
+import Toc from "../components/Toc.astro"
 import { dateFormat } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
-import PostToc from "./PostToc.astro"
 
 interface Props {
   locale: SiteLocale
@@ -22,6 +22,7 @@ interface Props {
 const { locale, title, description, published, headings, backHref, backLabel } = Astro.props
 const t = blogCopy[locale]
 const date = dateFormat(locale, "long")
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
 ---
 
 <article class="wrap post" data-archive={Astro.props.archived || undefined}>
@@ -46,7 +47,7 @@ const date = dateFormat(locale, "long")
       <slot name="extra" />
     </p>
     <slot name="notice" />
-    <PostToc headings={headings} label={t.toc} variant="inline" />
+    <Toc headings={toc} label={t.toc} variant="inline" />
   </header>
   {Astro.slots.has("cover") && (
     <div class="post-cover">
@@ -56,7 +57,9 @@ const date = dateFormat(locale, "long")
   <div class="prose post-body">
     <slot />
   </div>
-  <PostToc headings={headings} label={t.toc} variant="side" />
+  <aside class="post-rail">
+    <Toc headings={toc} label={t.toc} variant="side" />
+  </aside>
 </article>
 <script>
   // Lazy screenshots below the fold would otherwise print as empty frames.

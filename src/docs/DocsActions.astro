@@ -1,0 +1,32 @@
+---
+// What a reader can do with the page itself: under the contents from 75rem, under the lead below it.
+import Icon from "../components/Icon.astro"
+import { siteLocale } from "../lib/urls.ts"
+import { docsCopy } from "./copy.ts"
+
+interface Props {
+  prompt: string
+  markdown: string
+  editUrl?: string
+  class: string
+}
+const { prompt, markdown, editUrl, class: className } = Astro.props
+const t = docsCopy[siteLocale(Astro.currentLocale)]
+---
+
+<div class:list={["docs-actions", className]}>
+  <button type="button" data-copy={prompt} data-copied={t.copied}>
+    <Icon name="copy_2" />
+    <span aria-live="polite">{t.copyPrompt}</span>
+  </button>
+  <a href={markdown}>
+    <Icon name="markdown" />
+    {t.viewMarkdown}
+  </a>
+  {editUrl && (
+    <a href={editUrl}>
+      <Icon name="si:github" />
+      {t.edit}
+    </a>
+  )}
+</div>

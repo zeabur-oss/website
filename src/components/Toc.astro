@@ -1,0 +1,157 @@
+---
+// A page's contents, in posts and docs: a list beside the text from 75rem, a disclosure above it
+// on narrower screens.
+import type { MarkdownHeading } from "astro"
+import Icon from "./Icon.astro"
+
+interface Props {
+  headings: MarkdownHeading[]
+  label: string
+  variant: "inline" | "side"
+}
+const { headings, label, variant } = Astro.props
+const Tag = variant === "side" ? "div" : "details"
+const Label = variant === "side" ? "p" : "summary"
+---
+
+{headings.length > 1 && (
+  <Tag class:list={["toc", `toc-${variant}`]}>
+    <Label class="toc-label">
+      {label}
+      {variant === "inline" && <Icon name="down" class="size-3.5" />}
+    </Label>
+    <nav aria-label={label} data-toc>
+      <ol>
+        {headings.map((h) => (
+          <li>
+            <a href={`#${h.slug}`} class:list={[h.depth === 3 && "sub"]}>
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </Tag>
+)}
+
+<script>
+  // Marks the section being read: the last heading above the line under the header.
+  function track() {
+    const navs = [...document.querySelectorAll<HTMLElement>("[data-toc]")]
+    const links = navs.map((nav) => [...nav.querySelectorAll<HTMLAnchorElement>("a")])
+    if (!links[0]) return
+    const targets = links[0]
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => el !== null)
+    let queued = false
+    const update = () => {
+      queued = false
+      let current = 0
+      targets.forEach((el, i) => {
+        if (el.getBoundingClientRect().top - 120 <= 0) current = i
+      })
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+        current = targets.length - 1
+      for (const list of links)
+        list.forEach((a, i) => a.setAttribute("aria-current", String(i === current)))
+    }
+    const queue = () => {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(update)
+    }
+    const controller = new AbortController()
+    addEventListener("scroll", queue, { passive: true, signal: controller.signal })
+    addEventListener("resize", queue, { signal: controller.signal })
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true })
+    // The disclosure closes once a section is picked.
+    document.querySelectorAll<HTMLAnchorElement>(".toc-inline a").forEach((a) =>
+      a.addEventListener("click", () => a.closest("details")?.removeAttribute("open"), {
+        signal: controller.signal,
+      }),
+    )
+    update()
+  }
+  document.addEventListener("astro:page-load", track)
+</script>
+
+<style>
+  .toc a {
+    display: block;
+    padding: 0.3125rem 0 0.3125rem 0.875rem;
+    border-left: 2px solid var(--site-line);
+    color: var(--site-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .toc a.sub {
+    padding-left: 1.625rem;
+  }
+  .toc a:hover {
+    color: var(--site-text);
+  }
+  .toc a[aria-current="true"] {
+    border-color: var(--site-accent);
+    color: var(--site-text);
+    font-weight: 600;
+  }
+  .toc-side {
+    display: none;
+  }
+  .toc-side .toc-label {
+    margin-bottom: 0.75rem;
+    color: var(--site-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .toc-inline {
+    margin-top: 1.5rem;
+    border: 1px solid var(--site-line);
+    border-radius: var(--radius-lg);
+    background: var(--site-card);
+  }
+  .toc-inline .toc-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .toc-inline .toc-label::-webkit-details-marker {
+    display: none;
+  }
+  .toc-inline .toc-label .icon {
+    color: var(--site-faint);
+  }
+  .toc-inline[open] .toc-label .icon {
+    rotate: 180deg;
+  }
+  .toc-inline ol {
+    padding: 0 1rem 1rem;
+  }
+  @media (max-width: 59.99rem) {
+    .toc a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+  @media (min-width: 75rem) {
+    .toc-inline {
+      display: none;
+    }
+    .toc-side {
+      display: block;
+    }
+  }
+  @media print {
+    .toc {
+      display: none;
+    }
+  }
+</style>

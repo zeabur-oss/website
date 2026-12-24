@@ -4,15 +4,13 @@ import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
 import { blogUrl, siteLocale, localePrefix } from "../lib/urls.ts"
-import { authors } from "./authors.ts"
-import { dateFormat, postSlug, postsFor, postUrl } from "./blog.ts"
+import { postsFor } from "./blog.ts"
 import { blogCopy } from "./copy.ts"
 import PostCard from "./PostCard.astro"
 
 const locale = siteLocale(Astro.currentLocale)
 const t = blogCopy[locale]
-const [latest, ...rest] = await postsFor(locale)
-const date = dateFormat(locale, "medium")
+const posts = await postsFor(locale)
 ---
 
 <Site
@@ -22,8 +20,8 @@ const date = dateFormat(locale, "medium")
   image={`/og/blog/${locale}/index.png`}
   schema={{ "@type": "Blog", name: `${t.title} · Zeabur Open Source`, description: t.description }}
 >
-  <section class="wrap blog-hero">
-    <h1 class="heavy">
+  <section class="wrap hero blog-hero">
+    <h1 class="heavy display">
       <HeadingText text={t.heading} />
     </h1>
     <p class="lead">
@@ -35,53 +33,20 @@ const date = dateFormat(locale, "medium")
     </a>
   </section>
 
-  <section class="wrap grid gap-4 pb-(--section-space)" aria-label={t.title}>
-    {latest ? (
-      <a
-        class:list={["blog-feature", latest.data.image && "has-image"]}
-        href={postUrl(latest)}
-        data-slug={postSlug(latest.id)}
-      >
-        <div class="blog-feature-text">
-          <h2>
-            <HeadingText text={latest.data.title} />
-          </h2>
-          <span class="blog-meta">
-            <time datetime={latest.data.pubDate.toISOString()}>
-              {date.format(latest.data.pubDate)}
-            </time>
-            <span>{authors[latest.data.author].handle}</span>
-            {latest.data.draft && <span class="pill">{t.draft}</span>}
-          </span>
-          <p>{latest.data.description}</p>
-          <span class="blog-feature-read">
-            {t.read}
-            <Icon name="arrow_right" />
-          </span>
-        </div>
-        {latest.data.image && (
-          <div class="blog-feature-image">
-            <img
-              src={latest.data.image.src}
-              alt={latest.data.image.alt}
-              width="1600"
-              height="1000"
-              fetchpriority="high"
-            />
-          </div>
-        )}
-      </a>
-    ) : (
-      <p class="lead">{t.empty}</p>
-    )}
-    {rest.length > 0 && (
-      <ul class="blog-cards">
-        {rest.map((post) => (
+  <section class="wrap grid gap-4 pb-(--section-space)" aria-labelledby="posts">
+    <h2 id="posts" class="sr-only">
+      {t.title}
+    </h2>
+    {posts.length > 0 ? (
+      <ul class="blog-cards blog-index">
+        {posts.map((post) => (
           <li>
             <PostCard post={post} />
           </li>
         ))}
       </ul>
+    ) : (
+      <p class="lead">{t.empty}</p>
     )}
     <a class="blog-archive" href={localePrefix(locale) + "/archive"}>
       <Icon name="archive" />

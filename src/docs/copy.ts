@@ -9,12 +9,9 @@ type DocsCopy = {
   previous: string
   next: string
   copyPrompt: string
-  copy: string
   copied: string
   viewMarkdown: string
   edit: string
-  aiTitle: string
-  aiBody: string
   /** What the copy buttons put on the clipboard; `url` is the page's Markdown copy. */
   prompt: (url: string) => string
   callout: Record<"info" | "warn" | "error" | "success", string>
@@ -30,12 +27,9 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
     previous: "Previous",
     next: "Next",
     copyPrompt: "Copy prompt for AI",
-    copy: "Copy",
     copied: "Copied",
     viewMarkdown: "View Markdown",
     edit: "Edit on GitHub",
-    aiTitle: "Hand this page to AI",
-    aiBody: "Paste the prompt into Claude Code or Codex.",
     prompt: (url) =>
       `Read ${url} and do what it describes for me. Before each change, tell me what it will change.`,
     callout: { info: "Note", warn: "Caution", error: "Danger", success: "Tip" },
@@ -54,12 +48,9 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
     previous: "上一頁",
     next: "下一頁",
     copyPrompt: "複製給 AI 的提示詞",
-    copy: "複製",
     copied: "已複製",
     viewMarkdown: "查看 Markdown",
     edit: "在 GitHub 編輯",
-    aiTitle: "交給 AI 做這一頁",
-    aiBody: "把提示詞貼到 Claude Code 或 Codex。",
     prompt: (url) => `讀 ${url}，照這一頁幫我操作。每一步改動前，先告訴我會改什麼。`,
     callout: { info: "附註", warn: "注意", error: "危險", success: "提示" },
     notFound: {
@@ -77,12 +68,9 @@ export const docsCopy: Record<SiteLocale, DocsCopy> = {
     previous: "上一页",
     next: "下一页",
     copyPrompt: "复制给 AI 的提示词",
-    copy: "复制",
     copied: "已复制",
     viewMarkdown: "查看 Markdown",
     edit: "在 GitHub 编辑",
-    aiTitle: "交给 AI 做这一页",
-    aiBody: "把提示词粘贴到 Claude Code 或 Codex。",
     prompt: (url) => `读 ${url}，照这一页帮我操作。每一步改动前，先告诉我会改什么。`,
     callout: { info: "附注", warn: "注意", error: "危险", success: "提示" },
     notFound: {
