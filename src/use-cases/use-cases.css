@@ -944,3 +944,75 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
   }
 }
+
+/* ---------- small-team and from-panels ---------- */
+
+.uc-pillar {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--site-accent);
+}
+.uc-card .more {
+  margin-top: 1.25rem;
+}
+.uc-choose {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) {
+  .uc-choose {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.uc-choose .is-ours {
+  box-shadow: 0 0 0 2px var(--site-accent);
+}
+.uc-choose ul {
+  margin-top: 1rem;
+}
+.uc-choose li {
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--site-line);
+  line-height: 1.65;
+  color: var(--site-muted);
+}
+.uc-three table {
+  min-width: 56rem;
+  table-layout: fixed;
+}
+.uc-three tr > :first-child {
+  width: 11rem;
+}
+.uc-three thead td {
+  border-top: 0;
+}
+.uc-three a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--site-line-strong);
+}
+.uc-three th:last-child {
+  color: var(--site-accent);
+}
+.uc-three td:last-child {
+  color: var(--site-text);
+}
+.uc-wide-shot {
+  margin-top: 3.5rem;
+}
+.uc-wide-shot img {
+  aspect-ratio: 2;
+  width: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.uc-hub-cards > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 767px) {
+  .uc-two table {
+    min-width: 0;
+  }
+}

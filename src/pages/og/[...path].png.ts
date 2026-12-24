@@ -17,10 +17,12 @@ import { summary } from "../../lib/seo.ts"
 import { aiCopy } from "../../use-cases/copy/ai.ts"
 import { existingClusterCopy } from "../../use-cases/copy/existing-cluster.ts"
 import { fromCloudCopy } from "../../use-cases/copy/from-cloud.ts"
+import { fromPanelsCopy } from "../../use-cases/copy/from-panels.ts"
 import { fromZeaburCopy } from "../../use-cases/copy/from-zeabur.ts"
 import { highAvailabilityCopy } from "../../use-cases/copy/high-availability.ts"
 import { hostsCopy } from "../../use-cases/copy/hosts.ts"
 import { securityCopy } from "../../use-cases/copy/security.ts"
+import { smallTeamCopy } from "../../use-cases/copy/small-team.ts"
 import { hubCopy, type UseCasePage } from "../../use-cases/list.ts"
 import type { NodesCopy, PageBase } from "../../use-cases/page-copy.ts"
 import { docsCopy } from "../../docs/copy.ts"
@@ -128,6 +130,14 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
   switch (page) {
     case "ai":
       return agent
+    case "small-team":
+      return {
+        kind: "steps",
+        steps: smallTeamCopy[locale].pillars.map((p, i) => ({
+          icon: ["git_branch", "first_aid_kit"][i] ?? "storage",
+          name: p.name,
+        })),
+      }
     case "high-availability":
       return nodes(highAvailabilityCopy[locale].nodes)
     case "hosts":
@@ -143,6 +153,8 @@ const useCaseScene = (page: UseCasePage, locale: SiteLocale): Scene | undefined 
 }
 
 const useCases: Record<UseCasePage, Record<SiteLocale, PageBase>> = {
+  "small-team": smallTeamCopy,
+  "from-panels": fromPanelsCopy,
   "from-zeabur": fromZeaburCopy,
   "from-cloud": fromCloudCopy,
   hosts: hostsCopy,

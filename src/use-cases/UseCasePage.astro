@@ -6,7 +6,7 @@ import Site from "../layouts/Site.astro"
 import Icon from "../components/Icon.astro"
 import { productUrl, siteLocale } from "../lib/urls.ts"
 import Heading from "./Heading.astro"
-import { cardUrl, hubCopy, type UseCasePage } from "./list.ts"
+import { hubCopy, useCaseUrl, type UseCasePage } from "./list.ts"
 
 interface Props {
   page: UseCasePage
@@ -42,7 +42,7 @@ const hub = hubCopy[locale]
     </p>
     <div class="uc-related">
       {related.map((id) => (
-        <a href={cardUrl(locale, id)}>
+        <a href={useCaseUrl(locale, id)}>
           <b>{hub.cards[id].title}</b>
           <span>{hub.cards[id].line}</span>
         </a>

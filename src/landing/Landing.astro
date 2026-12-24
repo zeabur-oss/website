@@ -9,6 +9,7 @@ import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
+import { useCaseUrl } from "../use-cases/list.ts"
 import CaseList from "./CaseList.astro"
 import AiEntry from "./AiEntry.astro"
 import CompareScenes from "./CompareScenes.astro"
@@ -47,6 +48,7 @@ const crops: Record<
   "template-list": { fit: "inset", x: 80, y: 232, w: 1280, h: 668 },
   "domain-cert": { fit: "bleed", x: 48, y: 48, w: 1344, h: 535 },
   "service-problem": { fit: "inset", x: 288, y: 376, w: 1952, h: 862 },
+  "members-list": { fit: "inset", x: 100, y: 250, w: 1470, h: 552 },
   "rollback-review": { fit: "inset", x: 48, y: 48, w: 1536, h: 716 },
 }
 ---
@@ -135,77 +137,93 @@ const crops: Record<
     <p class="lead mt-6 max-w-[44rem]">
       <HeadingText text={t.intro.body} />
     </p>
-    <ul class="bento">
-      {t.intro.cells.map((cell) => {
-        const head = (
-          <>
-            <p class="bento-before">
-              <s>{cell.before}</s>
-            </p>
-            <h3>{cell.title}</h3>
-            <p>
-              <HeadingText text={cell.body} />
-            </p>
-          </>
-        )
-        if (cell.scene)
-          return (
-            <li>
-              {head}
-              <div class="bento-scene" role="img" aria-label={cell.alt}>
-                <p class="bk-head">
-                  <span>
-                    <Icon name="storage" weight="fill" />
-                    S3
-                  </span>
-                  <i>{cell.scene.every}</i>
-                  <i>{cell.scene.keep}</i>
+    {t.intro.pillars.map((p) => (
+      <div class="pillar">
+        <div class="pillar-head">
+          <h3 class="heavy">{p.name}</h3>
+          <p>
+            <HeadingText text={p.body} />
+          </p>
+        </div>
+        <ul class="bento">
+          {p.cells.map((cell) => {
+            const head = (
+              <>
+                <p class="bento-before">
+                  <s>{cell.before}</s>
                 </p>
-                <ul>
-                  {[cell.scene.today, cell.scene.yesterday].flatMap((day, n) =>
-                    ["PostgreSQL", "MySQL"].map((db) => (
-                      <li class:list={[n === 0 && "bk-new"]}>
-                        <Icon name="storage" />
-                        <b>{db}</b>
-                        <span>{day} 03:00</span>
-                        <Icon name="check_circle" weight="fill" class="bk-ok" />
-                      </li>
-                    )),
-                  )}
-                </ul>
-              </div>
-            </li>
-          )
-        const image = img(cell.id)
-        const c = crops[cell.id] ?? { fit: "inset", x: 0, y: 0, w: image.width, h: image.height }
-        return (
-          <li>
-            {head}
-            <div
-              class:list={["bento-shot", c.fit]}
-              style={`--iw: ${image.width}; --x: ${c.x}; --y: ${c.y}; --w: ${c.w}; --h: ${c.h}${c.max ? `; --max: ${c.max}px` : ""}`}
-            >
-              <img
-                src={image.src}
-                alt={cell.alt}
-                width={image.width / 2}
-                height={image.height / 2}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </li>
-        )
-      })}
-    </ul>
+                <h3>{cell.title}</h3>
+                <p>
+                  <HeadingText text={cell.body} />
+                </p>
+              </>
+            )
+            if (cell.scene)
+              return (
+                <li>
+                  {head}
+                  <div class="bento-scene" role="img" aria-label={cell.alt}>
+                    <p class="bk-head">
+                      <span>
+                        <Icon name="storage" weight="fill" />
+                        S3
+                      </span>
+                      <i>{cell.scene.every}</i>
+                      <i>{cell.scene.keep}</i>
+                    </p>
+                    <ul>
+                      {[cell.scene.today, cell.scene.yesterday].flatMap((day, n) =>
+                        ["PostgreSQL", "MySQL"].map((db) => (
+                          <li class:list={[n === 0 && "bk-new"]}>
+                            <Icon name="storage" />
+                            <b>{db}</b>
+                            <span>{day} 03:00</span>
+                            <Icon name="check_circle" weight="fill" class="bk-ok" />
+                          </li>
+                        )),
+                      )}
+                    </ul>
+                  </div>
+                </li>
+              )
+            const image = img(cell.id)
+            const c = crops[cell.id] ?? {
+              fit: "inset",
+              x: 0,
+              y: 0,
+              w: image.width,
+              h: image.height,
+            }
+            return (
+              <li>
+                {head}
+                <div
+                  class:list={["bento-shot", c.fit]}
+                  style={`--iw: ${image.width}; --x: ${c.x}; --y: ${c.y}; --w: ${c.w}; --h: ${c.h}${c.max ? `; --max: ${c.max}px` : ""}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={cell.alt}
+                    width={image.width / 2}
+                    height={image.height / 2}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    ))}
   </section>
 
-  <section class="cases" aria-labelledby="cases-title">
+  <section class="cases" aria-labelledby="who-title">
     <div class="wrap cases-grid reveal">
-      <h2 id="cases-title" class="heavy cases-title">
-        <Lines text={t.cases.title} />
+      <h2 id="who-title" class="heavy cases-title">
+        <Lines text={t.who.title} />
       </h2>
-      <CaseList list={t.cases.list} />
+      <CaseList list={t.more} />
     </div>
   </section>
 
@@ -227,10 +245,40 @@ const crops: Record<
     <CompareScenes t={t.compare} leaveHref={zeaburDocs("leave/uninstall")} />
   </section>
 
-  <section class="cases cases-more" aria-label={t.more.map((x) => x.title).join(" · ")}>
+  <section class="cases" aria-labelledby="cases-title">
     <div class="wrap cases-grid reveal">
-      <CaseList list={t.more} />
+      <h2 id="cases-title" class="heavy cases-title">
+        <Lines text={t.cases.title} />
+      </h2>
+      <CaseList list={t.cases.list} />
     </div>
+  </section>
+
+  <section class="wrap home-section home-faq reveal" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="heavy">
+      <HeadingText text={t.faq.title} />
+    </h2>
+    <dl>
+      {t.faq.items.map(({ q, a, link }) => (
+        <div>
+          <dt>
+            <HeadingText text={q} />
+          </dt>
+          <dd>
+            <p>
+              <HeadingText text={a} />
+            </p>
+            <a
+              href={"page" in link ? useCaseUrl(locale, link.page) : zeaburDocs(link.slug)}
+              class="more"
+            >
+              {link.text}
+              <Icon name="arrow_right" class="go" />
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <section class="features" aria-labelledby="features-title">

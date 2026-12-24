@@ -28,6 +28,16 @@ export type Case = {
   detail: Shot & { label: string }
 }
 
+type IntroCell = Shot & {
+  before: string
+  title: string
+  body: string
+  scene?: { every: string; keep: string; today: string; yesterday: string }
+}
+
+/** The page behind an answer: a use case, or a docs page by slug. */
+type FaqLink = { text: string } & ({ page: UseCasePage } | { slug: string })
+
 export type LandingCopy = {
   title: string
   description: string
@@ -40,22 +50,20 @@ export type LandingCopy = {
     prompt: string
   }
   stage: { main: Shot; templates: Shot; tagTemplates: string; tagProject: string }
-  /** What a deployment platform does; `before` is the chore it replaces, struck out. */
+  /** Deploy, operate and recover; `before` is the chore a cell replaces, struck out. */
   intro: {
     title: string
     body: string
-    cells: (Shot & {
-      before: string
-      title: string
-      body: string
-      scene?: { every: string; keep: string; today: string; yesterday: string }
-    })[]
+    pillars: { name: string; body: string; cells: [IntroCell, IntroCell] }[]
   }
   /** A leading `*` marks a feature violet, `!` orange. */
   features: { title: string; body: string; rows: [string[], string[], string[]] }
   cases: { label: string; title: string; list: Case[] }
-  /** The cases after the comparison. */
+  /** Who it is for, by what they run today. */
+  who: { title: string }
   more: Case[]
+  /** What people ask before they trust it with production. */
+  faq: { title: string; items: { q: string; a: string; link: FaqLink }[] }
   compare: {
     label: string
     title: string
@@ -110,12 +118,12 @@ const hostNames: Record<SiteLocale, Record<string, string>> = {
 export const hostName = (locale: SiteLocale, name: string) => hostNames[locale][name] ?? name
 
 const zhTW: LandingCopy = {
-  title: "Zeabur 開源版",
+  title: "Zeabur 開源版：給小型團隊的自架部署平台",
   description:
-    "點幾下就上線，跑在你自己的伺服器上。Zeabur 開源版是開源的部署平台：推上程式碼或挑一個範本就上線，網域、HTTPS、資料庫和備份都在同一個面板上。之後的事也能交給 Claude Code 或 Codex。只付伺服器的錢，原始碼採 Apache-2.0 授權。",
+    "Zeabur 開源版把部署、監控、權限和備份放在同一個面板，跑在你自己的伺服器上。給沒有專職維運的小型技術團隊，也能接上現有的 Kubernetes 叢集。原始碼採 Apache-2.0 授權。",
   hero: {
-    title: ["點幾下就上線，\n跑在", "你自己的伺服器", "上。"],
-    lead: "Zeabur 開源版是開源的部署平台。推上程式碼，或從範本挑一個 n8n，它就變成一個有網址的服務。之後的部署、查問題、升級，也能交給 Claude Code 或 Codex。你只付伺服器的錢。",
+    title: ["小團隊的正式服務，\n跑在", "自己的伺服器", "上。"],
+    lead: "Zeabur 開源版把部署、監控、權限和備份放在同一個面板，沒有專職維運，也能管好正式環境。從一台主機開始，或接上現有的 Kubernetes 叢集。不想用了，移除面板，服務照常執行。",
     install: "自己動手安裝",
     source: "GitHub",
     prompt: `照著 ${docsMarkdown("zh-TW", "install/one-command")} 把 Zeabur 開源版裝到我的伺服器上。
@@ -133,51 +141,69 @@ const zhTW: LandingCopy = {
     tagProject: "專案頁：服務、網域、備份",
   },
   intro: {
-    title: "在自己的伺服器上\n部署、加網域、備份資料庫。",
-    body: "SSH 進去更新、設定 HTTPS、寫備份腳本、翻日誌找原因，自己架站的這些雜事，Zeabur 開源版都在你的伺服器上替你做。",
-    cells: [
+    title: "部署、維運、復原，\n在同一個面板做完。",
+    body: "原本散落在 SSH、腳本和日誌裡的工作，Zeabur 開源版都整理到面板上，團隊裡的每個人都能接手。",
+    pillars: [
       {
-        id: "git-github",
-        alt: "從 GitHub 部署：用搜尋選儲存庫",
-        before: "SSH 進去 git pull",
-        title: "推上 GitHub 就上線",
-        body: "不用再 SSH 進主機拉程式碼、重啟服務。推上新的提交，自動建置、上線。",
+        name: "部署",
+        body: "從 Git 或映像檔上線，網域和 HTTPS 一起設定好。",
+        cells: [
+          {
+            id: "git-github",
+            alt: "從 GitHub 部署：用搜尋選儲存庫",
+            before: "SSH 進去 git pull",
+            title: "推上 GitHub 就上線",
+            body: "不用再 SSH 進主機拉程式碼、重新啟動服務。推上新的提交，自動建置、上線。",
+          },
+          {
+            id: "domain-cert",
+            alt: "網域旁邊寫著憑證狀態",
+            before: "certbot renew",
+            title: "網域綁上就有 HTTPS",
+            body: "不用設定 nginx 和 certbot，憑證自動申請、自動更新。",
+          },
+        ],
       },
       {
-        id: "template-list",
-        alt: "範本清單：搜尋 n8n，列出每個範本需要的 CPU 和記憶體",
-        before: "自己寫 docker-compose.yml",
-        title: "n8n 挑了就能用",
-        body: "範本寫好設定和需要的資源，不用自己研究 Docker Compose。",
+        name: "維運",
+        body: "出錯時看得到原因，每個人只碰得到自己的專案。",
+        cells: [
+          {
+            id: "service-problem",
+            alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
+            before: "翻日誌猜原因",
+            title: "出錯時，不用翻日誌",
+            body: "服務頁用一句話寫出哪裡出錯、怎麼處理。",
+          },
+          {
+            id: "members-list",
+            alt: "成員清單：每個人的角色、登入方式和上次登入時間",
+            before: "共用 root 密碼",
+            title: "每個人只碰得到自己的專案",
+            body: "傳一個連結給同事，用通行密鑰登入。每個專案分別選開發者或檢視者。",
+          },
+        ],
       },
       {
-        id: "domain-cert",
-        alt: "網域旁邊寫著憑證狀態",
-        before: "certbot renew",
-        title: "網域綁上就有 HTTPS",
-        body: "不用設定 nginx 和 certbot，憑證自動申請、自動更新。",
-      },
-      {
-        id: "backup-schedule-form",
-        alt: "備份排程：每天 03:00 UTC",
-        scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
-        before: "自己寫備份腳本",
-        title: "資料庫每天備份到 S3",
-        body: "設好 S3，PostgreSQL、MySQL 這些資料庫每天自動備份，出事從備份還原。",
-      },
-      {
-        id: "service-problem",
-        alt: "服務概覽寫出 worker 反覆崩潰，附上怎麼處理",
-        before: "翻日誌猜原因",
-        title: "出錯時，不用翻日誌",
-        body: "服務頁用一句話寫出哪裡出錯、怎麼處理。",
-      },
-      {
-        id: "rollback-review",
-        alt: "回滾到 #1 之前，先列出會撤銷哪些變更",
-        before: "git revert 再部署一次",
-        title: "新版有問題，退回上一版",
-        body: "從部署紀錄挑一版退回去，套用前先看會改什麼。",
+        name: "復原",
+        body: "資料有備份，新版有問題也退得回去。",
+        cells: [
+          {
+            id: "backup-schedule-form",
+            alt: "備份排程：每天 03:00 UTC",
+            scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
+            before: "自己寫備份腳本",
+            title: "資料庫每天備份到 S3",
+            body: "設好 S3，PostgreSQL、MySQL 這些資料庫每天自動備份，出事從備份還原。",
+          },
+          {
+            id: "rollback-review",
+            alt: "回滾到 #1 之前，先列出會撤銷哪些變更",
+            before: "git revert 再部署一次",
+            title: "新版有問題，退回上一版",
+            body: "從部署紀錄挑一版退回去，套用前先看會改什麼。",
+          },
+        ],
       },
     ],
   },
@@ -262,39 +288,30 @@ const zhTW: LandingCopy = {
           label: "同一個原因，合成一組",
         },
       },
-      {
-        title: "三台主機組成叢集，壞一台服務照常執行。",
-        body: "一台主機就能開始；之後加到三台組成叢集，一台壞了，網站、API 這類服務換到另外兩台繼續跑。資料庫有自己的備份，整個叢集也能用 Velero 備份到 S3。",
-        link: "三台主機的做法",
-        slug: "cluster/nodes",
-        page: "high-availability",
-        main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
-        detail: {
-          id: "backup-list",
-          alt: "備份紀錄列出每次備份的狀態、項目數和保留期限",
-          label: "整個叢集備份到 S3",
-        },
-      },
     ],
   },
+  who: { title: "你現在用什麼，\n都有辦法接過來。" },
   more: [
     {
-      tab: "以前的 Zeabur 年底關閉",
-      title: "從以前的 Zeabur 搬過來。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。AI 會先列出你的服務、資料庫和網域，再到新主機上重建，並還原資料。",
-      link: "搬家指南",
-      kind: "migrate",
-      prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。`,
-      slug: "get-started/from-zeabur-com",
-      main: { id: "project-services", alt: "shop 專案的服務清單" },
-      detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
+      title: "團隊小，沒有專職維運。",
+      body: "服務已經有客戶在用，先從一台主機開始。要在主機壞掉時繼續服務，再加到三台組成叢集：壞掉那台的服務約 6 分鐘後會移到另外兩台。資料庫每天備份到你選的 S3。",
+      link: "小團隊怎麼開始",
+      slug: "cluster/nodes",
+      page: "small-team",
+      main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
+      detail: {
+        id: "backup-list",
+        alt: "備份紀錄列出每次備份的狀態、項目數和保留期限",
+        label: "整個叢集備份到 S3",
+      },
     },
     {
-      title: "從 VPS 上的 Docker Compose 搬過來。",
-      body: "你確認要建的服務和要搬的資料後，AI 才把服務和資料庫搬到新伺服器。原本的 VPS 照常跑，測過沒問題再切換。",
+      title: "從 Coolify、Dokploy 搬過來。",
+      body: "先搬一個服務到新主機試用，原本的面板照常執行。服務在叢集裡是標準的 Kubernetes 物件，日後換工具也不用再搬一次。",
       prompt: `把這台 VPS 上用 Docker Compose 跑的服務，照著 ${docsMarkdown("zh-TW", "deploy/compose")} 搬到裝了 Zeabur 開源版的新伺服器，資料庫的資料也一起搬。切換之前不要停掉原本的服務。動手前先列出要建立的服務和要搬的資料，等我確認。`,
-      link: "想自己搬：匯入 Docker Compose",
+      link: "三個平台的差別",
       slug: "deploy/compose",
+      page: "from-panels",
       kind: "migrate",
       main: {
         id: "compose-services",
@@ -307,20 +324,67 @@ const zhTW: LandingCopy = {
       },
     },
     {
-      title: "用 Helm chart 裝進現有叢集。",
-      body: "部署設定就是叢集裡的一般 Kubernetes 資源，面板沒有自己的資料庫。已經有叢集，用一個 Helm chart 裝進去，原本的 Namespace 會直接出現在專案頁。成員用自己的帳號登入，權限照 Kubernetes 的 RBAC。",
-      link: "裝進既有叢集",
+      title: "已經有 Kubernetes 叢集。",
+      body: "用 Zeabur Desktop 選一個 kubeconfig context 就能打開，叢集裡不用裝任何東西。Helm、Argo CD 和 kubectl 照樣用，套用前先看會改哪幾行 YAML。要給團隊用，再裝 Helm chart。",
+      link: "接上現有叢集",
       prompt: `照著 ${docsMarkdown("zh-TW", "install/existing-cluster")} 把 Zeabur 開源版裝進我現在的 Kubernetes 叢集。動手前先告訴我會用哪個 kubeconfig context、會在叢集裡建立或修改什麼，等我同意。`,
       slug: "install/existing-cluster",
+      page: "existing-cluster",
       kind: "install",
       main: { id: "existing-namespaces", alt: "既有的 Namespace 出現在專案頁" },
       detail: {
-        id: "members-invite-review",
-        alt: "邀請成員前的確認",
-        label: "每個人只拿到給他的專案",
+        id: "change-review",
+        alt: "儲存 web 的變更：列出 YAML 的前後差異",
+        label: "套用前，先看 YAML 差異",
       },
     },
+    {
+      tab: "以前的 Zeabur 年底關閉",
+      title: "從以前的 Zeabur 搬過來。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日關閉。AI 會先列出你的服務、資料庫和網域，再到新主機上重建，並還原資料。",
+      link: "搬家指南",
+      kind: "migrate",
+      prompt: `讀 ${docsMarkdown("zh-TW", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服務搬到我自己伺服器上的 Zeabur 開源版。`,
+      slug: "get-started/from-zeabur-com",
+      main: { id: "project-services", alt: "shop 專案的服務清單" },
+      detail: { id: "template-list", alt: "範本清單", label: "常用的範本都有對照" },
+    },
   ],
+  faq: {
+    title: "用在正式環境之前",
+    items: [
+      {
+        q: "和以前的 Zeabur 是同一套嗎？",
+        a: "是兩個不同的產品。以前的 Zeabur 是託管平台，在 2026 年 12 月 31 日關閉。Zeabur 開源版裝在你自己的主機上，服務、資料和登入帳號都留在你的叢集裡。",
+        link: { text: "從以前的 Zeabur 搬家", page: "from-zeabur" },
+      },
+      {
+        q: "面板會不會變成攻擊入口？",
+        a: "面板不存主機的 SSH 金鑰，也沒有能讀寫專案的帳號。每個請求都用登入者自己的權限，由 Kubernetes 決定准不准。",
+        link: { text: "預設的安全設定", page: "security" },
+      },
+      {
+        q: "停止維護了怎麼辦？",
+        a: "服務是標準的 Kubernetes 物件，不靠面板執行。移除 Zeabur 開源版之後，服務、網域和資料都留在原處，用 kubectl 或 Helm 就能接著管理。",
+        link: { text: "移除後會留下什麼", slug: "leave/uninstall" },
+      },
+      {
+        q: "要先學會 Kubernetes 嗎？",
+        a: "部署、網域、變數和備份都在面板上操作。服務出錯時，畫面會寫出原因和怎麼處理，也能把整段診斷複製給 AI。",
+        link: { text: "小團隊的做法", page: "small-team" },
+      },
+      {
+        q: "要多大的主機？",
+        a: "部署映像檔、範本和資料庫，要 2 GiB 記憶體；從 Git 建置，要 4 GiB。磁碟至少空出 30 GiB。",
+        link: { text: "安裝需求", slug: "install/one-command" },
+      },
+      {
+        q: "會傳資料出去嗎？",
+        a: "預設會傳版本、每天的使用人數，以及用過哪些功能。專案名稱、網域、日誌和機密變數都不會傳，也可以整個關掉。",
+        link: { text: "傳送的完整清單", slug: "reference/telemetry" },
+      },
+    ],
+  },
   compare: {
     label: "錢和控制權",
     title: "面板壞了或拿掉，\n網站都還在。",
@@ -380,12 +444,12 @@ const zhTW: LandingCopy = {
 }
 
 const zhCN: LandingCopy = {
-  title: "Zeabur 开源版",
+  title: "Zeabur 开源版：给小型团队的自建部署平台",
   description:
-    "点几下就上线，跑在你自己的服务器上。Zeabur 开源版是开源的部署平台：推上代码或挑一个模板就上线，域名、HTTPS、数据库和备份都在同一个面板上。之后的事也能交给 Claude Code 或 Codex。只付服务器的钱，源代码采用 Apache-2.0 许可。",
+    "Zeabur 开源版把部署、监控、权限和备份放在同一个面板，运行在你自己的服务器上。给没有专职运维的小型技术团队，也能接入现有的 Kubernetes 集群。源代码采用 Apache-2.0 许可。",
   hero: {
-    title: ["点几下就上线，\n跑在", "你自己的服务器", "上。"],
-    lead: "Zeabur 开源版是开源的部署平台。推上代码，或从模板里挑一个 n8n，它就变成一个有网址的服务。之后的部署、排查问题、升级，也能交给 Claude Code 或 Codex。你只付服务器的钱。",
+    title: ["小团队的生产服务，\n跑在", "自己的服务器", "上。"],
+    lead: "Zeabur 开源版把部署、监控、权限和备份放在同一个面板，没有专职运维，也能管好生产环境。从一台服务器开始，或接入现有的 Kubernetes 集群。不想用了，卸载面板，服务照常运行。",
     install: "自己动手安装",
     source: "GitHub",
     prompt: `按照 ${docsMarkdown("zh-CN", "install/one-command")} 把 Zeabur 开源版装到我的服务器上。
@@ -400,51 +464,69 @@ const zhCN: LandingCopy = {
     tagProject: "项目页：服务、域名、备份",
   },
   intro: {
-    title: "在自己的服务器上\n部署应用、绑定域名、备份数据库。",
-    body: "SSH 进去更新、配置 HTTPS、写备份脚本、翻日志找原因，自己建站的这些杂事，Zeabur 开源版都在你的服务器上替你做。",
-    cells: [
+    title: "部署、运维、恢复，\n在同一个面板做完。",
+    body: "原来散落在 SSH、脚本和日志里的工作，Zeabur 开源版都整理到面板上，团队里的每个人都能接手。",
+    pillars: [
       {
-        id: "git-github",
-        alt: "从 GitHub 部署：搜索选择仓库",
-        before: "SSH 进去 git pull",
-        title: "推上 GitHub 就上线",
-        body: "不用再 SSH 进服务器拉代码、重启服务。推送新的提交，自动构建、上线。",
+        name: "部署",
+        body: "从 Git 或镜像上线，域名和 HTTPS 一起设置好。",
+        cells: [
+          {
+            id: "git-github",
+            alt: "从 GitHub 部署：搜索选择仓库",
+            before: "SSH 进去 git pull",
+            title: "推上 GitHub 就上线",
+            body: "不用再 SSH 进服务器拉代码、重启服务。推送新的提交，自动构建、上线。",
+          },
+          {
+            id: "domain-cert",
+            alt: "域名旁边显示证书状态",
+            before: "certbot renew",
+            title: "域名绑上就有 HTTPS",
+            body: "不用配置 nginx 和 certbot，证书自动申请、自动续期。",
+          },
+        ],
       },
       {
-        id: "template-list",
-        alt: "模板列表：搜索 n8n，列出每个模板需要的 CPU 和内存",
-        before: "自己写 docker-compose.yml",
-        title: "n8n 选了就能用",
-        body: "模板写好配置和需要的资源，不用自己研究 Docker Compose。",
+        name: "运维",
+        body: "出错时看得到原因，每个人只能访问自己的项目。",
+        cells: [
+          {
+            id: "service-problem",
+            alt: "服务概览写出 worker 反复崩溃，并附上怎么处理",
+            before: "翻日志猜原因",
+            title: "出错时，不用翻日志",
+            body: "服务页用一句话写出哪里出错、怎么处理。",
+          },
+          {
+            id: "members-list",
+            alt: "成员列表：每个人的角色、登录方式和上次登录时间",
+            before: "共用 root 密码",
+            title: "每个人只能访问自己的项目",
+            body: "发一个链接给同事，用通行密钥登录。每个项目分别选开发者或查看者。",
+          },
+        ],
       },
       {
-        id: "domain-cert",
-        alt: "域名旁边显示证书状态",
-        before: "certbot renew",
-        title: "域名绑上就有 HTTPS",
-        body: "不用配置 nginx 和 certbot，证书自动申请、自动续期。",
-      },
-      {
-        id: "backup-schedule-form",
-        alt: "备份计划：每天 03:00 UTC",
-        scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
-        before: "自己写备份脚本",
-        title: "数据库每天备份到 S3",
-        body: "配好 S3，PostgreSQL、MySQL 这些数据库每天自动备份，出事从备份还原。",
-      },
-      {
-        id: "service-problem",
-        alt: "服务概览写出 worker 反复崩溃，并附上怎么处理",
-        before: "翻日志猜原因",
-        title: "出错时，不用翻日志",
-        body: "服务页用一句话写出哪里出错、怎么处理。",
-      },
-      {
-        id: "rollback-review",
-        alt: "回滚到 #1 之前，先列出会撤销哪些变更",
-        before: "git revert 再部署一次",
-        title: "新版有问题，回到上一版",
-        body: "从部署记录挑一版回滚，应用前先看会改什么。",
+        name: "恢复",
+        body: "数据有备份，新版有问题也退得回去。",
+        cells: [
+          {
+            id: "backup-schedule-form",
+            alt: "备份计划：每天 03:00 UTC",
+            scene: { every: "每天 03:00", keep: "保留 7 天", today: "今天", yesterday: "昨天" },
+            before: "自己写备份脚本",
+            title: "数据库每天备份到 S3",
+            body: "配好 S3，PostgreSQL、MySQL 这些数据库每天自动备份，出事从备份恢复。",
+          },
+          {
+            id: "rollback-review",
+            alt: "回滚到 #1 之前，先列出会撤销哪些变更",
+            before: "git revert 再部署一次",
+            title: "新版有问题，回到上一版",
+            body: "从部署记录挑一版回滚，应用前先看会改什么。",
+          },
+        ],
       },
     ],
   },
@@ -529,39 +611,30 @@ const zhCN: LandingCopy = {
           label: "同一个原因，合成一组",
         },
       },
-      {
-        title: "三台服务器组成集群，坏一台服务照常运行。",
-        body: "一台服务器就能开始；之后加到三台组成集群，一台坏了，网站、API 这类服务转移到另外两台继续运行。数据库有自己的备份，整个集群也能用 Velero 备份到 S3。",
-        link: "三台服务器的做法",
-        slug: "cluster/nodes",
-        page: "high-availability",
-        main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
-        detail: {
-          id: "backup-list",
-          alt: "备份记录列出每次备份的状态、条目数和保留期限",
-          label: "整个集群备份到 S3",
-        },
-      },
     ],
   },
+  who: { title: "你现在用什么，\n都有办法接过来。" },
   more: [
     {
-      tab: "以前的 Zeabur 年底关闭",
-      title: "从以前的 Zeabur 迁过来。",
-      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。AI 会先列出你的服务、数据库和域名，再到新服务器上重建，并恢复数据。",
-      link: "迁移指南",
-      kind: "migrate",
-      prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。`,
-      slug: "get-started/from-zeabur-com",
-      main: { id: "project-services", alt: "shop 项目的服务列表" },
-      detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
+      title: "团队小，没有专职运维。",
+      body: "服务已经有客户在用，先从一台服务器开始。要在服务器坏掉时继续服务，再加到三台组成集群：坏掉那台的服务约 6 分钟后会迁移到另外两台。数据库每天备份到你选的 S3。",
+      link: "小团队怎么开始",
+      slug: "cluster/nodes",
+      page: "small-team",
+      main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
+      detail: {
+        id: "backup-list",
+        alt: "备份记录列出每次备份的状态、条目数和保留期限",
+        label: "整个集群备份到 S3",
+      },
     },
     {
-      title: "把 VPS 上的 Docker Compose 迁移过来。",
-      body: "你确认要创建的服务和要迁的数据后，AI 才把服务和数据库迁到新服务器。原来的 VPS 照常运行，测过没问题再切换。",
+      title: "从 Coolify、Dokploy 迁过来。",
+      body: "先迁一个服务到新服务器试用，原来的面板照常运行。服务在集群里是标准的 Kubernetes 对象，以后换工具也不用再迁一次。",
       prompt: `把这台 VPS 上用 Docker Compose 运行的服务，按照 ${docsMarkdown("zh-CN", "deploy/compose")} 迁到装了 Zeabur 开源版的新服务器，数据库的数据也一起迁。切换之前不要停掉原来的服务。动手前先列出要创建的服务和要迁的数据，等我确认。`,
-      link: "想自己迁：导入 Docker Compose",
+      link: "三个平台的区别",
       slug: "deploy/compose",
+      page: "from-panels",
       kind: "migrate",
       main: {
         id: "compose-services",
@@ -574,20 +647,67 @@ const zhCN: LandingCopy = {
       },
     },
     {
-      title: "用 Helm Chart 部署到现有集群。",
-      body: "部署配置就是集群里的普通 Kubernetes 资源，面板没有自己的数据库。已经有集群，用一个 Helm chart 装进去，原有的 Namespace 会直接出现在项目页。成员用自己的账号登录，权限按 Kubernetes 的 RBAC。",
-      link: "装进已有集群",
+      title: "已经有 Kubernetes 集群。",
+      body: "用 Zeabur Desktop 选一个 kubeconfig context 就能打开，集群里不用装任何东西。Helm、Argo CD 和 kubectl 照样用，应用前先看会改哪几行 YAML。要给团队用，再装 Helm chart。",
+      link: "接入现有集群",
       prompt: `按照 ${docsMarkdown("zh-CN", "install/existing-cluster")} 把 Zeabur 开源版装进我现在的 Kubernetes 集群。动手前先告诉我会用哪个 kubeconfig context、会在集群里创建或修改什么，等我同意。`,
       slug: "install/existing-cluster",
+      page: "existing-cluster",
       kind: "install",
       main: { id: "existing-namespaces", alt: "已有的 Namespace 出现在项目页" },
       detail: {
-        id: "members-invite-review",
-        alt: "邀请成员前的确认",
-        label: "每个人只拿到分配给他的项目",
+        id: "change-review",
+        alt: "保存 web 的变更：列出 YAML 的前后差异",
+        label: "应用前，先看 YAML 差异",
       },
     },
+    {
+      tab: "以前的 Zeabur 年底关闭",
+      title: "从以前的 Zeabur 迁过来。",
+      body: "以前的 Zeabur 在 2026 年 12 月 31 日关闭。AI 会先列出你的服务、数据库和域名，再到新服务器上重建，并恢复数据。",
+      link: "迁移指南",
+      kind: "migrate",
+      prompt: `读 ${docsMarkdown("zh-CN", "get-started/from-zeabur-com")}，把我在以前的 Zeabur 上的服务迁到我自己服务器上的 Zeabur 开源版。`,
+      slug: "get-started/from-zeabur-com",
+      main: { id: "project-services", alt: "shop 项目的服务列表" },
+      detail: { id: "template-list", alt: "模板列表", label: "常用的模板都有对照" },
+    },
   ],
+  faq: {
+    title: "用在生产环境之前",
+    items: [
+      {
+        q: "和以前的 Zeabur 是同一套吗？",
+        a: "是两个不同的产品。以前的 Zeabur 是托管平台，在 2026 年 12 月 31 日关闭。Zeabur 开源版装在你自己的服务器上，服务、数据和登录账号都留在你的集群里。",
+        link: { text: "从以前的 Zeabur 迁移", page: "from-zeabur" },
+      },
+      {
+        q: "面板会不会变成攻击入口？",
+        a: "面板不保存服务器的 SSH 密钥，也没有能读写项目的账号。每个请求都用登录者自己的权限，由 Kubernetes 决定是否允许。",
+        link: { text: "默认的安全设置", page: "security" },
+      },
+      {
+        q: "停止维护了怎么办？",
+        a: "服务是标准的 Kubernetes 对象，不靠面板运行。卸载 Zeabur 开源版之后，服务、域名和数据都留在原处，用 kubectl 或 Helm 就能接着管理。",
+        link: { text: "卸载后会留下什么", slug: "leave/uninstall" },
+      },
+      {
+        q: "要先学会 Kubernetes 吗？",
+        a: "部署、域名、变量和备份都在面板上操作。服务出错时，界面会写出原因和处理办法，也能把整段诊断复制给 AI。",
+        link: { text: "小团队的做法", page: "small-team" },
+      },
+      {
+        q: "要多大的服务器？",
+        a: "部署镜像、模板和数据库，要 2 GiB 内存；从 Git 构建，要 4 GiB。磁盘至少空出 30 GiB。",
+        link: { text: "安装要求", slug: "install/one-command" },
+      },
+      {
+        q: "会往外传数据吗？",
+        a: "默认会传版本、每天的使用人数，以及用过哪些功能。项目名称、域名、日志和机密变量都不会传，也可以完全关闭。",
+        link: { text: "发送的完整清单", slug: "reference/telemetry" },
+      },
+    ],
+  },
   compare: {
     label: "钱和控制权",
     title: "面板出故障或卸载，\n网站都不受影响。",
@@ -647,12 +767,12 @@ const zhCN: LandingCopy = {
 }
 
 const en: LandingCopy = {
-  title: "Zeabur Open Source",
+  title: "Zeabur OSS: self-hosted deployment for small teams",
   description:
-    "Deploy in a few clicks on servers you own. Zeabur OSS is an open-source deployment platform: push code or pick a template and it's live, with domains, HTTPS, databases and backups in one dashboard. Hand later work to Claude Code or Codex. Pay only for the servers. Apache-2.0 licensed.",
+    "Zeabur OSS puts deployment, monitoring, permissions, and backups in one dashboard on your own servers. For small technical teams without a dedicated DevOps engineer, and for Kubernetes clusters you already run. Apache-2.0 licensed.",
   hero: {
-    title: ["Deploy in a few clicks\non ", "servers you own", "."],
-    lead: "Zeabur OSS is an open-source deployment platform. Push your code, or pick n8n from the templates, and it becomes a service with its own URL. Later deploys, debugging and upgrades can go to Claude Code or Codex. You pay only for the servers.",
+    title: ["Run your team's production\non ", "servers you own", "."],
+    lead: "Zeabur OSS puts deployment, monitoring, permissions, and backups in one dashboard, so a team without a DevOps engineer can run production well. Start with one server, or open the Kubernetes cluster you already have. If you stop using it, remove the dashboard and your services keep running.",
     install: "Install it yourself",
     source: "GitHub",
     prompt: `Follow ${docsMarkdown("en", "install/one-command")} to install Zeabur Open Source on my server.
@@ -673,56 +793,74 @@ Before each change to the server, tell me what you will do and wait for my OK. G
     tagProject: "Project page: services, domains, backups",
   },
   intro: {
-    title: "Deploy, add domains, and back up databases\non your own servers.",
-    body: "Zeabur OSS runs on your own server and takes over the chores of self-hosting: updating over SSH, setting up HTTPS, writing backup scripts and digging through logs.",
-    cells: [
+    title: "Deploy, operate, and recover\nin one dashboard.",
+    body: "Zeabur OSS takes the work out of SSH sessions, scripts, and log files and puts it where anyone on the team can pick it up.",
+    pillars: [
       {
-        id: "git-github",
-        alt: "Deploy from GitHub: pick a repository by search",
-        before: "ssh in, git pull",
-        title: "Push to GitHub, it's live",
-        body: "No more SSH-ing in to pull code and restart. Push a commit and it builds and goes live.",
+        name: "Deploy",
+        body: "Go live from Git or an image, with the domain and HTTPS set up along the way.",
+        cells: [
+          {
+            id: "git-github",
+            alt: "Deploy from GitHub: pick a repository by search",
+            before: "ssh in, git pull",
+            title: "Push to GitHub and it's live",
+            body: "No more SSH-ing in to pull code and restart. Push a commit and it builds and goes live.",
+          },
+          {
+            id: "domain-cert",
+            alt: "A domain with its certificate status",
+            before: "certbot renew",
+            title: "Add a domain, get HTTPS",
+            body: "No nginx or certbot to set up. Certificates are issued and renewed for you.",
+          },
+        ],
       },
       {
-        id: "template-list",
-        alt: "The template list for n8n, with the CPU and memory each one needs",
-        before: "Writing docker-compose.yml",
-        title: "n8n, ready when you pick it",
-        body: "Templates come with the settings and resources filled in. No Docker Compose to work out.",
+        name: "Operate",
+        body: "See why something failed, and give each person only their own projects.",
+        cells: [
+          {
+            id: "service-problem",
+            alt: "The service overview says worker keeps crashing and what to do",
+            before: "Guessing from the logs",
+            title: "Errors, without digging through logs",
+            body: "The service page says what went wrong and how to fix it in one sentence.",
+          },
+          {
+            id: "members-list",
+            alt: "The member list with each person's role, sign-in methods and last sign-in",
+            before: "Sharing the root password",
+            title: "Each person gets only their projects",
+            body: "Send a teammate a link and they sign in with a passkey. Make them a developer or a viewer per project.",
+          },
+        ],
       },
       {
-        id: "domain-cert",
-        alt: "A domain with its certificate status",
-        before: "certbot renew",
-        title: "Add a domain, get HTTPS",
-        body: "No nginx or certbot to set up. Certificates are issued and renewed for you.",
-      },
-      {
-        id: "backup-schedule-form",
-        alt: "Backup schedule: every day at 03:00 UTC",
-        scene: {
-          every: "Every day 03:00",
-          keep: "Kept 7 days",
-          today: "Today",
-          yesterday: "Yesterday",
-        },
-        before: "Writing backup scripts",
-        title: "Daily database backups to S3",
-        body: "Point it at S3 and PostgreSQL, MySQL and the rest back up every day. Restore from a backup when something goes wrong.",
-      },
-      {
-        id: "service-problem",
-        alt: "The service overview says worker keeps crashing and what to do",
-        before: "Guessing from the logs",
-        title: "Errors, without digging through logs",
-        body: "The service page says what went wrong and how to fix it in one sentence.",
-      },
-      {
-        id: "rollback-review",
-        alt: "Before the rollback to #1, a list of the changes it undoes",
-        before: "git revert, deploy again",
-        title: "Bad release? Go back",
-        body: "Pick an earlier release from the deploy history and see what changes before you apply it.",
+        name: "Recover",
+        body: "Keep backups of your data, and go back when a release is bad.",
+        cells: [
+          {
+            id: "backup-schedule-form",
+            alt: "Backup schedule: every day at 03:00 UTC",
+            scene: {
+              every: "Every day 03:00",
+              keep: "Kept 7 days",
+              today: "Today",
+              yesterday: "Yesterday",
+            },
+            before: "Writing backup scripts",
+            title: "Daily database backups to S3",
+            body: "Connect S3 storage, and databases such as PostgreSQL and MySQL back up every day. Restore from a backup when something goes wrong.",
+          },
+          {
+            id: "rollback-review",
+            alt: "Before the rollback to #1, a list of the changes it undoes",
+            before: "git revert, deploy again",
+            title: "Bad release? Go back",
+            body: "Pick an earlier release from the deploy history and see what changes before you apply it.",
+          },
+        ],
       },
     ],
   },
@@ -807,25 +945,59 @@ Before each change to the server, tell me what you will do and wait for my OK. G
           label: "One cause, one group",
         },
       },
-      {
-        title: "Three servers in a cluster keep services running when one fails.",
-        body: "One server is enough to start. Grow to three servers in a cluster, and if one dies, web apps and APIs move to the other two. Databases have their own backups, and Velero backs up the whole cluster to S3.",
-        link: "How to set up three servers",
-        slug: "cluster/nodes",
-        page: "high-availability",
-        main: {
-          id: "cluster-nodes",
-          alt: "The cluster's nodes: each server's status, memory and disk use",
-        },
-        detail: {
-          id: "backup-list",
-          alt: "Backup history with each backup's status, item count and retention date",
-          label: "The whole cluster, backed up to S3",
-        },
-      },
     ],
   },
+  who: { title: "Start from\nwhat you run today." },
   more: [
+    {
+      title: "A small team without a DevOps engineer.",
+      body: "Customers already use your service, so start with one server. To keep serving when a server fails, grow to a cluster of three: services on the failed one move to the other two after about 6 minutes. Databases back up every day to the S3 storage you choose.",
+      link: "How small teams start",
+      slug: "cluster/nodes",
+      page: "small-team",
+      main: {
+        id: "cluster-nodes",
+        alt: "The cluster's nodes: each server's status, memory and disk use",
+      },
+      detail: {
+        id: "backup-list",
+        alt: "Backup history with each backup's status, item count and retention date",
+        label: "The whole cluster, backed up to S3",
+      },
+    },
+    {
+      title: "Coming from Coolify or Dokploy.",
+      body: "Try one service on a new server while your current panel keeps running. In the cluster, services are standard Kubernetes objects, so changing tools later doesn't mean another migration.",
+      prompt: `Move the services this VPS runs with Docker Compose to the new server running Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Don't stop the old services before we switch. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
+      link: "How the three differ",
+      slug: "deploy/compose",
+      page: "from-panels",
+      kind: "migrate",
+      main: {
+        id: "compose-services",
+        alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
+      },
+      detail: {
+        id: "database-overview",
+        alt: "Overview and connection details for the orders PostgreSQL database",
+        label: "Zeabur OSS runs the database",
+      },
+    },
+    {
+      title: "Already running Kubernetes.",
+      body: "Pick a kubeconfig context in Zeabur Desktop and open it; nothing gets installed in the cluster. Keep using Helm, Argo CD, and kubectl, and see which lines of YAML change before you apply. Install the Helm chart when your team needs it.",
+      link: "Open an existing cluster",
+      prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,
+      slug: "install/existing-cluster",
+      page: "existing-cluster",
+      kind: "install",
+      main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
+      detail: {
+        id: "change-review",
+        alt: "Saving changes to web, with the YAML diff",
+        label: "The YAML diff before you apply",
+      },
+    },
     {
       tab: "The old Zeabur shuts down this year",
       title: "Move over from the old Zeabur.",
@@ -841,38 +1013,42 @@ Before each change to the server, tell me what you will do and wait for my OK. G
         label: "Common templates have a match",
       },
     },
-    {
-      title: "Move over from Docker Compose on a VPS.",
-      body: "Once you approve the list of services and data, AI moves your services and databases to a new server. Your old VPS keeps running until you test the new one and switch.",
-      prompt: `Move the services this VPS runs with Docker Compose to the new server running Zeabur OSS, following ${docsMarkdown("en", "deploy/compose")}. Move the database data too. Don't stop the old services before we switch. Before you start, list the services you will create and the data you will move, and wait for my OK.`,
-      link: "Do it yourself: import Docker Compose",
-      slug: "deploy/compose",
-      kind: "migrate",
-      main: {
-        id: "compose-services",
-        alt: "Service list after reading the files: db becomes a PostgreSQL database Zeabur OSS manages, with the differences listed below",
-      },
-      detail: {
-        id: "database-overview",
-        alt: "Overview and connection details for the orders PostgreSQL database",
-        label: "Zeabur OSS runs the database",
-      },
-    },
-    {
-      title: "Install into your cluster with a Helm chart.",
-      body: "Deployments are ordinary Kubernetes resources in your cluster; the dashboard has no database of its own. Install one Helm chart, and your existing namespaces show up as projects. Teammates sign in with their own accounts, with Kubernetes RBAC deciding what they can do.",
-      link: "Install into a cluster",
-      prompt: `Follow ${docsMarkdown("en", "install/existing-cluster")} to install Zeabur OSS into my Kubernetes cluster. Before you start, tell me which kubeconfig context you will use and what you will create or change in the cluster, and wait for my OK.`,
-      slug: "install/existing-cluster",
-      kind: "install",
-      main: { id: "existing-namespaces", alt: "Existing namespaces shown as projects" },
-      detail: {
-        id: "members-invite-review",
-        alt: "Review before inviting a member",
-        label: "Each person gets only their projects",
-      },
-    },
   ],
+  faq: {
+    title: "Before you run production on it",
+    items: [
+      {
+        q: "Is this the same as the old Zeabur?",
+        a: "They are two different products. The old Zeabur is a hosted platform that shuts down on December 31, 2026. Zeabur OSS runs on your own servers, and your services, data, and accounts stay in your cluster.",
+        link: { text: "Move off the old Zeabur", page: "from-zeabur" },
+      },
+      {
+        q: "Does the dashboard become a way in for attackers?",
+        a: "The dashboard stores no SSH keys for your servers and has no account that can read or write your projects. Every request uses the signed-in person's own permissions, and Kubernetes decides whether to allow it.",
+        link: { text: "Security defaults", page: "security" },
+      },
+      {
+        q: "What if it stops being maintained?",
+        a: "Your services are standard Kubernetes objects and don't need the dashboard to run. After you remove Zeabur OSS, services, domains, and data stay where they are, and you manage them with kubectl or Helm.",
+        link: { text: "What stays after removal", slug: "leave/uninstall" },
+      },
+      {
+        q: "Do I have to learn Kubernetes first?",
+        a: "You deploy, add domains, set variables, and make backups in the dashboard. When a service fails, it states the cause and what to do, and you can copy the full diagnosis into an AI chat.",
+        link: { text: "How small teams use it", page: "small-team" },
+      },
+      {
+        q: "How big a server do I need?",
+        a: "2 GiB of memory to deploy images, templates, and databases, or 4 GiB to build from Git. Leave at least 30 GiB of disk free.",
+        link: { text: "Install requirements", slug: "install/one-command" },
+      },
+      {
+        q: "Does it send data anywhere?",
+        a: "By default it sends the version, the number of people using it each day, and which features were used. It never sends project names, domains, logs, or secrets, and you can turn it off.",
+        link: { text: "Everything it sends", slug: "reference/telemetry" },
+      },
+    ],
+  },
   compare: {
     label: "Money and control",
     title: "Your sites keep running\nif the dashboard breaks or you remove it.",

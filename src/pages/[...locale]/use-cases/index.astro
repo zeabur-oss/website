@@ -4,7 +4,7 @@ import HeadingText from "../../../components/HeadingText.astro"
 import Site from "../../../layouts/Site.astro"
 import Lines from "../../../landing/Lines.astro"
 import { localePaths, siteLocale } from "../../../lib/urls.ts"
-import { cardTone, cardUrl, hubCopy } from "../../../use-cases/list.ts"
+import { cardTone, hubCopy, useCaseUrl } from "../../../use-cases/list.ts"
 
 export const getStaticPaths = localePaths
 const locale = siteLocale(Astro.currentLocale)
@@ -30,7 +30,7 @@ const t = hubCopy[locale]
         </h2>
         <div class="uc-hub-cards">
           {g.cards.map((id) => (
-            <a href={cardUrl(locale, id)} class:list={["uc-hub-card", cardTone[id]]}>
+            <a href={useCaseUrl(locale, id)} class:list={["uc-hub-card", cardTone[id]]}>
               <i>{t.cards[id].tag}</i>
               <div>
                 <b>
