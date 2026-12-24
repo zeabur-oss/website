@@ -1,5 +1,5 @@
 ---
-import { shot } from "../landing/shots.ts"
+import { anyShot } from "../landing/shots.ts"
 import { siteLocale } from "../lib/urls.ts"
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 }
 const { id, alt, class: className } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
-const img = shot(locale, id)
+const img = anyShot(locale, id)
 ---
 
 <figure class:list={["uc-shot", className]}>

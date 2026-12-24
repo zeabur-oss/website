@@ -1,0 +1,110 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
+import { coolifyDokployCopy } from "../../../use-cases/copy/coolify-dokploy.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Shot from "../../../use-cases/Shot.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+import { useCaseUrl } from "../../../use-cases/list.ts"
+
+export const getStaticPaths = localePaths
+const locale = siteLocale(Astro.currentLocale)
+const t = coolifyDokployCopy[locale]
+const ours = { en: "Zeabur OSS", "zh-TW": "Zeabur 開源版", "zh-CN": "Zeabur 开源版" }[locale]
+const fixes = [
+  { shot: "restart-review", href: docsUrl(locale, "zeabur", "configure/service-settings") },
+  { shot: "cluster-nodes", href: useCaseUrl(locale, "high-availability") },
+  { shot: "members-list", href: useCaseUrl(locale, "security") },
+  { shot: "service-problem", href: docsUrl(locale, "zeabur", "cluster/diagnosis") },
+]
+const schema = {
+  "@type": "FAQPage",
+  name: t.meta.title,
+  description: t.meta.description,
+  mainEntity: t.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+}
+---
+
+<UseCasePage
+  page="coolify-dokploy"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["small-team", "high-availability", "security"]}
+  schema={schema}
+>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
+    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-10">
+      {t.start}
+      <Icon name="arrow_right" class="go" />
+    </a>
+  </Hero>
+
+  {t.pains.map((p, i) => (
+    <section class="wrap uc-section reveal" aria-labelledby={`pain-${i + 1}`}>
+      <div class:list={["uc-split items-center", i % 2 === 1 && "is-flipped"]}>
+        <div>
+          <Heading id={`pain-${i + 1}`} title={p.title} />
+          <p class="lead mt-6">
+            <HeadingText text={p.body} />
+          </p>
+          <a href={fixes[i]!.href} class="button mt-8">
+            {p.link}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </div>
+        <Shot id={fixes[i]!.shot} alt={p.alt} />
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap uc-section reveal" aria-labelledby="compare">
+    <Heading id="compare" title={t.compare.title} />
+    <div class="uc-compare uc-three">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Coolify</th>
+            <th scope="col">Dokploy</th>
+            <th scope="col">{ours}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {t.compare.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.what}</th>
+              {row.facts.map((f) => (
+                <td>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-sm text-site-faint">
+      <HeadingText text={t.compare.checked} />
+    </p>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="faq">
+    <Heading id="faq" title={t.faq.title} />
+    <dl class="uc-rows">
+      {t.faq.items.map((item) => (
+        <div class="uc-row">
+          <dt>
+            <HeadingText text={item.q} />
+          </dt>
+          <dd>
+            <HeadingText text={item.a} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</UseCasePage>

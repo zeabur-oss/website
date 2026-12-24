@@ -137,7 +137,7 @@ body {
     border-top: var(--stroke) solid var(--site-line);
   }
 
-  /* Headings and the mono label above them, as on the home page. */
+  /* Headings, as on the home page. */
   .heavy {
     font-weight: 800;
     letter-spacing: -0.04em;
@@ -147,13 +147,6 @@ body {
   }
   :lang(zh-CN) .heavy {
     letter-spacing: 0;
-  }
-  .eyebrow {
-    margin-bottom: 1.25rem;
-    font-family: var(--font-stack-mono);
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
-    color: var(--site-accent);
   }
 }
 

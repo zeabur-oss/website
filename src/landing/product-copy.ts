@@ -10,7 +10,6 @@ export type ProductCopy = {
     vps: string
     mac: string
     cluster: string
-    migrate: string
     manual: { title: string; server: string; zeatend: string; cluster: string; laptop: string }
   }
 }
@@ -30,7 +29,6 @@ const zhTW: ProductCopy = {
     vps: "好幾台 VPS",
     mac: "家裡或辦公室的 Mac mini",
     cluster: "已經有 Kubernetes 叢集",
-    migrate: "從以前的 Zeabur 搬過來",
     manual: {
       title: "自己動手安裝",
       server: "在一台伺服器安裝",
@@ -55,7 +53,6 @@ const zhCN: ProductCopy = {
     vps: "好几台 VPS",
     mac: "家里或办公室的 Mac mini",
     cluster: "已经有 Kubernetes 集群",
-    migrate: "从以前的 Zeabur 迁过来",
     manual: {
       title: "自己动手安装",
       server: "在一台服务器上安装",
@@ -81,9 +78,8 @@ const en: ProductCopy = {
   start: {
     one: "One server, or none yet",
     vps: "Several VPSes",
-    mac: "A Mac mini at home or in the office",
+    mac: "A Mac mini at home or work",
     cluster: "You already run Kubernetes",
-    migrate: "Coming from the old Zeabur",
     manual: {
       title: "Install it yourself",
       server: "Install on one server",

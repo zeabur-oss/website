@@ -9,8 +9,7 @@ const { t } = Astro.props
 const mark = { yes: "✓", no: "✕", also: "!" } as const
 ---
 
-<figure class="ar">
-  <figcaption class="ar-task">{t.task}</figcaption>
+<div class="ar">
   <div class="ar-cols">
     {t.cols.map((col, i) => (
       <section class:list={["ar-col", i === 0 && "is-ours"]}>
@@ -30,14 +29,9 @@ const mark = { yes: "✓", no: "✕", also: "!" } as const
       </section>
     ))}
   </div>
-</figure>
+</div>
 
 <style>
-  .ar-task {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
-  }
   .ar-cols {
     display: grid;
     gap: 1rem;

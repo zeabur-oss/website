@@ -27,12 +27,6 @@ const ways = [
     prompt: casePrompt("install/existing-cluster"),
     href: zeaburDocs("install/existing-cluster"),
   },
-  {
-    id: "migrate",
-    title: t.migrate,
-    prompt: casePrompt("get-started/from-zeabur-com"),
-    href: zeaburDocs("get-started/from-zeabur-com"),
-  },
 ]
 const manual = [
   { href: zeaburDocs("install/one-command"), text: t.manual.server },
@@ -42,7 +36,7 @@ const manual = [
 ]
 ---
 
-<ul class="grid gap-x-10 border-site-line lg:grid-cols-2">
+<ul class="grid gap-x-10 border-site-line lg:grid-cols-3">
   {ways.map((way) => (
     <li
       id={`start-${way.id}`}
@@ -57,11 +51,7 @@ const manual = [
           <Icon name="arrow_right" class="size-4" />
         </a>
       </h3>
-      <AiEntry
-        id={`start-${way.id}-prompt`}
-        prompt={way.prompt}
-        kind={way.id === "migrate" ? "migrate" : "install"}
-      />
+      <AiEntry id={`start-${way.id}-prompt`} prompt={way.prompt} kind="install" />
     </li>
   ))}
 </ul>

@@ -1,8 +1,7 @@
 // The site's navigation, shared by the header, its small-screen menu and the footer.
 import { chrome } from "./chrome.ts"
 import { sitePages, type NavGroup, type SitePage } from "./site-pages.ts"
-import { hostsCopy } from "../use-cases/copy/hosts.ts"
-import { cardUrl, hubCopy, useCaseUrl, useCasesUrl, type UseCasePage } from "../use-cases/list.ts"
+import { hubCopy, useCaseUrl, useCasesUrl, type UseCasePage } from "../use-cases/list.ts"
 import { blogUrl, docsUrl, homeUrl, type SiteLocale } from "./urls.ts"
 
 type NavItem = {
@@ -47,28 +46,24 @@ export async function siteNav(locale: SiteLocale) {
   const card = (id: UseCasePage): NavItem => ({
     name: hub.cards[id].title,
     line: hub.cards[id].line,
-    href: cardUrl(locale, id),
+    href: useCaseUrl(locale, id),
   })
-  const minis = hostsCopy[locale].remote
   // What a reader gets done, and the features that work in any of them.
   const useCases = {
     scenarios: {
       title: t.groups.scenarios,
       items: [
-        card("from-zeabur"),
-        card("from-cloud"),
-        card("hosts"),
-        {
-          name: minis.title.replace(/[。.]$/, ""),
-          line: minis.line,
-          href: `${useCaseUrl(locale, "hosts")}#remote`,
-        },
+        card("small-team"),
+        card("coolify-dokploy"),
         card("existing-cluster"),
+        card("from-cloud"),
+        card("from-zeabur"),
+        card("hosts"),
       ] satisfies NavItem[],
     },
     features: {
       title: t.groups.features,
-      items: [card("high-availability"), card("ai"), card("security")] satisfies NavItem[],
+      items: [card("security"), card("high-availability"), card("ai")] satisfies NavItem[],
     },
     all: { name: hub.all, href: useCasesUrl(locale), icon: "arrow_right" } satisfies NavItem,
   }

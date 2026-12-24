@@ -1,0 +1,106 @@
+---
+import HeadingText from "../../../components/HeadingText.astro"
+import Icon from "../../../components/Icon.astro"
+import { docsUrl, localePaths, productUrl, siteLocale } from "../../../lib/urls.ts"
+import { smallTeamCopy } from "../../../use-cases/copy/small-team.ts"
+import Heading from "../../../use-cases/Heading.astro"
+import Hero from "../../../use-cases/Hero.astro"
+import Shot from "../../../use-cases/Shot.astro"
+import UseCasePage from "../../../use-cases/UseCasePage.astro"
+
+export const getStaticPaths = localePaths
+const locale = siteLocale(Astro.currentLocale)
+const t = smallTeamCopy[locale]
+const shots = ["git-builds", "service-problem", "backup-restore-plan"] as const
+---
+
+<UseCasePage
+  page="small-team"
+  title={t.meta.title}
+  description={t.meta.description}
+  related={["high-availability", "coolify-dokploy", "security"]}
+>
+  <Hero title={t.title} accent={t.accent} lead={t.lead}>
+    <a href={`${productUrl(locale, "zeabur")}#start`} class="button primary large mt-10">
+      {t.start}
+      <Icon name="arrow_right" class="go" />
+    </a>
+  </Hero>
+
+  {t.pillars.map((p, i) => (
+    <section class="wrap uc-section reveal" aria-labelledby={`pillar-${i + 1}`}>
+      <div class="uc-split items-center">
+        <div>
+          <Heading id={`pillar-${i + 1}`} title={p.title} />
+          <p class="lead mt-6">
+            <HeadingText text={p.body} />
+          </p>
+        </div>
+        <Shot id={shots[i]!} alt={p.alt} />
+      </div>
+      <ul class="uc-cards">
+        {p.items.map((item) => (
+          <li class="uc-card">
+            <h3>
+              <HeadingText text={item.title} />
+            </h3>
+            <p>
+              <HeadingText text={item.body} />
+            </p>
+            <a href={docsUrl(locale, "zeabur", item.slug)} class="more">
+              {item.link}
+              <Icon name="arrow_right" class="go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="wrap uc-section reveal" aria-labelledby="size">
+    <Heading id="size" title={t.size.title} />
+    <div class="uc-compare">
+      <table>
+        <thead>
+          <tr>
+            {t.size.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.size.rows.map(([who, servers, install]) => (
+            <tr>
+              <th scope="row">{who}</th>
+              <td>{servers}</td>
+              <td>{install}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap uc-section reveal" aria-labelledby="fit">
+    <Heading id="fit" title={t.fit.title} />
+    <div class="uc-compare">
+      <table>
+        <thead>
+          <tr>
+            {t.fit.head.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.fit.rows.map(([want, use], i) => (
+            <tr class:list={[i === 1 && "is-ours"]}>
+              <th scope="row">{want}</th>
+              <td>{use}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</UseCasePage>
