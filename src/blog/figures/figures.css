@@ -166,22 +166,14 @@
   background: var(--site-accent);
 }
 .fig-arrow-down .fig-arrow-right-icon,
-.fig-arrow-flow .fig-arrow-right-icon,
-.fig-arrow-right .fig-arrow-down-icon {
+.fig-arrow-flow .fig-arrow-right-icon {
   display: none;
 }
 .fig-arrow-label .icon {
   position: static;
 }
 
-/* Right: the label above an arrow between two boxes in a row. */
-.fig-arrow-right {
-  flex-direction: column-reverse;
-  justify-content: center;
-  gap: 2px;
-  padding: 0 4px;
-  text-align: center;
-}
+/* In a row: the label above an arrow between two boxes. */
 @container (min-width: 540px) {
   .fig-arrow-flow {
     flex-direction: column-reverse;

@@ -38,7 +38,7 @@ function load() {
       files: {
         files: new Set(repo.files),
         translations: repo.translations,
-        published: new Set(repo.published),
+        published: new Set(Object.keys(repo.published)),
       },
     })
   }
@@ -63,6 +63,22 @@ export function contextOf(file: VFile): Context | undefined {
   return { page, repo: repo.links, files: repo.files }
 }
 
+/** A docs page in `locale`, or in a language it is written in when it has no translation. */
+function pageUrl(repo: RepoLinks, slug: string, locale: string) {
+  const written = repo.published[slug] ?? []
+  const shown = [locale, "en", ...written].find((l) => written.includes(l)) ?? locale
+  return docsUrl(shown, repo.name, slug)
+}
+
+/** The URL of a docs page written as a path of this site without the locale, such as /docs/zeabur. */
+function siteDocsUrl(path: string, locale: string) {
+  const match = /^\/docs\/([^/]+)(?:\/(.+?))?\/?$/.exec(path)
+  if (!match) return undefined
+  const [, name = "", slug = "index"] = match
+  const repo = load().repos.get(name)
+  return repo?.files.published.has(slug) ? pageUrl(repo.links, slug, locale) : undefined
+}
+
 /** A GitHub URL of a published docs page, of any repository the site carries, as its site URL. */
 function siteUrlOfGithub(href: string, locale: string) {
   const link = githubDocsLink(href)
@@ -71,7 +87,7 @@ function siteUrlOfGithub(href: string, locale: string) {
   if (!repo) return undefined
   const slug = slugOfPath(link.path, repo.links.translations)
   if (slug === undefined || !repo.files.published.has(slug)) return undefined
-  return docsUrl(locale, repo.links.name, slug) + link.hash
+  return pageUrl(repo.links, slug, locale) + link.hash
 }
 
 /**
@@ -86,9 +102,12 @@ export function rewriteHref(href: string, { page, repo, files }: Context): strin
     case "external":
       return siteUrlOfGithub(href, page.locale) ?? href
     case "site":
-      return (localePrefix(page.locale) + target.path).replace(/(.)\/$/, "$1") + target.hash
+      return (
+        (siteDocsUrl(target.path, page.locale) ??
+          (localePrefix(page.locale) + target.path).replace(/(.)\/$/, "$1")) + target.hash
+      )
     case "page":
-      return docsUrl(page.locale, repo.name, target.slug) + target.hash
+      return pageUrl(repo, target.slug, page.locale) + target.hash
     case "file":
       if (isDocsAsset(target.path)) return `/docs-assets/${repo.name}/${target.path}${target.hash}`
       return `https://github.com/${repo.github}/blob/${repo.ref}/${target.path}${target.hash}`

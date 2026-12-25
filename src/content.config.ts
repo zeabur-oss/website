@@ -108,6 +108,8 @@ const pages = defineCollection({
       title: text,
       sub: text,
       cta: text,
+      /** The button to the second guide of a page that starts with guides. */
+      other: text.optional(),
       /** The heading in the docs page that the button links to. */
       anchor: text.optional(),
       /** The line above the hero's command block. */

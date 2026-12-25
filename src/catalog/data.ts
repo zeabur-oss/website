@@ -21,8 +21,10 @@ export const lastTested = (tests: { date: string }[]) =>
   tests.reduce<string | undefined>((d, t) => (!d || t.date > d ? t.date : d), undefined)
 
 /** The most memory any passing run used once ready, which is what to plan a server for. */
-export const idleMemory = (tests: { memoryMiB: number }[]) =>
-  tests.length ? Math.max(...tests.map((t) => t.memoryMiB)) : undefined
+export function idleMemory(tests: { memoryMiB?: number }[]) {
+  const measured = tests.flatMap((t) => t.memoryMiB ?? [])
+  return measured.length ? Math.max(...measured) : undefined
+}
 
 export const formatMemory = (mib: number) =>
   mib < 1024 ? `${Math.max(10, Math.round(mib / 10) * 10)} MiB` : `${(mib / 1024).toFixed(1)} GiB`

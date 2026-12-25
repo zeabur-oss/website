@@ -25,7 +25,7 @@ highlights:
         alt: "部署 Miniflux 的檢查畫面，列出會建立的機密變數、服務、資料庫和網域"
         label: "部署前，先列出會建立什麼"
     - title: 版本固定
-      body: 每個範本都固定映像檔版本，同一個範本每次裝出來都是同一個應用程式版本。新版範本會隨 Zeabur 開源版升級提供。
+      body: 每個範本都固定映像檔版本，同一個範本每次裝出來都是同一個應用程式版本。範本推出新版後，不用升級 Zeabur 開源版就能使用。
       icon: package
       main:
         id: "cluster-components"

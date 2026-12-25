@@ -3,18 +3,16 @@
 // by system and way to install.
 import Icon from "../../components/Icon.astro"
 import type { Os } from "../../lib/downloads.ts"
-import type { PageRow, PageText } from "../../lib/site-pages.ts"
-import { pageDownloads } from "./downloads.ts"
+import type { PageText } from "../../lib/site-pages.ts"
+import type { PageDownloads } from "./downloads.ts"
 
 interface Props {
-  row: PageRow
+  download: NonNullable<PageDownloads>
   text: PageText
   /** The docs page beside the main button. */
   docs: string
 }
-const { row, text: t, docs } = Astro.props
-const download = await pageDownloads(row, t)
-if (!download) throw new Error(`${row.slug} offers no downloads`)
+const { download, text: t, docs } = Astro.props
 const osNames: Record<Os, { name: string; icon: string }> = {
   macos: { name: "macOS", icon: "si:apple" },
   windows: { name: "Windows", icon: "windows" },

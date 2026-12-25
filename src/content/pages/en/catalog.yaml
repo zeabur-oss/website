@@ -25,7 +25,7 @@ highlights:
         alt: "Miniflux deployment review listing the secrets, services, databases, and domains to create"
         label: "What it creates, before you deploy"
     - title: Pinned versions
-      body: Every template pins its image, so it installs the same app version every time. New template versions come with Zeabur OSS upgrades.
+      body: Every template pins its image, so it installs the same app version every time. You get new template versions without upgrading Zeabur OSS.
       icon: package
       main:
         id: "cluster-components"

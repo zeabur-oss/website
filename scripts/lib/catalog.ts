@@ -47,8 +47,8 @@ export type TestRun = {
   kubernetesVersion: string
   /** `YYYY-MM-DD`. */
   date: string
-  /** Idle memory of all its pods together, in MiB. */
-  memoryMiB: number
+  /** Idle memory of all its pods together, in MiB. Absent when the run did not measure it. */
+  memoryMiB?: number
   /** Idle memory and CPU of one pod of each workload, as Kubernetes quantities. */
   pods: { workload: string; memory: string; cpu: string }[]
 }
@@ -203,7 +203,7 @@ function mebibytesPer(unit: string): number {
  * catalog's docs/reference/installers.mdx without its filter on the pinned distribution versions,
  * so that runs on kind count: templates run only there.
  */
-function testsOf(measurements: Measurement[], sourceDigest: string): TestRun[] {
+export function testsOf(measurements: Measurement[], sourceDigest: string): TestRun[] {
   const runs = measurements
     .filter((run) => run.sourceDigest === sourceDigest)
     .sort((a, b) => b.measuredOn.localeCompare(a.measuredOn) || a.nodes - b.nodes)
@@ -228,7 +228,9 @@ function testsOf(measurements: Measurement[], sourceDigest: string): TestRun[] {
       platform,
       kubernetesVersion: run.kubernetesVersion,
       date: run.measuredOn,
-      memoryMiB: Math.round(pods.reduce((sum, pod) => sum + mebibytes(pod.memory), 0)),
+      ...(pods.length > 0 && {
+        memoryMiB: Math.round(pods.reduce((sum, pod) => sum + mebibytes(pod.memory), 0)),
+      }),
       pods,
     })
   }

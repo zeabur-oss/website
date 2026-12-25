@@ -73,8 +73,8 @@ export function downloadTable<T extends { name: string }>(files: T[]) {
 
 /**
  * The platform from the user agent, and from Client Hints where the browser has them: only they
- * tell Arm from x86. Without them a Mac counts as Apple silicon, the only Mac with a build, and
- * other computers as x86 unless the user agent names Arm. Phones and tablets get undefined.
+ * tell Arm from x86. Without them a Mac gets undefined, as every Mac's user agent says Intel, and
+ * other computers count as x86 unless the user agent names Arm. Phones and tablets get undefined.
  */
 export function detectPlatform(
   userAgent: string,
@@ -90,13 +90,7 @@ export function detectPlatform(
         : named === "Linux" || /Linux|X11/.test(userAgent)
           ? "linux"
           : undefined
-  if (!os) return undefined
-  const arch = hints?.architecture
-    ? hints.architecture === "arm"
-      ? "arm64"
-      : "amd64"
-    : os === "macos" || /aarch64|arm64/i.test(userAgent)
-      ? "arm64"
-      : "amd64"
-  return { os, arch }
+  if (!os || (os === "macos" && !hints?.architecture)) return undefined
+  const arm = hints?.architecture ? hints.architecture === "arm" : /aarch64|arm64/i.test(userAgent)
+  return { os, arch: arm ? "arm64" : "amd64" }
 }

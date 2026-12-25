@@ -1258,7 +1258,6 @@ export const featureCopy: Record<
   SiteLocale,
   {
     chapters: string
-    all: (n: number) => string
     group: (n: number) => string
     index: { title: string; lead: string }
     partial: string
@@ -1266,7 +1265,6 @@ export const featureCopy: Record<
 > = {
   "zh-TW": {
     chapters: "從安裝到日常維護",
-    all: (n) => `看全部 ${n} 項功能`,
     group: (n) => `這組的 ${n} 項功能`,
     index: {
       title: "全部功能",
@@ -1276,7 +1274,6 @@ export const featureCopy: Record<
   },
   "zh-CN": {
     chapters: "从安装到日常维护",
-    all: (n) => `看全部 ${n} 项功能`,
     group: (n) => `这组的 ${n} 项功能`,
     index: {
       title: "全部功能",
@@ -1286,7 +1283,6 @@ export const featureCopy: Record<
   },
   en: {
     chapters: "From install to everyday upkeep",
-    all: (n) => `All ${n} features`,
     group: (n) => `${n} features in this group`,
     index: {
       title: "Every feature",

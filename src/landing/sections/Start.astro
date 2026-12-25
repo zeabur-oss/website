@@ -1,5 +1,6 @@
 ---
-// How to start: the ways to start Zeabur, first steps with commands, a file to copy, or downloads.
+// How to start: the ways to start Zeabur, first steps with commands, a file to copy, guides, or
+// downloads.
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl, siteLocale } from "../../lib/urls.ts"
@@ -13,7 +14,7 @@ import Downloads from "./Downloads.astro"
 import { command, type SectionProps } from "./section.ts"
 
 type Props = SectionProps
-const { row, text: t } = Astro.props
+const { row, text: t, download } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const start = row.start
 const docs = docsUrl(locale, row.repo, row.docs)
@@ -69,7 +70,19 @@ if (commands && !steps) throw new Error(`${row.slug} starts with commands but ha
           </div>
         </>
       )}
-      {start.kind === "downloads" && <Downloads row={row} text={t} docs={docs} />}
+      {download && <Downloads download={download} text={t} docs={docs} />}
+      {start.kind === "guides" && (
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={docs} class="button primary large">
+            {t.start.cta}
+            <Icon name="arrow_right" class="go" />
+          </a>
+          <a href={docsUrl(locale, row.repo, start.other)} class="button large">
+            {t.start.other}
+            <Icon name="arrow_right" class="go" />
+          </a>
+        </div>
+      )}
       {steps && (
         <>
           <ol class="uc-steps">
