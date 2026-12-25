@@ -237,6 +237,7 @@ const ComponentItemType = z.union([z.literal("string"), z.literal("integer"), z.
 
 const ComponentItemSchema = z.object({
   "format": ComponentItemFormat.optional(),
+  "pattern": z.string().optional(),
   "type": ComponentItemType,
 })
 
@@ -555,6 +556,7 @@ const TemplateFileItemType = z.union([z.literal("string"), z.literal("integer"),
 
 const TemplateFileItemSchema = z.object({
   "format": TemplateFileItemFormat.optional(),
+  "pattern": z.string().optional(),
   "type": TemplateFileItemType,
 })
 
