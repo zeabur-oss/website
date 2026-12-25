@@ -19,3 +19,14 @@ export const productName: Record<ProductId, string> = {
   catalog: "Zeabur Catalog",
   zeatend: "Zeatend",
 }
+
+/** Repositories whose docs the site carries as a guide, with no product page. */
+export const guideIds = ["design-system"] as const
+
+const docsNames: Record<string, string> = {
+  ...productName,
+  "design-system": "Zeabur Design System",
+}
+
+/** The name of the project a docs page belongs to; none for the site's own pages. */
+export const docsName = (repo: string): string | undefined => docsNames[repo]

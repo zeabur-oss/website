@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro"
 import Toc from "../components/Toc.astro"
 import Site from "../layouts/Site.astro"
 import { chrome } from "../lib/chrome.ts"
-import { productIds, productName, type ProductId } from "../lib/products.ts"
+import { docsName } from "../lib/products.ts"
 import { organization, summary } from "../lib/seo.ts"
 import { docsUrl, markdownPath, siteOrigin } from "../lib/urls.ts"
 import { docsCopy } from "./copy.ts"
@@ -27,9 +27,7 @@ const { title, repo } = entry.data
 const description = entry.data.description ?? summary(entry.body ?? "")
 const data = docsPageData(entry)
 const t = docsCopy[locale]
-const product = (productIds as readonly string[]).includes(repo)
-  ? productName[repo as ProductId]
-  : undefined
+const product = docsName(repo)
 const markdown = `${siteOrigin}${markdownPath(path)}`
 const actions = { prompt: t.prompt(markdown), markdown, editUrl: data.editUrl }
 const toc = headings.filter((h) => h.depth === 2)

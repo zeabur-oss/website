@@ -10,7 +10,7 @@ import { catalog } from "../../catalog/data.ts"
 import { landingCopy } from "../../landing/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { docsPages } from "../../lib/content.ts"
-import { productIds, productName, type ProductId } from "../../lib/products.ts"
+import { docsName, productName } from "../../lib/products.ts"
 import { pageRow, pageSlugs, pageText } from "../../lib/site-pages.ts"
 import { renderOg, sentences, type OgCard, type Scene } from "../../lib/og.ts"
 import { summary } from "../../lib/seo.ts"
@@ -251,9 +251,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
     const data = entry.data as { title: string; description?: string }
     const locale = siteLocale(page.locale)
     const docs = chrome[locale].nav.docs
-    const label = (productIds as readonly string[]).includes(page.repo)
-      ? `${productName[page.repo as ProductId]} · ${docs}`
-      : docs
+    const name = docsName(page.repo)
+    const label = name ? `${name} · ${docs}` : docs
     add(entry.id.toLowerCase(), {
       locale,
       title: data.title,

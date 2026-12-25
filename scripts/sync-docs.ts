@@ -15,6 +15,7 @@ import { llmsTxt } from "./lib/llms.ts"
 import { toMarkdown } from "./lib/markdown.ts"
 import {
   fromDirectory,
+  guides,
   latest,
   releaseAsset,
   root,
@@ -166,7 +167,7 @@ async function catalogData(repos: Latest[]): Promise<CatalogData> {
 
 export async function sync() {
   const repos = await latest()
-  const sources = repos.map((r) => r.repo)
+  const sources = [...repos.map((r) => r.repo), ...(await guides())]
   rmSync(content, { recursive: true, force: true })
   rmSync(pagesDir, { recursive: true, force: true })
   for (const locale of locales) {
