@@ -2,6 +2,7 @@
 title: "Zeabur OSS: a safer foundation for the deploy flow you know"
 description: We took four years of building and running a deployment platform, added our research into security and usability, and rebuilt it as open-source software you can host yourself.
 pubDate: 2026-10-28
+updatedDate: 2026-12-25
 author: pan93412
 ---
 
@@ -23,7 +24,7 @@ Once those relationships become a project view, services deployed with other too
 
 Next came permissions. When a user clicks Restart or opens a configuration, whose identity should the platform act as? We looked into having Kubernetes verify the signed-in user directly and apply the same permission rules to decide whether they can do it. The sign-in work grew complete enough to become a project you can use on its own: [Zeabur Identity](https://github.com/zeabur-oss/identity).
 
-Connecting passkey sign-in and short-lived tokens to Kubernetes authorization was one of the most exciting steps in the project. Everyone signs in with their own account, and Kubernetes RBAC decides what they can do. Admins get a dedicated account that can only sign in with a passkey, and its token expires after 5 minutes. The same flow works with kubectl and other tools that support OpenID Connect, so each team member signs in as themselves and the team depends less on shared, long-lived admin credentials.
+Connecting passkey sign-in and short-lived tokens to Kubernetes authorization was one of the most exciting steps in the project. Everyone signs in with their own account, and Kubernetes RBAC decides what they can do. Admins get a dedicated account that signs in with a passkey or another two-factor method by default, and its token expires after 5 minutes. The same flow works with kubectl and other tools that support OpenID Connect, so each team member signs in as themselves and the team depends less on shared, long-lived admin credentials.
 
 ![Other namespaces on the Projects page lists namespaces in the cluster that aren't projects yet](/blog/rebuilding-zeabur/en/existing-namespaces.avif)
 

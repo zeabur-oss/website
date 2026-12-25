@@ -87,7 +87,7 @@ Kubernetes v1.34 起穩定支援的 Structured Authentication Configuration，�
 
 > 存取權杖用的是 RFC 9068 的 JWT 格式，裡面一定有 `client_id` claim[^rfc9068]。Zeabur Identity 產生的 kube-apiserver 設定會檢查這個 claim，藉此拒絕 ID token[^identity-config]。
 
-如果平台裡的權杖被偷走，攻擊者就能在有效期間拿它操作 Alice 有權限的資源。如果偷到的是管理員的權杖，能做的事情就更多。所以 Zeabur Identity 的管理員帳號只能用通行密鑰登入，權杖帶有 `zeabur:admins` 群組，安裝時綁到 `cluster-admin`[^identity-rbac]。平常工作建議用另一個一般帳號，需要做叢集管理時，才用管理員帳號登入[^admin-sessions]。
+如果平台裡的權杖被偷走，攻擊者就能在有效期間拿它操作 Alice 有權限的資源。如果偷到的是管理員的權杖，能做的事情就更多。所以 Zeabur Identity 的管理員帳號預設不能只靠密碼登入：要用通行密鑰、密碼加驗證器 App 的驗證碼，或事先標示為強制雙重驗證的 OpenID 提供者。管理員的權杖帶有 `zeabur:admins` 群組，安裝時綁到 `cluster-admin`[^identity-rbac]。平常工作建議用另一個一般帳號，需要做叢集管理時，才用管理員帳號登入[^admin-sessions]。
 
 issuer 的簽章金鑰同樣需要保護。kube-apiserver 是依照 Zeabur Identity 簽的身分來授權，如果有人能冒發「這是 Alice」的權杖，就能取得 Alice 對應的權限。
 
@@ -132,7 +132,7 @@ kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur
 
 ![一般帳號檢視節點時權限不足：展開細節後，列出缺少的權限 list nodes、HTTP 狀態碼 403 和 Kubernetes 的回應，下方可以複製 ClusterRole](/blog/zero-trust-platform/refused.avif)
 
-需要親自做叢集管理工作的人，就登出後改用管理員帳號，按一次通行密鑰登入。操作結果還是由這份權杖對應的 RBAC 決定[^admin-sessions]。
+需要親自做叢集管理工作的人，就登出後改用管理員帳號登入。操作結果還是由這份權杖對應的 RBAC 決定[^admin-sessions]。
 
 ![Zeabur Identity 的登入頁，繼續前往 Zeabur，主要按鈕是使用通行密鑰登入](/blog/zero-trust-platform/sign-in.avif)
 
@@ -166,7 +166,7 @@ Zeabur 開源版沒有另外保存一份專案資料，專案就是 Kubernetes �
 
 [^identity-rbac]: Zeabur, “Zeabur Identity: deployment RBAC,” source code. [Online]. Available: https://github.com/zeabur-oss/identity/blob/d4263d1e0089ba6754ce21693489716fa4831617/crates/zeabur-identity-k8s/src/rbac.rs (accessed Nov. 7, 2026).
 
-[^admin-sessions]: Zeabur, “Admin accounts and sessions,” Zeabur Identity documentation. [Online]. Available: https://github.com/zeabur-oss/identity/blob/d4263d1e0089ba6754ce21693489716fa4831617/docs/users/admin-sessions.mdx (accessed Nov. 7, 2026).
+[^admin-sessions]: Zeabur, “Admin accounts and sessions,” Zeabur Identity documentation. [Online]. Available: https://github.com/zeabur-oss/identity/blob/69de9109dfe4627c964f065a45ce92051d9859f0/docs/users/admin-sessions.mdx (accessed Dec. 25, 2026).
 
 [^identity-architecture]: Zeabur, “Zeabur Identity architecture,” Zeabur Identity documentation. [Online]. Available: https://github.com/zeabur-oss/identity/blob/d4263d1e0089ba6754ce21693489716fa4831617/docs/reference/architecture.mdx (accessed Nov. 7, 2026).
 

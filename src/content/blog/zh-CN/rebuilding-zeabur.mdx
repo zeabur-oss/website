@@ -2,6 +2,7 @@
 title: Zeabur 开源项目：用更安全的方式，延续熟悉的部署体验
 description: 我们把四年开发和运维部署平台的经验，结合对安全性与使用体验的研究，重新实现成一个开源、可以自托管的 Zeabur。
 pubDate: 2026-10-28
+updatedDate: 2026-12-25
 author: pan93412
 ---
 
@@ -23,7 +24,7 @@ Zeabur 2.0 的改造很早就开始了。1.0 会把每个服务的配置存在�
 
 接下来是权限。用户点击“重启”或打开一份配置时，平台要以谁的身份执行？我们研究让 Kubernetes 直接验证登录者的身份，再按同一套权限规则决定能不能操作。后来登录这部分越做越完整，拆成了一个可以独立使用的项目，也就是现在的 [Zeabur Identity](https://github.com/zeabur-oss/identity)。
 
-把通行密钥登录、短期令牌和 Kubernetes 授权串起来，是开发过程中很让人兴奋的一步：每个人用自己的账号登录，能做什么由 Kubernetes RBAC 决定；管理员有专用账号，只能用通行密钥登录，令牌 5 分钟过期。这套流程也能接入 kubectl 和其他支持 OpenID Connect 的工具，团队成员各自登录，减少共用长期管理员凭据的情况。
+把通行密钥登录、短期令牌和 Kubernetes 授权串起来，是开发过程中很让人兴奋的一步：每个人用自己的账号登录，能做什么由 Kubernetes RBAC 决定；管理员有专用账号，默认要用通行密钥或其他双重验证方式登录，令牌 5 分钟过期。这套流程也能接入 kubectl 和其他支持 OpenID Connect 的工具，团队成员各自登录，减少共用长期管理员凭据的情况。
 
 ![“项目”页的“其他 Namespace”列出集群中尚未成为项目的 Namespace](/blog/rebuilding-zeabur/zh-CN/existing-namespaces.avif)
 
