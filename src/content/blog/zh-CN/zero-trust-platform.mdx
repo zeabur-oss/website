@@ -2,6 +2,7 @@
 title: 构建 Zero-Trust PaaS
 description: 在平台上删除一个 Deployment，实际用的是谁的权限？从这个操作开始，看看 Zeabur 开源版怎么把 OIDC 登录和 Kubernetes 的 RBAC 接起来。
 pubDate: 2026-11-07
+updatedDate: 2026-12-25
 author: pan93412
 ---
 
@@ -117,7 +118,7 @@ zeabur-identityctl client create zeabur \
 
 需要知道你是谁时，例如读取账号信息，Zeabur 开源版会用 `SelfSubjectReview` 询问 kube-apiserver“这份令牌对应谁”，不会自行解读 ID token 来确定用户身份[^auth-client][^adapter]。
 
-负责调用 Kubernetes API 的是 `zeabur-kube` crate。创建 client 时使用当前用户的令牌，唯一的例外是终端，会用 Zeabur 开源版自己的 ServiceAccount[^user-client]。Zeabur 开源版的 ServiceAccount 只绑定了一个 Role，用来在终端专用的 Namespace 里创建 Pod、连接进去执行命令[^terminal-rbac]。比如你可以用下面这条命令，检查它有没有冒用其他用户身份的权限：
+负责调用 Kubernetes API 的是 `zeabur-kube` crate。创建 client 时使用当前用户的令牌，例外只有终端和 Zeabur Catalog 的缓存，会用 Zeabur 开源版自己的 ServiceAccount[^user-client]。这个 ServiceAccount 绑定了两个 Role：一个用来在终端专用的 Namespace 里创建 Pod、连接进去执行命令[^terminal-rbac]，另一个只能读取和更新存放缓存的那个 ConfigMap[^catalog-rbac]，两个都碰不到你的项目。比如你可以用下面这条命令，检查这个 ServiceAccount 有没有冒用其他用户身份的权限：
 
 ```sh
 kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur
@@ -188,6 +189,8 @@ Zeabur 开源版没有另外保存一份项目数据，项目就是 Kubernetes �
 [^objects]: Zeabur, “zeabur-kube: hide_secret_values,” source code. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/crates/zeabur-kube/src/objects.rs (accessed Nov. 7, 2026).
 
 [^terminal-rbac]: Zeabur, “Terminal RBAC,” Helm chart template. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/deploy/chart/zeabur/templates/terminals.yaml (accessed Nov. 7, 2026).
+
+[^catalog-rbac]: Zeabur, “Catalog cache RBAC,” Helm chart template. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/4a9b7909ce60fe4ddc781c17875cfea4637b70a5/deploy/chart/zeabur/templates/catalog.yaml (accessed Dec. 25, 2026).
 
 [^refused]: Zeabur, “Refused: missing permissions and Kubernetes response,” interface source code. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/web/src/components/refused.tsx (accessed Nov. 7, 2026).
 
