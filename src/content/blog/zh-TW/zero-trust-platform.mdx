@@ -2,6 +2,7 @@
 title: 打造 Zero-Trust PaaS
 description: 在平台上刪掉一個 Deployment，實際上用的是誰的權限？從這個操作開始，看看 Zeabur 開源版怎麼把 OIDC 登入和 Kubernetes 的 RBAC 接起來。
 pubDate: 2026-11-07
+updatedDate: 2026-12-25
 author: pan93412
 ---
 
@@ -117,7 +118,7 @@ zeabur-identityctl client create zeabur \
 
 需要知道你是誰的時候，例如讀取帳號資料，Zeabur 開源版會用 `SelfSubjectReview` 問 kube-apiserver「這份權杖對應誰」，不自己解讀 ID token 來決定使用者身分[^auth-client][^adapter]。
 
-負責呼叫 Kubernetes API 的是 `zeabur-kube` crate。建立 client 時使用當事人的權杖——唯一的例外是終端機，會用 Zeabur 開源版自己的 ServiceAccount[^user-client]。Zeabur 開源版的 ServiceAccount 只綁了一個 Role，用來在終端機專用的 Namespace 裡開 Pod、連進去執行命令[^terminal-rbac]。比如你可以用下面這個指令，檢查它有沒有冒用其他使用者的權限：
+負責呼叫 Kubernetes API 的是 `zeabur-kube` crate。建立 client 時使用當事人的權杖——例外只有終端機和 Zeabur Catalog 的快取，會用 Zeabur 開源版自己的 ServiceAccount[^user-client]。這個 ServiceAccount 綁了兩個 Role：一個用來在終端機專用的 Namespace 裡開 Pod、連進去執行命令[^terminal-rbac]，另一個只能讀取和更新存放快取的那個 ConfigMap[^catalog-rbac]，兩個都碰不到你的專案。比如你可以用下面這個指令，檢查它有沒有冒用其他使用者的權限：
 
 ```sh
 kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur
@@ -188,6 +189,8 @@ Zeabur 開源版沒有另外保存一份專案資料，專案就是 Kubernetes �
 [^objects]: Zeabur, “zeabur-kube: hide_secret_values,” source code. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/crates/zeabur-kube/src/objects.rs (accessed Nov. 7, 2026).
 
 [^terminal-rbac]: Zeabur, “Terminal RBAC,” Helm chart template. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/deploy/chart/zeabur/templates/terminals.yaml (accessed Nov. 7, 2026).
+
+[^catalog-rbac]: Zeabur, “Catalog cache RBAC,” Helm chart template. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/4a9b7909ce60fe4ddc781c17875cfea4637b70a5/deploy/chart/zeabur/templates/catalog.yaml (accessed Dec. 25, 2026).
 
 [^refused]: Zeabur, “Refused: missing permissions and Kubernetes response,” interface source code. [Online]. Available: https://github.com/zeabur-oss/zeabur/blob/306085bad74fb151fe4353a63adc50e3de9de4cd/web/src/components/refused.tsx (accessed Nov. 7, 2026).
 
