@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, relative, resolve } from "node:path"
 import { $ } from "bun"
-import { productIds, productName } from "../../src/lib/products.ts"
+import { docsName, guideIds, productIds, productName } from "../../src/lib/products.ts"
 
 /** The docs of one repository at one ref. */
 export type Source = {
@@ -71,6 +71,17 @@ export function latest(): Promise<Latest[]> {
           files: release.assets.map((a) => ({ name: a.name, url: a.browser_download_url })),
         },
       }
+    }),
+  )
+}
+
+/** Each guide's repository at the newest commit on main: a guide does not describe one release. */
+export function guides(): Promise<Source[]> {
+  return Promise.all(
+    guideIds.map(async (id) => {
+      const repo = `zeabur-oss/${id}`
+      const commit: { sha: string } = await (await github(`${repo}/commits/main`)).json()
+      return { name: id, label: docsName(id) ?? id, github: repo, ref: commit.sha }
     }),
   )
 }

@@ -45,7 +45,7 @@ src/styles/                 site.css (shared), landing.css, imagery.css and docs
 `bun run sync` (part of `dev` and `build`) asks GitHub's API for each repository's latest full
 release (no draft, no pre-release) and takes `docs/` and `README.md` at its tag from GitHub's
 tarball (`GITHUB_TOKEN` is used if present). Snapshots are kept in `.cache/repos/`. No older
-release is kept. The site builds every 6 hours, on every push to `main` and by hand.
+release is kept. A guide (`guideIds` in `src/lib/products.ts`) comes from the newest commit on `main`. The site builds every 6 hours, on every push to `main` and by hand.
 
 From `docs/nav.yaml` it writes the pages to `src/content/docs/[<locale>/]docs/<repo>/`, where
 Starlight reads them, plus `content/nav.json` for the sidebar (one per repository) and
