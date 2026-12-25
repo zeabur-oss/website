@@ -76,7 +76,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       security: {
         title: "限制面板的權限範圍",
-        line: "每個請求都用登入者自己的權限執行，面板既不存主機的 SSH 金鑰，也沒有自己的叢集權限。",
+        line: "每個請求都用登入者自己的權限執行，面板不存主機的 SSH 金鑰，面板自己的帳號也不能讀寫專案。",
       },
       "from-zeabur": {
         title: "從以前的 Zeabur 搬家",
@@ -92,7 +92,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         title: "主機故障後服務會自動恢復",
-        line: "三台主機組成叢集後，壞掉那台的服務約 6 分鐘後會移到另外兩台。",
+        line: "三台主機組成叢集後，壞掉那台的服務約 6 分鐘後會移到另外兩台，資料存在那台主機上的除外。",
       },
       ai: {
         title: "用 Claude Code 管理 Zeabur 開源版",
@@ -126,7 +126,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       security: {
         title: "限制面板的权限范围",
-        line: "每个请求都用登录者自己的权限执行，面板既不保存服务器的 SSH 密钥，也没有自己的集群权限。",
+        line: "每个请求都用登录者自己的权限执行，面板不保存服务器的 SSH 密钥，面板自己的账号也不能读写项目。",
       },
       "from-zeabur": {
         title: "从以前的 Zeabur 迁移",
@@ -142,7 +142,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         title: "服务器故障后服务会自动恢复",
-        line: "三台服务器组成集群，宕机那台的服务约 6 分钟后会迁移到另外两台。",
+        line: "三台服务器组成集群，宕机那台的服务约 6 分钟后会迁移到另外两台，数据存在那台服务器上的除外。",
       },
       ai: {
         title: "用 Claude Code 管理 Zeabur 开源版",
@@ -179,7 +179,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       security: {
         title: "Limit what the dashboard can access",
-        line: "Every request uses the signed-in user's permissions. The dashboard stores no SSH keys and has no cluster access of its own.",
+        line: "Every request uses the signed-in user's permissions. The dashboard stores no server SSH keys, and its own account can't read or change projects.",
       },
       "from-zeabur": {
         title: "Move off the old Zeabur",
@@ -195,7 +195,7 @@ export const hubCopy: Record<SiteLocale, HubCopy> = {
       },
       "high-availability": {
         title: "Automatic recovery when a server fails",
-        line: "Run three servers as one cluster. Services on a failed server move to the other two in about 6 minutes.",
+        line: "Run three servers as one cluster. Services on a failed server move to the other two in about 6 minutes, except those that store data on it.",
       },
       ai: {
         title: "Manage Zeabur OSS with Claude Code",

@@ -81,7 +81,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       },
       {
         title: "從備份還原或退回上一版",
-        body: "整個專案的備份會還原成一個新專案，原本的專案不會變動，確認資料沒問題後再把網域接過去。",
+        body: "專案的備份會還原成一個新專案，原本的專案不會變動，確認沒問題後再把網域接過去。這份備份不含資料庫的資料和磁碟裡的檔案，這兩種要另外設定備份。",
         alt: "從備份還原 analytics 之前，先列出要新增的專案和不會變動的部分",
         items: [
           {
@@ -98,7 +98,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
           },
           {
             title: "一台主機故障時，服務會移到別台",
-            body: "三台主機組成叢集時，其中一台壞掉約 6 分鐘後，上面的服務就會移到另外兩台。",
+            body: "三台主機組成叢集時，其中一台壞掉約 6 分鐘後，上面的服務就會移到另外兩台，資料存在那台主機上的除外。",
             link: "加入節點",
             slug: "cluster/nodes",
           },
@@ -187,7 +187,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       },
       {
         title: "从备份恢复或退回上一版",
-        body: "整个项目的备份会恢复成一个新项目，原来的项目不会变动，确认数据没问题后再把域名接过去。",
+        body: "项目的备份会恢复成一个新项目，原来的项目不会变动，确认没问题后再把域名接过去。这份备份不含数据库的数据和磁盘里的文件，这两种要另外设置备份。",
         alt: "从备份恢复 analytics 之前，先列出要新增的项目和不会变动的部分",
         items: [
           {
@@ -204,7 +204,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
           },
           {
             title: "一台服务器宕机，服务会迁到其他节点",
-            body: "三台服务器组成集群，其中一台宕机约 6 分钟后，上面的服务就会迁移到另外两台。",
+            body: "三台服务器组成集群，其中一台宕机约 6 分钟后，上面的服务就会迁移到另外两台，数据存在那台服务器上的除外。",
             link: "添加节点",
             slug: "cluster/nodes",
           },
@@ -293,7 +293,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
       },
       {
         title: "Restore a backup or roll back",
-        body: "Restore a project backup as a new project while leaving the original untouched. Verify the data, then point your domain at the new one.",
+        body: "Restore a project backup as a new project while leaving the original untouched. Check it, then point your domain at the new one. Project backups don't include database data or files on disks, so back those up separately.",
         alt: "Before restoring analytics from a backup, a list of what will be added and what stays the same",
         items: [
           {
@@ -310,7 +310,7 @@ export const smallTeamCopy: Record<SiteLocale, SmallTeamCopy> = {
           },
           {
             title: "Move services off a failed server",
-            body: "In a three-server cluster, services move off a failed server to the other two in about 6 minutes.",
+            body: "In a three-server cluster, services move off a failed server to the other two in about 6 minutes, except those that store data on it.",
             link: "Add nodes",
             slug: "cluster/nodes",
           },

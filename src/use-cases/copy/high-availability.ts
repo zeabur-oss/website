@@ -20,11 +20,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     meta: {
       title: "主機故障時服務會移到其他主機：三台主機組成 Zeabur 開源版叢集",
       description:
-        "把三台主機組成一個叢集後，只要其中一台斷網或當機，上面的服務約 6 分鐘後就會移到另外兩台。",
+        "把三台主機組成一個叢集後，只要其中一台斷網或當機，上面的服務約 6 分鐘後就會移到另外兩台，資料存在那台主機上的除外。",
     },
     title: "一台主機故障時，",
     accent: "服務會移到另外兩台",
-    lead: "把三台主機組成一個叢集後，只要其中一台斷網或當機，它上面的服務約 6 分鐘後就會移到另外兩台。",
+    lead: "把三台主機組成一個叢集後，只要其中一台斷網或當機，它上面的服務約 6 分鐘後就會移到另外兩台，但資料存在那台主機上的服務要等主機恢復。",
     nodes: {
       up: "五個服務分散跑在三台主機上。",
       down: "節點 2 斷網約 6 分鐘後，api 和 worker 會換到另外兩台。",
@@ -76,11 +76,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     meta: {
       title: "服务器故障时服务会迁移到其他服务器：三台服务器组成 Zeabur 开源版集群",
       description:
-        "把三台服务器组成一个集群后，只要其中一台断网或宕机，上面的服务约 6 分钟后就会迁移到另外两台。",
+        "把三台服务器组成一个集群后，只要其中一台断网或宕机，上面的服务约 6 分钟后就会迁移到另外两台，数据存在那台服务器上的除外。",
     },
     title: "一台服务器故障时，",
     accent: "服务会迁移到另外两台",
-    lead: "把三台服务器组成一个集群后，只要其中一台断网或宕机，它上面的服务约 6 分钟后就会迁移到另外两台。",
+    lead: "把三台服务器组成一个集群后，只要其中一台断网或宕机，它上面的服务约 6 分钟后就会迁移到另外两台，但数据存在那台服务器上的服务要等服务器恢复。",
     nodes: {
       up: "五个服务分散运行在三台服务器上。",
       down: "节点 2 断网约 6 分钟后，api 和 worker 会换到另外两台。",
@@ -132,11 +132,11 @@ export const highAvailabilityCopy: Record<SiteLocale, HighAvailabilityCopy> = {
     meta: {
       title: "Automatic failover on a three-server Zeabur OSS cluster",
       description:
-        "Run three servers as one cluster. If one crashes or loses network access, its services move to the other two in about 6 minutes.",
+        "Run three servers as one cluster. If one crashes or loses network access, its services move to the other two in about 6 minutes, except those that store data on that server.",
     },
     title: "When a server fails,",
     accent: "the other two take over",
-    lead: "Run three servers as one Zeabur OSS cluster. If one crashes or drops offline, its services move to the remaining two in about 6 minutes.",
+    lead: "Run three servers as one Zeabur OSS cluster. If one crashes or drops offline, its services move to the remaining two in about 6 minutes, except those that store data on that server, which wait for it to return.",
     nodes: {
       up: "Five services run across three servers.",
       down: "Node 2 is offline. After about 6 minutes, api and worker move to the other two.",
