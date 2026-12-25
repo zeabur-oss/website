@@ -118,7 +118,7 @@ zeabur-identityctl client create zeabur \
 
 需要知道你是谁时，例如读取账号信息，Zeabur 开源版会用 `SelfSubjectReview` 询问 kube-apiserver“这份令牌对应谁”，不会自行解读 ID token 来确定用户身份[^auth-client][^adapter]。
 
-负责调用 Kubernetes API 的是 `zeabur-kube` crate。创建 client 时使用当前用户的令牌，例外只有终端和 Zeabur Catalog 的缓存，会用 Zeabur 开源版自己的 ServiceAccount[^user-client]。这个 ServiceAccount 绑定了两个 Role：一个用来在终端专用的 Namespace 里创建 Pod、连接进去执行命令[^terminal-rbac]，另一个只能读取和更新存放缓存的那个 ConfigMap[^catalog-rbac]，两个都碰不到你的项目。比如你可以用下面这条命令，检查它有没有冒用其他用户身份的权限：
+负责调用 Kubernetes API 的是 `zeabur-kube` crate。创建 client 时使用当前用户的令牌，例外只有终端和 Zeabur Catalog 的缓存，会用 Zeabur 开源版自己的 ServiceAccount[^user-client]。这个 ServiceAccount 绑定了两个 Role：一个用来在终端专用的 Namespace 里创建 Pod、连接进去执行命令[^terminal-rbac]，另一个只能读取和更新存放缓存的那个 ConfigMap[^catalog-rbac]，两个都碰不到你的项目。比如你可以用下面这条命令，检查这个 ServiceAccount 有没有冒用其他用户身份的权限：
 
 ```sh
 kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur

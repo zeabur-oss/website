@@ -118,7 +118,7 @@ zeabur-identityctl client create zeabur \
 
 需要知道你是誰的時候，例如讀取帳號資料，Zeabur 開源版會用 `SelfSubjectReview` 問 kube-apiserver「這份權杖對應誰」，不自己解讀 ID token 來決定使用者身分[^auth-client][^adapter]。
 
-負責呼叫 Kubernetes API 的是 `zeabur-kube` crate。建立 client 時使用當事人的權杖——例外只有終端機和 Zeabur Catalog 的快取，會用 Zeabur 開源版自己的 ServiceAccount[^user-client]。這個 ServiceAccount 綁了兩個 Role：一個用來在終端機專用的 Namespace 裡開 Pod、連進去執行命令[^terminal-rbac]，另一個只能讀取和更新存放快取的那個 ConfigMap[^catalog-rbac]，兩個都碰不到你的專案。比如你可以用下面這個指令，檢查它有沒有冒用其他使用者的權限：
+負責呼叫 Kubernetes API 的是 `zeabur-kube` crate。建立 client 時使用當事人的權杖——例外只有終端機和 Zeabur Catalog 的快取，會用 Zeabur 開源版自己的 ServiceAccount[^user-client]。這個 ServiceAccount 綁了兩個 Role：一個用來在終端機專用的 Namespace 裡開 Pod、連進去執行命令[^terminal-rbac]，另一個只能讀取和更新存放快取的那個 ConfigMap[^catalog-rbac]，兩個都碰不到你的專案。比如你可以用下面這個指令，檢查這個 ServiceAccount 有沒有冒用其他使用者的權限：
 
 ```sh
 kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur

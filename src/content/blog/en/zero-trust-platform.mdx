@@ -118,7 +118,7 @@ The dashed lines are round trips that happen only during sign-in. After that, on
 
 When Zeabur OSS needs to know who you are, for example to read account details, it uses `SelfSubjectReview` to ask kube-apiserver “who does this token belong to?” It doesn't determine the user's identity by interpreting an ID token itself[^auth-client][^adapter].
 
-The `zeabur-kube` crate makes the Kubernetes API calls. It creates clients with the user's token. The only exceptions are the terminal and the Zeabur Catalog cache, which use Zeabur OSS's own ServiceAccount[^user-client]. That ServiceAccount is bound to two Roles. One lets it create Pods in a dedicated terminal Namespace and connect to them to run commands[^terminal-rbac]. The other lets it read and update only the ConfigMap that holds the cache[^catalog-rbac]. Neither reaches your projects. For example, this command checks whether it has permission to impersonate other users:
+The `zeabur-kube` crate makes the Kubernetes API calls. It creates clients with the user's token. The only exceptions are the terminal and the Zeabur Catalog cache, which use Zeabur OSS's own ServiceAccount[^user-client]. That ServiceAccount is bound to two Roles. One lets it create Pods in a dedicated terminal Namespace and connect to them to run commands[^terminal-rbac]. The other lets it read and update only the ConfigMap that holds the cache[^catalog-rbac]. Neither reaches your projects. For example, this command checks whether the ServiceAccount has permission to impersonate other users:
 
 ```sh
 kubectl auth can-i impersonate users --as=system:serviceaccount:zeabur:zeabur
