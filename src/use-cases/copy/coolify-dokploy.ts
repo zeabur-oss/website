@@ -57,19 +57,19 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       },
       {
         title: "主機故障時，服務會移到另外兩台",
-        body: "用三台主機組成叢集，任何一台斷網或當機，約 6 分鐘後服務就會移到另外兩台。資料庫也能在不同主機各放一個副本，一個壞了就由其他副本接手。",
+        body: "用三台主機組成叢集，任何一台斷網或當機，約 6 分鐘後服務就會移到另外兩台，但資料存在那台主機上的服務要等主機恢復。資料庫也能在不同主機各放一個副本，一個壞了就由其他副本接手。",
         alt: "叢集的節點清單：三台主機的狀態、記憶體和磁碟用量",
         link: "三台主機怎麼組成叢集",
       },
       {
-        title: "面板被攻破也控制不了主機",
-        body: "Zeabur 開源版不存主機的 SSH 金鑰，面板本身也沒有叢集權限。每個請求都用登入者自己的權限執行，成員也只碰得到你給的專案。",
+        title: "面板不存主機的 SSH 金鑰",
+        body: "Zeabur 開源版自己的帳號不能讀寫專案，每個請求都用登入者自己的權限執行，成員也只碰得到你給的專案。如果有人控制了面板，就能用當時登入者的身分操作，所以平常請用一般帳號。",
         alt: "成員清單：每個人在各專案的角色，以及會到期的 API 權杖",
         link: "看安全設計",
       },
       {
         title: "部署失敗時直接看到原因",
-        body: "服務頁會直接寫出哪裡出錯、該怎麼處理，旁邊就有按鈕能打開日誌或調整設定。想讓 AI 接著查，按「複製診斷」貼過去就好，變數的值會先隱藏。",
+        body: "服務頁會直接寫出哪裡出錯、該怎麼處理，旁邊就有按鈕能打開日誌或調整設定。想讓 AI 接著查，按「複製診斷」貼過去就好。設定裡的變數值會隱藏，但日誌會照原樣複製，貼上前先看一遍。",
         alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式",
         link: "看能診斷哪些問題",
       },
@@ -107,7 +107,9 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               text: "worker 節點壞掉時，副本會在其他節點重新啟動；manager 節點壞掉就沒有保護。",
               href: dokploy.ha,
             },
-            { text: "三台都是控制節點，壞任何一台，服務都會移到另外兩台。" },
+            {
+              text: "三台都是控制節點，壞任何一台，服務會移到另外兩台，資料存在那台主機上的除外。",
+            },
           ],
         },
         {
@@ -118,7 +120,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               href: coolify.user,
             },
             { text: "面板的容器掛載主機的 Docker socket。", href: dokploy.manual },
-            { text: "不存 SSH 金鑰，本身也沒有叢集權限。" },
+            { text: "不存主機的 SSH 金鑰，面板自己的帳號也不能讀寫專案。" },
           ],
         },
         {
@@ -180,19 +182,19 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       },
       {
         title: "服务器故障时，服务会移到另外两台",
-        body: "用三台服务器组成集群，任何一台断网或宕机，约 6 分钟后服务就会移到另外两台。数据库也能在不同服务器各放一个副本，一个坏了就由其他副本接手。",
+        body: "用三台服务器组成集群，任何一台断网或宕机，约 6 分钟后服务就会移到另外两台，但数据存在那台服务器上的服务要等服务器恢复。数据库也能在不同服务器各放一个副本，一个坏了就由其他副本接手。",
         alt: "集群的节点列表：三台服务器的状态、内存和磁盘用量",
         link: "三台服务器怎么组成集群",
       },
       {
-        title: "面板被攻破也控制不了服务器",
-        body: "Zeabur 开源版不保存服务器的 SSH 密钥，面板本身也没有集群权限。每个请求都用登录者自己的权限执行，成员也只能访问你授权的项目。",
+        title: "面板不保存服务器的 SSH 密钥",
+        body: "Zeabur 开源版自己的账号不能读写项目，每个请求都用登录者自己的权限执行，成员也只能访问你授权的项目。如果有人控制了面板，就能以当时登录者的身份操作，所以平时请用普通账号。",
         alt: "成员列表：每个人在各项目的角色，以及会到期的 API 令牌",
         link: "看安全设计",
       },
       {
         title: "部署失败时直接看到原因",
-        body: "服务页会直接说明哪里出错、该怎么处理，旁边就有按钮可打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就行，变量值会先隐藏。",
+        body: "服务页会直接说明哪里出错、该怎么处理，旁边就有按钮可打开日志或调整设置。想让 AI 接着查，点“复制诊断”粘贴过去就行。设置里的变量值会隐藏，但日志会原样复制，粘贴前先看一遍。",
         alt: "worker 反复崩溃，服务概览写出原因和处理方式",
         link: "看能诊断哪些问题",
       },
@@ -230,7 +232,9 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               text: "worker 节点坏掉时，副本会在其他节点重新启动；manager 节点坏掉就没有保护。",
               href: dokploy.ha,
             },
-            { text: "三台都是控制节点，坏任何一台，服务都会移到另外两台。" },
+            {
+              text: "三台都是控制节点，坏任何一台，服务会移到另外两台，数据存在那台服务器上的除外。",
+            },
           ],
         },
         {
@@ -241,7 +245,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               href: coolify.user,
             },
             { text: "面板的容器挂载服务器的 Docker socket。", href: dokploy.manual },
-            { text: "不保存 SSH 密钥，本身也没有集群权限。" },
+            { text: "不保存服务器的 SSH 密钥，面板自己的账号也不能读写项目。" },
           ],
         },
         {
@@ -303,19 +307,19 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
       },
       {
         title: "Services move when a server fails",
-        body: "Join three servers into a cluster. If one crashes or loses its network, its services move to the other two in about 6 minutes. Keep a database replica on each server so another takes over.",
+        body: "Join three servers into a cluster. If one crashes or loses its network, its services move to the other two in about 6 minutes, except those that store data on that server, which wait for it to return. Keep a database replica on each server so another takes over.",
         alt: "The cluster's nodes: status, memory, and disk use of three servers",
         link: "Set up three servers",
       },
       {
-        title: "A breached dashboard can't control your servers",
-        body: "Zeabur OSS stores no SSH keys and has no cluster access of its own. Every request runs with the signed-in user's permissions, and teammates reach only the projects you give them.",
+        title: "No server SSH keys in the dashboard",
+        body: "Zeabur OSS's own account can't read or change projects. Every request runs with the signed-in user's permissions, and teammates reach only the projects you give them. Someone who takes over the dashboard can act as anyone signed in at the time, so use a regular account for daily work.",
         alt: "Members list: each person's role per project, and API tokens that expire",
         link: "See the security design",
       },
       {
         title: "See why a deploy failed",
-        body: "The service page shows what went wrong and how to fix it, with buttons to open the logs or the right setting. Copy the diagnosis into your AI chat to dig deeper, with variable values hidden.",
+        body: "The service page shows what went wrong and how to fix it, with buttons to open the logs or the right setting. To dig deeper, copy the diagnosis into your AI chat. Variable values in the settings are hidden, but log lines are copied as they are, so read them before you share.",
         alt: "The worker service keeps crashing, and its overview states the cause and what to do",
         link: "See what it can diagnose",
       },
@@ -357,7 +361,7 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               href: dokploy.ha,
             },
             {
-              text: "All three servers are control nodes. Lose any one, and its services move to the other two.",
+              text: "All three servers are control nodes. Lose any one, and its services move to the other two, except those that store data on it.",
             },
           ],
         },
@@ -372,7 +376,9 @@ export const coolifyDokployCopy: Record<SiteLocale, CoolifyDokployCopy> = {
               text: "Its container mounts the server's Docker socket.",
               href: dokploy.manual,
             },
-            { text: "No SSH keys, and no cluster access of its own." },
+            {
+              text: "Stores no server SSH keys, and its own account can't read or change projects.",
+            },
           ],
         },
         {

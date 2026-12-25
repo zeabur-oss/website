@@ -255,7 +255,7 @@ const zhTW: LandingCopy = {
       },
       {
         title: "把出錯的原因複製給 AI",
-        body: "服務出錯時按「複製診斷」，原因、最近的事件和當掉前的日誌會一起複製，變數的值也會隱藏，貼進 AI 對話就能接著問。",
+        body: "服務出錯時按「複製診斷」，原因、最近的事件和當掉前的日誌會一起複製，貼進 AI 對話就能接著問。設定裡的變數值會隱藏，但日誌會照原樣複製，貼上前先看一遍。",
         link: "看懂狀態與診斷",
         slug: "cluster/diagnosis",
         main: {
@@ -294,7 +294,7 @@ const zhTW: LandingCopy = {
     },
     {
       title: "主機故障後服務會自動恢復",
-      body: "把三台主機組成叢集後，其中一台斷網或當機約 6 分鐘，上面的服務就會移到另外兩台，節點離線時也會通知你。",
+      body: "把三台主機組成叢集後，其中一台斷網或當機約 6 分鐘，上面的服務就會移到另外兩台，資料存在那台主機上的則要等主機恢復。節點離線時也會通知你。",
       link: "三台主機怎麼組",
       slug: "cluster/nodes",
       page: "high-availability",
@@ -322,7 +322,7 @@ const zhTW: LandingCopy = {
       },
       {
         q: "面板會不會變成攻擊入口？",
-        a: "面板不存主機的 SSH 金鑰，也沒有能讀寫專案的帳號。每個請求都用登入者自己的權限，由 Kubernetes 決定准不准。",
+        a: "面板不存主機的 SSH 金鑰，面板自己的帳號也不能讀寫專案，每個請求都用登入者自己的權限，由 Kubernetes 決定准不准。如果有人控制了面板，就能用當時登入者的身分操作，所以平常請用一般帳號。",
         link: { text: "預設的安全設定", page: "security" },
       },
       {
@@ -541,7 +541,7 @@ const zhCN: LandingCopy = {
       },
       {
         title: "把出错的原因复制给 AI",
-        body: "服务出错时点“复制诊断”，原因、最近的事件和崩溃前的日志会一起复制，变量的值也会隐藏，粘贴到 AI 对话里就能接着问。",
+        body: "服务出错时点“复制诊断”，原因、最近的事件和崩溃前的日志会一起复制，粘贴到 AI 对话里就能接着问。设置里的变量值会隐藏，但日志会原样复制，粘贴前先看一遍。",
         link: "看懂状态与诊断",
         slug: "cluster/diagnosis",
         main: {
@@ -580,7 +580,7 @@ const zhCN: LandingCopy = {
     },
     {
       title: "服务器故障后服务会自动恢复",
-      body: "把三台服务器组成集群后，其中一台断网或宕机约 6 分钟，上面的服务就会迁移到另外两台，节点离线时也会通知你。",
+      body: "把三台服务器组成集群后，其中一台断网或宕机约 6 分钟，上面的服务就会迁移到另外两台，数据存在那台服务器上的则要等服务器恢复。节点离线时也会通知你。",
       link: "三台服务器怎么组",
       slug: "cluster/nodes",
       page: "high-availability",
@@ -608,7 +608,7 @@ const zhCN: LandingCopy = {
       },
       {
         q: "面板会不会变成攻击入口？",
-        a: "面板不保存服务器的 SSH 密钥，也没有能读写项目的账号。每个请求都用登录者自己的权限，由 Kubernetes 决定是否允许。",
+        a: "面板不保存服务器的 SSH 密钥，面板自己的账号也不能读写项目，每个请求都用登录者自己的权限，由 Kubernetes 决定是否允许。如果有人控制了面板，就能以当时登录者的身份操作，所以平时请用普通账号。",
         link: { text: "默认的安全设置", page: "security" },
       },
       {
@@ -837,8 +837,8 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
         },
       },
       {
-        title: "Share redacted failure context with AI",
-        body: "Copy diagnosis bundles the cause, recent events, and pre-crash logs with variable values hidden, ready to paste into your AI chat.",
+        title: "Share failure context with AI",
+        body: "Copy diagnosis bundles the cause, recent events, and pre-crash logs, ready to paste into your AI chat. Variable values in the settings are hidden, but log lines are copied as they are, so read them before you share.",
         link: "How statuses and diagnosis work",
         slug: "cluster/diagnosis",
         main: {
@@ -883,7 +883,7 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
     },
     {
       title: "Automatic recovery when a server fails",
-      body: "Run three servers as one cluster. If one loses its network or crashes, its services move to the other two in about 6 minutes, and you get an alert.",
+      body: "Run three servers as one cluster. If one loses its network or crashes, its services move to the other two in about 6 minutes, except those that store data on that server, which wait for it to return. You also get an alert.",
       link: "Build a three-server cluster",
       slug: "cluster/nodes",
       page: "high-availability",
@@ -920,7 +920,7 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
       },
       {
         q: "Could the dashboard expose my servers?",
-        a: "The dashboard stores no SSH keys and holds no account that can read or write your projects. Every request runs with the signed-in user's own permissions, and Kubernetes decides whether to allow it.",
+        a: "The dashboard stores no server SSH keys, and its own account can't read or change projects. Every request runs with the signed-in user's own permissions, and Kubernetes decides whether to allow it. Someone who takes over the dashboard can act as anyone signed in at the time, so use a regular account for daily work.",
         link: { text: "Security defaults", page: "security" },
       },
       {

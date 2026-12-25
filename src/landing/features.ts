@@ -791,11 +791,17 @@ export const features: Feature[] = [
   {
     group: "team",
     doc: "zeabur/get-started/how-it-works",
-    "zh-TW": ["用你自己的權限", "Zeabur 本身沒有叢集權限，每個請求都由 Kubernetes RBAC 決定。"],
-    "zh-CN": ["用你自己的权限", "Zeabur 本身没有集群权限，每个请求都由 Kubernetes RBAC 决定。"],
+    "zh-TW": [
+      "用你自己的權限",
+      "每個請求都用你的權限，由 Kubernetes RBAC 決定。Zeabur 開源版自己的帳號不能讀寫專案。",
+    ],
+    "zh-CN": [
+      "用你自己的权限",
+      "每个请求都用你的权限，由 Kubernetes RBAC 决定。Zeabur 开源版自己的账号不能读写项目。",
+    ],
     en: [
       "Your own permissions",
-      "Zeabur OSS has no cluster rights. Kubernetes RBAC decides each request.",
+      "Kubernetes RBAC checks each request against your permissions. Zeabur OSS's own account can't read or change projects.",
     ],
   },
   {

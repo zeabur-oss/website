@@ -82,7 +82,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
           body: "等你確認後，才會停掉舊服務、做最後一次資料同步，再由你改 DNS。",
         },
       ],
-      you: "刪掉原本平台上的服務之前，舊的服務都還在，隨時可以切回去。",
+      you: "刪掉原本平台上的服務之前，舊的服務都還在，可以切回去，但切換後寫進新主機的資料要先複製回去。",
     },
     faq: {
       title: "常見問題",
@@ -172,7 +172,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
           body: "等你确认后，才会停掉旧服务并最后同步一次数据，再由你改 DNS。",
         },
       ],
-      you: "删掉原来平台上的服务之前，旧的服务都还在，随时可以切回去。",
+      you: "删掉原来平台上的服务之前，旧的服务都还在，可以切回去，但切换后写入新服务器的数据要先复制回去。",
     },
     faq: {
       title: "常见问题",
@@ -265,7 +265,7 @@ export const fromCloudCopy: Record<SiteLocale, FromCloudCopy> = {
           body: "With your approval, it stops the old services and runs a final data sync so you can update DNS.",
         },
       ],
-      you: "Your old services stay in place until you delete them, so you can switch back.",
+      you: "Your old services stay in place until you delete them, so you can switch back. Copy back any data written to the new server first.",
     },
     faq: {
       title: "Questions",

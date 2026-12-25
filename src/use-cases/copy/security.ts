@@ -40,9 +40,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "面對 ARTEX 這類把找目標、試漏洞、猜密碼都自動化的工具，Zeabur 開源版的預設設定先擋下其中幾招，其餘用可選元件和你的設定補上。",
     },
-    title: "面板不存 SSH 金鑰，",
-    accent: "本身也沒有叢集權限",
-    lead: "每個請求都用你自己的權杖執行，就算 Zeabur 開源版的面板被攻破也控制不了主機，部署的容器預設同樣碰不到主機。",
+    title: "面板不存主機的 SSH 金鑰，",
+    accent: "本身也沒有專案權限",
+    lead: "每個請求都用登入者自己的權限執行，部署的容器預設也碰不到主機。如果有人控制了面板，就能用當時登入者的身分操作，所以平常請用一般帳號，要管理叢集時再登入管理員帳號。",
     stats: [
       {
         value: "2,900",
@@ -81,14 +81,14 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           source: "CVE-2026-34048",
           href: memberShell,
           stop: 1,
-          why: "因為每個請求都帶你自己的權杖，面板本身沒有任何權限，所以只有管理員能開節點的終端機，開發者只能進自己專案的容器。",
+          why: "因為每個請求都帶你自己的權杖，由 Kubernetes 檢查權限，所以只有管理員能開節點的終端機，開發者只能進自己專案的容器。",
         },
         {
           title: "成員看得到面板存的 root SSH 私鑰",
           source: "CVE-2025-64420",
           href: memberKey,
           stop: 1,
-          why: "面板只存登入用的 OAuth 密鑰和變更權杖的金鑰，沒有主機的 SSH 金鑰可拿。",
+          why: "面板不存主機的 SSH 金鑰，成員自然看不到。",
         },
         {
           title: "成員部署一個掛進主機根目錄的容器",
@@ -117,7 +117,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "攻破面板，拿它的權限",
-          "每個請求都帶你自己的權杖，由 Kubernetes 決定你能做什麼。Zeabur 開源版的 ServiceAccount 沒有綁任何角色，面板被攻破，也拿不到你沒有的權限。",
+          "Zeabur 開源版自己的帳號不能讀寫專案，每個請求都帶登入者的權杖，由 Kubernetes 決定准不准。控制面板的人能做的事，取決於當時登入的人有什麼權限，所以平常請用一般帳號。",
           "設計如此",
         ],
         [
@@ -127,7 +127,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "拿下一個服務後到處跑",
-          "每個專案都有網路政策，預設的 ServiceAccount 也不會掛載權杖。",
+          "新專案會加上網路政策，擋下其他專案的連線，預設的 ServiceAccount 也不會掛載權杖。如果叢集裡沒有任何 Namespace 標記為平台元件，就不會加上網路政策。",
           "預設",
         ],
         [
@@ -169,9 +169,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "ARTEX 这类工具把找目标、试漏洞、猜密码自动化。Zeabur 开源版的默认设置先挡住其中几招，其余用可选组件和你的设置补上。",
     },
-    title: "面板不保存 SSH 密钥，",
-    accent: "本身也没有集群权限",
-    lead: "每个请求都用你自己的令牌执行，就算 Zeabur 开源版的面板被攻破也控制不了服务器，部署的容器默认同样碰不到服务器。",
+    title: "面板不保存服务器的 SSH 密钥，",
+    accent: "本身也没有项目权限",
+    lead: "每个请求都用登录者自己的权限执行，部署的容器默认也碰不到服务器。如果有人控制了面板，就能以当时登录者的身份操作，所以平时请用普通账号，要管理集群时再登录管理员账号。",
     stats: [
       {
         value: "2,900",
@@ -210,14 +210,14 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           source: "CVE-2026-34048",
           href: memberShell,
           stop: 1,
-          why: "因为每个请求都带你自己的令牌、面板本身没有任何权限，所以只有管理员能打开节点的终端，开发者只能进入自己项目的容器。",
+          why: "因为每个请求都带你自己的令牌，由 Kubernetes 检查权限，所以只有管理员能打开节点的终端，开发者只能进入自己项目的容器。",
         },
         {
           title: "成员能看到面板保存的 root SSH 私钥",
           source: "CVE-2025-64420",
           href: memberKey,
           stop: 1,
-          why: "面板只保存登录用的 OAuth 密钥和变更令牌的密钥，没有主机的 SSH 密钥可拿。",
+          why: "面板不保存服务器的 SSH 密钥，成员自然看不到。",
         },
         {
           title: "成员部署一个挂载主机根目录的容器",
@@ -246,7 +246,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "攻破面板，拿它的权限",
-          "每个请求都带着你自己的令牌，由 Kubernetes 决定你能做什么。Zeabur 开源版的 ServiceAccount 没有绑定任何角色，面板被攻破，也拿不到你没有的权限。",
+          "Zeabur 开源版自己的账号不能读写项目，每个请求都带着登录者的令牌，由 Kubernetes 决定是否允许。控制面板的人能做什么，取决于当时登录的人有什么权限，所以平时请用普通账号。",
           "设计如此",
         ],
         [
@@ -256,7 +256,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "拿下一个服务后横向移动",
-          "每个项目有网络策略；默认的 ServiceAccount 不挂载令牌。",
+          "新项目会加上网络策略，挡住其他项目的连接，默认的 ServiceAccount 也不挂载令牌。如果集群里没有任何 Namespace 标记为平台组件，就不会加上网络策略。",
           "默认",
         ],
         [
@@ -298,9 +298,9 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
       description:
         "Tools like ARTEX automate finding targets, running exploits, and guessing passwords. Zeabur OSS blocks common attacks by default, with optional components and your own settings covering the rest.",
     },
-    title: "A compromised dashboard",
-    accent: "can't reach your servers",
-    lead: "Every request uses your own token. Zeabur OSS holds no SSH keys or permissions of its own, and deployed containers can't access the host by default.",
+    title: "No server SSH keys,",
+    accent: "no project access of its own",
+    lead: "Every request runs with the signed-in user's own permissions, and deployed containers can't access the host by default. Someone who takes over the dashboard can act as anyone signed in at the time, so use a regular account for daily work and your admin account only to manage the cluster.",
     stats: [
       {
         value: "2,900",
@@ -346,7 +346,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
           source: "CVE-2025-64420",
           href: memberKey,
           stop: 1,
-          why: "Zeabur OSS stores no server SSH keys, only the OAuth client secret for sign-in and the change-token key.",
+          why: "Zeabur OSS stores no server SSH keys, so there are none for members to read.",
         },
         {
           title: "A member deploys a container that mounts the host's root filesystem",
@@ -375,7 +375,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "Breaking into the dashboard for its permissions",
-          "Each request carries your own token, and Kubernetes decides what you can do. Zeabur OSS's ServiceAccount has no role bound, so a compromised dashboard grants no permissions you don't already have.",
+          "Zeabur OSS's own account can't read or change projects. Each request carries the signed-in user's token, and Kubernetes decides whether to allow it. What an attacker can do depends on who is signed in at the time, so use a regular account for daily work.",
           "By design",
         ],
         [
@@ -385,7 +385,7 @@ export const securityCopy: Record<SiteLocale, SecurityCopy> = {
         ],
         [
           "Moving laterally after compromising one service",
-          "Each project has a network policy, and the default ServiceAccount mounts no token.",
+          "New projects get a network policy that blocks connections from other projects, and the default ServiceAccount mounts no token. If no namespace in the cluster is labeled as a platform component, no policy is added.",
           "Default",
         ],
         [
