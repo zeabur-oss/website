@@ -65,5 +65,6 @@ details:
       - A kubeconfig set up as in the guide
 start:
   title: Start from one Ubuntu server
-  sub: With Zeabur OSS there is nothing to install. For standalone use, the guide installs k3s on an Ubuntu server, downloads and verifies Zeabur Identity, and signs you in with a passkey from your computer. On a cluster you already have, run these lines with your cluster-admin kubeconfig.
+  sub: With Zeabur OSS there is nothing to install. For standalone use, the guide installs k3s on an Ubuntu server, downloads and verifies Zeabur Identity, and signs you in with a passkey from your computer.
   cta: Read the getting-started guide
+  other: Install on an existing cluster

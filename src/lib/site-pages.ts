@@ -2,12 +2,7 @@
 // each row is a route under every locale, and has a text file
 // src/content/pages/<locale>/<slug>.yaml for each locale.
 import { getEntry } from "astro:content"
-import {
-  builderExample,
-  catalogExample,
-  identityExample,
-  zeatendCommands,
-} from "../landing/examples.ts"
+import { builderExample, catalogExample, zeatendCommands } from "../landing/examples.ts"
 import { productIcon, productName, type ProductId } from "./products.ts"
 import { releaseTag } from "./releases.ts"
 import { productUrl, type SiteLocale } from "./urls.ts"
@@ -33,6 +28,8 @@ type Start =
   | { kind: "commands"; commands: Record<string, string> }
   /** A file to copy beside the link to the docs. */
   | { kind: "file"; file: string }
+  /** The page's guide, and the docs page `other` for a reader who starts from something else. */
+  | { kind: "guides"; other: string }
   /**
    * The release files whose names start with `files`, and the Homebrew cask that installs them,
    * shown once the tap has it.
@@ -93,7 +90,7 @@ const siteRows: Row[] = [
     docs: "get-started/quickstart",
     group: "components",
     sections: ["steps", "highlights", "screens", "details", "start"],
-    start: { kind: "file", file: identityExample },
+    start: { kind: "guides", other: "get-started/existing-cluster" },
   },
   {
     slug: "builder",

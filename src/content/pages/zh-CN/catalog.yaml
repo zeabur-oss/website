@@ -25,7 +25,7 @@ highlights:
         alt: "部署 Miniflux 的检查页面，列出将创建的机密变量、服务、数据库和域名"
         label: "部署前，先列出会创建什么"
     - title: 版本固定
-      body: 每个模板都固定镜像版本，同一个模板每次装出来都是同一个应用版本。新版模板随 Zeabur 开源版升级提供。
+      body: 每个模板都固定镜像版本，同一个模板每次装出来都是同一个应用版本。模板推出新版后，不用升级 Zeabur 开源版就能使用。
       icon: package
       main:
         id: "cluster-components"

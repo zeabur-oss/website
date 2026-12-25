@@ -38,7 +38,7 @@ const card = (
     id: string
     name: string
     summary: Record<SiteLocale, string>
-    tests: { date: string; memoryMiB: number }[]
+    tests: { date: string; memoryMiB?: number }[]
   },
   extra: string[] = [],
 ): Card => ({

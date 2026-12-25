@@ -17,6 +17,21 @@ const translatedNavSchema = z.array(
   }),
 )
 
+/** What is wrong with the form of docs/nav.yaml and of each docs/<locale>/nav.yaml. */
+function navProblems(snap: Snapshot) {
+  return [...snap.files].flatMap((path) => {
+    const match = /^docs\/(?:([^/]+)\/)?nav\.yaml$/.exec(path)
+    if (!match || (match[1] !== undefined && !isLocaleName(match[1]))) return []
+    const schema = match[1] === undefined ? navSchema : translatedNavSchema
+    try {
+      const nav = schema.safeParse(readYaml(snap, path))
+      return nav.success ? [] : [{ path, message: z.prettifyError(nav.error) }]
+    } catch (error) {
+      return [{ path, message: `does not parse: ${(error as Error).message}` }]
+    }
+  })
+}
+
 export type CheckOptions = {
   /** The same repository at an earlier ref: pages it published need a redirect if they are gone. */
   base?: Snapshot
@@ -26,6 +41,10 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
   const findings: Finding[] = []
   const add: Add = (level, code, file, message, line) =>
     findings.push({ level, code, file, line, message })
+  const navs = navProblems(snap)
+  for (const { path, message } of navs) add("error", "nav-invalid", path, message)
+  // Every other check reads the pages through nav.yaml.
+  if (navs.length) return findings
   const docs = readRepoDocs(snap)
   const published = new Set(docs.pages.map((p) => p.slug))
   const repoFiles: RepoFiles = { files: snap.files, translations: docs.translations, published }
@@ -34,20 +53,13 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
   if (!snap.files.has("docs/nav.yaml")) {
     add("error", "nav-missing", "docs/nav.yaml", "missing: it lists the pages the site publishes")
   } else {
-    const nav = navSchema.safeParse(readYaml(snap, "docs/nav.yaml"))
-    if (!nav.success) add("error", "nav-invalid", "docs/nav.yaml", z.prettifyError(nav.error))
     for (const { slug } of docs.missing)
       add("error", "nav-page-missing", "docs/nav.yaml", `lists ${slug}, which has no file`)
   }
   for (const locale of docs.translations) {
     const path = `docs/${locale}/nav.yaml`
     if (!snap.files.has(path)) continue
-    const nav = translatedNavSchema.safeParse(readYaml(snap, path))
-    if (!nav.success) {
-      add("error", "nav-invalid", path, z.prettifyError(nav.error))
-      continue
-    }
-    for (const entry of nav.data) {
+    for (const entry of translatedNavSchema.parse(readYaml(snap, path))) {
       const group = docs.groups.find((g) => g.group === entry.group)
       if (!group) {
         add("error", "nav-group-unknown", path, `group ${entry.group} is not in docs/nav.yaml`)
@@ -92,7 +104,8 @@ export function checkRepo(snap: Snapshot, options: CheckOptions = {}): Finding[]
         `${from} is a published page; its redirect hides it`,
       )
   }
-  if (options.base) {
+  // A base with a broken nav.yaml published nothing to compare with.
+  if (options.base && !navProblems(options.base).length) {
     for (const page of readRepoDocs(options.base).pages) {
       if (!published.has(page.slug) && !(page.slug in docs.redirects)) {
         add(

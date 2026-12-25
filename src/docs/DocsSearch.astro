@@ -88,6 +88,8 @@ const t = docsCopy[locale]
       input.setAttribute("aria-expanded", String(show))
       if (!show) {
         active = -1
+        // A search still waiting for the index must not open the list again.
+        query = ""
         options().forEach((o) => o.setAttribute("aria-selected", "false"))
         input.removeAttribute("aria-activedescendant")
       }
@@ -159,8 +161,12 @@ const t = docsCopy[locale]
       select(hits.length > 0 ? 0 : -1)
     }
 
-    input.addEventListener("focus", () => void load(root).catch(() => {}))
-    input.addEventListener("input", () => void search().catch(() => open(false)))
+    const update = () => void search().catch(() => open(false))
+    input.addEventListener("focus", () => {
+      if (input.value.trim()) update()
+      else load(root).catch(() => {})
+    })
+    input.addEventListener("input", update)
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault()
@@ -176,7 +182,10 @@ const t = docsCopy[locale]
         if (!list.hidden) {
           e.preventDefault()
           open(false)
-        } else input.value = ""
+        } else {
+          input.value = ""
+          open(false)
+        }
       }
     })
     list.addEventListener("mousemove", (e) => {
@@ -192,9 +201,6 @@ const t = docsCopy[locale]
       { signal: page.signal },
     )
     document.addEventListener("astro:before-swap", () => page.abort(), { once: true })
-    input.addEventListener("focus", () => {
-      if (input.value.trim() && list.childElementCount > 0) open(true)
-    })
   }
 
   // "/" moves to the field when it is on screen, as on GitHub.

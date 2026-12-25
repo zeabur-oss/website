@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content"
 import BlogLayout from "./BlogLayout.astro"
 import Site from "../layouts/Site.astro"
-import { dateFormat, postLocale, postSlug, postsFor, type Post } from "./blog.ts"
+import { dateFormat, isBuilt, postLocale, postSlug, postsFor, type Post } from "./blog.ts"
 import { authors } from "./authors.ts"
 import { blogCopy } from "./copy.ts"
 import { organization } from "../lib/seo.ts"
@@ -23,7 +23,7 @@ const date = dateFormat(locale, "long")
 const { title, description, pubDate, updatedDate, draft } = post.data
 const author = authors[post.data.author]
 const slug = postSlug(post.id)
-const same = new Set((await getCollection("blog")).map((p) => p.id))
+const same = new Set((await getCollection("blog", isBuilt)).map((p) => p.id))
 const languages = locales.filter((l) => same.has(`${l}/${slug}`))
 // A language without this post switches to that language's blog.
 const alternates = Object.fromEntries(

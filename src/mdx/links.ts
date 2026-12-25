@@ -39,9 +39,17 @@ export function githubFileLink(href: string) {
   return { github: group(match), path: group(match, 2), hash: match[3] ?? "" }
 }
 
+/** Manifests under docs/, which the site reads and does not serve. */
+const manifests = /^docs\/([^/]+\/)?(nav|redirects|([a-z]+-)?shots)\.ya?ml$/
+
 /** Files a page may link to on the site: what sync-docs.ts copies to /docs-assets/<repo>/. */
 export function isDocsAsset(path: string) {
-  return path.startsWith("docs/") && !path.startsWith("docs/internal/")
+  return (
+    path.startsWith("docs/") &&
+    !path.startsWith("docs/internal/") &&
+    !path.endsWith(".mdx") &&
+    !manifests.test(path)
+  )
 }
 
 export function slugOfPath(path: string, translations: string[]): string | undefined {

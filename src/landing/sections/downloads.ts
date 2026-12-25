@@ -3,6 +3,8 @@ import { release } from "../../lib/releases.ts"
 import { downloadTable, fileFor, oses, type Arch, type Os } from "../../lib/downloads.ts"
 import type { PageRow, PageText } from "../../lib/site-pages.ts"
 
+export type PageDownloads = Awaited<ReturnType<typeof pageDownloads>>
+
 /** The installers a downloads page offers from its latest release, or undefined for other pages. */
 export async function pageDownloads(row: PageRow, text: PageText) {
   const words = text.download
@@ -24,13 +26,14 @@ export async function pageDownloads(row: PageRow, text: PageText) {
       }),
     ),
   )
+  const table = downloadTable(files)
   return {
     words,
     archName,
     choices,
-    href: files.length > 0 ? "#downloads" : latest.page,
+    href: table.length > 0 ? "#downloads" : latest.page,
     page: latest.page,
-    table: downloadTable(files),
+    table,
     brew: cask && (await hasCask(cask)) ? `brew install --cask ${cask}` : undefined,
   }
 }

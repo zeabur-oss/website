@@ -116,13 +116,18 @@ const { cards, after } = isStart
 
 <script>
   // Copy buttons put their prompt on the clipboard and say so for two seconds.
+  const timers = new WeakMap<HTMLElement, number>()
   document.addEventListener("click", async (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>("button[data-copy]")
     const label = button?.querySelector("span")
     if (!button || !label) return
     await navigator.clipboard.writeText(button.dataset.copy ?? "")
-    const text = label.textContent
+    const text = (button.dataset.label ??= label.textContent ?? "")
     label.textContent = button.dataset.copied ?? ""
-    setTimeout(() => (label.textContent = text), 2000)
+    clearTimeout(timers.get(button))
+    timers.set(
+      button,
+      window.setTimeout(() => (label.textContent = text), 2000),
+    )
   })
 </script>

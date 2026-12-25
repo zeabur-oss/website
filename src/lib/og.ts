@@ -22,7 +22,7 @@ export type Scene =
   /** A screenshot of the product, as a PNG data URI, on a tilted card. */
   | { kind: "shot"; src: string; width: number; height: number }
   /** An agent connected to what it changes, as on the home page: a box with a title and items. */
-  | { kind: "agent"; wire?: string; icon: string; title: string; items: string[] }
+  | { kind: "agent"; icon: string; title: string; items: string[] }
   /** Apps a person can pick, as tiles with their names. */
   | { kind: "apps"; apps: string[] }
   /** The steps of a product page's pipeline, top to bottom. */
@@ -638,7 +638,7 @@ function sceneWords(scene: Scene) {
     case "shot":
       return { bold: "", plain: "" }
     case "agent":
-      return { bold: scene.title, plain: scene.wire ?? "" }
+      return { bold: scene.title, plain: "" }
     case "apps":
       return { bold: scene.apps.join(""), plain: "" }
     case "steps":
@@ -739,28 +739,7 @@ function sceneNode(scene: Scene, font: { bold: string; plain: string }): Node[] 
           },
           icon("asterisk", "#ffffff", 50, "fill"),
         ),
-        h("div", { display: "flex", alignItems: "center", height: 96, marginLeft: 84 }, [
-          h("div", { height: 96, borderLeft: `3px dashed ${line}` }),
-          ...(scene.wire
-            ? [
-                h(
-                  "div",
-                  {
-                    display: "flex",
-                    marginLeft: 18,
-                    padding: "3px 14px",
-                    borderRadius: 999,
-                    background: "rgb(25, 24, 27)",
-                    color: "#ffffff",
-                    fontFamily: font.plain,
-                    fontSize: 22,
-                    transform: "rotate(-6deg)",
-                  },
-                  scene.wire,
-                ),
-              ]
-            : []),
-        ]),
+        h("div", { height: 96, marginLeft: 84, borderLeft: `3px dashed ${line}` }),
         box(
           2,
           [

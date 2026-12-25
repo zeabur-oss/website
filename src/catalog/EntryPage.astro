@@ -35,12 +35,10 @@ interface Props {
   }
   title: string
   actions: { href: string; text: string; icon: string }[]
-  /** Facts after the memory and the CPUs. */
-  glance?: { label: string; value: string }[]
   /** Facts before the licence and the source file, in the technical details. */
   facts: { label: string; value: string }[]
 }
-const { kind, entry: x, title, actions, glance = [], facts } = Astro.props
+const { kind, entry: x, title, actions, facts } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const t = catalogCopy[locale]
 const words = kind === "templates" ? t.template : t.component
@@ -71,7 +69,6 @@ const atGlance = [
         },
       ]),
   ...(cpuNames.length ? [{ label: t.glance.cpu, value: t.glance.cpus(cpuNames) }] : []),
-  ...glance,
 ]
 const host = new URL(x.homepage).host.replace(/^www\./, "")
 const allFacts = [
@@ -204,7 +201,9 @@ const allFacts = [
                   <td class="py-3 pr-4 text-site-muted">
                     <time datetime={run.date}>{run.date}</time>
                   </td>
-                  <td class="py-3 text-right tabular-nums">{run.memoryMiB} MiB</td>
+                  <td class="py-3 text-right tabular-nums">
+                    {run.memoryMiB === undefined ? "–" : `${run.memoryMiB} MiB`}
+                  </td>
                 </tr>
               ))}
             </tbody>

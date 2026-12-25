@@ -1,5 +1,8 @@
 import { expect, test } from "bun:test"
+import { pageDownloads } from "../src/landing/sections/downloads.ts"
 import { detectPlatform, downloadTable, fileFor } from "../src/lib/downloads.ts"
+import { release } from "../src/lib/releases.ts"
+import type { PageRow, PageText } from "../src/lib/site-pages.ts"
 
 test("the table lists only installers, not the update archive or other files of the release", () => {
   const table = downloadTable(
@@ -51,7 +54,9 @@ const chosen = (userAgent: string, hints?: Parameters<typeof detectPlatform>[1])
 }
 
 test("each computer gets the file that installs on it", () => {
-  expect(chosen(ua.mac)).toBe("zeabur-desktop-v0.3.0-darwin-arm64.dmg")
+  expect(chosen(ua.mac, { platform: "macOS", mobile: false, architecture: "arm" })).toBe(
+    "zeabur-desktop-v0.3.0-darwin-arm64.dmg",
+  )
   expect(chosen(ua.windows)).toBe("zeabur-desktop-v0.3.0-windows-amd64-setup.exe")
   expect(chosen(ua.linux)).toBe("zeabur-desktop-v0.3.0-linux-amd64.AppImage")
   expect(chosen(ua.linuxArm)).toBe("zeabur-desktop-v0.3.0-linux-arm64.AppImage")
@@ -67,6 +72,23 @@ test("a computer without a build, or a phone, gets no file", () => {
   ).toBeUndefined()
   expect(chosen(ua.iphone)).toBeUndefined()
   expect(chosen(ua.android)).toBeUndefined()
+})
+
+test("a Mac whose browser does not name its chip gets no file", () => {
+  expect(chosen(ua.mac)).toBeUndefined()
+  expect(chosen(ua.mac, { platform: "macOS", mobile: false })).toBeUndefined()
+})
+
+test("the button goes to the list, or to the release page when the release has no installer", async () => {
+  const words = { button: "Download", for: {}, apple: "Apple silicon" }
+  const href = async (files: string) => {
+    const row = { slug: "desktop", repo: "zeabur", start: { kind: "downloads", files } }
+    return (await pageDownloads(row as PageRow, { download: words } as PageText))?.href
+  }
+  const { files: released, page } = release("zeabur")
+  expect(released.some((f) => f.name.startsWith("zeaburctl-"))).toBe(true)
+  expect(await href("zeaburctl-")).toBe(page)
+  expect(await href("zeabur-desktop-")).toBe("#downloads")
 })
 
 test("the list groups files by system and leaves out ways with no file", () => {

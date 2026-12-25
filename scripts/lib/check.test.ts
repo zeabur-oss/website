@@ -46,6 +46,19 @@ describe("docs-check", () => {
     expect(found).toEqual(["error nav-page-missing docs/nav.yaml"])
   })
 
+  test.each([
+    ["docs/nav.yaml", "- group: start\n  label: Start\n"],
+    ["docs/nav.yaml", "group: start\n"],
+    ["docs/nav.yaml", "- group: [start\n"],
+    ["docs/zh-TW/nav.yaml", "group: start\n"],
+  ])("%s with the wrong form is a finding, not a crash: %j", async (path, text) => {
+    expect(await check({ ...repo, [path]: text })).toEqual([`error nav-invalid ${path}`])
+  })
+
+  test("a pull request may repair nav.yaml of its base", async () => {
+    expect(await check(repo, { ...repo, "docs/nav.yaml": "group: start\n" })).toEqual([])
+  })
+
   test("reserved names", async () => {
     const found = await check({
       "docs/nav.yaml": `- group: images\n  label: I\n  pages: [zh-TW]\n`,

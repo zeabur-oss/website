@@ -17,16 +17,6 @@ export const catalogExample = excerpt(certManager, catalog.files[certManager], {
   release: { name: "cert-manager", keys: ["name", "namespace", "chart", "version"] },
 })
 
-export const identityExample = `export ZEABUR_IDENTITY_ISSUER=https://login.example.com
-zeabur-identityctl crds | kubectl apply --server-side -f -
-zeabur-identityctl manifests --image "$ZEABUR_IDENTITY_IMAGE" \\
-  --serve-arg=--invitations | kubectl apply --server-side -f -
-# Prints kube-apiserver's configuration and how to install it
-# for your distribution:
-zeabur-identityctl kube-config --distro k3s > authn.yaml
-# A one-time link: open it and create your passkey.
-zeabur-identityctl setup-link --username admin`
-
 const zeatendTag = releaseTag("zeatend")
 const zeatendArch = `arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')`
 const zeatendInstall = "sudo install -m 0755 zeatend /usr/local/bin/zeatend"

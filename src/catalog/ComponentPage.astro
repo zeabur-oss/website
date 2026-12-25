@@ -97,16 +97,5 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "cluster/c
         <Pills items={needs} />
       </div>
     )}
-    {usedBy.length > 0 && (
-      <div class="grid gap-3">
-        <h3 class="label text-site-faint">{w.usedBy}</h3>
-        <Pills
-          items={usedBy.map((tpl) => ({
-            text: tpl.name,
-            href: entryUrl(locale, "templates", tpl.id),
-          }))}
-        />
-      </div>
-    )}
   </Section>
 </EntryPage>

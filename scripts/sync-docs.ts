@@ -9,6 +9,7 @@ import { dirname, join } from "node:path"
 import { stringify as toYaml } from "yaml"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
 import { moved, retiredLocales } from "../src/redirects.ts"
+import { isDocsAsset } from "../src/mdx/links.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
 import { llmsTxt } from "./lib/llms.ts"
@@ -52,7 +53,8 @@ export type RepoLinks = {
   github: string
   ref: string
   translations: string[]
-  published: string[]
+  /** The languages each published page is written in, by slug. */
+  published: Record<string, string[]>
   files: string[]
 }
 
@@ -74,8 +76,6 @@ export type SiteNav = Record<string, Record<string, NavGroup[]>>
 const content = join(root, "content")
 const pagesDir = join(root, "src/content/docs")
 const publicDir = join(root, "public")
-/** Manifests under docs/ that are not files a page links to. */
-const manifests = /^docs\/([^/]+\/)?(nav|redirects|([a-z]+-)?shots)\.ya?ml$/
 
 function pagePath(locale: string, repo: string, slug: string) {
   return join(pagesDir, locale === "en" ? "" : locale, "docs", repo, `${slug}.mdx`)
@@ -125,12 +125,7 @@ function copyAssets(snap: Snapshot) {
   const out = join(publicDir, "docs-assets", snap.repo.name)
   rmSync(out, { recursive: true, force: true })
   for (const path of snap.files) {
-    const inDocs =
-      path.startsWith("docs/") &&
-      !path.startsWith("docs/internal/") &&
-      !path.endsWith(".mdx") &&
-      !manifests.test(path)
-    if (!inDocs) continue
+    if (!isDocsAsset(path)) continue
     const from = join(snap.dir, path)
     if (!existsSync(from)) continue
     mkdirSync(dirname(join(out, path)), { recursive: true })
@@ -229,7 +224,9 @@ export async function sync() {
       github: repo.github,
       ref: repo.ref,
       translations: docs.translations,
-      published: docs.pages.map((p) => p.slug),
+      published: Object.fromEntries(
+        docs.pages.map((p) => [p.slug, locales.filter((locale) => p.files[locale])]),
+      ),
       files: [...snap.files],
     }
     copyAssets(snap)
@@ -282,7 +279,7 @@ function writeMarkdown(site: SiteData, links: Record<string, RepoLinks>) {
       {
         files: new Set(repo.files),
         translations: repo.translations,
-        published: new Set(repo.published),
+        published: new Set(Object.keys(repo.published)),
       },
     ]),
   )
