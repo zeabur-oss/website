@@ -179,8 +179,9 @@ body {
         translate: 0 2.5rem;
       }
     }
-    .reveal > :not(ul, ol, dl, script),
-    .reveal > :is(ul, ol, dl) > * {
+    /* A jump measures its target where the animation has it, so that section stays in place. */
+    .reveal:not(:has(:target)) > :not(ul, ol, dl, script),
+    .reveal:not(:has(:target)) > :is(ul, ol, dl) > * {
       /* Longhands: the minifier folds a shorthand and animation-timeline into one invalid shorthand. */
       animation-name: rise-in;
       animation-timing-function: linear;
