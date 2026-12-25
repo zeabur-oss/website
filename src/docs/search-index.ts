@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm"
 import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
-import { productIds, productName, type ProductId } from "../lib/products.ts"
+import { docsName } from "../lib/products.ts"
 import { docsPageData, entryPath } from "./page-data.ts"
 import type { SearchSection } from "./search.ts"
 
@@ -28,10 +28,7 @@ function plain(node: Nodes): string {
 export function pageSections(entry: CollectionEntry<"docs">, headings: MarkdownHeading[]) {
   const { path } = entryPath(entry)
   const { repo, title } = entry.data
-  const product = (productIds as readonly string[]).includes(repo)
-    ? productName[repo as ProductId]
-    : undefined
-  const section = [product, docsPageData(entry).group].filter(Boolean).join(" / ")
+  const section = [docsName(repo), docsPageData(entry).group].filter(Boolean).join(" / ")
   const slugs = headings.filter((h) => h.depth === 2)
 
   const tree = parser.parse(entry.body ?? "") as Root

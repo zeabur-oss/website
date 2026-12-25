@@ -6,7 +6,14 @@ import { basename, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { checkRepo } from "./lib/check.ts"
 import type { Finding } from "./lib/findings.ts"
-import { fromDirectory, fromRevision, latest, snapshot, type Snapshot } from "./lib/repos.ts"
+import {
+  fromDirectory,
+  fromRevision,
+  guides,
+  latest,
+  snapshot,
+  type Snapshot,
+} from "./lib/repos.ts"
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -22,7 +29,8 @@ if (target !== undefined) {
   const base = values.base ? await fromRevision(dir, values.base, name) : undefined
   targets.push({ snap, base })
 } else {
-  for (const { repo } of await latest()) targets.push({ snap: await snapshot(repo) })
+  const repos = [...(await latest()).map((l) => l.repo), ...(await guides())]
+  for (const repo of repos) targets.push({ snap: await snapshot(repo) })
 }
 
 const order: Finding["level"][] = ["error", "warning"]
