@@ -2,6 +2,7 @@
 title: Zeabur 開源專案：用更安全的做法，延續熟悉的部署體驗
 description: 我們把四年開發與維運部署平台的經驗，結合對安全性與使用體驗的研究，重新實作成一個開源、可以自行架設的 Zeabur。
 pubDate: 2026-10-28
+updatedDate: 2026-12-25
 author: pan93412
 ---
 
@@ -23,7 +24,7 @@ Zeabur 2.0 的改造很早就開始了。1.0 會把每個服務的設定存在�
 
 接著是權限。使用者按下「重新啟動」或打開一份設定時，平台要用誰的身分執行？我們研究讓 Kubernetes 直接驗證登入者身分，再依同一套權限規則決定能不能操作，後來登入這部分越做越完整，拆成了一個可以獨立使用的專案，也就是現在的 [Zeabur Identity](https://github.com/zeabur-oss/identity)。
 
-把通行密鑰登入、短效權杖和 Kubernetes 授權接起來，是開發過程裡很令人興奮的一步：每個人用自己的帳號登入，能做什麼由 Kubernetes RBAC 決定；管理員有專用帳號，只能用通行密鑰登入，權杖 5 分鐘到期。這套流程也能接到 kubectl 和其他支援 OpenID Connect 的工具，讓團隊成員各自登入，減少共用長期管理員認證資訊的需要。
+把通行密鑰登入、短效權杖和 Kubernetes 授權接起來，是開發過程裡很令人興奮的一步：每個人用自己的帳號登入，能做什麼由 Kubernetes RBAC 決定；管理員有專用帳號，預設要用通行密鑰或其他雙重驗證方式登入，權杖 5 分鐘到期。這套流程也能接到 kubectl 和其他支援 OpenID Connect 的工具，讓團隊成員各自登入，減少共用長期管理員認證資訊的需要。
 
 ![「專案」頁的「其他 Namespace」列出叢集裡還不是專案的 Namespace](/blog/rebuilding-zeabur/zh-TW/existing-namespaces.avif)
 
