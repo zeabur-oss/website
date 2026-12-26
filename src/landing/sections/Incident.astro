@@ -193,7 +193,7 @@ const log = Array.from({ length: 10 }, (_, n) => logLine("failing", n))
       draw()
       if (++ticks % READINGS_PER_LOG_LINE === 0) write()
     }
-    new IntersectionObserver(
+    const observer = new IntersectionObserver(
       ([entry]) => {
         clearInterval(running)
         if (!entry?.isIntersecting) return
@@ -203,8 +203,21 @@ const log = Array.from({ length: 10 }, (_, n) => logLine("failing", n))
         replay()
       },
       { threshold: 0.25 },
-    ).observe(root)
+    )
+    observer.observe(root)
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        observer.disconnect()
+        clearInterval(running)
+        clearTimeout(timer)
+      },
+      { once: true },
+    )
   }
 
-  document.querySelectorAll<HTMLElement>(".incident").forEach(start)
+  // Runs on each page the client router shows, not only the first.
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>(".incident").forEach(start)
+  })
 </script>
