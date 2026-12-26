@@ -1,0 +1,210 @@
+---
+// A new version of a service fails, and four cards show it together until the visitor rolls back.
+// Without JavaScript or motion, it shows the failure as a still picture.
+import "../incident.css"
+import Icon from "../../components/Icon.astro"
+import { siteLocale } from "../../lib/urls.ts"
+import SectionHead from "../blocks/SectionHead.astro"
+import { incidentCopy, logLine, Memory } from "../incident.ts"
+import type { SectionProps } from "./section.ts"
+
+type Props = SectionProps
+const t = incidentCopy[siteLocale(Astro.currentLocale)]
+const memory = new Memory()
+memory.advance("failing", 52)
+const { line, area } = memory.paths()
+const log = Array.from({ length: 10 }, (_, n) => logLine("failing", n))
+---
+
+<section class="wrap uc-section reveal" aria-labelledby="incident">
+  <SectionHead id="incident" title={t.title} />
+  <div
+    class="incident"
+    data-stage="failing"
+    data-next={JSON.stringify(t.versions.next)}
+    data-current={JSON.stringify(t.versions.current)}
+  >
+    <article class="incident-card incident-usage">
+      <h3>{t.usage.title}</h3>
+      <p>{t.usage.body}</p>
+      <div class="incident-number">
+        <span data-memory>{memory.latest}</span>
+        <small>{t.usage.unit}</small>
+      </div>
+      <div class="incident-plot">
+        <span>{t.usage.limit}</span>
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label={t.usage.chart}>
+          <path class="incident-area" d={area}></path>
+          <line class="incident-limit" x1="0" x2="600" y1="22" y2="22"></line>
+          <path class="incident-line" d={line}></path>
+        </svg>
+      </div>
+    </article>
+    <article class="incident-card incident-alert">
+      <h3>{t.alert.title}</h3>
+      <p>{t.alert.body}</p>
+      <div class="incident-slot">
+        <div class="incident-note">
+          <i>
+            <Icon name="notification" weight="fill" />
+          </i>
+          <b>{t.alert.subject}</b>
+          <p>{t.alert.text}</p>
+          <small>{t.alert.sent}</small>
+        </div>
+        <p class="incident-none">{t.alert.none}</p>
+      </div>
+    </article>
+    <article class="incident-card incident-logs">
+      <h3>{t.logs.title}</h3>
+      <p>{t.logs.body}</p>
+      <div class="incident-panel incident-log" aria-hidden="true">
+        {log.map(([level, text]) => (
+          <p data-level={level}>
+            <b>{level}</b>
+            {text}
+          </p>
+        ))}
+      </div>
+    </article>
+    <article class="incident-card incident-versions">
+      <h3>{t.versions.title}</h3>
+      <p>{t.versions.body}</p>
+      <ul class="incident-panel">
+        <li data-version="next">
+          <strong>1.4.2</strong>
+          <span>{t.versions.next.failing}</span>
+        </li>
+        <li data-version="current">
+          <strong>1.4.1</strong>
+          <span>{t.versions.current.failing}</span>
+          <button type="button" class="button primary" data-again={t.versions.again} hidden>
+            {t.versions.rollBack}
+          </button>
+        </li>
+        <li>
+          <strong>1.3.9</strong>
+          <span>{t.versions.older}</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { logLine, Memory, type Stage } from "../incident.ts"
+
+  const READING_MS = 90
+  const READINGS_PER_LOG_LINE = 7
+  /** How long the healthy version shows before the new one is deployed. */
+  const HEALTHY_MS = 1800
+  const LOG_LINES = 10
+
+  function start(root: HTMLElement) {
+    const find = <T extends Element>(selector: string) => {
+      const found = root.querySelector<T>(selector)
+      if (!found) throw new Error(`no ${selector} in the incident`)
+      return found
+    }
+    const number = find<HTMLElement>("[data-memory]")
+    const line = find<SVGPathElement>(".incident-line")
+    const area = find<SVGPathElement>(".incident-area")
+    const log = find<HTMLElement>(".incident-log")
+    const versions = find<HTMLElement>(".incident-versions ul")
+    const next = find<HTMLElement>("[data-version=next] span")
+    const current = find<HTMLElement>("[data-version=current] span")
+    const button = find<HTMLButtonElement>("button")
+    const says = {
+      next: JSON.parse(root.dataset.next ?? "{}") as Record<Stage, string>,
+      current: JSON.parse(root.dataset.current ?? "{}") as Record<Stage, string>,
+      rollBack: button.textContent?.trim() ?? "",
+      again: button.dataset.again ?? "",
+    }
+    const still = matchMedia("(prefers-reduced-motion: reduce)")
+    const memory = new Memory()
+    let stage: Stage = "ok"
+    let lines = 0
+
+    const draw = () => {
+      const paths = memory.paths()
+      line.setAttribute("d", paths.line)
+      area.setAttribute("d", paths.area)
+      number.textContent = String(memory.latest)
+    }
+    const write = () => {
+      const [level, text] = logLine(stage, lines++)
+      const row = document.createElement("p")
+      const name = document.createElement("b")
+      row.dataset.level = level
+      name.textContent = level
+      row.append(name, " ", text)
+      log.append(row)
+      while (log.children.length > LOG_LINES) log.firstElementChild?.remove()
+    }
+    const show = (to: Stage) => {
+      stage = to
+      root.dataset.stage = to
+      next.textContent = says.next[to]
+      current.textContent = says.current[to]
+      // Kept in place while hidden, so the row does not move.
+      button.style.visibility = to === "ok" ? "hidden" : ""
+      button.classList.toggle("primary", to === "failing")
+      button.textContent = to === "restored" ? says.again : says.rollBack
+    }
+    /** Shows a stage as it looks after a while. */
+    const settle = (to: Stage) => {
+      show(to)
+      memory.advance(to, to === "failing" ? 52 : 38)
+      for (let i = 0; i < LOG_LINES; i++) write()
+      draw()
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const replay = () => {
+      show("ok")
+      clearTimeout(timer)
+      timer = setTimeout(() => show("failing"), HEALTHY_MS)
+    }
+
+    button.hidden = false
+    button.addEventListener("click", () => {
+      // Announces the new state only after the visitor asked for it.
+      versions.setAttribute("aria-live", "polite")
+      const failing = stage === "failing"
+      if (still.matches) settle(failing ? "restored" : "failing")
+      else if (failing) show("restored")
+      else {
+        replay()
+      }
+    })
+
+    if (still.matches) {
+      settle("failing")
+      return
+    }
+    show("ok")
+    for (let i = 0; i < LOG_LINES; i++) write()
+    draw()
+
+    let ticks = 0
+    let running: ReturnType<typeof setInterval> | undefined
+    let seen = false
+    const tick = () => {
+      memory.advance(stage)
+      draw()
+      if (++ticks % READINGS_PER_LOG_LINE === 0) write()
+    }
+    new IntersectionObserver(
+      ([entry]) => {
+        clearInterval(running)
+        if (!entry?.isIntersecting) return
+        running = setInterval(tick, READING_MS)
+        if (seen) return
+        seen = true
+        replay()
+      },
+      { threshold: 0.25 },
+    ).observe(root)
+  }
+
+  document.querySelectorAll<HTMLElement>(".incident").forEach(start)
+</script>

@@ -59,3 +59,15 @@ export function anyShot(locale: string, id: string): ShotImage {
   if (from === "desktop") return desktopShot(locale, name)
   throw new Error(`unknown screenshot source in ${id}`)
 }
+
+/** The part of a screenshot that a case shows, in CSS pixels of the screenshot. */
+export const caseCrops: Partial<Record<string, { x: number; y: number; w: number; h: number }>> = {
+  "service-networking": { x: 136, y: 180, w: 992, h: 414 },
+  database: { x: 96, y: 472, w: 1072, h: 410 },
+  diagnosis: { x: 136, y: 184, w: 992, h: 436 },
+  "service-problem": { x: 136, y: 184, w: 992, h: 436 },
+  cluster: { x: 40, y: 168, w: 1184, h: 426 },
+  "project-services": { x: 40, y: 556, w: 850, h: 428 },
+  "service-compute": { x: 0, y: 0, w: 1008, h: 472 },
+  "cluster-nodes": { x: 0, y: 46, w: 1200, h: 520 },
+}

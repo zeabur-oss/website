@@ -15,7 +15,7 @@ export type NavGroup = "manage" | "install" | "components"
  */
 export type Section =
   /** Zeabur's jobs, each beside its screenshot. */
-  "chapters" | "steps" | "highlights" | "features" | "screens" | "details" | "start"
+  "chapters" | "steps" | "highlights" | "incident" | "screens" | "details" | "start"
 
 /** What the start section offers. */
 type Start =
@@ -62,7 +62,7 @@ const siteRows: Row[] = [
     slug: "zeabur",
     repo: "zeabur",
     group: "manage",
-    sections: ["chapters", "highlights", "steps", "features", "details", "start"],
+    sections: ["chapters", "highlights", "steps", "incident", "details", "start"],
     start: { kind: "ways" },
   },
   {

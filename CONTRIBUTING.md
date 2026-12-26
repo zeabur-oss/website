@@ -130,7 +130,7 @@ text of their own.
 | The home page                                                                    | `src/landing/copy.ts`                                         |
 | Product page words not in the product's docs: screenshot captions, ways to start | `src/landing/product-copy.ts`                                 |
 | The agent page                                                                   | `src/landing/agent-copy.ts`                                   |
-| The features of Zeabur OSS on its page, beside their ids and screenshots         | `src/landing/features.ts`                                     |
+| The jobs of Zeabur OSS on its page, beside their screenshots                     | `src/landing/chapters.ts`                                     |
 | The catalog pages                                                                | `src/catalog/copy.ts`                                         |
 | The blog's own words                                                             | `src/blog/copy.ts`                                            |
 | Words on more than one page: header, footer, product list, section labels        | `src/lib/chrome.ts`                                           |

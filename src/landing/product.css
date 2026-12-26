@@ -62,12 +62,6 @@
   object-fit: contain;
   background: var(--site-card);
 }
-/* Tall screens such as a sign-in page get a narrower card. */
-@media (min-width: 1024px) {
-  .case-detail.whole {
-    width: 30%;
-  }
-}
 /* A prompt sits under its text, not beside it. */
 .case.case-prompt {
   grid-template-columns: minmax(0, 1fr);

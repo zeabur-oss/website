@@ -1,6 +1,7 @@
 ---
-// A section's heading: a first line, a second line in the accent colour, and a lead.
+// A section's heading: a first line (`\n` breaks it), a second line in the accent colour, and a lead.
 import HeadingText from "../../components/HeadingText.astro"
+import Lines from "../Lines.astro"
 
 interface Props {
   id: string
@@ -13,7 +14,7 @@ const { id, title, accent, lead } = Astro.props
 
 <header class="pp-head">
   <h2 id={id} class="heavy">
-    <HeadingText text={title} />
+    <Lines text={title} />
     {accent && (
       <span class="block text-site-accent">
         <HeadingText text={accent} />

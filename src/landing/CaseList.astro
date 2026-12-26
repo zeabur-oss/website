@@ -8,10 +8,10 @@ import codex from "./ai-tools/codex.svg?raw"
 import grok from "./ai-tools/grok.svg?raw"
 import nuphos from "./ai-tools/nuphos.png"
 import AiChat from "./AiChat.astro"
+import CaseShot from "./CaseShot.astro"
 import { chats } from "./ai-chat.ts"
 import { landingCopy, type Case } from "./copy.ts"
 import PromptToggle from "./PromptToggle.astro"
-import { shot } from "./shots.ts"
 
 interface Props {
   list: Case[]
@@ -37,8 +37,6 @@ const tools = [
 ---
 
 {list.map((x) => {
-  const main = x.main && shot(locale, x.main.id)
-  const detail = shot(locale, x.detail.id)
   const [icon, tile] = icons[x.page ?? x.slug] ?? ["arrow_right", "#6300FF"]
   const href = x.page ? useCaseUrl(locale, x.page) : docsUrl(locale, "zeabur", x.slug)
   return (
@@ -98,27 +96,11 @@ const tools = [
             <Icon name={icon} weight="fill" />
           </span>
         )}
-        {main && x.main ? (
-          <img
-            class="case-main"
-            src={main.src}
-            alt={x.main.alt}
-            width={main.width / 2}
-            height={main.height / 2}
-            loading="lazy"
-          />
+        {x.main ? (
+          <CaseShot id={x.main.id} alt={x.main.alt} />
         ) : (
           <AiChat chat={chats[locale]} class="case-main" />
         )}
-        <div class="case-detail">
-          <img
-            src={detail.src}
-            alt={x.detail.alt}
-            width={detail.width / 2}
-            height={detail.height / 2}
-            loading="lazy"
-          />
-        </div>
       </div>
     </article>
   )

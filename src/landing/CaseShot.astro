@@ -1,0 +1,35 @@
+---
+// The screenshot of a case. On a narrow screen it shows the left part, so its text stays readable.
+import { siteLocale } from "../lib/urls.ts"
+import { anyShot, caseCrops } from "./shots.ts"
+
+interface Props {
+  id: string
+  alt: string
+}
+const { id, alt } = Astro.props
+const image = anyShot(siteLocale(Astro.currentLocale), id)
+const width = image.width / 2
+const height = image.height / 2
+const crop = caseCrops[id]
+// Terminal screens are shown whole.
+const whole = id.includes(":")
+---
+
+{crop ? (
+  <div
+    class="case-main case-crop"
+    style={`--x:${crop.x};--y:${crop.y};--w:${crop.w};--h:${crop.h};--image:${width}`}
+  >
+    <img src={image.src} {alt} {width} {height} loading="lazy" />
+  </div>
+) : (
+  <img
+    class:list={["case-main", whole && "whole"]}
+    src={image.src}
+    {alt}
+    {width}
+    {height}
+    loading="lazy"
+  />
+)}
