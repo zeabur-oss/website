@@ -46,8 +46,8 @@ const crops: Record<
 > = {
   "git-github": { fit: "bleed", x: 48, y: 244, w: 1344, h: 744, max: 0.42 },
   "template-list": { fit: "inset", x: 80, y: 232, w: 1280, h: 668 },
-  "domain-cert": { fit: "bleed", x: 48, y: 48, w: 1344, h: 535 },
-  "service-problem": { fit: "inset", x: 288, y: 376, w: 1952, h: 862 },
+  "domain-cert": { fit: "bleed", x: 48, y: 48, w: 1344, h: 744 },
+  "service-problem": { fit: "inset", x: 288, y: 376, w: 1952, h: 733 },
   "members-list": { fit: "inset", x: 100, y: 250, w: 1470, h: 552 },
   "rollback-review": { fit: "inset", x: 48, y: 48, w: 1536, h: 716 },
 }
@@ -325,7 +325,7 @@ const crops: Record<
                 {m.soon ? (
                   <span class="soon">{c.nav.soon}</span>
                 ) : (
-                  <span class="label">{m.status}</span>
+                  <span class="label normal-case">{m.status}</span>
                 )}
               </span>
             </Row>

@@ -50,6 +50,10 @@
 .pp-hero + .uc-section {
   border-top: 0;
 }
+/* The hero already ends with a full section gap. */
+.pp-hero + :is(.cases, .uc-section) {
+  padding-top: 0;
+}
 
 /* Terminal screens show whole. */
 .case-main.whole {

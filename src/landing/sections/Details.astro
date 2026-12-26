@@ -29,7 +29,7 @@ const { row, text: t } = Astro.props
             {cells.map((cell, i) => (
               <td
                 class={cn(
-                  "border-b border-site-line py-3.5 pr-4 align-top leading-[1.55] text-site-muted",
+                  "border-b border-site-line py-3.5 pr-4 align-baseline leading-[1.55] text-site-muted",
                   i === 0 && "text-site-text",
                   i === 0 && (row.monoNames ? "type-mono" : "font-medium"),
                 )}
