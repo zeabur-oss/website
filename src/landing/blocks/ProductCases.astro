@@ -1,18 +1,16 @@
 ---
-// Items beside their pictures, on alternating sides: a screenshot with a detail over it, or a
-// prompt to copy.
+// Items beside their pictures, on alternating sides: a screenshot or a prompt to copy.
 import HeadingText from "../../components/HeadingText.astro"
 import Icon from "../../components/Icon.astro"
 import { docsUrl, markdownPath, siteLocale, siteOrigin } from "../../lib/urls.ts"
+import CaseShot from "../CaseShot.astro"
 import PromptToggle from "../PromptToggle.astro"
-import { anyShot } from "../shots.ts"
 
 type CaseItem = {
   title: string
   body: string
   icon?: string
   main?: { id: string; alt: string }
-  detail?: { id: string; alt: string; label: string }
   prompt?: { text: string; note?: string }
   link?: { href: string; text: string }
 }
@@ -24,8 +22,6 @@ interface Props {
 const { id, items } = Astro.props
 const locale = siteLocale(Astro.currentLocale)
 const tiles = ["#6300FF", "#EE430E", "#326CE5"]
-// Terminal screens are shown whole, not cropped.
-const whole = (shotId: string) => shotId.includes(":")
 const withDocs = (text: string) =>
   text.replace(
     /\{docs:([\w-]+)\/([\w/-]+)\}/g,
@@ -33,65 +29,42 @@ const withDocs = (text: string) =>
   )
 ---
 
-{items.map((x, i) => {
-  const main = x.main && anyShot(locale, x.main.id)
-  const detail = x.detail && anyShot(locale, x.detail.id)
-  return (
-    <article class:list={["case", x.prompt && !main && "case-prompt"]}>
-      <div class="case-text">
-        <h3 class="heavy">
-          <HeadingText text={x.title} />
-        </h3>
-        <p class="body mt-4">
-          <HeadingText text={x.body} />
-        </p>
-        {x.link && (
-          <a href={x.link.href} class="more mt-6">
-            {x.link.text}
-            <Icon name="arrow_right" class="go" />
-          </a>
+{items.map((x, i) => (
+  <article class:list={["case", x.prompt && !x.main && "case-prompt"]}>
+    <div class="case-text">
+      <h3 class="heavy">
+        <HeadingText text={x.title} />
+      </h3>
+      <p class="body mt-4">
+        <HeadingText text={x.body} />
+      </p>
+      {x.link && (
+        <a href={x.link.href} class="more mt-6">
+          {x.link.text}
+          <Icon name="arrow_right" class="go" />
+        </a>
+      )}
+    </div>
+    {x.main ? (
+      <div class="case-shots">
+        {x.icon && (
+          <span class="case-icon" style={`background:${tiles[i % tiles.length]}`}>
+            <Icon name={x.icon} weight="fill" />
+          </span>
         )}
+        <CaseShot id={x.main.id} alt={x.main.alt} />
       </div>
-      {main && x.main ? (
-        <div class="case-shots">
-          {x.icon && (
-            <span class="case-icon" style={`background:${tiles[i % tiles.length]}`}>
-              <Icon name={x.icon} weight="fill" />
-            </span>
-          )}
-          <img
-            class:list={["case-main", whole(x.main.id) && "whole"]}
-            src={main.src}
-            alt={x.main.alt}
-            width={main.width / 2}
-            height={main.height / 2}
-            loading="lazy"
-          />
-          {detail && x.detail && (
-            <figure class:list={["case-detail", whole(x.detail.id) && "whole"]}>
-              <figcaption>{x.detail.label}</figcaption>
-              <img
-                src={detail.src}
-                alt={x.detail.alt}
-                width={detail.width / 2}
-                height={detail.height / 2}
-                loading="lazy"
-              />
-            </figure>
+    ) : (
+      x.prompt && (
+        <div class="uc-prompt">
+          <PromptToggle id={`${id}-prompt-${i + 1}`} text={withDocs(x.prompt.text)} />
+          {x.prompt.note && (
+            <p class="mt-3 text-sm text-site-faint">
+              <HeadingText text={x.prompt.note} />
+            </p>
           )}
         </div>
-      ) : (
-        x.prompt && (
-          <div class="uc-prompt">
-            <PromptToggle id={`${id}-prompt-${i + 1}`} text={withDocs(x.prompt.text)} />
-            {x.prompt.note && (
-              <p class="mt-3 text-sm text-site-faint">
-                <HeadingText text={x.prompt.note} />
-              </p>
-            )}
-          </div>
-        )
-      )}
-    </article>
-  )
-})}
+      )
+    )}
+  </article>
+))}

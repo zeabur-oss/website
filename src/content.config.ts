@@ -46,7 +46,6 @@ const item = {
   /** A screenshot id for `anyShot` in src/landing/shots.ts, and what it shows. */
   main: z.object({ id: z.string(), alt: text }).optional(),
   /** A smaller screenshot over the main one, with a label above it. */
-  detail: z.object({ id: z.string(), alt: text, label: text }).optional(),
   /** A sentence to paste into an AI tool; `{docs:<repo>/<slug>}` becomes the page's Markdown URL. */
   prompt: z.object({ text, note: text.optional() }).optional(),
 }

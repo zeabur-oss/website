@@ -22,7 +22,6 @@ export type Case = {
   prompt?: string
   /** Omitted for the AI case, which shows a chat instead. */
   main?: Shot
-  detail: Shot
 }
 
 type IntroCell = Shot & {
@@ -248,10 +247,6 @@ const zhTW: LandingCopy = {
         link: "讓 AI 用你的身分登入",
         slug: "deploy/from-outside",
         page: "ai",
-        detail: {
-          id: "release-compare",
-          alt: "部署紀錄比較兩個版本，映像檔從 1.3.9 換成 1.4.2",
-        },
       },
       {
         title: "把出錯的原因複製給 AI",
@@ -261,10 +256,6 @@ const zhTW: LandingCopy = {
         main: {
           id: "service-problem",
           alt: "worker 反覆崩潰，服務概覽提供日誌、終端機和複製診斷的按鈕",
-        },
-        detail: {
-          id: "home-problems",
-          alt: "首頁列出問題，依原因分組",
         },
       },
     ],
@@ -278,7 +269,6 @@ const zhTW: LandingCopy = {
       slug: "cluster/members",
       page: "small-team",
       main: { id: "project-services", alt: "shop 專案的服務清單：狀態、副本、用量和網域" },
-      detail: { id: "backup-list", alt: "備份紀錄列出每次備份的狀態、項目數和保留期限" },
     },
     {
       title: "更新時網站不中斷",
@@ -287,10 +277,6 @@ const zhTW: LandingCopy = {
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "web 的運算資源設定：副本數是 2" },
-      detail: {
-        id: "restart-review",
-        alt: "重新啟動 web 的檢查畫面：2 個副本會逐一替換，服務不會中斷",
-      },
     },
     {
       title: "主機故障後服務會自動恢復",
@@ -299,7 +285,6 @@ const zhTW: LandingCopy = {
       slug: "cluster/nodes",
       page: "high-availability",
       main: { id: "cluster-nodes", alt: "叢集的節點清單：每台主機的狀態、記憶體和磁碟用量" },
-      detail: { id: "notify-channel-add", alt: "新增通知管道：送到 Slack，勾選三種事件" },
     },
     {
       title: "找出現有叢集的 Pod 為什麼起不來",
@@ -309,7 +294,6 @@ const zhTW: LandingCopy = {
       slug: "install/existing-cluster",
       page: "existing-cluster",
       main: { id: "service-problem", alt: "worker 反覆崩潰，服務概覽寫出原因和處理方式" },
-      detail: { id: "change-review", alt: "儲存 web 的變更：列出 YAML 的前後差異" },
     },
   ],
   faq: {
@@ -534,10 +518,6 @@ const zhCN: LandingCopy = {
         link: "让 AI 用你的身份登录",
         slug: "deploy/from-outside",
         page: "ai",
-        detail: {
-          id: "release-compare",
-          alt: "部署记录比较两个版本，镜像从 1.3.9 换成 1.4.2",
-        },
       },
       {
         title: "把出错的原因复制给 AI",
@@ -547,10 +527,6 @@ const zhCN: LandingCopy = {
         main: {
           id: "service-problem",
           alt: "worker 反复崩溃，服务概览提供日志、终端和复制诊断按钮",
-        },
-        detail: {
-          id: "home-problems",
-          alt: "首页列出问题，按原因分组",
         },
       },
     ],
@@ -564,7 +540,6 @@ const zhCN: LandingCopy = {
       slug: "cluster/members",
       page: "small-team",
       main: { id: "project-services", alt: "shop 项目的服务列表：状态、副本、用量和域名" },
-      detail: { id: "backup-list", alt: "备份记录列出每次备份的状态、条目数和保留期限" },
     },
     {
       title: "更新时网站不中断",
@@ -573,10 +548,6 @@ const zhCN: LandingCopy = {
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "web 的计算资源设置：副本数是 2" },
-      detail: {
-        id: "restart-review",
-        alt: "重新启动 web 的检查画面：2 个副本会逐一替换，服务不会中断",
-      },
     },
     {
       title: "服务器故障后服务会自动恢复",
@@ -585,7 +556,6 @@ const zhCN: LandingCopy = {
       slug: "cluster/nodes",
       page: "high-availability",
       main: { id: "cluster-nodes", alt: "集群的节点列表：每台服务器的状态、内存和磁盘用量" },
-      detail: { id: "notify-channel-add", alt: "添加通知渠道：发到 Slack，勾选三种事件" },
     },
     {
       title: "找出现有集群的 Pod 为什么起不来",
@@ -595,7 +565,6 @@ const zhCN: LandingCopy = {
       slug: "install/existing-cluster",
       page: "existing-cluster",
       main: { id: "service-problem", alt: "worker 反复崩溃，服务概览写出原因和处理方式" },
-      detail: { id: "change-review", alt: "保存 web 的更改：列出 YAML 的前后差异" },
     },
   ],
   faq: {
@@ -831,10 +800,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
         link: "Let AI sign in as you",
         slug: "deploy/from-outside",
         page: "ai",
-        detail: {
-          id: "release-compare",
-          alt: "Two releases compared in the deploy history: the image changes from 1.3.9 to 1.4.2",
-        },
       },
       {
         title: "Share failure context with AI",
@@ -844,10 +809,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
         main: {
           id: "service-problem",
           alt: "The worker service keeps crashing. Its overview offers logs, a terminal and Copy diagnosis",
-        },
-        detail: {
-          id: "home-problems",
-          alt: "Problems on Home, grouped by cause",
         },
       },
     ],
@@ -864,10 +825,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
         id: "project-services",
         alt: "Services in the shop project with their status, replicas, usage and domains",
       },
-      detail: {
-        id: "backup-list",
-        alt: "Backup history with each backup's status, item count and retention date",
-      },
     },
     {
       title: "Updates without downtime",
@@ -876,10 +833,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
       slug: "configure/service-settings",
       page: "coolify-dokploy",
       main: { id: "service-compute", alt: "Compute settings for web, with 2 replicas" },
-      detail: {
-        id: "restart-review",
-        alt: "Review before restarting web: its two replicas are replaced one at a time and the service stays available",
-      },
     },
     {
       title: "Automatic recovery when a server fails",
@@ -890,10 +843,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
       main: {
         id: "cluster-nodes",
         alt: "The cluster's nodes: each server's status, memory and disk use",
-      },
-      detail: {
-        id: "notify-channel-add",
-        alt: "Add a notification channel: send three selected events to Slack",
       },
     },
     {
@@ -907,7 +856,6 @@ Before each change, tell me what you will do and wait for my OK. Give me the lin
         id: "service-problem",
         alt: "worker is crash-looping; the overview shows the cause and the fix",
       },
-      detail: { id: "change-review", alt: "Saving changes to web, with the YAML diff" },
     },
   ],
   faq: {
