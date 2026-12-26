@@ -89,7 +89,6 @@
   }
 }
 .blog-index > li:first-child .blog-card {
-  padding: 1.5rem;
   background: var(--violet);
   box-shadow: none;
   color: #fff;

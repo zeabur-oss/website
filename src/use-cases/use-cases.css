@@ -72,7 +72,7 @@
 }
 .uc-card {
   padding: 1.75rem;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background: var(--site-card);
   box-shadow: 0 0 0 1px var(--site-line);
 }
@@ -238,9 +238,10 @@
   overflow: hidden;
   padding: clamp(1.5rem, 1rem + 2vw, 3rem);
   padding-bottom: 0;
+  /* A border, not an inset shadow: the picture would cover a shadow where it runs off the edge. */
+  border: 1px solid var(--site-line);
   border-radius: 1.25rem;
   background: var(--site-card);
-  box-shadow: inset 0 0 0 1px var(--site-line);
 }
 .uc-plate h2 {
   font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
@@ -488,9 +489,18 @@
 
 /* ---------- tables ---------- */
 
+/* --hang is how far a row's tint reaches past the text on each side. The box is that much wider
+   too, so the tint isn't cut off when the table scrolls. */
 .uc-table {
-  margin-top: 2.5rem;
+  --hang: 0.75rem;
+  margin: 2.5rem calc(var(--hang) * -1) 0;
+  padding-inline: var(--hang);
   overflow-x: auto;
+}
+@media (min-width: 64rem) {
+  .uc-table {
+    --hang: 1.25rem;
+  }
 }
 .uc-table table {
   width: 100%;
@@ -511,6 +521,10 @@
 .uc-table td {
   color: var(--site-muted);
 }
+:lang(zh) :is(.uc-table, .uc-map) thead th {
+  /* Break a heading at its spaces, not inside a word. */
+  word-break: keep-all;
+}
 .uc-table thead :is(th, td) {
   border-top: 0;
   font-size: var(--text-sm);
@@ -522,27 +536,29 @@
   text-underline-offset: 0.25em;
   text-decoration-color: var(--site-line-strong);
 }
-/* The row that is Zeabur OSS. */
+/* The row that is Zeabur OSS. Its first cell paints the tint behind the whole row, so the text stays
+   in line with the other rows. (A pseudo-element of the row itself would become a cell.) */
+.uc-table .is-ours {
+  position: relative;
+  isolation: isolate;
+}
+.uc-table .is-ours > :first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--hang) * -1);
+  z-index: -1;
+  border-radius: 0.75rem;
+  background: var(--tint);
+}
 .uc-table .is-ours > * {
   border-color: transparent;
-  background: var(--tint);
   color: var(--site-text);
 }
 .uc-table .is-ours + tr > * {
   border-color: transparent;
 }
-.uc-table .is-ours > :first-child {
-  padding-left: 1.25rem;
-  border-radius: 0.75rem 0 0 0.75rem;
-}
-.uc-table .is-ours > :last-child {
-  border-radius: 0 0.75rem 0.75rem 0;
-}
 @media (max-width: 63.99rem) {
   /* One block per row, each cell beside its platform's name. */
-  .uc-table.is-stacked {
-    overflow: visible;
-  }
   .uc-table.is-stacked :is(table, tbody, tr, th, td) {
     display: block;
   }
@@ -568,26 +584,20 @@
   }
   .uc-table.is-stacked td::before {
     content: attr(data-name);
+    text-wrap: balance;
     font-size: var(--text-sm);
     font-weight: 700;
   }
   .uc-table.is-stacked .is-ours {
-    margin-inline: -0.75rem;
-    padding: 0.75rem;
+    padding-block: 0.75rem;
     border: 0;
-    border-radius: 0.75rem;
-    background: var(--tint);
-  }
-  .uc-table.is-stacked .is-ours > :is(th, td) {
-    padding: 0;
-    background: none;
   }
   .uc-table.is-stacked .is-ours + tr {
     border: 0;
   }
   .uc-table.is-last-ours tr > :last-child {
-    margin-inline: -0.75rem;
-    padding: 0.75rem;
+    margin-inline: calc(var(--hang) * -1);
+    padding: var(--hang);
     border-radius: 0.75rem;
   }
 }
@@ -673,9 +683,9 @@
   overflow: hidden;
   padding: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
   padding-bottom: 0;
+  border: 1px solid var(--site-line);
   border-radius: 1.25rem;
   background: var(--site-card);
-  box-shadow: inset 0 0 0 1px var(--site-line);
   color: var(--site-text);
   text-decoration: none;
 }
@@ -711,10 +721,10 @@
     grid-template-columns: minmax(0, 1fr) 6rem;
     gap: 1rem;
     padding: 1.25rem 0;
+    border: 0;
     border-top: var(--stroke) solid var(--site-line-strong);
     border-radius: 0;
     background: none;
-    box-shadow: none;
   }
   .uc-poster b {
     font-size: 1.25rem;
@@ -742,6 +752,9 @@
   .uc-jobs > li {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
+}
+.uc-jobs > li:last-child {
+  padding-bottom: 0;
 }
 .uc-jobs .uc-index {
   border-bottom: 0;
@@ -959,7 +972,6 @@
   }
   .uc-node ul {
     flex-direction: column;
-    margin-top: auto;
   }
 }
 

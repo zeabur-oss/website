@@ -1,4 +1,4 @@
-// Screenshots of the served site at three widths, light and dark, for review.
+// Screenshots of the served site at four widths, light and dark, for review.
 //   bun scripts/review.ts <base-url> <out-dir> [path…]
 // REVIEW_THEMES=light takes one theme, REVIEW_SCALE=2 takes them at twice the pixel density.
 import { mkdirSync } from "node:fs"
@@ -31,7 +31,7 @@ const paths = given.length
       "/zh-TW/docs/identity/get-started",
       "/zh-CN/docs/identity/get-started",
     ]
-const widths = [390, 1440, 1960]
+const widths = [390, 860, 1440, 1960]
 const themes = (process.env.REVIEW_THEMES ?? "light,dark").split(",")
 const scale = Number(process.env.REVIEW_SCALE ?? 1)
 

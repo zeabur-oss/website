@@ -37,7 +37,7 @@ const osNames: Record<Os, { name: string; icon: string }> = {
   {download.table.length > 0 && (
     <div id="downloads" class="grid scroll-mt-24 gap-6">
       <h3 class="text-lg font-semibold">{download.words.all}</h3>
-      <div class="grid gap-8 md:grid-cols-3">
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {download.table.map((group) => (
           <div class="grid content-start gap-2">
             <h4 class="flex items-center gap-2 font-semibold">

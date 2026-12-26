@@ -1,6 +1,7 @@
 ---
 import { cn } from "cn"
 import { dateFormat } from "../blog/blog.ts"
+import HeadingText from "../components/HeadingText.astro"
 import Icon from "../components/Icon.astro"
 import Site from "../layouts/Site.astro"
 import { productIcon, productName } from "../lib/products.ts"
@@ -90,7 +91,7 @@ const kinds = [
   <section class="wrap hero pb-10 md:pb-14">
     <a
       href={productUrl(locale, "catalog")}
-      class="label inline-flex items-center gap-2.5 text-site-muted no-underline hover:text-site-text"
+      class="label inline-flex items-center gap-2.5 normal-case text-site-muted no-underline hover:text-site-text"
     >
       <Icon name={productIcon.catalog} class="size-4" />
       <span translate="no">{productName.catalog}</span>
@@ -172,7 +173,7 @@ const kinds = [
                     {c.name}
                   </span>
                   <span class="text-sm leading-[1.6] text-site-muted zh:leading-[1.8]">
-                    {c.summary}
+                    <HeadingText text={c.summary} />
                   </span>
                 </span>
                 <span class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

@@ -5,7 +5,7 @@ import { landingCopy } from "../copy.ts"
 import { productCopy } from "../product-copy.ts"
 import ProductCases from "../blocks/ProductCases.astro"
 import SectionHead from "../blocks/SectionHead.astro"
-import { chapters, featureCopy, features, groupNames } from "../features.ts"
+import { chapters, featureCopy, features } from "../features.ts"
 import type { SectionProps } from "./section.ts"
 import { siteLocale } from "../../lib/urls.ts"
 
@@ -17,7 +17,6 @@ const captions: Record<string, string | undefined> = productCopy[locale].shots
 const items = chapters.map((c) => {
   const w = c.words[locale]
   return {
-    tab: groupNames[locale][c.group],
     title: w.title,
     body: w.body,
     icon: c.icon,

@@ -144,15 +144,27 @@ const servers = [
       <dl>
         <div>
           <dt>{t.heads[1]}</dt>
-          <dd>{row.where}</dd>
+          <dd>
+            <HeadingText text={row.where} />
+          </dd>
         </div>
         <div>
           <dt>{t.heads[2]}</dt>
-          <dd>{row.ai}</dd>
+          <dd>
+            <HeadingText text={row.ai} />
+          </dd>
         </div>
         <div>
           <dt>{t.heads[3]}</dt>
-          <dd>{i === 2 ? <a href={leaveHref}>{row.leave}</a> : row.leave}</dd>
+          <dd>
+            {i === 2 ? (
+              <a href={leaveHref}>
+                <HeadingText text={row.leave} />
+              </a>
+            ) : (
+              <HeadingText text={row.leave} />
+            )}
+          </dd>
         </div>
       </dl>
     </li>
