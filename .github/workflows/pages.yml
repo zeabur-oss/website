@@ -33,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Nix
-        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
+        uses: zeabur-oss/.github/actions/ci-setup@0a44550c8505667011a18ed5b763e1dbfa08da44 # main
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Sync documentation
@@ -89,7 +89,7 @@ jobs:
           persist-credentials: false
       # The job holds the Cloudflare token, so it takes Nix packages only from signed caches.
       - name: Set up Nix
-        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
+        uses: zeabur-oss/.github/actions/ci-setup@0a44550c8505667011a18ed5b763e1dbfa08da44 # main
         with:
           nix-cache: "false"
       - name: Download site
