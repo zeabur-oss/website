@@ -49,7 +49,15 @@ test("a keyword the generator does not read is an error, not skipped", () => {
   expect(() => one({ type: "object", patternProperties: { "^a": { type: "string" } } })).toThrow(
     'the keyword "patternProperties" is not supported',
   )
-  expect(() => one({ allOf: [{ type: "string" }] })).toThrow('"allOf"')
+})
+
+test("allOf with one schema has the shape of that schema", () => {
+  expect(one({ allOf: [{ type: "string" }], properties: { a: { required: ["b"] } } })).toContain(
+    "const File = z.string()",
+  )
+  expect(() => one({ allOf: [{ type: "string" }, { type: "number" }] })).toThrow(
+    "allOf needs one schema",
+  )
 })
 
 test("an object without properties is a record, and an unknown reference is an error", () => {

@@ -108,9 +108,7 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "deploy/te
           <p class="font-mono font-semibold break-all">{s.name}</p>
           <div class="grid content-start gap-1.5">
             <p class="label text-site-faint">{w.resources.ports}</p>
-            <p class="font-mono text-sm">
-              {s.ports.length ? s.ports.map((p) => p.port).join(", ") : "–"}
-            </p>
+            <p class="font-mono text-sm">{s.ports.length ? s.ports.join(", ") : "–"}</p>
           </div>
           <div class="grid content-start gap-1.5">
             <p class="label text-site-faint">{w.resources.cpu}</p>
