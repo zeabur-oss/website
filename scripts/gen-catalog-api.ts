@@ -1,5 +1,5 @@
 // Writes scripts/lib/catalog-api.generated.ts from the JSON Schema that the catalog's latest
-// release publishes for API v3. `--check` fails when the checked-in file differs.
+// release publishes for API v4. `--check` fails when the checked-in file differs.
 //   bun scripts/gen-catalog-api.ts [--check]
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -12,7 +12,7 @@ const roots = ["catalog", "component-file", "template-file"]
 
 const repo = (await latest()).find((l) => l.repo.name === "catalog")?.repo
 if (!repo) throw new Error("no catalog release")
-const dir = join(await releaseAsset(repo, "api-v3.tar.gz"), "v3/schema")
+const dir = join(await releaseAsset(repo, "api-v4.tar.gz"), "v4/schema")
 const schemas: SchemaFiles = Object.fromEntries(
   files.map((f) => [f, JSON.parse(readFileSync(join(dir, `${f}.schema.json`), "utf8"))]),
 )

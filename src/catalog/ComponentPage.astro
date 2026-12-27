@@ -79,9 +79,7 @@ const agentDocs = siteOrigin + markdownPath(docsUrl(locale, "zeabur", "cluster/c
   ))}
 
   <Section slot="details" id="security" title={t.security}>
-    <p class="body" lang="en">
-      {x.security}
-    </p>
+    <p class="body">{x.security[locale]}</p>
   </Section>
 
   <Section slot="details" id="releases" title={w.releases}>

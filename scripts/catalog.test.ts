@@ -7,7 +7,7 @@ import { readCatalog } from "./lib/catalog.ts"
 import { root } from "./lib/repos.ts"
 
 const dist = join(root, "dist")
-const api = join(root, ".cache/assets", `catalog-${releaseTag("catalog")}-api-v3.tar.gz`)
+const api = join(root, ".cache/assets", `catalog-${releaseTag("catalog")}-api-v4.tar.gz`)
 const catalog = readCatalog(api)
 const kinds = ["components", "templates"] as const
 

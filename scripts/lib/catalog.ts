@@ -1,4 +1,4 @@
-// Reads the catalog from the API of its latest release (`api-v3.tar.gz`), as
+// Reads the catalog from the API of its latest release (`api-v4.tar.gz`), as
 // the catalog's docs/reference/releases.mdx describes it.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -12,7 +12,7 @@ type Measurement = ComponentFile["measurements"][number]
 export type Localized = Record<SiteLocale, string>
 
 /**
- * The level-2 sections of a template README (`v3/templates/<id>/README.md`, `README.<locale>.md`)
+ * The level-2 sections of a template README (`v4/templates/<id>/README.md`, `README.<locale>.md`)
  * in their order, with their heading in each locale.
  */
 const templateReadme = {
@@ -23,7 +23,7 @@ const templateReadme = {
 } as const satisfies Record<string, Localized>
 
 /**
- * The level-2 sections of a component README (`v3/components/<id>/README.md`,
+ * The level-2 sections of a component README (`v4/components/<id>/README.md`,
  * `README.<locale>.md`) in their order, with their heading in each locale.
  */
 const componentReadme = {
@@ -79,7 +79,7 @@ type Quantities = { cpu: string; memory: string }
 
 export type TemplateService = {
   name: string
-  ports: { name: string; port: number }[]
+  ports: number[]
   requests: Quantities
   limits: Quantities
 }
@@ -105,8 +105,7 @@ export type CatalogComponent = Entry & {
   requires: ({ component: string } | { capability: string })[]
   distributions: string[]
   releases: { name: string; version?: string }[]
-  /** English only in the catalog. */
-  security: string
+  security: Localized
   /** The README of each locale, by section. */
   readme: Record<SiteLocale, ReadmeSection<keyof typeof componentReadme>[]>
 }
@@ -237,16 +236,16 @@ export function testsOf(measurements: Measurement[], sourceDigest: string): Test
   return tests
 }
 
-/** The catalog in the unpacked `api-v3.tar.gz` at `api`. */
+/** The catalog in the unpacked `api-v4.tar.gz` at `api`. */
 export function readCatalog(api: string) {
-  const index = readJson(Catalog, api, "v3/catalog.json")
+  const index = readJson(Catalog, api, "v4/catalog.json")
   const components = index.components.map(({ id }): CatalogComponent => {
     const {
       sourceDigest,
       declaration: c,
       measurements,
       readmes: available,
-    } = readJson(ComponentFile, api, `v3/components/${id}.json`)
+    } = readJson(ComponentFile, api, `v4/components/${id}.json`)
     return {
       id,
       name: c.metadata.name,
@@ -262,8 +261,8 @@ export function readCatalog(api: string) {
         name: r.name,
         ...("version" in r && { version: r.version }),
       })),
-      security: c.security.summary,
-      readme: readmes(api, `v3/components/${id}`, available, componentReadme),
+      security: pick(c.security, "summary"),
+      readme: readmes(api, `v4/components/${id}`, available, componentReadme),
     }
   })
   const templates = index.templates.map(({ id }): CatalogTemplate => {
@@ -272,7 +271,7 @@ export function readCatalog(api: string) {
       template: t,
       measurements,
       readmes: available,
-    } = readJson(TemplateFile, api, `v3/templates/${id}.json`)
+    } = readJson(TemplateFile, api, `v4/templates/${id}.json`)
     return {
       id,
       name: t.metadata.name,
@@ -283,14 +282,14 @@ export function readCatalog(api: string) {
       tests: testsOf(measurements, sourceDigest),
       version: t.metadata.version,
       docs: t.metadata.docs,
-      readme: readmes(api, `v3/templates/${id}`, available, templateReadme),
+      readme: readmes(api, `v4/templates/${id}`, available, templateReadme),
       requires: t.requires.map((r) => {
         if (!("component" in r)) throw new Error(`${id}: requires the capability ${r.capability}`)
         return r.component
       }),
       services: t.services.map((s) => ({
         name: s.name,
-        ports: s.ports ?? [],
+        ports: (s.ports ?? []).map((p) => p.port),
         requests: s.resources.requests,
         limits: s.resources.limits,
       })),
