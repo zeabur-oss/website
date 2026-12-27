@@ -9,7 +9,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
+    - uses: zeabur-oss/.github/actions/ci-setup@8a393f247724d5b6c1d1b42b779e39765f2d7a59 # main
     - name: Check docs/
       shell: bash
       env:
