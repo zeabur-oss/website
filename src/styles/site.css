@@ -24,6 +24,9 @@
 @theme {
   /* The header's switch to the full navigation. The English labels are the widest. */
   --breakpoint-nav: 72rem;
+  /* The design system sets small text at 13px, for dense product pages. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
 }
 
 /* LINE Seed TW (src/fonts/line-seed), whose Latin is LINE Seed Sans. English and zh-CN take only
