@@ -27,11 +27,11 @@ test("old addresses answer 410 with the next step for each", async () => {
   for (const [path, text] of [
     ["/projects", "cannot be recovered"],
     ["/projects/abc/services", "cannot be recovered"],
-    ["/domains/", "until it expires"],
-    ["/en-US/support", "ticket system is closed"],
+    ["/domains/", "December 31, 2026"],
+    ["/en-US/support", "This page is no longer in use"],
     ["/pricing", "no longer sold"],
     ["/zh-TW/login", "無法復原"],
-    ["/zh-CN/forum", "工单系统已关闭"],
+    ["/zh-CN/forum", "此页面已停止使用"],
   ] as const) {
     const response = await get(path)
     expect(response.status).toBe(410)

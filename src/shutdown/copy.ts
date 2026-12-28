@@ -27,7 +27,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
       },
       after: {
         title: "The Zeabur cloud service ended on January 1, 2027",
-        body: "Its services and data have been deleted. Zeabur OSS, which runs on your own servers, continues.",
+        body: "Services on the cloud have stopped, and their data cannot be recovered. Zeabur OSS, which runs on your own servers, continues.",
       },
     },
     announcement: "Read the announcement",
@@ -40,7 +40,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
         account: {
           title: "Projects, servers and accounts",
           body: [
-            "The services and data on Zeabur, and the servers rented from Zeabur, have been deleted. They cannot be recovered.",
+            "Services on Zeabur and servers rented from Zeabur have stopped, and their data cannot be recovered.",
             "Zeabur did not delete servers that you own and had connected. Manage them with your server provider.",
             "To deploy again, you can install Zeabur OSS on your own server.",
           ],
@@ -49,12 +49,12 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
           title: "Domains bought through Zeabur",
           body: [
             "Zeabur no longer renews domains. A domain that is not transferred lapses after it expires.",
-            `You can transfer a domain to another registrar until it expires. Write to ${contactEmail} and include the domain name.`,
+            `The deadline for requesting a transfer is December 31, 2026. If your domain has not been transferred, write to ${contactEmail} as soon as possible and include the domain name. We will check whether we can help.`,
           ],
         },
         support: {
           title: "Support",
-          body: [`The ticket system is closed. For help, write to ${contactEmail}.`],
+          body: [`This page is no longer in use. For help, write to ${contactEmail}.`],
         },
         pricing: {
           title: "Plans and pricing",
@@ -74,7 +74,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
       },
       after: {
         title: "Zeabur 雲端服務已於 2027 年 1 月 1 日終止",
-        body: "雲端上的服務與資料已刪除。在自己的伺服器上執行的 Zeabur 開源版不受影響。",
+        body: "雲端上的服務已停止，資料無法復原。在自己的伺服器上執行的 Zeabur 開源版不受影響。",
       },
     },
     announcement: "閱讀停止營運公告",
@@ -87,7 +87,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
         account: {
           title: "專案、伺服器與帳號",
           body: [
-            "Zeabur 上的服務與資料，以及向 Zeabur 租用的伺服器都已刪除，無法復原。",
+            "Zeabur 上的服務，以及向 Zeabur 租用的伺服器都已停止，資料無法復原。",
             "你自行連接到 Zeabur 的伺服器沒有被刪除，請到伺服器供應商的後台管理。",
             "如果要重新部署，可以在自己的伺服器上安裝 Zeabur 開源版。",
           ],
@@ -96,12 +96,12 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
           title: "在 Zeabur 購買的網域",
           body: [
             "Zeabur 已停止網域續約。沒有轉出的網域會在到期後失效。",
-            `網域到期前，仍可轉移到其他註冊商。請寄信到 ${contactEmail}，並註明網域名稱。`,
+            `轉出申請的期限為 2026 年 12 月 31 日。如果網域尚未轉出，請儘速寄信到 ${contactEmail}，並註明網域名稱，我們會確認能否協助。`,
           ],
         },
         support: {
           title: "客服支援",
-          body: [`工單系統已關閉。如需協助，請寄信到 ${contactEmail}。`],
+          body: [`這個頁面已停止使用。如需協助，請寄信到 ${contactEmail}。`],
         },
         pricing: {
           title: "方案與價格",
@@ -121,7 +121,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
       },
       after: {
         title: "Zeabur 云服务已于 2027 年 1 月 1 日终止",
-        body: "云端的服务与数据已删除。在自己的服务器上运行的 Zeabur 开源版不受影响。",
+        body: "云端的服务已停止，数据无法恢复。在自己的服务器上运行的 Zeabur 开源版不受影响。",
       },
     },
     announcement: "阅读停止运营公告",
@@ -134,7 +134,7 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
         account: {
           title: "项目、服务器与账号",
           body: [
-            "Zeabur 上的服务与数据，以及向 Zeabur 租用的服务器都已删除，无法恢复。",
+            "Zeabur 上的服务，以及向 Zeabur 租用的服务器都已停止，数据无法恢复。",
             "你自行连接到 Zeabur 的服务器没有被删除，请到服务器提供商的控制台管理。",
             "如果要重新部署，可以在自己的服务器上安装 Zeabur 开源版。",
           ],
@@ -143,12 +143,12 @@ export const shutdownCopy: Record<SiteLocale, ShutdownCopy> = {
           title: "在 Zeabur 购买的域名",
           body: [
             "Zeabur 已停止域名续费。没有转出的域名会在到期后失效。",
-            `域名到期前，仍可转移到其他注册商。请发邮件到 ${contactEmail}，并注明域名。`,
+            `申请转出的截止日期为 2026 年 12 月 31 日。如果域名尚未转出，请尽快发邮件到 ${contactEmail}，并注明域名，我们会确认能否协助。`,
           ],
         },
         support: {
           title: "客服支持",
-          body: [`工单系统已关闭。如需帮助，请发邮件到 ${contactEmail}。`],
+          body: [`此页面已停止使用。如需帮助，请发邮件到 ${contactEmail}。`],
         },
         pricing: {
           title: "方案与价格",
