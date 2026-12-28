@@ -72,7 +72,7 @@ npx zeabur@latest api graphql -f query='query { servers { _id name isManaged exp
 
 For a team, list the team's servers with `query($ownerID: ObjectID!) { servers(ownerID: $ownerID) { … } }` and `-f ownerID=<workspaceID>`.
 
-`isManaged: true` (`IsManaged` in `server get`; `server list` does not include it) is a server rented through Zeabur: it is billed until it expires, and its disk is deleted afterwards. `isManaged: false` is a machine in the user's own cloud account; it stays with the user, but Zeabur's components on it stop working.
+`isManaged: true` (`IsManaged` in `server get`; `server list` does not include it) is a server rented through Zeabur: it runs until it expires or until the Dec 31 shutdown, whichever is earlier, and its disk is deleted afterwards. `isManaged: false` is a machine in the user's own cloud account; it stays with the user, but Zeabur's components on it stop working.
 
 For a rented server, `expiresAt` is the date it stops billing and shuts down, and `isAutoRenewDisabled: false` means it still renews until Dec 1: a server that expires before Dec 1 with auto-renew on will be renewed, and billed, once more. Put it on the **still billing** list with `expiresAt` as its deadline, and on the **take with you** list if it holds data. If `expiresAt` is `null`, or the response has an error whose `path` points at that server's `expiresAt` (the command then exits with 1 but still prints the other servers in `data`), ask the user to read the date from the server's **Settings** tab in the dashboard. Do not run `server ssh-info`: it prints the password.
 
@@ -99,7 +99,7 @@ npx zeabur@latest api graphql -f query='query($id: ObjectID!, $env: ObjectID!) {
 A project runs on a dedicated server when its region ID is `server-<serverID>`; otherwise it runs on a shared cluster. If that server is not in the workspace's server list, it belongs to someone else (often a team the user is in): the services still need their data taken out, but the server's billing is not the user's. Say so in the report.
 
 - A shared-cluster service whose `status` is not `SUSPENDED` goes on the **still billing** list.
-- A service with volumes, or a database, goes on the **take with you** list until the user confirms they have the data. Its deadline is the server's `expiresAt`, or Dec 31 on a shared cluster.
+- A service with volumes, or a database, goes on the **take with you** list until the user confirms they have the data. Its deadline is the server's `expiresAt` or Dec 31, whichever is earlier; on a shared cluster it is Dec 31.
 - Domains with `isGenerated: false` are custom domains; check them in [Domains](#domains).
 
 For each service with volumes or a database, also list its Zeabur backups. They may be the only older copies of the data:

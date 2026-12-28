@@ -54,7 +54,7 @@ CLI notes:
 
 | Type | How to tell | What happens to the machine | What you can access |
 | --- | --- | --- | --- |
-| Rented dedicated server | `IsManaged: true` in `server get`. Bought through Zeabur (Hetzner, Linode, DigitalOcean, GCP, Tencent Cloud, Alibaba Cloud, Volcengine, Lightsail, …) | Owned by Zeabur's cloud account. Powered off and deleted after expiry; disk data is not kept. | Root SSH. See [Server access](#server-access). |
+| Rented dedicated server | `IsManaged: true` in `server get`. Bought through Zeabur (Hetzner, Linode, DigitalOcean, GCP, Tencent Cloud, Alibaba Cloud, Volcengine, Lightsail, …) | Owned by Zeabur's cloud account. Powered off and deleted after expiry, or after the Dec 31 shutdown at the latest; disk data is not kept. | Root SSH. See [Server access](#server-access). |
 | Unmanaged server | `IsManaged: false`. A machine in the user's own cloud account: one they registered with Zeabur, or a rented server that has been handed over to their account | Stays with the user. Zeabur's components on it stop working. | SSH with the user's own credentials. See [Server access](#server-access). |
 | Shared cluster | No server of their own; services run in a Zeabur region | Services suspended, then stopped | No SSH and no kubeconfig. Zeabur CLI and dashboard only. |
 
