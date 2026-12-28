@@ -12,7 +12,7 @@ author: Yuanlin Lin
 > - **12 月 31 日**：所有專用伺服器與共享叢集停止服務。網域已停止續約，請在這天前申請轉出。
 > - **2027 年 1 月 1 日 00:00（台北時間）起**：刪除共享叢集上的所有服務與資料，以及所有向 Zeabur 租用的專用伺服器，刪除後無法復原。
 > - **遷移指南**：已上線，請見 [搬出 Zeabur：把這份指南交給你的 Coding Agent](/zh-TW/archive/blog/migrate-from-zeabur)。
-> - **另行公告**：Zeabur Support 停止服務日期。
+> - **Zeabur Support**：2026 年 12 月 31 日關閉，之後請寫信到 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 ## 公告全文
 
@@ -69,7 +69,7 @@ Zeabur 成立至今約三年半。過去一年，是我們成長最快的一段�
 
 ## 資料、網域、退款與賠償
 
-資料會依照上述時程刪除，請在刪除前完成備份與遷移。Zeabur Support 的停止服務日期目前尚未確定，將於確認後另行公告。
+資料會依照上述時程刪除，請在刪除前完成備份與遷移。Zeabur Support 將於 2026 年 12 月 31 日關閉，之後請寫信到 [contact@zeabur.com](mailto:contact@zeabur.com) 聯絡我們。
 
 在 Zeabur 購買的網域已全部停止續約，並開放自助轉出。如果沒有轉到其他註冊商，網域會在到期後失效並釋放，請在 12 月 31 日前申請轉出。我們會協助大家將網域轉移至其他註冊商，請將網域轉出一併納入你的遷移計畫；如果轉出過程遇到問題，也請聯絡 Zeabur Support。
 
@@ -91,7 +91,7 @@ Zeabur 成立至今約三年半。過去一年，是我們成長最快的一段�
 
 很抱歉，我們沒能避免今天的事情發生，也沒能讓 Zeabur 繼續走下去。接下來，我們會認真處理事件善後，協助大家搬遷，把最後這段路走好。
 
-如果有話想直接對我說，可以寫信到 [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com)。我的回覆速度可能比 Zeabur Support 慢；賠償申請、退款與技術支援，仍請透過 Zeabur Support，讓團隊協助處理。
+如果有話想直接對我說，可以寫信到 [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com)。我的回覆速度可能比 Zeabur Support 慢；賠償申請、退款與技術支援，在 2026 年 12 月 31 日 Zeabur Support 關閉前仍請透過 Zeabur Support，之後請寫信到 [contact@zeabur.com](mailto:contact@zeabur.com)，讓團隊協助處理。
 
 Yuanlin Lin 林沅霖<br />
 Zeabur 創辦人

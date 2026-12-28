@@ -12,7 +12,7 @@ author: Yuanlin Lin
 > - **12 月 31 日**：所有独立服务器和共享集群停止服务。域名已停止续费，请在这天前申请转出。
 > - **2027 年 1 月 1 日 00:00（北京时间）起**：删除共享集群上的所有服务与数据，以及所有向 Zeabur 租用的独立服务器，删除后无法恢复。
 > - **迁移指南**：已上线，请见 [迁出 Zeabur：把这份指南交给你的 Coding Agent](/zh-CN/archive/blog/migrate-from-zeabur)。
-> - **另行公告**：Zeabur Support 停止服务日期。
+> - **Zeabur Support**：2026 年 12 月 31 日关闭，之后请发送邮件至 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 ## 公告全文
 
@@ -69,7 +69,7 @@ Zeabur 成立至今大约三年半。过去一年，是我们增长最快的一�
 
 ## 关于数据、域名、退款与赔偿
 
-数据会按照上述时间安排删除，请在删除前完成备份和迁移。Zeabur Support 的停止服务日期目前尚未最终确定，我们会在确认后另行公告。
+数据会按照上述时间安排删除，请在删除前完成备份和迁移。Zeabur Support 将于 2026 年 12 月 31 日关闭，之后请发送邮件至 [contact@zeabur.com](mailto:contact@zeabur.com) 联系我们。
 
 通过 Zeabur 购买的域名已全部停止续费，并开放自助转出功能。如果没有转到其他注册商，域名会在到期后失效并释放，请在 12 月 31 日前申请转出。我们会协助大家将域名转移至其他注册商。请将域名转出也纳入你的迁移计划；如果在转出过程中遇到问题，请联系 Zeabur Support。
 
@@ -99,7 +99,7 @@ Zeabur 成立至今大约三年半。过去一年，是我们增长最快的一�
 
 接下来，我们会认真做好事件的善后工作，尽力协助大家完成迁移，妥善走完最后这段路。
 
-如果你有话想直接对我说，可以发送邮件至 [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com)。我的回复速度可能会比 Zeabur Support 慢一些；如果涉及赔偿申请、退款或技术支持，仍请优先通过 Zeabur Support 联系我们，以便团队及时跟进处理。
+如果你有话想直接对我说，可以发送邮件至 [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com)。我的回复速度可能会比 Zeabur Support 慢一些；如果涉及赔偿申请、退款或技术支持，在 2026 年 12 月 31 日 Zeabur Support 关闭前仍请优先通过 Zeabur Support 联系我们，之后请发送邮件至 [contact@zeabur.com](mailto:contact@zeabur.com)，以便团队跟进处理。
 
 Yuanlin Lin 林沅霖<br />
 Zeabur 创始人

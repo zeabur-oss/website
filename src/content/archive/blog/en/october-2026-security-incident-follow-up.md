@@ -22,6 +22,6 @@ If you have not yet revoked or rotated the keys stored on Zeabur, please do so a
 
 Your account balance will be refunded in accordance with the refund application procedure and is not affected by this incident. For how to apply, see the [original announcement](/archive/blog/migration-refunds-and-security-claims).
 
-If you have any questions, please contact us through Zeabur Support.
+If you have any questions, please contact us through Zeabur Support. Zeabur Support closes on December 31, 2026. After that, contact us at [contact@zeabur.com](mailto:contact@zeabur.com).
 
 The Zeabur Team

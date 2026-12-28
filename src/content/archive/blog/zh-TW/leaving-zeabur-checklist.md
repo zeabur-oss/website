@@ -182,8 +182,8 @@ When the **still billing** list is empty, or the user wants to send the ticket a
 
 Do not include secrets, amounts or a preferred refund method.
 
-Tell the user to open a ticket at `https://zeabur.com/support` and paste the draft. The draft must say that this is an account balance refund request. From then on everything happens in that ticket: Zeabur Support confirms the amount, decides the refund method and replies there with progress. Your work ends here.
+Tell the user to open a ticket at `https://zeabur.com/support` and paste the draft. Zeabur Support closes on December 31, 2026. After that, tell the user to email the draft to `contact@zeabur.com` instead. The draft must say that this is an account balance refund request. From then on everything happens in that ticket or email thread: the Zeabur team confirms the amount, decides the refund method and replies there with progress. Your work ends here.
 
 ## Help
 
-If the user is stuck, summarise what you found and what is blocking, and point them to `https://zeabur.com/support`.
+If the user is stuck, summarise what you found and what is blocking, and point them to `https://zeabur.com/support`, or to `contact@zeabur.com` after Zeabur Support closes on December 31, 2026.
