@@ -7,7 +7,7 @@ author: Yuanlin Lin
 
 > **Key points**
 >
-> - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through Zeabur Support. Domains can be transferred out yourself from the Dashboard.
+> - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through Zeabur Support. Balance refund requests made after November 30, 2026 must be handled by email at [contact@zeabur.com](mailto:contact@zeabur.com). Domains can be transferred out yourself from the Dashboard.
 > - **Starting December 1:** dedicated server renewals are disabled and each server shuts down on its own expiration date. All running services on shared clusters are paused; you can restart them manually to back up your data.
 > - **December 31:** all dedicated servers and shared clusters stop operating. Domains are no longer renewed, so request your transfers before the shutdown.
 > - **After the shutdown on December 31 at 16:00 UTC:** all services and data on shared clusters, and all dedicated servers rented from Zeabur, will be deleted. They cannot be recovered.
@@ -34,7 +34,7 @@ So far, we have taken measures to contain all known attack paths and continue to
 
 Having another security incident in such a short time has let down the people who trusted us. Protecting your services and data is our responsibility, and we have fallen short.
 
-If you notice unusual behavior in your services or suspect they were affected, please contact Zeabur Support. We will also accept compensation claims through Zeabur Support from customers who suffered losses because of this incident.
+If you notice unusual behavior in your services or suspect they were affected, please contact Zeabur Support, or email [contact@zeabur.com](mailto:contact@zeabur.com) after December 31, 2026. We will also accept compensation claims through Zeabur Support from customers who suffered losses because of this incident.
 
 ## Why we've decided to stop
 
@@ -73,9 +73,9 @@ If your circumstances make it difficult to migrate within this timeline, please 
 
 Data will be deleted according to the timeline above. Please finish your backups and migration before then. Zeabur Support closes on December 31, 2026. After that, contact us at [contact@zeabur.com](mailto:contact@zeabur.com).
 
-Renewals have ended for all domains purchased through Zeabur, and self-service transfers are available. A domain that is not transferred to another registrar will lapse after its expiration date and be released. Request the transfer before the shutdown on December 31. We will help you transfer your domains to another registrar. Please include domain transfers in your migration plans, and contact Zeabur Support if you run into any problems.
+Renewals have ended for all domains purchased through Zeabur, and self-service transfers are available. A domain that is not transferred to another registrar will lapse after its expiration date and be released. Request the transfer before the shutdown on December 31. We will help you transfer your domains to another registrar. Please include domain transfers in your migration plans, and contact Zeabur Support if you run into any problems, or email [contact@zeabur.com](mailto:contact@zeabur.com) after December 31, 2026.
 
-Account balance refunds and compensation for losses from the security incident are separate requests, both handled through Zeabur Support. When contacting us, please specify which you are requesting and include the relevant account and service details, along with a description of the issue.
+Account balance refunds and compensation for losses from the security incident are separate requests. For questions about either one, contact us through Zeabur Support until December 31, 2026, and by email at [contact@zeabur.com](mailto:contact@zeabur.com) after that. Balance refund requests made after November 30, 2026 must be handled by email; the November 30 deadline for security incident claims remains unchanged. When contacting us, please specify which you are requesting and include the relevant account and service details, along with a description of the issue.
 
 We will also explain how unresolved cases will be handled in a follow-up announcement about support arrangements.
 
@@ -85,7 +85,7 @@ Our team will focus on investigating this incident, handling compensation and re
 
 The [migration guide](/archive/blog/migrate-from-zeabur) is now available. It explains what Zeabur has been doing for you and what you need to replace after the move, and includes a Markdown version for coding agents such as Claude Code and Codex, so your agent can plan and carry out the migration for your situation. We will keep updating it to cover more commonly used services and migration scenarios.
 
-Every service has different data, configuration, and deployment requirements. You will still need to check that your backups are complete and that everything works in the new environment. If you're unsure where to start or get stuck along the way, please tell us about your situation through Zeabur Support.
+Every service has different data, configuration, and deployment requirements. You will still need to check that your backups are complete and that everything works in the new environment. If you're unsure where to start or get stuck along the way, please tell us about your situation through Zeabur Support, or email [contact@zeabur.com](mailto:contact@zeabur.com) after December 31, 2026.
 
 We expect a higher volume of support requests during this period, so replies may take longer than usual. We will do our best to help. When you contact us, please let us know whether your service is down, whether you can access your data, and when your server is due to expire, so we can understand the urgency.
 

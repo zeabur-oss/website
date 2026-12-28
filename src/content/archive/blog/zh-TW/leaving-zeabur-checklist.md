@@ -4,7 +4,7 @@ date: 2026-10-23
 author: Zeabur Team
 ---
 
-Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from Zeabur Support. Your job is to inventory, report, help them close out each item with their approval, and draft the support ticket. The refund itself is handled by Zeabur Support in that ticket, not by you.
+Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from the Zeabur team. Your job is to inventory, report, help them close out each item with their approval, and draft the refund request, which the user sends by email. The refund itself is handled by the Zeabur team in that email thread, not by you.
 
 If the user has not moved their services yet, they need [migrate-from-zeabur.md](/zh-TW/archive/blog/migrate-from-zeabur.md) first. Tell them, and stop here unless they only want the inventory.
 
@@ -16,15 +16,15 @@ Talk to the user in their language. This document is updated as the shutdown pro
 - **Never print secrets.** API keys, passwords, tokens, transfer codes and connection strings stay out of replies, logs and files. Show names and masked values only. `zeabur project export` and `zeabur variable list` output contains secrets; if you need them, keep them in `chmod 600` files on the user's machine.
 - **Never ask the user to paste a Zeabur API token into the chat.** Use the CLI already signed in on their machine: `npx zeabur@latest`. Add `-i=false` to every command: without it, some commands (for example `domain list`) open an interactive prompt and exit with 1. Add `--json` for structured output, and wrap remote calls in a timeout, for example `timeout 60 npx zeabur@latest -i=false …`.
 - **Use `api graphql` only for queries.** Some fields are not in the regular commands, so this checklist reads them with `npx zeabur@latest api graphql`. It uses the same login and prints the raw JSON response. Do not send mutations with it.
-- **Do not talk about refund amounts or methods.** Do not calculate, estimate or promise an amount, and do not suggest a refund method. Zeabur Support confirms both in the ticket.
-- **Do not submit the ticket.** Draft it; the user sends it.
+- **Do not talk about refund amounts or methods.** Do not calculate, estimate or promise an amount, and do not suggest a refund method. The Zeabur team confirms both by email.
+- **Do not send the request.** Draft it; the user sends it.
 - When something here does not match what you observe, trust the observation and tell the user.
 
 ## Shutdown timeline (2026)
 
 | Date | What happens |
 | --- | --- |
-| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. Account balance refunds are handled through Zeabur Support. |
+| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. Account balance refund requests made after November 30, 2026 must be handled by email at `contact@zeabur.com`. |
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
 | Dec 31 | All dedicated servers and shared clusters stop. |
 
@@ -50,7 +50,7 @@ Go through every section for every workspace in scope. Record each item with: wh
 npx zeabur@latest --json profile info -v
 ```
 
-`subscription.plan` is the current plan. Ignore `credit`; balances are for Zeabur Support. To see when a paid plan charges next:
+`subscription.plan` is the current plan. Ignore `credit`; balances are for the Zeabur team. To see when a paid plan charges next:
 
 ```bash
 npx zeabur@latest api graphql -f query='query { me { subscription { plan nextBillingAt } } }'
@@ -146,7 +146,7 @@ Scheduled emails will still be sent unless cancelled. `email scheduled list` use
 
 ### AI Hub
 
-AI Hub has been removed from the Zeabur API and from the CLI (0.24.0 dropped the `ai-hub` commands), so you cannot read keys or auto-recharge settings. Ask the user whether they ever used AI Hub. If they did, add a line to the ticket asking Zeabur Support to confirm that AI Hub auto-recharge is off. AI Hub keys and endpoints still in their code turn up in [Outside Zeabur](#outside-zeabur).
+AI Hub has been removed from the Zeabur API and from the CLI (0.24.0 dropped the `ai-hub` commands), so you cannot read keys or auto-recharge settings. Ask the user whether they ever used AI Hub. If they did, add a line to the refund request asking the Zeabur team to confirm that AI Hub auto-recharge is off. AI Hub keys and endpoints still in their code turn up in [Outside Zeabur](#outside-zeabur).
 
 ### Outside Zeabur
 
@@ -169,11 +169,11 @@ Give the user three lists, one row per item, with the deadline where there is on
 
 End the report with one line: either "ready to request the refund" or what is still blocking it.
 
-Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of [migrate-from-zeabur.md](/zh-TW/archive/blog/migrate-from-zeabur.md). If something cannot be stopped, or its state looks wrong, do not work around it: note it for the ticket.
+Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of [migrate-from-zeabur.md](/zh-TW/archive/blog/migrate-from-zeabur.md). If something cannot be stopped, or its state looks wrong, do not work around it: note it for the refund request.
 
-## Ticket draft
+## Refund request draft
 
-When the **still billing** list is empty, or the user wants to send the ticket anyway, draft the ticket in the user's language. Include:
+When the **still billing** list is empty, or the user wants to send the request anyway, draft the request in the user's language. Include:
 
 - the account email or username, and the workspaces in scope
 - the request: account balance refund
@@ -182,7 +182,7 @@ When the **still billing** list is empty, or the user wants to send the ticket a
 
 Do not include secrets, amounts or a preferred refund method.
 
-Tell the user to open a ticket at `https://zeabur.com/support` and paste the draft. Zeabur Support closes on December 31, 2026. After that, tell the user to email the draft to `contact@zeabur.com` instead. The draft must say that this is an account balance refund request. From then on everything happens in that ticket or email thread: the Zeabur team confirms the amount, decides the refund method and replies there with progress. Your work ends here.
+Tell the user to email the draft to `contact@zeabur.com`. Balance refund requests made after November 30, 2026 must be handled by email, not by support ticket. The draft must say that this is an account balance refund request. From then on everything happens in that email thread: the Zeabur team confirms the amount, decides the refund method and replies there with progress. Your work ends here.
 
 ## Help
 
