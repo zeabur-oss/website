@@ -9,9 +9,10 @@ author: Yuanlin Lin
 >
 > - **Effective immediately:** purchases of new dedicated servers and domains have stopped. Request account balance refunds, security incident compensation, and migration help through Zeabur Support. Domains can be transferred out yourself from the Dashboard.
 > - **Starting December 1:** dedicated server renewals are disabled and each server shuts down on its own expiration date. All running services on shared clusters are paused; you can restart them manually to back up your data.
-> - **December 31:** all dedicated servers and shared clusters stop operating.
+> - **December 31:** all dedicated servers and shared clusters stop operating. Domains are no longer renewed, so request your transfers before the shutdown.
+> - **After the shutdown on December 31 at 16:00 UTC:** all services and data on shared clusters, and all dedicated servers rented from Zeabur, will be deleted. They cannot be recovered.
 > - **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/archive/blog/migrate-from-zeabur).
-> - **To be announced:** the data deletion date, final data export deadline, and Zeabur Support closing date.
+> - **To be announced:** the Zeabur Support closing date.
 
 ## Full announcement
 
@@ -51,12 +52,18 @@ I understand what this means for you: moving services, backing up data, and poss
 
 ## Service shutdown timeline
 
-The following arrangements are confirmed. All dates are in 2026:
+The following arrangements are confirmed (updated December 25, 2026). All dates are in 2026:
 
 - **Effective immediately:** We will stop accepting purchases of new dedicated servers and domains, and begin accepting requests for account balance refunds.
 - **Starting December 1 — dedicated servers:** Renewals will be disabled. Existing dedicated servers will shut down on their respective expiration dates between December 1 and December 31. Please check your server's expiration date and complete your backup and migration before then.
 - **Starting December 1 — shared clusters:** All running services will be paused. You will still be able to restart them manually to back up your data.
-- **December 31:** All dedicated servers will have expired and shut down, and all shared clusters will stop operating.
+- **December 31:** All dedicated servers will be shut down, and all shared clusters will stop operating.
+- **After the shutdown on December 31 at 16:00 UTC, shared clusters:** All services and their data will be deleted, including services that are paused. They cannot be recovered.
+- **After the shutdown on December 31 at 16:00 UTC, dedicated servers:** All dedicated servers rented from Zeabur will be deleted and the data on their disks cannot be recovered, even if the dashboard shows a later expiration date. If a server expires after December 31, please submit a support ticket for the unused period. We will handle these requests individually. See the [refund details](/archive/blog/migration-refunds-and-security-claims).
+
+A dedicated server that expires before December 31 shuts down on its expiration date, with no extension. Servers that have already expired cannot be renewed. After they stop, they are permanently deleted one by one, possibly before December 31. Once a server is deleted, its data cannot be recovered.
+
+If you connected your own server to Zeabur, we will not delete it. After the shutdown, however, the dashboard, automatic deployments, image registry and zeabur.app domains will stop working, and your services may fail to start after a restart.
 
 **December 31 is the final shutdown date. It does not mean that every service will keep running until that day.** Please plan your migration around the services you use and their individual expiration dates.
 
@@ -64,9 +71,9 @@ If your circumstances make it difficult to migrate within this timeline, please 
 
 ## Data, domains, refunds, and compensation
 
-The data deletion date, final data export deadline, and date when Zeabur Support will close have not yet been finalized. We will announce them once confirmed. In the meantime, please back up and migrate your services according to the shutdown timeline above rather than waiting for a data deletion deadline.
+Data will be deleted according to the timeline above. Please finish your backups and migration before then. The date when Zeabur Support will close has not yet been finalized. We will announce it once confirmed.
 
-Self-service transfers are now available for domains purchased through Zeabur. We will help you transfer your domains to another registrar. Please include domain transfers in your migration plans, and contact Zeabur Support if you run into any problems.
+Renewals have ended for all domains purchased through Zeabur, and self-service transfers are available. A domain that is not transferred to another registrar will lapse after its expiration date and be released. Request the transfer before the shutdown on December 31. We will help you transfer your domains to another registrar. Please include domain transfers in your migration plans, and contact Zeabur Support if you run into any problems.
 
 Account balance refunds and compensation for losses from the security incident are separate requests, both handled through Zeabur Support. When contacting us, please specify which you are requesting and include the relevant account and service details, along with a description of the issue.
 
