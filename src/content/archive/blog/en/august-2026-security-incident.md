@@ -204,7 +204,7 @@ Earlier progress updates are available on the [incident status page](https://sta
 
 ## Support and compensation
 
-If you need help, or you find unusual access or charges you cannot account for, please contact us through Zeabur Support and we will help you review the relevant records and the next steps. Before contacting us, please:
+If you need help, or you find unusual access or charges you cannot account for, please contact us through Zeabur Support until December 31, 2026, or at [contact@zeabur.com](mailto:contact@zeabur.com) after that, and we will help you review the relevant records and the next steps. Before contacting us, please:
 
 - Revoke the affected credentials first, to reduce the risk of them being reused.
 - Provide only redacted identifying information.

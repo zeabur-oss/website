@@ -355,7 +355,7 @@ If you find any of the following indicators in your systems or your service prov
 
 ## More information
 
-If you need help, or notice unusual access or unexplained charges, contact us through Zeabur Support. Before contacting us, revoke the related credentials and share only masked information. Do not post keys or passwords that are still valid in tickets or public channels.
+If you need help, or notice unusual access or unexplained charges, contact us through Zeabur Support until December 31, 2026, or at [contact@zeabur.com](mailto:contact@zeabur.com) after that. Before contacting us, revoke the related credentials and share only masked information. Do not post keys or passwords that are still valid in tickets or public channels.
 
 If your third-party API keys or cloud accounts incurred extra charges because of this incident, request compensation through a support ticket. We will check the provider's usage records and charges and explain the results.
 

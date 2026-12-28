@@ -19,7 +19,7 @@ Please submit requests through Zeabur Support **by November 30, 2026**. Account 
 | By November 30, 2026 | We recommend completing migration of websites, applications, databases, stored files, email sending configurations, and domains. |
 | November 30, 2026 | Deadline for balance refund requests through support tickets (email [contact@zeabur.com](mailto:contact@zeabur.com) afterward); deadline for security incident claims. |
 | From December 1, 2026 | Dedicated servers and paid plans will stop renewing and end on their respective expiration dates. Running services on shared clusters will be suspended; you can still manually resume them to back up data. |
-| December 31, 2026 | All services will stop and service data will be deleted. Accepted balance refund requests and security incident claims will still be processed to completion as described here. |
+| December 31, 2026, 16:00 UTC (January 1, 2027, 00:00 in Taipei) | All services will stop and service data will be deleted. Accepted balance refund requests and security incident claims will still be processed to completion as described here. |
 
 Dedicated servers will be shut down and their data deleted on their respective expiration dates, which may be earlier than December 31. Please complete migration before your server expires.
 

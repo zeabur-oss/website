@@ -4,7 +4,7 @@ date: 2026-10-23
 author: Zeabur Team
 ---
 
-Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from Zeabur Support. Your job is to inventory, report, help them close out each item with their approval, and draft the support ticket. The refund itself is handled by Zeabur Support in that ticket, not by you.
+Zeabur is shutting down. Your user wants to know what they still have on Zeabur, finish what is left, and then request a refund of their account balance from the Zeabur team. Your job is to inventory, report, help them close out each item with their approval, and draft the refund request, which the user sends by email. The refund itself is handled by the Zeabur team in that email thread, not by you.
 
 If the user has not moved their services yet, they need [migrate-from-zeabur.md](/archive/blog/migrate-from-zeabur.md) first. Tell them, and stop here unless they only want the inventory.
 
@@ -16,19 +16,21 @@ Talk to the user in their language. This document is updated as the shutdown pro
 - **Never print secrets.** API keys, passwords, tokens, transfer codes and connection strings stay out of replies, logs and files. Show names and masked values only. `zeabur project export` and `zeabur variable list` output contains secrets; if you need them, keep them in `chmod 600` files on the user's machine.
 - **Never ask the user to paste a Zeabur API token into the chat.** Use the CLI already signed in on their machine: `npx zeabur@latest`. Add `-i=false` to every command: without it, some commands (for example `domain list`) open an interactive prompt and exit with 1. Add `--json` for structured output, and wrap remote calls in a timeout, for example `timeout 60 npx zeabur@latest -i=false …`.
 - **Use `api graphql` only for queries.** Some fields are not in the regular commands, so this checklist reads them with `npx zeabur@latest api graphql`. It uses the same login and prints the raw JSON response. Do not send mutations with it.
-- **Do not talk about refund amounts or methods.** Do not calculate, estimate or promise an amount, and do not suggest a refund method. Zeabur Support confirms both in the ticket.
-- **Do not submit the ticket.** Draft it; the user sends it.
+- **Do not talk about refund amounts or methods.** Do not calculate, estimate or promise an amount, and do not suggest a refund method. The Zeabur team confirms both by email.
+- **Do not send the request.** Draft it; the user sends it.
 - When something here does not match what you observe, trust the observation and tell the user.
 
 ## Shutdown timeline (2026)
 
 | Date | What happens |
 | --- | --- |
-| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. Account balance refunds are handled through Zeabur Support. |
+| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur are no longer renewed. They can be transferred out from the dashboard; request the transfer before the shutdown. Account balance refund requests made after November 30, 2026 must be handled by email at `contact@zeabur.com`. |
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
-| Dec 31 | All dedicated servers and shared clusters stop. |
+| Dec 31, 16:00 UTC (Jan 1, 2027, 00:00 in Taipei) | All dedicated servers and shared clusters stop. |
 
-Data deletion dates have not been announced.
+After the shutdown (Dec 31, 16:00 UTC; Jan 1, 2027, 00:00 in Taipei), all services and data on shared clusters are deleted, including suspended services. All rented dedicated servers are deleted with their disks, even if the dashboard shows a later expiry date. Nothing can be recovered. For servers expiring after Dec 31, the user should submit a ticket through Zeabur Support for the unused period by December 31, 2026, or email `contact@zeabur.com` after that. Requests are handled individually. See the [refund details](/archive/blog/migration-refunds-and-security-claims).
+
+A server that expires before Dec 31 shuts down on its expiry date, with no extension. An expired server cannot be renewed and is deleted after it shuts down, possibly before Dec 31.
 
 ## Before you start
 
@@ -50,7 +52,7 @@ Go through every section for every workspace in scope. Record each item with: wh
 npx zeabur@latest --json profile info -v
 ```
 
-`subscription.plan` is the current plan. Ignore `credit`; balances are for Zeabur Support. To see when a paid plan charges next:
+`subscription.plan` is the current plan. Ignore `credit`; balances are for the Zeabur team. To see when a paid plan charges next:
 
 ```bash
 npx zeabur@latest api graphql -f query='query { me { subscription { plan nextBillingAt } } }'
@@ -70,9 +72,9 @@ npx zeabur@latest api graphql -f query='query { servers { _id name isManaged exp
 
 For a team, list the team's servers with `query($ownerID: ObjectID!) { servers(ownerID: $ownerID) { … } }` and `-f ownerID=<workspaceID>`.
 
-`isManaged: true` (`IsManaged` in `server get`; `server list` does not include it) is a server rented through Zeabur: it is billed until it expires, and its disk is deleted afterwards. `isManaged: false` is a machine in the user's own cloud account; it stays with the user, but Zeabur's components on it stop working.
+`isManaged: true` (`IsManaged` in `server get`; `server list` does not include it) is a server rented through Zeabur: it runs until it expires or until the Dec 31 shutdown, whichever is earlier, and its disk is deleted afterwards. `isManaged: false` is a machine in the user's own cloud account; it stays with the user, but Zeabur's components on it stop working.
 
-For a rented server, `expiresAt` is the date it stops billing and shuts down, and `isAutoRenewDisabled: false` means it still renews until Dec 1: a server that expires before Dec 1 with auto-renew on will be renewed, and billed, once more. Put it on the **still billing** list with `expiresAt` as its deadline, and on the **take with you** list if it holds data. If `expiresAt` is `null`, or the response has an error whose `path` points at that server's `expiresAt` (the command then exits with 1 but still prints the other servers in `data`), ask the user to read the date from the server's **Settings** tab in the dashboard. Do not run `server ssh-info`: it prints the password.
+For a rented server, `expiresAt` is the date it shuts down, unless that date is after Dec 31: then it shuts down on Dec 31. Renewals have ended, so `isAutoRenewDisabled: false` no longer renews it. Put it on the **still billing** list with the earlier of `expiresAt` and Dec 31 as its deadline, and on the **take with you** list if it holds data. If `expiresAt` is `null`, or the response has an error whose `path` points at that server's `expiresAt` (the command then exits with 1 but still prints the other servers in `data`), ask the user to read the date from the server's **Settings** tab in the dashboard. Do not run `server ssh-info`: it prints the password.
 
 ### Projects and services
 
@@ -97,7 +99,7 @@ npx zeabur@latest api graphql -f query='query($id: ObjectID!, $env: ObjectID!) {
 A project runs on a dedicated server when its region ID is `server-<serverID>`; otherwise it runs on a shared cluster. If that server is not in the workspace's server list, it belongs to someone else (often a team the user is in): the services still need their data taken out, but the server's billing is not the user's. Say so in the report.
 
 - A shared-cluster service whose `status` is not `SUSPENDED` goes on the **still billing** list.
-- A service with volumes, or a database, goes on the **take with you** list until the user confirms they have the data. Its deadline is the server's `expiresAt`, or Dec 31 on a shared cluster.
+- A service with volumes, or a database, goes on the **take with you** list until the user confirms they have the data. Its deadline is the server's `expiresAt` or Dec 31, whichever is earlier; on a shared cluster it is Dec 31.
 - Domains with `isGenerated: false` are custom domains; check them in [Domains](#domains).
 
 For each service with volumes or a database, also list its Zeabur backups. They may be the only older copies of the data:
@@ -121,7 +123,7 @@ Custom domains bound to services come from the `domains` field in [Projects and 
 
 For a team, use `query($o: ObjectID!) { registeredDomains(ownerID: $o) { __typename } }` with `-f o=<workspaceID>` to see whether it has any; an empty list means none.
 
-Domains bought on Zeabur go on the **take with you** list until transferred. The user transfers them from `https://zeabur.com/domains`; do not ask for or handle transfer codes.
+Domains bought on Zeabur go on the **take with you** list until transferred. They are no longer renewed: a domain that is not transferred lapses after its expiry date and is released. Request the transfer before the Dec 31 shutdown. The user transfers them from `https://zeabur.com/domains`; do not ask for or handle transfer codes.
 
 For every custom domain bound to a service, look up its A and CNAME records with `dig +short <domain> A` and `dig +short <domain> CNAME`. If `dig` is not installed, use DNS over HTTPS: `curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=<domain>&type=A'` (and `type=CNAME`). A domain still points at Zeabur when it resolves to:
 
@@ -146,7 +148,7 @@ Scheduled emails will still be sent unless cancelled. `email scheduled list` use
 
 ### AI Hub
 
-AI Hub has been removed from the Zeabur API and from the CLI (0.24.0 dropped the `ai-hub` commands), so you cannot read keys or auto-recharge settings. Ask the user whether they ever used AI Hub. If they did, add a line to the ticket asking Zeabur Support to confirm that AI Hub auto-recharge is off. AI Hub keys and endpoints still in their code turn up in [Outside Zeabur](#outside-zeabur).
+AI Hub has been removed from the Zeabur API and from the CLI (0.24.0 dropped the `ai-hub` commands), so you cannot read keys or auto-recharge settings. Ask the user whether they ever used AI Hub. If they did, add a line to the refund request asking the Zeabur team to confirm that AI Hub auto-recharge is off. AI Hub keys and endpoints still in their code turn up in [Outside Zeabur](#outside-zeabur).
 
 ### Outside Zeabur
 
@@ -169,11 +171,11 @@ Give the user three lists, one row per item, with the deadline where there is on
 
 End the report with one line: either "ready to request the refund" or what is still blocking it.
 
-Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of [migrate-from-zeabur.md](/archive/blog/migrate-from-zeabur.md). If something cannot be stopped, or its state looks wrong, do not work around it: note it for the ticket.
+Then offer to help with each item, one at a time, and only act after the user confirms that item. For deleting services, follow the Cleanup section of [migrate-from-zeabur.md](/archive/blog/migrate-from-zeabur.md). If something cannot be stopped, or its state looks wrong, do not work around it: note it for the refund request.
 
-## Ticket draft
+## Refund request draft
 
-When the **still billing** list is empty, or the user wants to send the ticket anyway, draft the ticket in the user's language. Include:
+When the **still billing** list is empty, or the user wants to send the request anyway, draft the request in the user's language. Include:
 
 - the account email or username, and the workspaces in scope
 - the request: account balance refund
@@ -182,7 +184,7 @@ When the **still billing** list is empty, or the user wants to send the ticket a
 
 Do not include secrets, amounts or a preferred refund method.
 
-Tell the user to open a ticket at `https://zeabur.com/support` and paste the draft. Zeabur Support closes on December 31, 2026. After that, tell the user to email the draft to `contact@zeabur.com` instead. The draft must say that this is an account balance refund request. From then on everything happens in that ticket or email thread: the Zeabur team confirms the amount, decides the refund method and replies there with progress. Your work ends here.
+Tell the user to email the draft to `contact@zeabur.com`. Balance refund requests made after November 30, 2026 must be handled by email, not by support ticket. The draft must say that this is an account balance refund request. From then on everything happens in that email thread: the Zeabur team confirms the amount, decides the refund method and replies there with progress. Your work ends here.
 
 ## Help
 

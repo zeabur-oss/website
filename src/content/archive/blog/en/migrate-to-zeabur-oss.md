@@ -15,7 +15,7 @@ The AI assistant first lists your services on Zeabur, picks a server for you and
 
 > **Check your deadline first**
 >
-> Per the [shutdown announcement](/archive/blog/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. On December 31 all services stop. Plan around your own expiry date, and don't wait until the last day.
+> Per the [shutdown announcement](/archive/blog/zeabur-is-shutting-down): from December 1, dedicated servers shut down on their own expiry dates. Shared-cluster services are suspended from December 1, and you can still resume them manually to back up your data. All services stop on December 31 at 16:00 UTC (January 1, 2027, 00:00 in Taipei). Plan around your own expiry date, and don't wait until the last day.
 
 ---
 
