@@ -1,4 +1,11 @@
-// Addresses the site no longer has a page at, without a locale prefix: each applies in every locale.
+// Addresses the site has no page at, without a locale prefix: each applies in every locale.
+
+import { discordInvite } from "./lib/urls.ts"
+
+/** 307, because the target can change. */
+export const outside: Record<string, string> = {
+  "/dc": discordInvite,
+}
 
 /** 301. A `:name` in the source matches one path segment. */
 export const moved: Record<string, string> = {

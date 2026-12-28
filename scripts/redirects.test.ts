@@ -2,6 +2,7 @@
 import { expect, test } from "bun:test"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
+import { discordInvite, localePrefix, locales } from "../src/lib/urls.ts"
 
 const dist = join(import.meta.dir, "..", "dist")
 const rows = readFileSync(join(dist, "_redirects"), "utf8")
@@ -19,6 +20,11 @@ test("every redirect lands on a page in one hop", () => {
     return hash !== undefined && !readFileSync(file, "utf8").includes(`id="${hash}"`)
   })
   expect(wrong).toEqual([])
+})
+
+test("/dc goes to the Discord server for now, in every language", () => {
+  for (const locale of locales)
+    expect(rows).toContainEqual([`${localePrefix(locale)}/dc`, discordInvite, "307"])
 })
 
 test("Cloudflare accepts the number and the order of the redirects", () => {

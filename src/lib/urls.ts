@@ -1,4 +1,5 @@
 export const siteOrigin = "https://oss.zeabur.com"
+export const discordInvite = "https://discord.gg/DrdGCvXEyY"
 /**
  * The site's languages, in the order a page without a translation falls back. Adding a language
  * is one row: its URL prefix, its Open Graph locale, its Han script (for fonts and word breaks)
