@@ -354,4 +354,4 @@ Leave the user with:
 
 ## Help
 
-If the user is stuck, summarise the current state and errors for them, and point them to `https://zeabur.com/support` with their expiry date.
+If the user is stuck, summarise the current state and errors for them, and point them to `https://zeabur.com/support` with their expiry date. Zeabur Support closes on December 31, 2026. After that, point them to `contact@zeabur.com`.

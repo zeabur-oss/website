@@ -112,6 +112,6 @@ Zeabur 开源版也改用业界通用的格式管理服务，不再是只有 Zea
 
 ## 遇到问题？
 
-可以先请 AI 助手整理目前的状况和错误信息。Zeabur 开源版的问题，欢迎到我们的 Discord 找我们。Zeabur 上的服务、数据导出或账务问题，一样通过 Zeabur Support 联系我们。
+可以先请 AI 助手整理目前的状况和错误信息。Zeabur 开源版的问题，欢迎到我们的 Discord 找我们。Zeabur 上的服务、数据导出或账务问题，一样通过 Zeabur Support 联系我们。Zeabur Support 将于 2026 年 12 月 31 日关闭，之后请发送邮件至 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 Zeabur 这项服务会结束，但你熟悉的部署方式，可以在自己的主机上继续下去。谢谢你一路陪着 Zeabur，欢迎试试 Zeabur 开源版，有任何想法都很欢迎告诉我们。

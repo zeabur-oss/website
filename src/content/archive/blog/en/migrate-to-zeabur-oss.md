@@ -112,6 +112,6 @@ If you'd rather move things yourself, or want to know what the AI assistant does
 
 ## What if something goes wrong?
 
-First, ask the AI assistant to sum up where things stand and any error messages. For Zeabur OSS problems, find us on our Discord. For services on Zeabur, exporting data or billing, keep going through Zeabur Support.
+First, ask the AI assistant to sum up where things stand and any error messages. For Zeabur OSS problems, find us on our Discord. For services on Zeabur, exporting data or billing, keep going through Zeabur Support. Zeabur Support closes on December 31, 2026. After that, contact us at [contact@zeabur.com](mailto:contact@zeabur.com).
 
 Zeabur the service is ending, but the way you deploy can stay with you on your own server. Give it a try, and keep sending us your suggestions.

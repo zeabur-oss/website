@@ -12,7 +12,7 @@ author: Yuanlin Lin
 > - **December 31:** all dedicated servers and shared clusters stop operating. Domains are no longer renewed, so request your transfers before the shutdown.
 > - **After the shutdown on December 31 at 16:00 UTC:** all services and data on shared clusters, and all dedicated servers rented from Zeabur, will be deleted. They cannot be recovered.
 > - **Migration guide:** now available. See [Migrating off Zeabur: hand this guide to your coding agent](/archive/blog/migrate-from-zeabur).
-> - **To be announced:** the Zeabur Support closing date.
+> - **Zeabur Support:** closes on December 31, 2026. After that, contact us at [contact@zeabur.com](mailto:contact@zeabur.com).
 
 ## Full announcement
 
@@ -71,7 +71,7 @@ If your circumstances make it difficult to migrate within this timeline, please 
 
 ## Data, domains, refunds, and compensation
 
-Data will be deleted according to the timeline above. Please finish your backups and migration before then. The date when Zeabur Support will close has not yet been finalized. We will announce it once confirmed.
+Data will be deleted according to the timeline above. Please finish your backups and migration before then. Zeabur Support closes on December 31, 2026. After that, contact us at [contact@zeabur.com](mailto:contact@zeabur.com).
 
 Renewals have ended for all domains purchased through Zeabur, and self-service transfers are available. A domain that is not transferred to another registrar will lapse after its expiration date and be released. Request the transfer before the shutdown on December 31. We will help you transfer your domains to another registrar. Please include domain transfers in your migration plans, and contact Zeabur Support if you run into any problems.
 
@@ -93,7 +93,7 @@ Thank you to everyone who has supported Zeabur over the past three years, whethe
 
 I'm sorry we weren't able to prevent what happened, and that we won't be able to keep Zeabur going. We will put our efforts into addressing the aftermath of the incident and helping you migrate, and do our best to see this through properly.
 
-If there's something you'd like to say to me directly, you can email me at [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com). I may be slower to reply than Zeabur Support. For compensation claims, refunds, and technical help, please continue to use Zeabur Support so the team can assist you.
+If there's something you'd like to say to me directly, you can email me at [yuanlin@zeabur.com](mailto:yuanlin@zeabur.com). I may be slower to reply than Zeabur Support. For compensation claims, refunds, and technical help, please continue to use Zeabur Support until it closes on December 31, 2026, and [contact@zeabur.com](mailto:contact@zeabur.com) after that, so the team can assist you.
 
 Yuanlin Lin<br />
 Founder, Zeabur

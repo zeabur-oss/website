@@ -22,6 +22,6 @@ Zeabur 即将于 2026 年 12 月 31 日结束运营。用户预先支付的账�
 
 你的账户余额将按申请办法退款，不受本次事件影响，申请办法请参阅[原公告](/zh-CN/archive/blog/migration-refunds-and-security-claims)。
 
-如有任何问题，欢迎通过 Zeabur 工单系统与我们联系。
+如有任何问题，欢迎通过 Zeabur 工单系统与我们联系。Zeabur Support 将于 2026 年 12 月 31 日关闭，之后请发送邮件至 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 Zeabur 团队
