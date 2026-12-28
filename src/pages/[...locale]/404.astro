@@ -1,5 +1,6 @@
 ---
 import Site from "../../layouts/Site.astro"
+import { archiveUrl } from "../../archive/archive.ts"
 import { docsCopy } from "../../docs/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { blogUrl, docsUrl, homeUrl, localePaths, locales } from "../../lib/urls.ts"
@@ -38,6 +39,11 @@ const alternates = Object.fromEntries(locales.map((l) => [l, homeUrl(l)]))
         {chrome[locale].nav.blog}
       </a>
     </div>
-    <ShutdownNotice class="mt-6 max-w-[52rem]" />
+    <ShutdownNotice />
+    <p class="text-sm text-site-muted">
+      <a href={archiveUrl(locale)} class="underline underline-offset-4">
+        {t.archive}
+      </a>
+    </p>
   </section>
 </Site>

@@ -34,8 +34,8 @@ const localized404: AstroIntegration = {
   },
 }
 
-/** The 404 and shutdown pages stay out of search, and of the archive only the blog posts go in. */
-const noindex = /\/(?:404|ended\/[^/]+|archive|archive\/changelog\/[^/]+)$/
+/** Of the hosted edition's archive only the blog posts belong in search. */
+const noindex = /\/(?:404|archive|archive\/changelog\/[^/]+)$/
 
 export default defineConfig({
   site: siteOrigin,

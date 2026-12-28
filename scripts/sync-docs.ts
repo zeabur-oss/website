@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { dirname, join } from "node:path"
 import { stringify as toYaml } from "yaml"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
-import { discordUrl, moved, retiredLocales } from "../src/redirects.ts"
+import { moved, retiredLocales } from "../src/redirects.ts"
 import { isDocsAsset } from "../src/mdx/links.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
@@ -255,7 +255,6 @@ export async function sync() {
         to: localePrefix(locale) + to,
       })),
     ),
-    ...locales.map((locale) => ({ from: `${localePrefix(locale)}/dc`, to: discordUrl })),
     ...retiredLocales.map((locale) => ({ from: `/${locale}`, to: "/" })),
   ].sort((a, b) => Number(a.from.includes(":")) - Number(b.from.includes(":")))
   writeFile(

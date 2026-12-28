@@ -192,8 +192,5 @@ export const moved: Record<string, string> = {
   "/templates/ZPSXIH": "/catalog/templates/dify",
 }
 
-/** Where `/dc` goes, in every locale. */
-export const discordUrl = "https://discord.gg/DrdGCvXEyY"
-
 /** Languages the site has no pages in: their addresses go to the English ones. */
 export const retiredLocales = ["en-US", "ja-JP", "es-ES", "id-ID"]
