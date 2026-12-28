@@ -28,7 +28,9 @@ Talk to the user in their language. This document is updated as the shutdown pro
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
 | Dec 31, 16:00 UTC (Jan 1, 2027, 00:00 in Taipei) | All dedicated servers and shared clusters stop. |
 
-Data deletion dates have not been announced.
+After the shutdown (Dec 31, 16:00 UTC; Jan 1, 2027, 00:00 in Taipei), all services and data on shared clusters are deleted, including suspended services. All rented dedicated servers are deleted with their disks, even if the dashboard shows a later expiry date. Nothing can be recovered. For servers expiring after Dec 31, the user should submit a ticket through Zeabur Support for the unused period by December 31, 2026, or email `contact@zeabur.com` after that. Requests are handled individually. See the [refund details](/archive/blog/migration-refunds-and-security-claims).
+
+A server that expires before Dec 31 shuts down on its expiry date, with no extension. An expired server cannot be renewed and is deleted after it shuts down, possibly before Dec 31.
 
 ## Before you start
 
