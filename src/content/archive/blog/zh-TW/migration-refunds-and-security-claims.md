@@ -26,7 +26,7 @@ author: Zeabur Team
 ## 服務遷移
 
 - **建議期限：11 月 30 日前完成全部遷移**，以保留時間確認新環境運作正常。
-- **遷移指南：** 請參閱〈[搬出 Zeabur：把這份指南交給你的 Coding Agent](/zh-TW/archive/blog/migrate-from-zeabur)〉。遷移過程中如有任何問題，2026 年 12 月 31 日前請透過 Zeabur Support 提出，會有專人協助處理；之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)。
+- **遷移指南：** 請參閱〈[搬出 Zeabur：把這份指南交給你的 Coding Agent](/zh-TW/archive/blog/migrate-from-zeabur)〉。遷移過程中如有任何問題，2026 年 12 月 31 日（含）前請透過 Zeabur Support 提出，會有專人協助處理；之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 ## 帳戶餘額退款
 
@@ -38,7 +38,7 @@ author: Zeabur Team
 
 退款手續費依退款管道而異。不收取手續費的管道，將全數退還上述金額，無最低退款金額限制；收取手續費的管道，退款金額須高於手續費，方會安排退款。
 
-**預付方案與專用伺服器。** 若您預付的方案或專用伺服器到期日晚於 2026 年 12 月 31 日，未使用期間的費用，2026 年 12 月 31 日前請透過 Zeabur Support 提出申請，之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)，我們將依個案處理。
+**預付方案與專用伺服器。** 若您預付的方案或專用伺服器到期日晚於 2026 年 12 月 31 日，未使用期間的費用，2026 年 12 月 31 日（含）前請透過 Zeabur Support 提出申請，之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)，我們將依個案處理。
 
 **退款方式。** 退款將優先退回您原本的付款方式。無法退回時，我們會透過合作付款平台 Tremendous 發放：結算完成後，您會收到 Tremendous 的領款 Email，無需註冊任何帳號，依信中指示選擇領取方式即可，可選的方式依所在地區而定。
 
@@ -52,6 +52,6 @@ author: Zeabur Team
 
 ## 聯繫與協助
 
-2026 年 12 月 31 日前，如有退款或資安事件相關問題，請透過 Zeabur Support 聯繫我們；之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)。
+2026 年 12 月 31 日（含）前，如有退款或資安事件相關問題，請透過 Zeabur Support 聯繫我們；之後請寄信至 [contact@zeabur.com](mailto:contact@zeabur.com)。
 
 對於停止服務造成的不便，我們深感抱歉，也再次感謝您過去對 Zeabur 的支持與信任。
