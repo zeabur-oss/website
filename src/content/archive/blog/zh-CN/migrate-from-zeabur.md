@@ -29,7 +29,7 @@ This document is updated as the shutdown progresses. Fetch it again from the sou
 | --- | --- |
 | Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. |
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
-| Dec 31 | All dedicated servers and shared clusters stop. |
+| Dec 31, 16:00 UTC (Jan 1, 2027, 00:00 in Taipei) | All dedicated servers and shared clusters stop. |
 
 Data deletion dates have not been announced. Plan around the user's expiry date, not Dec 31.
 
