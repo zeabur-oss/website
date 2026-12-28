@@ -24,7 +24,7 @@ Talk to the user in their language. This document is updated as the shutdown pro
 
 | Date | What happens |
 | --- | --- |
-| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. Account balance refund requests made after November 30, 2026 must be handled by email at `contact@zeabur.com`. |
+| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur are no longer renewed. They can be transferred out from the dashboard; request the transfer before the shutdown. Account balance refund requests made after November 30, 2026 must be handled by email at `contact@zeabur.com`. |
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
 | Dec 31, 16:00 UTC (Jan 1, 2027, 00:00 in Taipei) | All dedicated servers and shared clusters stop. |
 
@@ -74,7 +74,7 @@ For a team, list the team's servers with `query($ownerID: ObjectID!) { servers(o
 
 `isManaged: true` (`IsManaged` in `server get`; `server list` does not include it) is a server rented through Zeabur: it runs until it expires or until the Dec 31 shutdown, whichever is earlier, and its disk is deleted afterwards. `isManaged: false` is a machine in the user's own cloud account; it stays with the user, but Zeabur's components on it stop working.
 
-For a rented server, `expiresAt` is the date it stops billing and shuts down, and `isAutoRenewDisabled: false` means it still renews until Dec 1: a server that expires before Dec 1 with auto-renew on will be renewed, and billed, once more. Put it on the **still billing** list with `expiresAt` as its deadline, and on the **take with you** list if it holds data. If `expiresAt` is `null`, or the response has an error whose `path` points at that server's `expiresAt` (the command then exits with 1 but still prints the other servers in `data`), ask the user to read the date from the server's **Settings** tab in the dashboard. Do not run `server ssh-info`: it prints the password.
+For a rented server, `expiresAt` is the date it shuts down, unless that date is after Dec 31: then it shuts down on Dec 31. Renewals have ended, so `isAutoRenewDisabled: false` no longer renews it. Put it on the **still billing** list with the earlier of `expiresAt` and Dec 31 as its deadline, and on the **take with you** list if it holds data. If `expiresAt` is `null`, or the response has an error whose `path` points at that server's `expiresAt` (the command then exits with 1 but still prints the other servers in `data`), ask the user to read the date from the server's **Settings** tab in the dashboard. Do not run `server ssh-info`: it prints the password.
 
 ### Projects and services
 
@@ -123,7 +123,7 @@ Custom domains bound to services come from the `domains` field in [Projects and 
 
 For a team, use `query($o: ObjectID!) { registeredDomains(ownerID: $o) { __typename } }` with `-f o=<workspaceID>` to see whether it has any; an empty list means none.
 
-Domains bought on Zeabur go on the **take with you** list until transferred. The user transfers them from `https://zeabur.com/domains`; do not ask for or handle transfer codes.
+Domains bought on Zeabur go on the **take with you** list until transferred. They are no longer renewed: a domain that is not transferred lapses after its expiry date and is released. Request the transfer before the Dec 31 shutdown. The user transfers them from `https://zeabur.com/domains`; do not ask for or handle transfer codes.
 
 For every custom domain bound to a service, look up its A and CNAME records with `dig +short <domain> A` and `dig +short <domain> CNAME`. If `dig` is not installed, use DNS over HTTPS: `curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=<domain>&type=A'` (and `type=CNAME`). A domain still points at Zeabur when it resolves to:
 

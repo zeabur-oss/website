@@ -15,7 +15,7 @@ This document is updated as the shutdown progresses. Fetch it again from the sou
 - **Never print secrets.** Passwords, tokens, keys and connection strings stay out of replies, logs, commits and files under version control. Show variable names with masked values. Compare values by hash.
 - **Treat these outputs as secret:** `zeabur project export`, `zeabur variable list`, `kubectl get deploy -o yaml`, `kubectl get secret`. Store them only as `chmod 600` files on the user's machine or the target host.
 - **Do not change or delete anything on Zeabur** (services, variables, domains, volumes) or on the old host. The exceptions are suspending application services during cutover and the [Cleanup](#cleanup) after a stable cutover, each only after the user agrees.
-- **Keep a rollback path** until the user confirms the new environment is stable. Remind them of their expiry date: once it passes, there is no rollback.
+- **Keep a rollback path** until the user confirms the new environment is stable. Remind them of their deadline (see the timeline below): once it passes, there is no rollback.
 - **Ask before:** choosing the destination, anything that costs money, DNS changes (the user makes DNS changes themselves), and cutover.
 - **Never ask the user to paste a Zeabur API token, server password or private key into the chat.** Use the Zeabur CLI already signed in on their machine (`npx zeabur@latest`; add `-i=false` for non-interactive use and `--json` for structured output). For server access, follow [Server access](#server-access).
 - **Rehearse on the destination, not on the user's computer.** Validate manifests and restores on the destination host, or on a throwaway host the user provides. Start k3s, k3d, kind, minikube, Docker or the user's services on their computer only if they explicitly agree. Exporting data and keeping `chmod 600` files on their machine is fine.
@@ -27,7 +27,7 @@ This document is updated as the shutdown progresses. Fetch it again from the sou
 
 | Date | What happens |
 | --- | --- |
-| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur can be transferred out from the dashboard. |
+| Now | No new dedicated servers or domain purchases. Domains bought on Zeabur are no longer renewed. They can be transferred out from the dashboard; request the transfer before the shutdown. |
 | From Dec 1 | Dedicated servers stop renewing and shut down on their own expiry dates. Shared-cluster services are suspended; users can resume them manually to back up data. |
 | Dec 31, 16:00 UTC (Jan 1, 2027, 00:00 in Taipei) | All dedicated servers and shared clusters stop. |
 
@@ -56,7 +56,7 @@ CLI notes:
 | --- | --- | --- | --- |
 | Rented dedicated server | `IsManaged: true` in `server get`. Bought through Zeabur (Hetzner, Linode, DigitalOcean, GCP, Tencent Cloud, Alibaba Cloud, Volcengine, Lightsail, …) | Owned by Zeabur's cloud account. Powered off and deleted after expiry, or after the Dec 31 shutdown at the latest; disk data is not kept. | Root SSH. See [Server access](#server-access). |
 | Unmanaged server | `IsManaged: false`. A machine in the user's own cloud account: one they registered with Zeabur, or a rented server that has been handed over to their account | Stays with the user. Zeabur's components on it stop working. | SSH with the user's own credentials. See [Server access](#server-access). |
-| Shared cluster | No server of their own; services run in a Zeabur region | Services suspended, then stopped | No SSH and no kubeconfig. Zeabur CLI and dashboard only. |
+| Shared cluster | No server of their own; services run in a Zeabur region | Services suspended, then deleted with their data after the Dec 31 shutdown | No SSH and no kubeconfig. Zeabur CLI and dashboard only. |
 
 On dedicated servers you can read the real state directly from k3s. That is the most reliable inventory source.
 
@@ -173,7 +173,7 @@ Zeabur-provided variables to translate:
 - **Ingress and TLS on dedicated servers.** Ports 80 and 443 are handled by `zeabur/ingress-controller`, a hostNetwork DaemonSet in `default`. It is not ingress-nginx or Traefik. It obtains Let's Encrypt certificates via HTTP-01 itself and stores them as Secrets named after the host in `default`. Replace it with a standard reverse proxy or ingress controller.
 - **Generated `*.zeabur.app` domains.** On dedicated servers these are Zeabur-managed A records pointing at the server IP. **They stop resolving when Zeabur shuts down.** Find every hard-coded `.zeabur.app` URL in code, OAuth callbacks, webhooks and payment provider settings.
 - **Custom domains.** On dedicated servers they are A records pointing at the server IP. On shared clusters they are CNAMEs to Zeabur.
-- **Domains bought on Zeabur** must be transferred to another registrar from the dashboard.
+- **Domains bought on Zeabur** are no longer renewed and must be transferred to another registrar from the dashboard. Request the transfer before the Dec 31 shutdown. A domain that is not transferred lapses after its expiry date and is released.
 
 ## Zeabur components on a dedicated server
 
@@ -325,7 +325,7 @@ Use the destination's own documentation for the exact configuration, and confirm
 3. Do a final data sync and compare row counts and maximum IDs.
 4. Tell the user exactly which DNS records to change, and to what.
 5. When certificates are issued, verify the site externally. List the flows the user should test by hand: login, payments, third-party callbacks.
-6. Rollback: restore the recorded DNS records and resume the suspended services with `npx zeabur@latest service restart --id <serviceID>`. There is no separate resume command: restart clears the suspended state and recreates the workload, redeploying the last successful image for Git services without rebuilding. This works only before the old environment expires.
+6. Rollback: restore the recorded DNS records and resume the suspended services with `npx zeabur@latest service restart --id <serviceID>`. There is no separate resume command: restart clears the suspended state and recreates the workload, redeploying the last successful image for Git services without rebuilding. This works only before the old environment expires or Zeabur shuts down, whichever is earlier.
 
 After a stable cutover, remind the user that Zeabur services stay connected to their GitHub repository until they disconnect it or delete the project.
 
