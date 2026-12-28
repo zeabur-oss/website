@@ -134,6 +134,7 @@ text of their own.
 | The catalog pages                                                                | `src/catalog/copy.ts`                                         |
 | The blog's own words                                                             | `src/blog/copy.ts`                                            |
 | Words on more than one page: header, footer, product list, section labels        | `src/lib/chrome.ts`                                           |
+| The notice on the 404 page that the cloud service ends                           | `src/shutdown/copy.ts`                                        |
 | Labels quoted from a product's screens, in the drawn scenes                      | `src/landing/scenes/ui.ts`                                    |
 
 Addresses that moved are in `src/redirects.ts`, or in `docs/redirects.yaml` of a product's

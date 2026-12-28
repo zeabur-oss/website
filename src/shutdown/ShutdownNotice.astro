@@ -1,0 +1,24 @@
+---
+import { archiveUrl } from "../archive/archive.ts"
+import Icon from "../components/Icon.astro"
+import { siteLocale } from "../lib/urls.ts"
+import { shutdownNotice } from "./copy.ts"
+
+const locale = siteLocale(Astro.currentLocale)
+// The site builds every 6 hours, so the text changes soon after the date.
+const notice = shutdownNotice(locale, Date.now())
+---
+
+<a
+  href={`${archiveUrl(locale)}/blog/zeabur-is-shutting-down`}
+  class="mt-6 flex max-w-[52rem] flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-xl border-2 border-site-accent bg-(--site-accent-soft) p-6 no-underline"
+>
+  <span class="grid max-w-[30rem] gap-2">
+    <strong class="text-xl font-extrabold text-balance">{notice.title}</strong>
+    <span class="text-pretty text-site-muted">{notice.body}</span>
+  </span>
+  <span class="button">
+    {notice.announcement}
+    <Icon name="arrow_right" class="go" />
+  </span>
+</a>

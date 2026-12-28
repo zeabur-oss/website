@@ -4,6 +4,7 @@ import { archiveUrl } from "../../archive/archive.ts"
 import { docsCopy } from "../../docs/copy.ts"
 import { chrome } from "../../lib/chrome.ts"
 import { blogUrl, docsUrl, homeUrl, localePaths, locales } from "../../lib/urls.ts"
+import ShutdownNotice from "../../shutdown/ShutdownNotice.astro"
 
 // The host serves this for every missing path of the language, so the language menu leads to each
 // home page.
@@ -38,6 +39,7 @@ const alternates = Object.fromEntries(locales.map((l) => [l, homeUrl(l)]))
         {chrome[locale].nav.blog}
       </a>
     </div>
+    <ShutdownNotice />
     <p class="text-sm text-site-muted">
       <a href={archiveUrl(locale)} class="underline underline-offset-4">
         {t.archive}
