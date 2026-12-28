@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { dirname, join } from "node:path"
 import { stringify as toYaml } from "yaml"
 import { docsUrl, localePrefix, locales, markdownPath, siteOrigin } from "../src/lib/urls.ts"
-import { moved, retiredLocales } from "../src/redirects.ts"
+import { moved, outside, retiredLocales } from "../src/redirects.ts"
 import { isDocsAsset } from "../src/mdx/links.ts"
 import { rewriteHref, rewriteSrc, type Context } from "../src/mdx/remark-docs.ts"
 import { readRepoDocs, readText, splitFrontmatter, type RepoDocs } from "./lib/docs.ts"
@@ -260,6 +260,12 @@ export async function sync() {
   writeFile(
     join(publicDir, "_redirects"),
     [
+      ...locales.flatMap((locale) =>
+        Object.entries(outside).flatMap(([path, to]) => {
+          const from = localePrefix(locale) + path
+          return [`${from} ${to} 307`, `${from}/ ${to} 307`]
+        }),
+      ),
       ...rows.flatMap(({ from, to }) => [`${from} ${to} 301`, `${from}/ ${to} 301`]),
       ...retiredLocales.map((locale) => `/${locale}/* /:splat 301`),
     ].join("\n") + "\n",

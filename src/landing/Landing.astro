@@ -8,7 +8,7 @@ import { chrome } from "../lib/chrome.ts"
 import { sitePages } from "../lib/site-pages.ts"
 import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
-import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
+import { blogUrl, discordInvite, docsUrl, siteLocale } from "../lib/urls.ts"
 import { hubCopy, useCasesUrl, useCaseUrl } from "../use-cases/list.ts"
 import CaseList from "./CaseList.astro"
 import PromptToggle from "./PromptToggle.astro"
@@ -343,7 +343,7 @@ const crops: Record<
         {c.nav.blog}
         <Icon name="arrow_right" class="go" />
       </a>
-      <a href="https://zeabur.com/dc" class="more">
+      <a href={discordInvite} class="more">
         <Icon name="si:discord" />
         {t.discord.link}
       </a>
