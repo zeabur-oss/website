@@ -1,0 +1,9 @@
+{
+  "name": "zeabur-oss-website-worker",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.0",
+    "vite": "8.4.2"
+  }
+}

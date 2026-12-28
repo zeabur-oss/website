@@ -10,6 +10,7 @@ import { githubOrg } from "../lib/site.ts"
 import { organization } from "../lib/seo.ts"
 import { blogUrl, docsUrl, siteLocale } from "../lib/urls.ts"
 import { hubCopy, useCasesUrl, useCaseUrl } from "../use-cases/list.ts"
+import ShutdownNotice from "../shutdown/ShutdownNotice.astro"
 import CaseList from "./CaseList.astro"
 import PromptToggle from "./PromptToggle.astro"
 import CompareScenes from "./CompareScenes.astro"
@@ -67,6 +68,9 @@ const crops: Record<
     publisher: organization,
   }}
 >
+  <div class="wrap pt-6">
+    <ShutdownNotice />
+  </div>
   <section class="wrap home-hero" aria-label={heroTitle(t)}>
     <h1 class="heavy mega">
       <Lines text={hero1} />

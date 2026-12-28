@@ -1,8 +1,8 @@
 # Zeabur OSS website
 
 The landing page, product pages, documentation and blog of Zeabur's open-source projects, served at
-[oss.zeabur.com](https://oss.zeabur.com). The site is static files only: no server runs after the
-build.
+[oss.zeabur.com](https://oss.zeabur.com). The site is static files. A small Cloudflare
+Worker (`src/worker/worker.ts`) answers 410 at the addresses of the cloud service that ended.
 
 Product documentation lives in each project's own repository (`docs/`), next to its code. This
 repository has the landing page, the site frame, the script that brings those `docs/` folders in,
@@ -29,6 +29,8 @@ scripts/review.ts           full-page screenshots at 390, 1440 and 1960 px, ligh
 astro.config.ts             Astro and Starlight: locales, redirects, Markdown plugins
 src/pages/                  the landing, product, blog and social-image routes in each locale
 src/layouts/Site.astro      the frame of every page outside the docs: header, footer, transitions
+src/shutdown/               the notice that the cloud service ended, and the old addresses it covers
+src/worker/                 the Cloudflare Worker and its configuration
 src/landing/                the landing and product pages and their copy (zh-TW, zh-CN, en)
 src/blog/                   the blog: list, post layout, RSS and social images
 src/content/blog/<locale>/  blog posts, one Markdown file each
