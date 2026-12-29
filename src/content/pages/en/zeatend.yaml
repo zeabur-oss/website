@@ -1,13 +1,13 @@
 status: released
 lines:
   nav: Turn a Linux server into a Kubernetes cluster
-  landing: Installs and manages K3s, RKE2 or KubeSolo clusters on Linux servers.
+  landing: Installs and manages K3s or RKE2 clusters on Linux servers.
 meta:
   title: "Zeatend: turn a Linux server into a cluster from your terminal"
-  description: Zeatend installs K3s, RKE2 or KubeSolo on a Linux server and hardens it to the CIS benchmark. Pick your settings on its terminal screens and review the install plan before it runs; later, add nodes, check and upgrade the cluster with it.
+  description: Zeatend installs K3s or RKE2 on a Linux server and hardens it to the CIS benchmark. Pick your settings on its terminal screens and review the install plan before it runs; later, add nodes, check and upgrade the cluster with it.
 titleDim: Turn one Linux server
 title: into a cluster ready to use.
-sub: Run sudo zeatend on the server, choose K3s, RKE2 or KubeSolo, and fill in the API server's address and the node name. Zeatend shows the install plan first and installs once you confirm it.
+sub: Run sudo zeatend on the server, choose K3s or RKE2, and fill in the API server's address and the node name. Zeatend shows the install plan first and installs once you confirm it.
 docs: Read the Zeatend docs
 source: Source on GitHub
 highlights:
@@ -28,11 +28,11 @@ how:
   title: review the plan, then install.
   steps:
     - title: Choose a distribution
-      body: The screen shows the host and the results of its checks. Choose K3s, RKE2 or KubeSolo. All three are hardened to the CIS benchmark.
+      body: The screen shows the host and the results of its checks. Choose K3s or RKE2. Both are hardened to the CIS benchmark.
       icon: server
       main:
         id: "zeatend:server"
-        alt: "Zeatend's first screen: the server's name, system, CPU and memory, the choice of KubeSolo, K3s or RKE2, and a host check that warns about disk encryption"
+        alt: "Zeatend's first screen: the server's name, system, CPU and memory, the choice of K3s or RKE2, and a host check that warns about disk encryption"
     - title: Review the install plan
       body: Fill in the API server's address, its DNS name and the node name. The screen lists the release and the settings to install, and the install starts only once you confirm.
       icon: list_check
@@ -74,7 +74,7 @@ start:
       body: Download zeatend and check it against SHA256SUMS. When sha256sum prints OK, the file is the one on the GitHub release.
       code: download
     - title: Install the cluster
-      body: In the screens, choose K3s, RKE2 or KubeSolo, fill in the address your computer uses to reach the API server, and confirm the install plan to start. Without the screens, run sudo zeatend plan to review it, then sudo zeatend apply; this installs K3s with the defaults. For RKE2 or KubeSolo, write /etc/zeatend/config.yaml first.
+      body: In the screens, choose K3s or RKE2, fill in the address your computer uses to reach the API server, and confirm the install plan to start. Without the screens, run sudo zeatend plan to review it, then sudo zeatend apply; this installs K3s with the defaults. For RKE2, write /etc/zeatend/config.yaml first.
       code: install
     - title: Check that the cluster is ready
       body: When the install is done, the screen says the cluster is ready and lists the commands that show the nodes and copy the kubeconfig to your computer. Later, sudo zeatend doctor checks the host and the cluster at any time.

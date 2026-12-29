@@ -1,13 +1,13 @@
 status: released
 lines:
   nav: 把 Linux 伺服器裝成 Kubernetes 叢集
-  landing: 在 Linux 伺服器上安裝並管理 K3s、RKE2 或 KubeSolo 叢集。
+  landing: 在 Linux 伺服器上安裝並管理 K3s 或 RKE2 叢集。
 meta:
   title: Zeatend：在終端機把 Linux 伺服器裝成叢集
-  description: Zeatend 在 Linux 伺服器上安裝依 CIS 基準強化的 K3s、RKE2 或 KubeSolo。照著終端機畫面選好設定，看過安裝計畫才套用，之後也能加入節點、檢查和升級叢集。
+  description: Zeatend 在 Linux 伺服器上安裝依 CIS 基準強化的 K3s 或 RKE2。照著終端機畫面選好設定，看過安裝計畫才套用，之後也能加入節點、檢查和升級叢集。
 titleDim: 一台 Linux 伺服器，
 title: 裝成可以直接用的叢集
-sub: 在伺服器上執行 sudo zeatend，選擇 K3s、RKE2 或 KubeSolo，填好 API 伺服器的位址和節點名稱。Zeatend 先列出安裝計畫，你確認後才開始安裝。
+sub: 在伺服器上執行 sudo zeatend，選擇 K3s 或 RKE2，填好 API 伺服器的位址和節點名稱。Zeatend 先列出安裝計畫，你確認後才開始安裝。
 docs: 閱讀 Zeatend 文件
 source: GitHub 上的原始碼
 highlights:
@@ -28,11 +28,11 @@ how:
   title: 看過計畫才安裝
   steps:
     - title: 選擇發行版
-      body: 畫面顯示主機資訊和檢查結果，讓你選擇 K3s、RKE2 或 KubeSolo，三種都依 CIS 基準強化。
+      body: 畫面顯示主機資訊和檢查結果，讓你選擇 K3s 或 RKE2，兩種都依 CIS 基準強化。
       icon: server
       main:
         id: "zeatend:server"
-        alt: "Zeatend 的第一個畫面：主機名稱、系統、CPU 和記憶體，選擇 KubeSolo、K3s 或 RKE2，下方的主機檢查提醒磁碟沒有加密"
+        alt: "Zeatend 的第一個畫面：主機名稱、系統、CPU 和記憶體，選擇 K3s 或 RKE2，下方的主機檢查提醒磁碟沒有加密"
     - title: 確認安裝計畫
       body: 填好 API 伺服器的位址、DNS 名稱和節點名稱後，畫面列出要安裝的版本和設定，你確認後才開始安裝。
       icon: list_check
@@ -74,7 +74,7 @@ start:
       body: 下載 zeatend，再用 SHA256SUMS 核對檔案。sha256sum 印出 OK，代表下載的檔案和 GitHub release 上的檔案一致。
       code: download
     - title: 安裝叢集
-      body: 在畫面上選擇 K3s、RKE2 或 KubeSolo，填好你的電腦連到 API 伺服器的位址，確認安裝計畫後開始安裝。不想開畫面時，先執行 sudo zeatend plan 檢視，再執行 sudo zeatend apply，會用預設值安裝 K3s；要裝 RKE2 或 KubeSolo，先把設定寫進 /etc/zeatend/config.yaml。
+      body: 在畫面上選擇 K3s 或 RKE2，填好你的電腦連到 API 伺服器的位址，確認安裝計畫後開始安裝。不想開畫面時，先執行 sudo zeatend plan 檢視，再執行 sudo zeatend apply，會用預設值安裝 K3s；要裝 RKE2，先把設定寫進 /etc/zeatend/config.yaml。
       code: install
     - title: 確認叢集可以使用
       body: 安裝完成時，畫面會顯示「叢集已經可以使用」，並列出查看節點和把 kubeconfig 複製到你電腦上的指令。之後隨時可以用 sudo zeatend doctor 檢查主機和叢集。
