@@ -2,10 +2,13 @@ import { posix } from "node:path"
 import { group } from "../lib/capture.ts"
 import { siteOrigin } from "../lib/urls.ts"
 
+/** The site's address before it moved to `siteOrigin`. Released docs still link to it. */
+const formerOrigin = "https://oss.zeabur.com"
+
 export type LinkTarget =
   | { kind: "external" }
   | { kind: "anchor" }
-  /** A path on this site, from `https://oss.zeabur.com/…`, without the locale prefix. */
+  /** A path on this site, from `https://zeabur.com/…`, without the locale prefix. */
   | { kind: "site"; path: string; hash: string }
   | { kind: "page"; slug: string; hash: string; path: string; exists: boolean }
   /** A page file that nav.yaml does not publish. */
@@ -63,7 +66,7 @@ export function slugOfPath(path: string, translations: string[]): string | undef
 /** What a link or image reference in the repository file `from` points to. */
 export function classifyLink(href: string, from: string, repo: RepoFiles): LinkTarget {
   if (href.startsWith("#")) return { kind: "anchor" }
-  if (href.startsWith(siteOrigin + "/") || href === siteOrigin) {
+  if ([siteOrigin, formerOrigin].some((o) => href === o || href.startsWith(o + "/"))) {
     const url = new URL(href)
     const path = url.pathname.replace(/^\/(zh-TW|zh-CN)(?=\/|$)/, "") || "/"
     return { kind: "site", path, hash: url.hash }

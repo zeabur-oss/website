@@ -6,7 +6,7 @@
 
 ## 給 Agent 的指示
 
-你要在我自己的雲端帳號建立主機，再照 [vps-cluster.md](https://oss.zeabur.com/zh-TW/prompts/vps-cluster.md) 在這些主機上裝好 Zeabur 開源版。
+你要在我自己的雲端帳號建立主機，再照 [vps-cluster.md](https://zeabur.com/zh-TW/prompts/vps-cluster.md) 在這些主機上裝好 Zeabur 開源版。
 
 ### 怎麼跟我說話
 
@@ -65,7 +65,7 @@
 
 ### 第 4 步：安裝 Zeabur 開源版
 
-讀 [vps-cluster.md](https://oss.zeabur.com/zh-TW/prompts/vps-cluster.md)，從它的第 1 步開始，用第 3 步建好的主機繼續做。那份文件的規則和這份文件衝突時，告訴我，並以比較嚴格的為準。
+讀 [vps-cluster.md](https://zeabur.com/zh-TW/prompts/vps-cluster.md)，從它的第 1 步開始，用第 3 步建好的主機繼續做。那份文件的規則和這份文件衝突時，告訴我，並以比較嚴格的為準。
 
 ### 第 5 步：交給我
 

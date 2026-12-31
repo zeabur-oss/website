@@ -1,6 +1,6 @@
 # 把 Mac mini 加入已有的集群
 
-把这份文档交给 Claude Code 或 Codex，在要加入的那台 Mac mini 上运行。集群要先按照[把 Mac mini 变成集群](https://oss.zeabur.com/zh-CN/prompts/mac-mini.md)搭好。
+把这份文档交给 Claude Code 或 Codex，在要加入的那台 Mac mini 上运行。集群要先按照[把 Mac mini 变成集群](https://zeabur.com/zh-CN/prompts/mac-mini.md)搭好。
 
 ---
 

@@ -21,7 +21,7 @@ I'm not a system administrator. Work like this:
   - SSH user and key: use the user and key I sign in to these servers with now (see `~/.ssh/config` and `ssh -G <host>`).
   - Node names: use the hostnames. If a hostname is a random string from the provider, suggest names like `<provider>-<region>-1`, `-2`.
   - Zeabur OSS version: use the latest stable release on [Releases](https://github.com/zeabur-oss/zeabur/releases).
-- Leave Zeatend's [experience program](https://oss.zeabur.com/docs/zeatend/reference/telemetry/) on, as it is by default.
+- Leave Zeatend's [experience program](https://zeabur.com/docs/zeatend/reference/telemetry/) on, as it is by default.
 
 ### Safety rules
 
@@ -36,8 +36,8 @@ These rules come before every step below:
 
 When you read the docs, these pages are the authority. If they conflict with this prompt, tell me and follow the docs:
 
-- Zeatend: [Install with commands](https://oss.zeabur.com/docs/zeatend/get-started/install-with-commands/), [Add nodes](https://oss.zeabur.com/docs/zeatend/operations/add-nodes/), [Use a private network](https://oss.zeabur.com/docs/zeatend/operations/private-network/), [Configuration file](https://oss.zeabur.com/docs/zeatend/reference/configuration/), [Supported servers and files](https://oss.zeabur.com/docs/zeatend/reference/hosts/), [Maintain the cluster](https://oss.zeabur.com/docs/zeatend/operations/maintain/)
-- Zeabur OSS: [Install with Zeatend](https://oss.zeabur.com/docs/zeabur/install/one-command/), [Install Zeabur OSS in an existing cluster](https://oss.zeabur.com/docs/zeabur/install/existing-cluster/), [Configure DNS records](https://oss.zeabur.com/docs/zeabur/configure/dns/), [Back up a cluster and restore from a backup](https://oss.zeabur.com/docs/zeabur/cluster/backups/)
+- Zeatend: [Install with commands](https://zeabur.com/docs/zeatend/get-started/install-with-commands/), [Add nodes](https://zeabur.com/docs/zeatend/operations/add-nodes/), [Use a private network](https://zeabur.com/docs/zeatend/operations/private-network/), [Configuration file](https://zeabur.com/docs/zeatend/reference/configuration/), [Supported servers and files](https://zeabur.com/docs/zeatend/reference/hosts/), [Maintain the cluster](https://zeabur.com/docs/zeatend/operations/maintain/)
+- Zeabur OSS: [Install with Zeatend](https://zeabur.com/docs/zeabur/install/one-command/), [Install Zeabur OSS in an existing cluster](https://zeabur.com/docs/zeabur/install/existing-cluster/), [Configure DNS records](https://zeabur.com/docs/zeabur/configure/dns/), [Back up a cluster and restore from a backup](https://zeabur.com/docs/zeabur/cluster/backups/)
 
 Below, N is the number of servers. With only one server, skip steps 3 and 7, and in step 4 the firewall doesn't need to open WireGuard or the ports between nodes.
 
@@ -130,7 +130,7 @@ Connect the N nodes in a WireGuard mesh. The interface on each is named `wg0`, t
    The ports between nodes (K3s: 6443, 10250, UDP 8472; RKE2 also 9345, 9099, 2379 to 2381) must go only over `wg0`. UDP 8472 must never be open to the internet.
 
    Before you turn the firewall on, set up a way back: `sudo systemd-run --on-active=5m --unit=fw-rollback ufw disable` (with nftables, flush the rules instead). After the rules are on, confirm with a new SSH connection that you can sign in, then run `sudo systemctl stop fw-rollback.timer`.
-3. **Automatic security updates**: on Debian or Ubuntu, install `unattended-upgrades` and apply security updates only. Leave automatic reboots off; you don't need to ask me. When a node needs a reboot, follow "Before a reboot" in [Maintain the cluster](https://oss.zeabur.com/docs/zeatend/operations/maintain/): `kubectl cordon` first, one host at a time.
+3. **Automatic security updates**: on Debian or Ubuntu, install `unattended-upgrades` and apply security updates only. Leave automatic reboots off; you don't need to ask me. When a node needs a reboot, follow "Before a reboot" in [Maintain the cluster](https://zeabur.com/docs/zeatend/operations/maintain/): `kubectl cordon` first, one host at a time.
 
 **Check**:
 
@@ -142,7 +142,7 @@ Connect the N nodes in a WireGuard mesh. The interface on each is named `wg0`, t
 
 Before you write the config file, ask me which domain to use, such as `example.com`. Zeabur OSS uses `zeabur.<domain>` and `identity.<domain>`, and managing the cluster from a computer uses `kube.<domain>`. If I don't have a domain, suggest `<first host's public IP>.sslip.io`, which needs no DNS setup.
 
-On the first host, download and verify `zeatend` as in Zeatend's [Download Zeatend](https://oss.zeabur.com/docs/zeatend/get-started/install/#download-zeatend) (`sha256sum` must print `OK`). Every host must run the same version.
+On the first host, download and verify `zeatend` as in Zeatend's [Download Zeatend](https://zeabur.com/docs/zeatend/get-started/install/#download-zeatend) (`sha256sum` must print `OK`). Every host must run the same version.
 
 Write `/etc/zeatend/config.yaml`:
 
@@ -174,7 +174,7 @@ From here on, run `kubectl` on the server with these paths. Don't copy the kubec
 
 ### Step 6: Make the cluster trust sign-in from Zeabur Identity
 
-Follow "Get Helm 4 and `zeabur-identityctl`" and "Let the cluster trust sign-in" in Zeabur OSS's [Install with Zeatend](https://oss.zeabur.com/docs/zeabur/install/one-command/), with `DOMAIN=<domain>`. For RKE2, use `--distro rke2` and `KUBECONFIG=/etc/rancher/rke2/rke2.yaml` instead.
+Follow "Get Helm 4 and `zeabur-identityctl`" and "Let the cluster trust sign-in" in Zeabur OSS's [Install with Zeatend](https://zeabur.com/docs/zeabur/install/one-command/), with `DOMAIN=<domain>`. For RKE2, use `--distro rke2` and `KUBECONFIG=/etc/rancher/rke2/rke2.yaml` instead.
 
 **The commands in the docs overwrite the whole `/etc/zeatend/config.yaml`. Don't copy them as they are here.** Save the output of `zeabur-identityctl kube-config` to a temporary file, then merge it into the config file from step 5 as `apiServer.authenticationConfig`, keeping `host`, `network`, and `storage`. Show me the merged config file (it holds no secrets). After my OK, run `sudo zeatend plan` and `sudo zeatend apply`.
 
@@ -184,7 +184,7 @@ Do this step before you add the other nodes: on RKE2, `zeatend node add --role s
 
 ### Step 7: Add the other nodes
 
-Follow Zeatend's [Add nodes](https://oss.zeabur.com/docs/zeatend/operations/add-nodes/), plus the steps below, which keep the join token off the screen. Use the roles from step 2: servers get `--role server` (RKE2 only); workers get no flag. Add one host at a time and wait until it's `Ready` before you add the next. With RKE2, add all 3 servers before any worker.
+Follow Zeatend's [Add nodes](https://zeabur.com/docs/zeatend/operations/add-nodes/), plus the steps below, which keep the join token off the screen. Use the roles from step 2: servers get `--role server` (RKE2 only); workers get no flag. Add one host at a time and wait until it's `Ready` before you add the next. With RKE2, add all 3 servers before any worker.
 
 1. On the new host, install the same Zeatend version as on the first host (`zeatend --version` must match).
 2. On the first host, save the output of `node add` to a file only root can read. Don't show its contents:
@@ -249,7 +249,7 @@ How to add them depends on my DNS service:
 
 ### Step 10: Install Zeabur OSS
 
-Follow "Install with Helm" in [Install Zeabur OSS in an existing cluster](https://oss.zeabur.com/docs/zeabur/install/existing-cluster/) and run `helm install` on the first server. For `--version`, use the latest stable release on [Releases](https://github.com/zeabur-oss/zeabur/releases), without the leading `v`, and tell me the version when you explain this step. Step 6 already made the cluster trust sign-in; don't do it again.
+Follow "Install with Helm" in [Install Zeabur OSS in an existing cluster](https://zeabur.com/docs/zeabur/install/existing-cluster/) and run `helm install` on the first server. For `--version`, use the latest stable release on [Releases](https://github.com/zeabur-oss/zeabur/releases), without the leading `v`, and tell me the version when you explain this step. Step 6 already made the cluster trust sign-in; don't do it again.
 
 When `helm install` finishes, it prints a link that creates the admin account. The link works once and expires after 24 hours. Write the output straight to a file only root can read, and don't show it:
 
@@ -273,11 +273,11 @@ If something goes wrong, check the "If something goes wrong" table on that page 
 
 First tell me in one sentence why backups matter: if a server breaks or gets deleted, a backup is the only way to get the cluster and services back.
 
-1. **The cluster's datastore** (see "Back up" in [Maintain the cluster](https://oss.zeabur.com/docs/zeatend/operations/maintain/)):
+1. **The cluster's datastore** (see "Back up" in [Maintain the cluster](https://zeabur.com/docs/zeatend/operations/maintain/)):
    - RKE2: each server takes an etcd snapshot automatically at 00:00 and 12:00, keeps 5, and stores them in `/var/lib/rancher/rke2/server/db/snapshots/`.
    - K3s: the data is in `/var/lib/rancher/k3s/server/db/`.
    - For both, copy the data off the server together with the token (`/var/lib/rancher/<k3s or rke2>/server/token`). A backup without the token can't be restored. Ask me which computer or storage to copy it to, then propose how (for example a systemd timer). Don't show the token at any point.
-2. **Projects and volumes**: in Zeabur OSS, under **Cluster** → **Backups**, use Velero to back up to S3-compatible storage outside the cluster. See [Back up a cluster and restore from a backup](https://oss.zeabur.com/docs/zeabur/cluster/backups/). I enter the S3 keys on the screen myself; walk me through the fields one step at a time.
+2. **Projects and volumes**: in Zeabur OSS, under **Cluster** → **Backups**, use Velero to back up to S3-compatible storage outside the cluster. See [Back up a cluster and restore from a backup](https://zeabur.com/docs/zeabur/cluster/backups/). I enter the S3 keys on the screen myself; walk me through the fields one step at a time.
 
 **Check**: On RKE2, `sudo rke2 etcd-snapshot list` shows snapshots. Once Velero is set up, I click **Back up now**, and **Backups** shows **Succeeded**.
 

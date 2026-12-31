@@ -6,7 +6,7 @@ Give this file to Claude Code or Codex. My sentence may name the provider, regio
 
 ## Instructions for the agent
 
-Create servers in my own cloud account, then follow [vps-cluster.md](https://oss.zeabur.com/prompts/vps-cluster.md) to install Zeabur OSS on them.
+Create servers in my own cloud account, then follow [vps-cluster.md](https://zeabur.com/prompts/vps-cluster.md) to install Zeabur OSS on them.
 
 ### How to talk to me
 
@@ -65,7 +65,7 @@ Ask me, one question at a time, for whatever my sentence leaves out: the provide
 
 ### Step 4: Install Zeabur OSS
 
-Read [vps-cluster.md](https://oss.zeabur.com/prompts/vps-cluster.md) and follow it from its step 1, using the servers from step 3. If its rules conflict with this file, tell me and follow the stricter rule.
+Read [vps-cluster.md](https://zeabur.com/prompts/vps-cluster.md) and follow it from its step 1, using the servers from step 3. If its rules conflict with this file, tell me and follow the stricter rule.
 
 ### Step 5: Hand it over
 

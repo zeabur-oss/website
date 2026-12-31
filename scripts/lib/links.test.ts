@@ -52,3 +52,13 @@ test("a file the site serves opens there, and a manifest it leaves out opens on 
     "https://github.com/zeabur-oss/demo/blob/v1.0.0/docs/nav.yaml",
   )
 })
+
+test("a link to the site's current or former address stays on the site", () => {
+  for (const origin of ["https://zeabur.com", "https://oss.zeabur.com"]) {
+    expect(rewriteHref(`${origin}/catalog#a`, english)).toBe("/catalog#a")
+    expect(rewriteHref(`${origin}/catalog#a`, chinese)).toBe("/zh-TW/catalog#a")
+  }
+  expect(rewriteHref("https://dash.zeabur.com/projects", english)).toBe(
+    "https://dash.zeabur.com/projects",
+  )
+})
