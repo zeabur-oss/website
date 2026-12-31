@@ -21,7 +21,7 @@
   - SSH 账号和密钥：沿用我现在登录这些服务器用的账号和密钥（看 `~/.ssh/config` 和 `ssh -G <host>`）。
   - 节点名称：用主机名；主机名是服务商给的随机字符串时，建议用 `<服务商>-<地区>-1`、`-2` 这样的名称。
   - Zeabur 开源版的版本：用 [Releases](https://github.com/zeabur-oss/zeabur/releases) 上的最新正式版。
-- Zeatend 的[体验计划](https://oss.zeabur.com/zh-CN/docs/zeatend/reference/telemetry/)保持默认开启。
+- Zeatend 的[体验计划](https://zeabur.com/zh-CN/docs/zeatend/reference/telemetry/)保持默认开启。
 
 ### 安全规则
 
@@ -36,8 +36,8 @@
 
 阅读文档时，以这些页面为准。和这份提示词冲突时，告诉我并以文档为准：
 
-- Zeatend：[用命令安装](https://oss.zeabur.com/zh-CN/docs/zeatend/get-started/install-with-commands/)、[添加节点](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/add-nodes/)、[使用私有网络](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/private-network/)、[配置文件](https://oss.zeabur.com/zh-CN/docs/zeatend/reference/configuration/)、[支持的服务器与文件](https://oss.zeabur.com/zh-CN/docs/zeatend/reference/hosts/)、[维护集群](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/maintain/)
-- Zeabur 开源版：[用 Zeatend 安装](https://oss.zeabur.com/zh-CN/docs/zeabur/install/one-command/)、[将 Zeabur 开源版安装到已有集群](https://oss.zeabur.com/zh-CN/docs/zeabur/install/existing-cluster/)、[配置 DNS 记录](https://oss.zeabur.com/zh-CN/docs/zeabur/configure/dns/)、[备份集群并从备份还原](https://oss.zeabur.com/zh-CN/docs/zeabur/cluster/backups/)
+- Zeatend：[用命令安装](https://zeabur.com/zh-CN/docs/zeatend/get-started/install-with-commands/)、[添加节点](https://zeabur.com/zh-CN/docs/zeatend/operations/add-nodes/)、[使用私有网络](https://zeabur.com/zh-CN/docs/zeatend/operations/private-network/)、[配置文件](https://zeabur.com/zh-CN/docs/zeatend/reference/configuration/)、[支持的服务器与文件](https://zeabur.com/zh-CN/docs/zeatend/reference/hosts/)、[维护集群](https://zeabur.com/zh-CN/docs/zeatend/operations/maintain/)
+- Zeabur 开源版：[用 Zeatend 安装](https://zeabur.com/zh-CN/docs/zeabur/install/one-command/)、[将 Zeabur 开源版安装到已有集群](https://zeabur.com/zh-CN/docs/zeabur/install/existing-cluster/)、[配置 DNS 记录](https://zeabur.com/zh-CN/docs/zeabur/configure/dns/)、[备份集群并从备份还原](https://zeabur.com/zh-CN/docs/zeabur/cluster/backups/)
 
 下面用 N 代表服务器的台数。只有 1 台时，跳过第 3 步和第 7 步，第 4 步的防火墙也不用开放 WireGuard 和节点之间的端口。
 
@@ -130,7 +130,7 @@ N 台节点之间用 WireGuard 组成网状网络，接口名称都叫 `wg0`，�
    节点之间的端口（K3s：6443、10250、UDP 8472；RKE2 还有 9345、9099、2379 到 2381）只能经过 `wg0`。UDP 8472 绝对不能对互联网开放。
 
    启用前先设一个退路：`sudo systemd-run --on-active=5m --unit=fw-rollback ufw disable`（nftables 就改成清空规则）。启用规则后，用新的 SSH 连接确认能登录，再运行 `sudo systemctl stop fw-rollback.timer`。
-3. **自动安全更新**：Debian 或 Ubuntu 安装 `unattended-upgrades`，只应用安全更新。自动重启保持关闭，不用问我；节点需要重启时，按照[维护集群](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/maintain/)的“重启前”先 `kubectl cordon`，一次一台。
+3. **自动安全更新**：Debian 或 Ubuntu 安装 `unattended-upgrades`，只应用安全更新。自动重启保持关闭，不用问我；节点需要重启时，按照[维护集群](https://zeabur.com/zh-CN/docs/zeatend/operations/maintain/)的“重启前”先 `kubectl cordon`，一次一台。
 
 **检查**：
 
@@ -142,7 +142,7 @@ N 台节点之间用 WireGuard 组成网状网络，接口名称都叫 `wg0`，�
 
 写配置文件之前问我要用哪个域名，例如 `example.com`。Zeabur 开源版会用 `zeabur.<domain>` 和 `identity.<domain>`，从电脑管理集群用 `kube.<domain>`。我没有域名时，建议用 `<第一台的公网 IP>.sslip.io`，不用配置 DNS。
 
-在第一台主机上按照 Zeatend 的[下载 Zeatend](https://oss.zeabur.com/zh-CN/docs/zeatend/get-started/install/#下载-zeatend)下载并校验 `zeatend`（`sha256sum` 要打印 `OK`）。每台都要装同一个版本。
+在第一台主机上按照 Zeatend 的[下载 Zeatend](https://zeabur.com/zh-CN/docs/zeatend/get-started/install/#下载-zeatend)下载并校验 `zeatend`（`sha256sum` 要打印 `OK`）。每台都要装同一个版本。
 
 写入 `/etc/zeatend/config.yaml`：
 
@@ -174,7 +174,7 @@ storage:
 
 ### 第 6 步：让集群信任 Zeabur Identity 的登录
 
-按照 Zeabur 开源版[用 Zeatend 安装](https://oss.zeabur.com/zh-CN/docs/zeabur/install/one-command/)的“安装 Helm 4 和 `zeabur-identityctl`”和“让集群信任登录”操作，`DOMAIN=<domain>`。RKE2 改用 `--distro rke2`、`KUBECONFIG=/etc/rancher/rke2/rke2.yaml`。
+按照 Zeabur 开源版[用 Zeatend 安装](https://zeabur.com/zh-CN/docs/zeabur/install/one-command/)的“安装 Helm 4 和 `zeabur-identityctl`”和“让集群信任登录”操作，`DOMAIN=<domain>`。RKE2 改用 `--distro rke2`、`KUBECONFIG=/etc/rancher/rke2/rke2.yaml`。
 
 **文档里的命令会覆盖整个 `/etc/zeatend/config.yaml`，这里不要照抄**。把 `zeabur-identityctl kube-config` 的输出存到临时文件，再把它作为 `apiServer.authenticationConfig` 合并进第 5 步的配置文件，保留 `host`、`network` 和 `storage`。把合并后的配置文件给我看（里面没有机密信息），我同意后再运行 `sudo zeatend plan` 和 `sudo zeatend apply`。
 
@@ -184,7 +184,7 @@ storage:
 
 ### 第 7 步：加入其他节点
 
-按照 Zeatend 的[添加节点](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/add-nodes/)操作，再加上下面的做法，让加入令牌不出现在屏幕上。按照第 2 步的角色，服务器节点用 `--role server`（只有 RKE2），工作节点不加。一次加入一台，等前一台 `Ready` 再加下一台；RKE2 先加完 3 台服务器节点，再加工作节点。
+按照 Zeatend 的[添加节点](https://zeabur.com/zh-CN/docs/zeatend/operations/add-nodes/)操作，再加上下面的做法，让加入令牌不出现在屏幕上。按照第 2 步的角色，服务器节点用 `--role server`（只有 RKE2），工作节点不加。一次加入一台，等前一台 `Ready` 再加下一台；RKE2 先加完 3 台服务器节点，再加工作节点。
 
 1. 在新主机上安装和第一台相同版本的 Zeatend（`zeatend --version` 要相同）。
 2. 在第一台把 `node add` 的输出存成只有 root 能读的文件，不要显示内容：
@@ -249,7 +249,7 @@ Zeatend 安装的 K3s 和 RKE2 按 CIS 基准加固：机密变量加密存储�
 
 ### 第 10 步：安装 Zeabur 开源版
 
-按照[将 Zeabur 开源版安装到已有集群](https://oss.zeabur.com/zh-CN/docs/zeabur/install/existing-cluster/)的“用 Helm 安装”，在第一台服务器上运行 `helm install`，`--version` 用 [Releases](https://github.com/zeabur-oss/zeabur/releases) 上的最新正式版，开头不加 `v`，在说明这一步时一起告诉我。第 6 步已经让集群信任登录，不用再做一次。
+按照[将 Zeabur 开源版安装到已有集群](https://zeabur.com/zh-CN/docs/zeabur/install/existing-cluster/)的“用 Helm 安装”，在第一台服务器上运行 `helm install`，`--version` 用 [Releases](https://github.com/zeabur-oss/zeabur/releases) 上的最新正式版，开头不加 `v`，在说明这一步时一起告诉我。第 6 步已经让集群信任登录，不用再做一次。
 
 `helm install` 结束时会打印创建管理员账号的链接，只能用一次，24 小时后失效。把输出直接写进只有 root 能读的文件，不要显示：
 
@@ -273,11 +273,11 @@ sudo sh -c 'umask 077; export KUBECONFIG=/etc/rancher/<k3s 或 rke2>/<k3s 或 rk
 
 先用一句话告诉我为什么要备份：服务器坏掉或被删除时，有备份才能把集群和服务救回来。
 
-1. **集群数据存储**（见[维护集群](https://oss.zeabur.com/zh-CN/docs/zeatend/operations/maintain/)的“备份”）：
+1. **集群数据存储**（见[维护集群](https://zeabur.com/zh-CN/docs/zeatend/operations/maintain/)的“备份”）：
    - RKE2：每台服务器节点在 00:00 和 12:00 自动创建 etcd 快照，保留 5 份，存在 `/var/lib/rancher/rke2/server/db/snapshots/`。
    - K3s：数据在 `/var/lib/rancher/k3s/server/db/`。
    - 两者都要连同令牌（`/var/lib/rancher/<k3s 或 rke2>/server/token`）一起复制到服务器以外，没有令牌的备份无法还原。问我要复制到哪台电脑或哪个存储空间，再提出做法（例如 systemd timer）。过程中不要显示令牌。
-2. **项目和卷**：在 Zeabur 开源版的**集群** → **备份**用 Velero 备份到集群以外的 S3 兼容存储，见[备份集群并从备份还原](https://oss.zeabur.com/zh-CN/docs/zeabur/cluster/backups/)。S3 密钥由我在界面上输入，你一步步告诉我怎么填。
+2. **项目和卷**：在 Zeabur 开源版的**集群** → **备份**用 Velero 备份到集群以外的 S3 兼容存储，见[备份集群并从备份还原](https://zeabur.com/zh-CN/docs/zeabur/cluster/backups/)。S3 密钥由我在界面上输入，你一步步告诉我怎么填。
 
 **检查**：RKE2 运行 `sudo rke2 etcd-snapshot list`，有快照；Velero 配置好后，我点击**立即备份**，**备份记录**显示**成功**。
 

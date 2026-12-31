@@ -1,4 +1,4 @@
-export const siteOrigin = "https://oss.zeabur.com"
+export const siteOrigin = "https://zeabur.com"
 export const discordInvite = "https://discord.gg/DrdGCvXEyY"
 /**
  * The site's languages, in the order a page without a translation falls back. Adding a language

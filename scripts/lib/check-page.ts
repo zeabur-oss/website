@@ -52,7 +52,7 @@ export function checkPage(snap: Snapshot, repoFiles: RepoFiles, path: string, ad
     const github = githubDocsLink(href)
     if (github) {
       const own = github.github === snap.repo.github
-      const fix = own ? "a relative link to the file" : "https://oss.zeabur.com/docs/<repo>/<page>"
+      const fix = own ? "a relative link to the file" : "https://zeabur.com/docs/<repo>/<page>"
       add(
         "error",
         own ? "link-github-docs" : "link-github-docs-other",

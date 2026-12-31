@@ -1,6 +1,6 @@
 # 把 Mac mini 加入現有的叢集
 
-把這份文件交給 Claude Code 或 Codex，在要加入的那台 Mac mini 上執行。叢集要先照[把 Mac mini 變成叢集](https://oss.zeabur.com/zh-TW/prompts/mac-mini.md)建好。
+把這份文件交給 Claude Code 或 Codex，在要加入的那台 Mac mini 上執行。叢集要先照[把 Mac mini 變成叢集](https://zeabur.com/zh-TW/prompts/mac-mini.md)建好。
 
 ---
 

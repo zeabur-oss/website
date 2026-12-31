@@ -1,6 +1,6 @@
 # Add a Mac mini to an existing cluster
 
-Give this file to Claude Code or Codex and run it on the Mac mini you're adding. The cluster must already be set up with [Turn a Mac mini into a cluster](https://oss.zeabur.com/prompts/mac-mini.md).
+Give this file to Claude Code or Codex and run it on the Mac mini you're adding. The cluster must already be set up with [Turn a Mac mini into a cluster](https://zeabur.com/prompts/mac-mini.md).
 
 ---
 

@@ -1,6 +1,6 @@
 # Turn a Mac mini into a cluster that runs Zeabur OSS
 
-Give this file to Claude Code or Codex. The agent runs on your own computer and connects to the Mac mini over SSH. To add more Mac minis, use [Add another Mac mini](https://oss.zeabur.com/prompts/mac-mini-worker.md) instead.
+Give this file to Claude Code or Codex. The agent runs on your own computer and connects to the Mac mini over SSH. To add more Mac minis, use [Add another Mac mini](https://zeabur.com/prompts/mac-mini-worker.md) instead.
 
 ---
 
@@ -90,7 +90,7 @@ Steps:
    Change the Tailscale machine name to <node-name>: sudo tailscale set --hostname=<node-name>.
    In the admin console, confirm the route <CIDR> is approved (with this node's Pod range inside it, such as 10.42.0.0/24).
 10. Install Zeabur OSS (Helm 4, zeabur-identityctl, cert-manager) following the steps in
-    https://oss.zeabur.com/docs/zeabur/install/one-command.md:
+    https://zeabur.com/docs/zeabur/install/one-command.md:
     - Domain <domain>, using Let's Encrypt HTTP-01, so the router must forward 80 and 443 to the Mac.
     - Run zeabur-identityctl with sudo env KUBECONFIG=/etc/rancher/k3s/k3s.yaml ...;
       sudo -E is ignored.
@@ -112,7 +112,7 @@ Adding other worker nodes:
 - I give the worker's user two secrets separately: a one-time auth key for <tag>, and this config. Send them over a secure channel.
 - Once the node is Ready, run the token delete line from /root/zeatend-node-add.txt to revoke the join token (show only the token ID),
   then delete /root/zeatend-node-add.txt and ~/zeatend-config.yaml.
-- The worker uses https://oss.zeabur.com/prompts/mac-mini-worker.md.
+- The worker uses https://zeabur.com/prompts/mac-mini-worker.md.
 
 Not yet verified (tell me when you reach these; don't pretend they're verified):
 - The full path for a worker to join; how zeatend plan behaves before the VM joins the tailnet.

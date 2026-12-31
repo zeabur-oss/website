@@ -6,7 +6,7 @@
 
 ## 给 Agent 的指示
 
-你要在我自己的云账号里创建服务器，再按 [vps-cluster.md](https://oss.zeabur.com/zh-CN/prompts/vps-cluster.md) 在这些服务器上装好 Zeabur 开源版。
+你要在我自己的云账号里创建服务器，再按 [vps-cluster.md](https://zeabur.com/zh-CN/prompts/vps-cluster.md) 在这些服务器上装好 Zeabur 开源版。
 
 ### 怎么跟我说话
 
@@ -65,7 +65,7 @@
 
 ### 第 4 步：安装 Zeabur 开源版
 
-读 [vps-cluster.md](https://oss.zeabur.com/zh-CN/prompts/vps-cluster.md)，从它的第 1 步开始，用第 3 步创建的服务器继续做。那份文档的规则和这份文档冲突时，告诉我，并以更严格的为准。
+读 [vps-cluster.md](https://zeabur.com/zh-CN/prompts/vps-cluster.md)，从它的第 1 步开始，用第 3 步创建的服务器继续做。那份文档的规则和这份文档冲突时，告诉我，并以更严格的为准。
 
 ### 第 5 步：交给我
 

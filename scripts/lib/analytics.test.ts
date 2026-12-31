@@ -36,7 +36,7 @@ test("release pages, repositories and the organisation stay apart", () => {
 
 test("other links send nothing", () => {
   expect(linkEvent("https://github.com/zeabur-ossx/zeabur")).toBeUndefined()
-  expect(linkEvent("https://oss.zeabur.com/docs/")).toBeUndefined()
+  expect(linkEvent("https://zeabur.com/docs/")).toBeUndefined()
   expect(linkEvent("")).toBeUndefined()
 })
 

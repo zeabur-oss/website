@@ -1,6 +1,6 @@
 # 把 Mac mini 變成跑 Zeabur 開源版的叢集
 
-把這份文件交給 Claude Code 或 Codex。Agent 在你自己的電腦上執行，用 SSH 連到 Mac mini。其他 Mac mini 要加入時，改用[加入其他 Mac mini](https://oss.zeabur.com/zh-TW/prompts/mac-mini-worker.md)。
+把這份文件交給 Claude Code 或 Codex。Agent 在你自己的電腦上執行，用 SSH 連到 Mac mini。其他 Mac mini 要加入時，改用[加入其他 Mac mini](https://zeabur.com/zh-TW/prompts/mac-mini-worker.md)。
 
 ---
 
@@ -90,7 +90,7 @@
    把 Tailscale machine name 改成 <node-name>：sudo tailscale set --hostname=<node-name>。
    到 admin console 確認 route <CIDR> 已核准（其中該節點的 pod 網段如 10.42.0.0/24）。
 10. 安裝 Zeabur 開源版（Helm 4、zeabur-identityctl、cert-manager），照
-    https://oss.zeabur.com/zh-TW/docs/zeabur/install/one-command.md 的步驟：
+    https://zeabur.com/zh-TW/docs/zeabur/install/one-command.md 的步驟：
     - 網域 <domain>，使用 Let's Encrypt HTTP-01，所以路由器要把 80 與 443 轉給 Mac。
     - 執行 zeabur-identityctl 時，用 sudo env KUBECONFIG=/etc/rancher/k3s/k3s.yaml ...；
       sudo -E 會被忽略。
@@ -112,7 +112,7 @@
 - 我另外給 worker 的使用者兩樣機密：<tag> 的一次性 auth key，與這個 config。用安全管道傳送。
 - 節點 Ready 後，執行 /root/zeatend-node-add.txt 裡 token delete 那一行，撤銷 join token（只顯示 token ID），
   再刪掉 /root/zeatend-node-add.txt 和 ~/zeatend-config.yaml。
-- worker 那台用 https://oss.zeabur.com/zh-TW/prompts/mac-mini-worker.md。
+- worker 那台用 https://zeabur.com/zh-TW/prompts/mac-mini-worker.md。
 
 未驗證的項目（做到時要告訴我，不要假裝已驗證）：
 - worker 加入的完整路徑；VM 尚未進 tailnet 時 zeatend plan 的行為。

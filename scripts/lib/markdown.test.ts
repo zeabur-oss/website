@@ -53,8 +53,8 @@ const markdown = toMarkdown({
   body,
   url: (href, image) =>
     href.startsWith("#")
-      ? `https://oss.zeabur.com/docs/demo/page${href}`
-      : `https://oss.zeabur.com/${image ? "docs-assets" : "docs"}/${href.replace(/^\.\.\/|\.mdx/g, "")}`,
+      ? `https://zeabur.com/docs/demo/page${href}`
+      : `https://zeabur.com/${image ? "docs-assets" : "docs"}/${href.replace(/^\.\.\/|\.mdx/g, "")}`,
 })
 
 test("a page with components becomes Markdown without JSX", () => {
@@ -66,9 +66,9 @@ test("a page with components becomes Markdown without JSX", () => {
 test("every link and image is an absolute URL", () => {
   const targets = [...markdown.matchAll(/\]\(([^)\s]+)/g)].map((m) => m[1])
   expect(targets).toEqual([
-    "https://oss.zeabur.com/docs/install/steps#before",
-    "https://oss.zeabur.com/docs/demo/page#top",
-    "https://oss.zeabur.com/docs-assets/images/form.avif",
+    "https://zeabur.com/docs/install/steps#before",
+    "https://zeabur.com/docs/demo/page#top",
+    "https://zeabur.com/docs-assets/images/form.avif",
   ])
 })
 

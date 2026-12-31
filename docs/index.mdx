@@ -21,43 +21,43 @@ An agent, such as Claude Code or Codex, can do these steps for you. It follows t
 
 The web interface that deploys and runs your services on your own Kubernetes cluster. It shows the cluster as projects and services, as Zeabur does. It installs, upgrades and removes the cluster's components, and it uses only the Kubernetes API. It does not set up servers or Kubernetes itself.
 
-Docs: [Zeabur OSS](https://oss.zeabur.com/docs/zeabur/)
+Docs: [Zeabur OSS](https://zeabur.com/docs/zeabur/)
 
 ### Zeabur Identity
 
 Sign-in for Zeabur OSS. It shows the sign-in page, checks each person's passkey, password, GitHub, Google or company account, and issues a token that Kubernetes accepts for a few minutes. The Zeabur OSS chart installs it too. You can also use it on its own, to sign in to `kubectl` without a shared admin kubeconfig.
 
-Docs: [Zeabur Identity](https://oss.zeabur.com/docs/identity/)
+Docs: [Zeabur Identity](https://zeabur.com/docs/identity/)
 
 ### Zeabur Catalog
 
 The list of components and templates that Zeabur OSS installs, each one installed and tested in CI before it ships. A _component_ is software the cluster needs, such as an ingress controller, cert-manager or Zeabur Builder. A _template_ is an app you deploy in a project, such as n8n or WordPress. Zeabur OSS reads the catalog from its API. Other tools can read the same API.
 
-Docs: [Zeabur Catalog](https://oss.zeabur.com/docs/catalog/)
+Docs: [Zeabur Catalog](https://zeabur.com/docs/catalog/)
 
 ### Zeabur Builder
 
 Builds a service from Git. It finds the language your code uses, or uses your Dockerfile, builds an image, and builds again when the branch changes. Zeabur OSS installs it as a component from the Zeabur Catalog. You can also use it on its own, as a Kubernetes operator.
 
-Docs: [Zeabur Builder](https://oss.zeabur.com/docs/builder/)
+Docs: [Zeabur Builder](https://zeabur.com/docs/builder/)
 
 ### Zeatend
 
 Sets up and manages a Kubernetes cluster (K3s, RKE2 or KubeSolo) on Linux servers. You run it on the server. It installs Kubernetes, joins more servers to the cluster, applies changes to its configuration and uninstalls it. It does not install Zeabur OSS: after Zeatend, the next step is the `helm install` of Zeabur OSS.
 
-Docs: [Zeatend](https://oss.zeabur.com/docs/zeatend/)
+Docs: [Zeatend](https://zeabur.com/docs/zeatend/)
 
 ### Zeabur Desktop
 
 Zeabur OSS as an app for macOS, Windows and Linux. It connects to a cluster with the kubeconfig on your computer and shows the same Zeabur OSS, with nothing to install in the cluster.
 
-Docs: [Use Zeabur Desktop](https://oss.zeabur.com/docs/zeabur/install/desktop/)
+Docs: [Use Zeabur Desktop](https://zeabur.com/docs/zeabur/install/desktop/)
 
 ### Zeabur Design System
 
 The components, styles and fonts of the screens of Zeabur OSS, for React and Tailwind CSS. Zeabur OSS, the sign-in pages of Zeabur Identity and this site use it. It is for developers who build screens that look like Zeabur OSS.
 
-Design guide: [Zeabur design guide](https://oss.zeabur.com/docs/design-system/)
+Design guide: [Zeabur design guide](https://zeabur.com/docs/design-system/)
 
 Source: [zeabur-oss/design-system](https://github.com/zeabur-oss/design-system)
 
@@ -65,7 +65,7 @@ Source: [zeabur-oss/design-system](https://github.com/zeabur-oss/design-system)
 
 ### The agent
 
-A coding agent, such as Claude Code or Codex, that follows a docs page for you. It runs the commands and asks you before anything that costs money, and before a step only you can do, such as creating your passkey. A page that an agent follows is also a Markdown file: its address without the final `/`, plus `.md`, such as `https://oss.zeabur.com/docs/overview.md` for this page. The prompt you paste names that file.
+A coding agent, such as Claude Code or Codex, that follows a docs page for you. It runs the commands and asks you before anything that costs money, and before a step only you can do, such as creating your passkey. A page that an agent follows is also a Markdown file: its address without the final `/`, plus `.md`, such as `https://zeabur.com/docs/overview.md` for this page. The prompt you paste names that file.
 
 ### Zeabur and Zeabur OSS
 

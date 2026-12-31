@@ -1,7 +1,7 @@
 # Zeabur OSS website
 
 The landing page, product pages, documentation and blog of Zeabur's open-source projects, served at
-[oss.zeabur.com](https://oss.zeabur.com). The site is static files only: no server runs after the
+[zeabur.com](https://zeabur.com). The site is static files only: no server runs after the
 build.
 
 Product documentation lives in each project's own repository (`docs/`), next to its code. This

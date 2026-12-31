@@ -36,7 +36,7 @@ const zhTW: AiCopy = {
       body: "AI 會給你一個網址，你在瀏覽器登入並核准後，它就有和你帳號一樣的權限。想限制範圍，就用只在一個專案當開發者的帳號核准，不要用管理員帳號。",
       prompt: [
         "在 https://zeabur.example.com 的 Zeabur 開源版、「shop」專案裡，用我的身分操作。先執行 `npx skills add zeabur-oss/zeabur`，再照它加入的 zeabur-oss skill 做。",
-        "沒有它的 kubeconfig 的話，照 https://oss.zeabur.com/zh-TW/docs/zeabur/deploy/from-outside.md 的「交給 Agent 用你的身分登入」寫一個。把 kubelogin 印出的網址給我，等我核准。",
+        "沒有它的 kubeconfig 的話，照 https://zeabur.com/zh-TW/docs/zeabur/deploy/from-outside.md 的「交給 Agent 用你的身分登入」寫一個。把 kubelogin 印出的網址給我，等我核准。",
         "每次改動後，自己等部署完成，再檢查狀態和日誌。",
       ].join("\n"),
     },
@@ -44,7 +44,7 @@ const zhTW: AiCopy = {
       title: "升級時用 SSH",
       body: "升級 Zeabur 開源版會改到主機，這時才需要讓 AI 用 SSH 連進去。它會先讀過升級須知，列出要改動的內容，快照由你自己建立。",
       prompt: [
-        "照著 https://oss.zeabur.com/zh-TW/docs/zeabur/upgrade/steps.md 把我伺服器上的 Zeabur 開源版升級到最新版。",
+        "照著 https://zeabur.com/zh-TW/docs/zeabur/upgrade/steps.md 把我伺服器上的 Zeabur 開源版升級到最新版。",
         "伺服器在 203.0.113.10，用 ssh root@203.0.113.10 連得上。",
       ].join("\n"),
     },
@@ -90,7 +90,7 @@ const zhCN: AiCopy = {
       body: "AI 会给你一个网址，你在浏览器登录并批准后，它就有和你账号一样的权限。想限制范围，就用只在一个项目当开发者的账号批准，不要用管理员账号。",
       prompt: [
         "在 https://zeabur.example.com 的 Zeabur 开源版、“shop”项目中，以我的身份操作。先运行 `npx skills add zeabur-oss/zeabur`，再按照它添加的 zeabur-oss skill 操作。",
-        "如果没有它的 kubeconfig，按照 https://oss.zeabur.com/zh-CN/docs/zeabur/deploy/from-outside.md 中的“交给 Agent 以你的身份登录”写一个。把 kubelogin 输出的网址发给我，等我批准。",
+        "如果没有它的 kubeconfig，按照 https://zeabur.com/zh-CN/docs/zeabur/deploy/from-outside.md 中的“交给 Agent 以你的身份登录”写一个。把 kubelogin 输出的网址发给我，等我批准。",
         "每次改动后，自己等待部署完成，再检查状态和日志。",
       ].join("\n"),
     },
@@ -98,7 +98,7 @@ const zhCN: AiCopy = {
       title: "升级时用 SSH",
       body: "升级 Zeabur 开源版会改到服务器，这时才需要让 AI 用 SSH 连进去。它会先读过升级须知，列出要改动的内容，快照由你自己创建。",
       prompt: [
-        "按照 https://oss.zeabur.com/zh-CN/docs/zeabur/upgrade/steps.md 把我服务器上的 Zeabur 开源版升级到最新版。",
+        "按照 https://zeabur.com/zh-CN/docs/zeabur/upgrade/steps.md 把我服务器上的 Zeabur 开源版升级到最新版。",
         "服务器在 203.0.113.10，用 ssh root@203.0.113.10 连得上。",
       ].join("\n"),
     },
@@ -144,7 +144,7 @@ const en: AiCopy = {
       body: "AI gives you a link. Once you sign in and approve it, AI has the same access as your account. To limit it, approve with an account that is a developer in one project, not an admin account.",
       prompt: [
         'Work in my Zeabur OSS at https://zeabur.example.com, in the project "shop", as me. First run `npx skills add zeabur-oss/zeabur` and follow the zeabur-oss skill it adds.',
-        'If you have no kubeconfig for it, write one as "Let an agent sign in as you" in https://oss.zeabur.com/docs/zeabur/deploy/from-outside.md shows. Give me the address kubelogin prints and wait until I approve.',
+        'If you have no kubeconfig for it, write one as "Let an agent sign in as you" in https://zeabur.com/docs/zeabur/deploy/from-outside.md shows. Give me the address kubelogin prints and wait until I approve.',
         "After each change, wait for the deploy and check its status and logs yourself.",
       ].join("\n"),
     },
@@ -152,7 +152,7 @@ const en: AiCopy = {
       title: "Use SSH for upgrades",
       body: "Upgrading Zeabur OSS changes the server, so AI needs SSH for that. It reads the upgrade notes first and lists what it will change. You take the snapshot yourself.",
       prompt: [
-        "Upgrade Zeabur OSS on my server to the latest version by following https://oss.zeabur.com/docs/zeabur/upgrade/steps.md.",
+        "Upgrade Zeabur OSS on my server to the latest version by following https://zeabur.com/docs/zeabur/upgrade/steps.md.",
         "The server is 203.0.113.10, and I can reach it with ssh root@203.0.113.10.",
       ].join("\n"),
     },
