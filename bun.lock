@@ -9,8 +9,8 @@
         "@astrojs/mdx": "8.2.1",
         "@astrojs/rss": "4.0.20",
         "@astrojs/sitemap": "3.7.8",
-        "@fontsource/dm-mono": "5.3.1",
-        "@fontsource/noto-sans-tc": "5.3.2",
+        "@fontsource/dm-mono": "6.0.0",
+        "@fontsource/noto-sans-tc": "6.0.0",
         "@mdx-js/mdx": "3.1.1",
         "@resvg/resvg-js": "2.6.2",
         "@zeabur-oss/design-system": "0.2.0",
@@ -188,9 +188,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
-    "@fontsource/dm-mono": ["@fontsource/dm-mono@5.3.1", "", {}, "sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg=="],
+    "@fontsource/dm-mono": ["@fontsource/dm-mono@6.0.0", "", {}, "sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg=="],
 
-    "@fontsource/noto-sans-tc": ["@fontsource/noto-sans-tc@5.3.2", "", {}, "sha512-72g+qYPu8cJwpz8jCm1Gv8OxKFh0HVLm+SMtGCW6IZwRbxLwqClCFhtQ9Fdm32m8ffNcq3bawvJqFXUrw/fEYQ=="],
+    "@fontsource/noto-sans-tc": ["@fontsource/noto-sans-tc@6.0.0", "", {}, "sha512-JMAq6FU8bLxOLgHOTf39vFYVu/hopW5GE5sF5zsUuJV1UttQAqopJZfugvnUc43nemx8O58lVZnlmdKkn0MMVg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
